@@ -2445,7 +2445,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.03.2316';
+  window.MQ12_APP_VERSION = 'v2026.12.03.2326';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -20717,7 +20717,7 @@
           window.renderRfidKioskStatsAndTables();
         }
         return { success: true, log: res.log || optimisticLog, member: member, statusLabel: statusLabel };
-      } else if (res && res.duplicate) {
+      } else if (res && (res.duplicate || res.alreadyCheckedIn)) {
         window.state.presensiLogs = (window.state.presensiLogs || []).filter(function(x) { return x && x.id_log !== tempLogId; });
         window.persistPresensiCacheLocal();
         window.renderRfidKioskStatsAndTables();
@@ -20731,7 +20731,7 @@
         window.playRfidKioskBeep('error');
         window.showRfidKioskPopup('Presensi Sudah Ditutup', res.message || 'Batas waktu presensi telah berakhir.', 'error');
         return { success: false, closed: true };
-      } else if (res && res.notFound) {
+      } else if (res && (res.notFound || res.notRegistered)) {
         window.state.presensiLogs = (window.state.presensiLogs || []).filter(function(x) { return x && x.id_log !== tempLogId; });
         window.persistPresensiCacheLocal();
         window.renderRfidKioskStatsAndTables();
