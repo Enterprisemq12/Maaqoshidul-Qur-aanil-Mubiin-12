@@ -1430,7 +1430,8 @@
       overflow: hidden;
     }
     .mq-rfid-table-scroll {
-      max-height: 290px;
+      flex: 1 1 0%;
+      min-height: 0;
       overflow-y: auto;
       overflow-x: auto;
       scroll-behavior: auto;
@@ -2445,7 +2446,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.03.2326';
+  window.MQ12_APP_VERSION = 'v2026.12.04.0010';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -6468,7 +6469,7 @@
     'saveArsipKategori', 'saveArsipNotifTemplates',
     'saveKasKategori', 'saveKasRekening', 'savePaymentAccounts', 'saveSaldoAwalKas',
     'saveLaporanKasConfig', 'savePresensiSesi', 'deletePresensiSesi', 'submitAbsensiSaya',
-    'submitAbsensiRfidKiosk', 'updatePresensiTeksKiosk',
+    'submitAbsensiRfidKiosk', 'updatePresensiTeksKiosk', 'togglePresensiSesiStatus',
     'kirimNotifPresensi', 'savePresensiKategori', 'savePresensiSettings',
     'saveWajibLokasiGlobal', 'savePresensiAktifGlobal', 'saveCustomNotifTemplates',
     'savePenagihanKategori', 'saveMulazammahPdfConfig',
@@ -8372,7 +8373,7 @@
       'saveTabunganConfig', 'uploadArsip', 'updateArsip', 'deleteArsip',
       'broadcastArsip', 'saveArsipKategori', 'saveArsipNotifTemplates',
       'saveKasKategori', 'saveKasRekening', 'savePaymentAccounts', 'saveSaldoAwalKas', 'saveLaporanKasConfig',
-      'savePresensiSesi', 'deletePresensiSesi', 'submitAbsensiSaya', 'submitAbsensiRfidKiosk', 'updatePresensiTeksKiosk', 'kirimNotifPresensi',
+      'savePresensiSesi', 'deletePresensiSesi', 'submitAbsensiSaya', 'submitAbsensiRfidKiosk', 'updatePresensiTeksKiosk', 'togglePresensiSesiStatus', 'kirimNotifPresensi',
       'savePresensiKategori', 'savePresensiSettings', 'saveWajibLokasiGlobal', 'savePresensiAktifGlobal', 'saveCustomNotifTemplates',
       'savePenagihanKategori', 'saveMulazammahPdfConfig',
       'savePerpustakaanBook', 'verifyPerpustakaanBook', 'deletePerpustakaanBook',
@@ -15739,6 +15740,19 @@
     return String(sesi.metode_tools || 'Reguler').trim().toUpperCase() === 'RFID';
   };
 
+  window.isSesiStatusAktif = function(sesi) {
+    if (!sesi) return false;
+    const st = String(sesi.status_sesi || 'Aktif').trim().toLowerCase();
+    return st === 'aktif' || st === 'dibuka' || st === 'open';
+  };
+
+  window.sanitizeRfidWelcomeText = function(rawText) {
+    let txt = String(rawText || '').trim();
+    // Hapus duplikasi kalimat doa emas bila tidak sengaja ditulis di teks selamat datang
+    txt = txt.replace(/atas\s+berkat\s+roch?mat\s+all[oa]h\s+yang\s+maha\s+kuasa[\s.,:!\-–—]*/gi, '').trim();
+    return txt || 'Selamat Datang Peserta Kegiatan MQ12';
+  };
+
   window.normalizeRfidCode = function(val) {
     const s = String(val === null || val === undefined ? '' : val).trim().replace(/[\r\n\t]+/g, '').toUpperCase();
     if (!s || s === '-' || s === 'BELUM SETOR KTA' || s === 'BELUM UPDATE KTM' || s === 'BELUM ADA') return '';
@@ -16806,7 +16820,7 @@
           '        </div>',
           '      </div>',
           '      <div class="flex flex-wrap items-center gap-2 shrink-0">',
-          isRfidSesi ? ('        <button type="button" id="btn-presensi-detail-kiosk" onclick="window.openPresensiRfidKiosk(\'' + window.escapeHtml(s.id_sesi) + '\')" class="min-h-[42px] px-4 py-2 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer">Buka Kiosk RFID</button>') : '',
+          isRfidSesi ? ('        <button type="button" id="btn-presensi-detail-kiosk" onclick="window.openPresensiRfidKiosk(\'' + window.escapeHtml(s.id_sesi) + '\')" class="min-h-[42px] px-4 py-2 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer whitespace-nowrap">Buka RFID</button>') : '',
           canExport ? ('        <button type="button" id="btn-presensi-export-pdf" onclick="' + (isRfidSesi ? ('window.exportPresensiRfidPdf(\'' + window.escapeHtml(s.id_sesi) + '\')') : ('window.exportPresensiPdf(\'' + window.escapeHtml(s.id_sesi) + '\')')) + '" class="min-h-[42px] px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"><i class="fas fa-file-pdf"></i> ' + (isRfidSesi ? 'Unduh Laporan RFID' : 'Ekspor PDF') + '</button>') : '',
           canNotif ? ('        <button type="button" id="btn-presensi-detail-notif" onclick="window.triggerKirimNotifPresensi(\'' + window.escapeHtml(s.id_sesi) + '\')" class="min-h-[42px] px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-extrabold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"><i class="fas fa-bell"></i> Kirim Notif</button>') : '',
           canCreateEdit ? ('        <button type="button" onclick="window.openModalPresensiSesi(\'' + window.escapeHtml(s.id_sesi) + '\')" class="min-h-[42px] px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"><i class="fas fa-edit"></i> Edit</button>') : '',
@@ -16913,51 +16927,58 @@
             const evalSt = window.evaluatePresensiSesiStatus(s);
             const isOngoing = window.isSesiTanpaBatasTanggal(s);
             const isRfidSesi = window.isSesiRfidMode(s);
+            const isSesiAktif = window.isSesiStatusAktif(s);
+            const canToggleSesiStatus = canCreateEdit || canToggleStatus;
             const hadirCount = logs.filter(function(l) { return String(l.id_sesi || '').trim() === sid; }).length;
             const fotoUrl = s.foto_lokasi && window.resolveDriveImgUrl ? window.resolveDriveImgUrl(s.foto_lokasi, 200) : (s.foto_lokasi || '');
             const tglM = window.formatMasehi ? window.formatMasehi(s.tanggal_masehi) : (s.tanggal_masehi || '-');
             const tglH = s.tanggal_hijriyah || (window.toHijriDateStr ? window.toHijriDateStr(s.tanggal_masehi) : '');
             const pakaiBatas = s.pakai_batas_waktu === true || String(s.pakai_batas_waktu || '').toUpperCase() === 'TRUE';
+            const statusPillCls = !isGlobalOn
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : (!isSesiAktif ? 'bg-slate-100 text-slate-600 border-slate-300' : (evalSt.isClosed ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'));
+            const statusPillTxt = !isGlobalOn ? 'Dinonaktifkan' : (!isSesiAktif ? 'Nonaktif' : evalSt.badgeText);
 
             return [
-              '<tr class="hover:bg-slate-50/70 transition-colors">',
-              '  <td class="py-3.5 px-4">',
-              '    <div class="flex items-center gap-3 min-w-[200px]">',
+              '<tr class="hover:bg-slate-50/70 transition-colors align-middle">',
+              '  <td class="py-3.5 px-3.5">',
+              '    <div class="flex items-center gap-3 min-w-0">',
               fotoUrl
-                ? ('      <img src="' + window.escapeHtml(fotoUrl) + '" alt="Foto" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" loading="lazy" onerror="this.style.display=\'none\'">')
-                : '      <div class="w-12 h-12 rounded-xl bg-indigo-50 text-[#000080] border border-indigo-200/70 flex items-center justify-center shrink-0"><i class="fas fa-clipboard-check"></i></div>',
-              '      <div class="min-w-0">',
-              '        <div class="font-extrabold text-slate-900 text-xs sm:text-sm break-words">' + window.escapeHtml(s.judul || '-') + '</div>',
+                ? ('      <img src="' + window.escapeHtml(fotoUrl) + '" alt="Foto" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0" loading="lazy" onerror="this.style.display=\'none\'">')
+                : '      <div class="w-11 h-11 rounded-xl bg-indigo-50 text-[#000080] border border-indigo-200/70 flex items-center justify-center shrink-0"><i class="fas fa-clipboard-check"></i></div>',
+              '      <div class="min-w-0 flex-1">',
+              '        <div class="font-extrabold text-slate-900 text-xs sm:text-sm break-words leading-snug">' + window.escapeHtml(s.judul || '-') + '</div>',
               isOngoing ? '        <div class="text-[10px] text-emerald-700 font-bold mt-0.5"><i class="fas fa-infinity mr-0.5"></i> Tanpa Batas Tanggal (Rekap H/M/B)</div>' : '',
-              pakaiBatas ? ('        <div class="text-[10px] text-amber-700 font-semibold mt-0.5"><i class="fas fa-clock mr-0.5"></i> ' + window.escapeHtml(s.jam_mulai || '-') + ' • Tepat s/d ' + window.escapeHtml(s.batas_tepat_waktu || '-') + ' • Tutup ' + window.escapeHtml(s.batas_akhir_presensi || '-') + '</div>') : '',
+              pakaiBatas ? ('        <div class="text-[10px] text-amber-700 font-semibold mt-0.5 truncate"><i class="fas fa-clock mr-0.5"></i> ' + window.escapeHtml(s.jam_mulai || '-') + ' • Tepat s/d ' + window.escapeHtml(s.batas_tepat_waktu || '-') + ' • Tutup ' + window.escapeHtml(s.batas_akhir_presensi || '-') + '</div>') : '',
               '      </div>',
               '    </div>',
               '  </td>',
-              '  <td class="py-3.5 px-4 whitespace-nowrap">',
-              '    <div class="flex items-center gap-1.5 flex-wrap">',
-              '      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">' + window.escapeHtml(s.kategori || 'Agenda') + '</span>',
-              isRfidSesi ? '      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold mq-grad-purple-navy text-white">RFID</span>' : '',
+              '  <td class="py-3.5 px-3">',
+              '    <div class="flex items-center gap-1 flex-wrap">',
+              '      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200 whitespace-nowrap">' + window.escapeHtml(s.kategori || 'Agenda') + '</span>',
+              isRfidSesi ? '      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold mq-grad-purple-navy text-white whitespace-nowrap">RFID</span>' : '',
               '    </div>',
               '  </td>',
-              '  <td class="py-3.5 px-4 whitespace-nowrap">',
+              '  <td class="py-3.5 px-3">',
               isOngoing
                 ? '    <div class="font-bold text-emerald-700 text-xs">Berkelanjutan</div><div class="text-[10px] text-slate-500">Sejak ' + window.escapeHtml(tglM) + '</div>'
-                : ('    <div class="font-semibold text-slate-800 text-xs">' + window.escapeHtml(tglM) + '</div>' + (tglH ? ('<div class="text-[10px] text-indigo-700 font-semibold">' + window.escapeHtml(tglH) + '</div>') : '')),
+                : ('    <div class="font-semibold text-slate-800 text-xs leading-snug">' + window.escapeHtml(tglM) + '</div>' + (tglH ? ('<div class="text-[10px] text-indigo-700 font-semibold leading-snug">' + window.escapeHtml(tglH) + '</div>') : '')),
               '  </td>',
-              '  <td class="py-3.5 px-4 text-xs text-slate-700 min-w-[140px]">',
-              '    <div class="font-semibold break-words">' + window.escapeHtml(s.nama_lokasi || '-') + '</div>',
+              '  <td class="py-3.5 px-3 text-xs text-slate-700">',
+              '    <div class="font-semibold break-words leading-snug">' + window.escapeHtml(s.nama_lokasi || '-') + '</div>',
               '  </td>',
-              '  <td class="py-3.5 px-4 whitespace-nowrap">',
-              '    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ' + (!isGlobalOn ? 'bg-rose-50 text-rose-700 border-rose-200' : (evalSt.isClosed ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200')) + '">' + window.escapeHtml(!isGlobalOn ? 'Dinonaktifkan' : evalSt.badgeText) + '</span>',
-              '    <div class="text-[10px] text-slate-500 font-semibold mt-1">' + hadirCount + (isOngoing ? ' catatan hadir' : (' / ' + Math.max(totalMembers, hadirCount) + ' hadir')) + '</div>',
+              '  <td class="py-3.5 px-3">',
+              '    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border whitespace-nowrap ' + statusPillCls + '">' + window.escapeHtml(statusPillTxt) + '</span>',
+              '    <div class="text-[10px] text-slate-500 font-semibold mt-1 whitespace-nowrap">' + hadirCount + (isOngoing ? ' catatan hadir' : (' / ' + Math.max(totalMembers, hadirCount) + ' hadir')) + '</div>',
               '  </td>',
-              '  <td class="py-3.5 px-4 text-right whitespace-nowrap">',
-              '    <div class="inline-flex items-center gap-1.5">',
-              isRfidSesi ? ('      <button type="button" onclick="window.openPresensiRfidKiosk(\'' + window.escapeHtml(sid) + '\')" class="px-3 py-1.5 mq-grad-purple-navy hover:opacity-95 text-white rounded-lg text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1">Buka Kiosk RFID</button>') : '',
-              '      <button type="button" onclick="window.openPresensiDetail(\'' + window.escapeHtml(sid) + '\')" class="px-3 py-1.5 bg-[#000080] hover:bg-blue-950 text-white rounded-lg text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-folder-open"></i> Buka</button>',
-              canNotif ? ('      <button type="button" onclick="window.triggerKirimNotifPresensi(\'' + window.escapeHtml(sid) + '\')" title="Kirim Notif Presensi Dibuka" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-bell"></i> Kirim Notif</button>') : '',
-              canCreateEdit ? ('      <button type="button" onclick="window.openModalPresensiSesi(\'' + window.escapeHtml(sid) + '\')" title="Edit Agenda" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition-all cursor-pointer"><i class="fas fa-edit"></i> Edit</button>') : '',
-              canDelete ? ('      <button type="button" onclick="window.confirmDeletePresensiSesi(\'' + window.escapeHtml(sid) + '\')" title="Hapus Agenda" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-[11px] font-bold transition-all cursor-pointer"><i class="fas fa-trash-alt"></i> Hapus</button>') : '',
+              '  <td class="py-3.5 px-3 text-right">',
+              '    <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">',
+              canToggleSesiStatus ? ('      <button type="button" id="btn-toggle-status-' + window.escapeHtml(sid) + '" onclick="window.togglePresensiSesiStatus(\'' + window.escapeHtml(sid) + '\')" title="' + (isSesiAktif ? 'Klik untuk menonaktifkan sesi agenda' : 'Klik untuk mengaktifkan kembali sesi agenda') + '" class="px-2.5 py-1.5 text-xs whitespace-nowrap rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1 border ' + (isSesiAktif ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-300') + '">' + (isSesiAktif ? 'Aktif' : 'Nonaktif') + '</button>') : '',
+              isRfidSesi ? ('      <button type="button" onclick="window.openPresensiRfidKiosk(\'' + window.escapeHtml(sid) + '\')" class="px-2.5 py-1.5 text-xs whitespace-nowrap mq-grad-purple-navy hover:opacity-95 text-white rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1">Buka RFID</button>') : '',
+              '      <button type="button" onclick="window.openPresensiDetail(\'' + window.escapeHtml(sid) + '\')" class="px-2.5 py-1.5 text-xs whitespace-nowrap bg-[#000080] hover:bg-blue-950 text-white rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-folder-open"></i> Buka</button>',
+              canNotif ? ('      <button type="button" onclick="window.triggerKirimNotifPresensi(\'' + window.escapeHtml(sid) + '\')" title="Kirim Notif Presensi Dibuka" class="px-2.5 py-1.5 text-xs whitespace-nowrap bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-bell"></i> Notif</button>') : '',
+              canCreateEdit ? ('      <button type="button" onclick="window.openModalPresensiSesi(\'' + window.escapeHtml(sid) + '\')" title="Edit Agenda" class="px-2.5 py-1.5 text-xs whitespace-nowrap bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-edit"></i> Edit</button>') : '',
+              canDelete ? ('      <button type="button" onclick="window.confirmDeletePresensiSesi(\'' + window.escapeHtml(sid) + '\')" title="Hapus Agenda" class="px-2.5 py-1.5 text-xs whitespace-nowrap bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-bold transition-all cursor-pointer inline-flex items-center gap-1"><i class="fas fa-trash-alt"></i> Hapus</button>') : '',
               '    </div>',
               '  </td>',
               '</tr>'
@@ -16967,15 +16988,23 @@
       bodyContent = [
         '<div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">',
         '  <div class="w-full overflow-x-auto">',
-        '    <table class="w-full text-left text-xs">',
+        '    <table class="w-full min-w-[960px] table-fixed text-left text-xs">',
+        '      <colgroup>',
+        '        <col style="width:24%;">',
+        '        <col style="width:11%;">',
+        '        <col style="width:14%;">',
+        '        <col style="width:13%;">',
+        '        <col style="width:12%;">',
+        '        <col style="width:26%;">',
+        '      </colgroup>',
         '      <thead class="bg-slate-50/90 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[10px]">',
         '        <tr>',
-        '          <th class="py-3.5 px-4">Agenda Kegiatan / Tugas</th>',
-        '          <th class="py-3.5 px-4">Kategori</th>',
-        '          <th class="py-3.5 px-4">Tanggal</th>',
-        '          <th class="py-3.5 px-4">Lokasi</th>',
-        '          <th class="py-3.5 px-4">Status &amp; Kehadiran</th>',
-        '          <th class="py-3.5 px-4 text-right">Aksi</th>',
+        '          <th class="py-3.5 px-3.5">Agenda Kegiatan / Tugas</th>',
+        '          <th class="py-3.5 px-3">Kategori</th>',
+        '          <th class="py-3.5 px-3">Tanggal</th>',
+        '          <th class="py-3.5 px-3">Lokasi</th>',
+        '          <th class="py-3.5 px-3">Status &amp; Kehadiran</th>',
+        '          <th class="py-3.5 px-3 text-right">Aksi</th>',
         '        </tr>',
         '      </thead>',
         '      <tbody class="divide-y divide-slate-100">' + listRows + '</tbody>',
@@ -17221,10 +17250,11 @@
     const selectedKatName = isEdit ? String(existing.kategori || katList[0].nama) : katList[0].nama;
     const selectedKatObj = katList.find(function(k) { return k.nama.toLowerCase() === selectedKatName.toLowerCase(); }) || katList[0];
     const isRfidInit = isEdit ? window.isSesiRfidMode(existing) : false;
+    const isStatusAktifInit = isEdit ? window.isSesiStatusAktif(existing) : true;
     const metodeToolsInit = isRfidInit ? 'RFID' : 'Reguler';
     const sumberKodeInit = isEdit && existing.sumber_kode_rfid ? String(existing.sumber_kode_rfid).trim() : 'Otomatis';
     const teksWelcomeInit = isEdit && existing.teks_selamat_datang
-      ? String(existing.teks_selamat_datang).trim()
+      ? window.sanitizeRfidWelcomeText(existing.teks_selamat_datang)
       : 'Selamat Datang Peserta Kegiatan MQ12';
     const pakaiBatasInit = isEdit
       ? (existing.pakai_batas_waktu === true || String(existing.pakai_batas_waktu || '').toUpperCase() === 'TRUE')
@@ -17248,24 +17278,38 @@
     const html = [
       '<form id="form-presensi-sesi" onsubmit="window.submitPresensiSesiForm(event)" class="space-y-4 text-xs">',
       '  <input type="hidden" id="prs-id-sesi" value="' + window.escapeHtml(isEdit ? existing.id_sesi : '') + '">',
-      '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">',
-      '    <div>',
-      '      <label for="prs-kategori" class="block font-bold text-slate-700 uppercase mb-1 text-[11px]">Kategori Presensi <span class="text-rose-500">*</span></label>',
+      '  <!-- GRID 2 KOLOM LEGA: BARIS 1 (KATEGORI & STATUS) -> BARIS 2 (METODE & SUMBER RFID) -> BARIS 3 (TEKS SELAMAT DATANG FULL WIDTH) -->',
+      '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">',
+      '    <div class="min-w-0">',
+      '      <label for="prs-kategori" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px] whitespace-nowrap">Kategori Presensi <span class="text-rose-500">*</span></label>',
       '      <select id="prs-kategori" required onchange="window.onPresensiKategoriFormChange()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">' + katOptions + '</select>',
       '    </div>',
-      '    <div>',
-      '      <label for="prs-metode-tools" class="block font-bold text-slate-700 uppercase mb-1 text-[11px]">Metode / Tools Presensi <span class="text-rose-500">*</span></label>',
+      '    <div class="min-w-0">',
+      '      <label for="prs-status" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px] whitespace-nowrap">Status Sesi</label>',
+      '      <select id="prs-status" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">',
+      '        <option value="Aktif"' + (isStatusAktifInit ? ' selected' : '') + '>Aktif (Dibuka)</option>',
+      '        <option value="Nonaktif"' + (!isStatusAktifInit ? ' selected' : '') + '>Nonaktif (Ditutup)</option>',
+      '      </select>',
+      '    </div>',
+      '    <div class="min-w-0">',
+      '      <label for="prs-metode-tools" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px] whitespace-nowrap">Metode / Tools Presensi <span class="text-rose-500">*</span></label>',
       '      <select id="prs-metode-tools" required onchange="window.onPresensiMetodeToolsChange()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">',
       '        <option value="Reguler"' + (metodeToolsInit === 'Reguler' ? ' selected' : '') + '>Reguler</option>',
       '        <option value="RFID"' + (metodeToolsInit === 'RFID' ? ' selected' : '') + '>RFID</option>',
       '      </select>',
       '    </div>',
-      '    <div>',
-      '      <label for="prs-status" class="block font-bold text-slate-700 uppercase mb-1 text-[11px]">Status Sesi</label>',
-      '      <select id="prs-status" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">',
-      '        <option value="Aktif"' + (!isEdit || String(existing.status_sesi || 'Aktif').toLowerCase() === 'aktif' ? ' selected' : '') + '>Aktif (Dibuka)</option>',
-      '        <option value="Selesai"' + (isEdit && String(existing.status_sesi || '').toLowerCase() === 'selesai' ? ' selected' : '') + '>Selesai (Ditutup)</option>',
+      '    <div id="prs-rfid-sumber-wrap" class="' + (isRfidInit ? '' : 'hidden ') + 'min-w-0">',
+      '      <label for="prs-sumber-kode-rfid" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px] whitespace-nowrap">Sumber Kode Deteksi RFID <span class="text-rose-500">*</span></label>',
+      '      <select id="prs-sumber-kode-rfid" class="w-full px-3.5 py-2.5 bg-indigo-50/50 border border-indigo-200 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">',
+      '        <option value="No. KTA"' + (sumberKodeInit === 'No. KTA' ? ' selected' : '') + '>No. KTA</option>',
+      '        <option value="No. KTM"' + (sumberKodeInit === 'No. KTM' ? ' selected' : '') + '>No. KTM</option>',
+      '        <option value="Otomatis"' + (sumberKodeInit !== 'No. KTA' && sumberKodeInit !== 'No. KTM' ? ' selected' : '') + '>Otomatis (No. KTA atau No. KTM)</option>',
       '      </select>',
+      '    </div>',
+      '    <div id="prs-rfid-options-section" class="' + (isRfidInit ? '' : 'hidden ') + 'sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">',
+      '      <label for="prs-teks-selamat-datang" class="block font-bold text-indigo-950 uppercase text-[11px] whitespace-nowrap">Teks Selamat Datang (Kiosk)</label>',
+      '      <input type="text" id="prs-teks-selamat-datang" maxlength="160" value="' + window.escapeHtml(teksWelcomeInit) + '" placeholder="Contoh: Selamat Datang Peserta Pertemuan MQ12..." class="w-full px-3.5 py-2.5 bg-white border border-indigo-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">',
+      '      <p class="text-[11px] text-indigo-900/80 leading-relaxed">Agenda RFID diproses khusus melalui layar <strong>Kiosk RFID Pengurus</strong>. Absensi mandiri via HP anggota dinonaktifkan otomatis.</p>',
       '    </div>',
       '  </div>',
       '',
@@ -17312,27 +17356,6 @@
       '      </div>',
       '    </div>',
       '    <p class="text-[11px] text-amber-900/80 leading-relaxed">Absen &le; Batas Tepat Waktu = <strong>Hadir Tepat Waktu</strong> • Di antara Batas Tepat s/d Batas Akhir = <strong>Terlambat X Menit</strong> • Lewat Batas Akhir = <strong>Presensi Ditutup</strong>.</p>',
-      '  </div>',
-      '',
-      '  <!-- PENGATURAN KHUSUS KIOSK RFID -->',
-      '  <div id="prs-rfid-options-section" class="' + (isRfidInit ? '' : 'hidden ') + 'p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">',
-      '    <div class="flex items-center justify-between gap-2">',
-      '      <span class="font-extrabold text-indigo-950 text-xs">Pengaturan Mode Kiosk RFID</span>',
-      '      <span class="text-[10px] font-bold text-indigo-800 bg-white px-2 py-0.5 rounded-full border border-indigo-200">Khusus Pengurus</span>',
-      '    </div>',
-      '    <div>',
-      '      <label for="prs-sumber-kode-rfid" class="block font-bold text-slate-700 uppercase mb-1 text-[11px]">Sumber Kode Deteksi RFID <span class="text-rose-500">*</span></label>',
-      '      <select id="prs-sumber-kode-rfid" class="w-full px-3.5 py-2.5 bg-white border border-indigo-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">',
-      '        <option value="No. KTA"' + (sumberKodeInit === 'No. KTA' ? ' selected' : '') + '>No. KTA</option>',
-      '        <option value="No. KTM"' + (sumberKodeInit === 'No. KTM' ? ' selected' : '') + '>No. KTM</option>',
-      '        <option value="Otomatis"' + (sumberKodeInit !== 'No. KTA' && sumberKodeInit !== 'No. KTM' ? ' selected' : '') + '>Otomatis (No. KTA atau No. KTM)</option>',
-      '      </select>',
-      '    </div>',
-      '    <div>',
-      '      <label for="prs-teks-selamat-datang" class="block font-bold text-slate-700 uppercase mb-1 text-[11px]">Teks Selamat Datang (Kustom Kiosk)</label>',
-      '      <input type="text" id="prs-teks-selamat-datang" maxlength="160" value="' + window.escapeHtml(teksWelcomeInit) + '" placeholder="Contoh: Selamat Datang Peserta Pertemuan MQ12..." class="w-full px-3.5 py-2.5 bg-white border border-indigo-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">',
-      '    </div>',
-      '    <p class="text-[11px] text-indigo-900/80 leading-relaxed">Agenda RFID hanya diproses melalui layar <strong>Kiosk RFID Pengurus</strong>. Absensi mandiri via HP anggota dinonaktifkan otomatis.</p>',
       '  </div>',
       '',
       '  <!-- LOKASI & TITIK GPS (DISEMBUNYIKAN SAAT METODE = RFID) -->',
@@ -17406,6 +17429,7 @@
     const isRfid = Boolean(metodeEl && String(metodeEl.value || '').trim().toUpperCase() === 'RFID');
     const lokasiSec = document.getElementById('prs-lokasi-gps-section');
     const lokasiInp = document.getElementById('prs-nama-lokasi');
+    const rfidSumberWrap = document.getElementById('prs-rfid-sumber-wrap');
     const rfidSec = document.getElementById('prs-rfid-options-section');
     const waktuSec = document.getElementById('prs-waktu-section');
 
@@ -17417,6 +17441,10 @@
       if (isRfid) lokasiInp.removeAttribute('required');
       else lokasiInp.setAttribute('required', 'required');
     }
+    if (rfidSumberWrap) {
+      if (isRfid) rfidSumberWrap.classList.remove('hidden');
+      else rfidSumberWrap.classList.add('hidden');
+    }
     if (rfidSec) {
       if (isRfid) rfidSec.classList.remove('hidden');
       else rfidSec.classList.add('hidden');
@@ -17427,6 +17455,44 @@
       } else {
         window.onPresensiKategoriFormChange();
       }
+    }
+  };
+
+  window.togglePresensiSesiStatus = async function(idSesi) {
+    if (!window.hasPresensiPerm('buat_edit_agenda') && !window.hasPresensiPerm('kelola_status_presensi')) {
+      if (window.showToast) window.showToast('Anda tidak memiliki izin mengubah status agenda presensi.', 'error');
+      return false;
+    }
+    const sid = String(idSesi || '').trim();
+    const list = Array.isArray(window.state.presensiSessions) ? window.state.presensiSessions : [];
+    const target = list.find(function(s) { return String(s.id_sesi || '').trim() === sid; });
+    if (!target) {
+      if (window.showToast) window.showToast('Agenda presensi tidak ditemukan.', 'error');
+      return false;
+    }
+    const nextStatus = window.isSesiStatusAktif(target) ? 'Nonaktif' : 'Aktif';
+    const btn = document.getElementById('btn-toggle-status-' + sid);
+    const origText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '...'; }
+
+    const res = await window.callBackend('togglePresensiSesiStatus', {
+      id_sesi: sid,
+      status_sesi: nextStatus
+    });
+
+    if (btn) { btn.disabled = false; btn.textContent = origText; }
+    if (res && res.success) {
+      target.status_sesi = res.status_sesi || nextStatus;
+      window.persistPresensiCacheLocal();
+      if (window.showToast) window.showToast(res.message || ('Status agenda diubah menjadi ' + target.status_sesi + '.'), 'success');
+      if (window.state.activeTab === 'presensi') window.renderPresensi();
+      if (window.__rfidKioskState && window.__rfidKioskState.open && window.__rfidKioskState.idSesi === sid) {
+        window.openPresensiRfidKiosk(sid, { skipServerSync: true });
+      }
+      return true;
+    } else {
+      if (window.showToast) window.showToast((res && res.message) || 'Gagal mengubah status agenda.', 'error');
+      return false;
     }
   };
 
@@ -17503,7 +17569,8 @@
     const isRfid = metodeRaw.toUpperCase() === 'RFID';
     const pakaiBatas = isRfid ? true : pakaiBatasKat;
     const sumberKodeRfid = isRfid ? String((document.getElementById('prs-sumber-kode-rfid') || {}).value || 'Otomatis').trim() : 'Otomatis';
-    const teksSelamatDatang = isRfid ? String((document.getElementById('prs-teks-selamat-datang') || {}).value || '').trim() : '';
+    const rawTeksWelcome = isRfid ? String((document.getElementById('prs-teks-selamat-datang') || {}).value || '').trim() : '';
+    const teksSelamatDatang = isRfid ? window.sanitizeRfidWelcomeText(rawTeksWelcome) : '';
     const lokasiVal = String((document.getElementById('prs-nama-lokasi') || {}).value || '').trim();
 
     const payload = {
@@ -20161,17 +20228,18 @@
   window.__rfidKioskState = {
     open: false,
     idSesi: '',
+    isSesiAktif: true,
     profileTimer: null,
     popupTimer: null,
     scrollTimer: null,
     refocusTimer: null,
+    clockTimer: null,
     hoverL: false,
     hoverP: false,
     searchL: '',
     searchP: '',
     cooldownMap: {},
     activeProfile: null,
-    editingWelcome: false,
     lastBlockedReason: '',
     lastPopupType: '',
     lastPopupMessage: ''
@@ -20368,10 +20436,9 @@
 
     if (!profileData || !profileData.member) {
       card.innerHTML = [
-        '<div id="rfid-kiosk-standby-state" class="py-8 sm:py-10 px-4 text-center space-y-2">',
-        '  <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-[#FFD700]/40 text-[#FFD700] text-[11px] font-extrabold uppercase tracking-widest">Mode Siap Pindai</div>',
-        '  <div class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Silakan Tempelkan Kartu</div>',
-        '  <p class="text-xs sm:text-sm text-indigo-100/80 max-w-md mx-auto">Tempelkan kartu RFID anggota pada alat pembaca untuk mencatat kehadiran secara otomatis.</p>',
+        '<div id="rfid-kiosk-standby-state" class="py-2.5 sm:py-3 px-3 text-center flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">',
+        '  <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD700]/40 text-[#FFD700] text-[10px] font-extrabold uppercase tracking-widest shrink-0">Mode Siap Pindai</span>',
+        '  <div class="text-base sm:text-lg font-extrabold text-white tracking-tight">Silakan Tempelkan Kartu</div>',
         '</div>'
       ].join('\n');
       return;
@@ -20388,25 +20455,25 @@
     const waktuDisplay = String(profileData.waktuDisplay || window.formatWibFullDayDateTime(new Date()));
 
     const photoHtml = fotoUrl
-      ? ('<img src="' + window.escapeHtml(fotoUrl) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-xl" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><div style="display:none;" class="w-full h-full rounded-xl flex items-center justify-center text-3xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>')
-      : ('<div class="w-full h-full rounded-xl flex items-center justify-center text-3xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>');
+      ? ('<img src="' + window.escapeHtml(fotoUrl) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-xl" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><div style="display:none;" class="w-full h-full rounded-xl flex items-center justify-center text-2xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>')
+      : ('<div class="w-full h-full rounded-xl flex items-center justify-center text-2xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>');
 
     card.innerHTML = [
-      '<div id="rfid-kiosk-active-profile" class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 p-2 sm:p-3">',
-      '  <div class="mq-rfid-photo-box w-28 h-28 sm:w-36 sm:h-36 rounded-2xl p-1.5 shrink-0 shadow-lg border-2 border-[#FFD700] overflow-hidden flex items-center justify-center">',
+      '<div id="rfid-kiosk-active-profile" class="flex flex-row items-center gap-3.5 sm:gap-5 px-1">',
+      '  <div class="mq-rfid-photo-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-1 shrink-0 shadow-lg border-2 border-[#FFD700] overflow-hidden flex items-center justify-center">',
       '    ' + photoHtml,
       '  </div>',
-      '  <div class="flex-1 min-w-0 text-center sm:text-left space-y-2">',
-      '    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">',
-      '      <span class="px-3 py-1 rounded-full text-xs font-extrabold ' + (isLate ? 'bg-amber-400 text-slate-950' : 'bg-emerald-400 text-slate-950') + '">' + window.escapeHtml(statusLabel) + '</span>',
-      '      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-[#FFD700] border border-[#FFD700]/40">Tercatat Hadir</span>',
+      '  <div class="flex-1 min-w-0 text-left space-y-1">',
+      '    <div class="flex flex-wrap items-center gap-1.5">',
+      '      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ' + (isLate ? 'bg-amber-400 text-slate-950' : 'bg-emerald-400 text-slate-950') + '">' + window.escapeHtml(statusLabel) + '</span>',
+      '      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-[#FFD700] border border-[#FFD700]/40">Tercatat Hadir</span>',
       '    </div>',
-      '    <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight break-words">' + window.escapeHtml(nama) + '</h3>',
-      '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">',
-      '      <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15"><span class="text-indigo-200 font-semibold">No. KTA:</span> <span class="font-mono font-extrabold text-white">' + window.escapeHtml(noKta) + '</span></div>',
-      '      <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15"><span class="text-indigo-200 font-semibold">No. KTM:</span> <span class="font-mono font-extrabold text-white">' + window.escapeHtml(noKtm) + '</span></div>',
+      '    <h3 class="text-base sm:text-xl font-black text-white tracking-tight truncate">' + window.escapeHtml(nama) + '</h3>',
+      '    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">',
+      '      <span><span class="text-indigo-200 font-semibold">No. KTA:</span> <span class="font-mono font-extrabold text-white">' + window.escapeHtml(noKta) + '</span></span>',
+      '      <span><span class="text-indigo-200 font-semibold">No. KTM:</span> <span class="font-mono font-extrabold text-white">' + window.escapeHtml(noKtm) + '</span></span>',
       '    </div>',
-      '    <div class="text-xs sm:text-sm font-bold text-[#FFD700] pt-0.5">' + window.escapeHtml(waktuDisplay) + '</div>',
+      '    <div class="text-[11px] sm:text-xs font-bold text-[#FFD700]">' + window.escapeHtml(waktuDisplay) + '</div>',
       '  </div>',
       '</div>'
     ].join('\n');
@@ -20487,13 +20554,13 @@
 
   window.focusRfidKioskScannerSafe = function(force) {
     const st = window.__rfidKioskState;
-    if (!st.open) return;
+    if (!st.open || !st.isSesiAktif) return;
     const modal = document.getElementById('global-modal');
     if (modal && !modal.classList.contains('hidden')) return;
     if (!force) {
       const act = document.activeElement;
       const actId = act && act.id ? act.id : '';
-      if (actId === 'rfid-search-l' || actId === 'rfid-search-p' || actId === 'rfid-edit-welcome-input') return;
+      if (actId === 'rfid-search-l' || actId === 'rfid-search-p') return;
     }
     const inp = document.getElementById('rfid-kiosk-scanner-input');
     if (inp && typeof inp.focus === 'function') {
@@ -20531,55 +20598,48 @@
     }
   };
 
-  window.toggleRfidKioskWelcomeEdit = function(show) {
-    const st = window.__rfidKioskState;
-    st.editingWelcome = Boolean(show);
-    const wrap = document.getElementById('rfid-edit-welcome-wrap');
-    const inp = document.getElementById('rfid-edit-welcome-input');
-    const disp = document.getElementById('rfid-kiosk-welcome-text');
-    if (wrap) {
-      if (st.editingWelcome) wrap.classList.remove('hidden');
-      else wrap.classList.add('hidden');
-    }
-    if (st.editingWelcome && inp) {
-      inp.value = disp ? disp.textContent : '';
-      inp.focus();
-    } else {
-      window.focusRfidKioskScannerSafe(true);
-    }
+  window.updateRfidKioskLiveClock = function() {
+    const el = document.getElementById('rfid-kiosk-live-clock');
+    if (el) el.textContent = window.formatWibFullDayDateTime(new Date());
   };
 
-  window.saveRfidKioskWelcomeText = async function(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const st = window.__rfidKioskState;
-    const inp = document.getElementById('rfid-edit-welcome-input');
-    const newText = String((inp && inp.value) || '').trim() || 'Selamat Datang Peserta Kegiatan MQ12';
-    const btn = document.getElementById('btn-rfid-save-welcome');
-    if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
-
-    const res = await window.callBackend('updatePresensiTeksKiosk', {
-      id_sesi: st.idSesi,
-      teks_selamat_datang: newText
-    });
-
-    if (btn) { btn.disabled = false; btn.textContent = 'Simpan'; }
-    if (res && res.success) {
-      const disp = document.getElementById('rfid-kiosk-welcome-text');
-      if (disp) disp.textContent = newText;
-      const list = Array.isArray(window.state.presensiSessions) ? window.state.presensiSessions : [];
-      const target = list.find(function(s) { return String(s.id_sesi || '').trim() === st.idSesi; });
-      if (target) target.teks_selamat_datang = newText;
-      window.persistPresensiCacheLocal();
-      window.toggleRfidKioskWelcomeEdit(false);
-      if (window.showToast) window.showToast('Teks selamat datang Kiosk diperbarui.', 'success');
-    } else {
-      if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan teks Kiosk.', 'error');
-    }
+  window.syncRfidKioskFromServer = async function(idSesi) {
+    const sid = String(idSesi || window.__rfidKioskState.idSesi || '').trim();
+    if (!sid || !window.__rfidKioskState.open || window.__rfidKioskState.idSesi !== sid) return null;
+    if (typeof window.callBackend !== 'function') return null;
+    try {
+      const res = await window.callBackend('getPresensiData', {});
+      if (!window.__rfidKioskState.open || window.__rfidKioskState.idSesi !== sid) return null;
+      if (res && res.success && res.data && typeof res.data === 'object') {
+        const pd = res.data;
+        if (Array.isArray(pd.sessions)) window.state.presensiSessions = pd.sessions;
+        if (Array.isArray(pd.logs)) window.state.presensiLogs = pd.logs;
+        window.persistPresensiCacheLocal();
+        const latestSesi = window.getRfidKioskSession(sid);
+        if (latestSesi) {
+          const latestAktif = window.isSesiStatusAktif(latestSesi);
+          if (latestAktif !== window.__rfidKioskState.isSesiAktif) {
+            window.openPresensiRfidKiosk(sid, { skipServerSync: true });
+            return res.data;
+          }
+          const welcomeEl = document.getElementById('rfid-kiosk-welcome-text');
+          if (welcomeEl) welcomeEl.textContent = window.sanitizeRfidWelcomeText(latestSesi.teks_selamat_datang);
+        }
+        window.renderRfidKioskStatsAndTables();
+        return res.data;
+      }
+    } catch (e) {}
+    return null;
   };
 
   window.handleRfidKioskScanInput = async function(rawOverride, opts) {
     const st = window.__rfidKioskState;
     if (!st.open) return { success: false, reason: 'closed_kiosk' };
+    const sesiCheck = window.getRfidKioskSession(st.idSesi);
+    if (!sesiCheck || !window.isSesiStatusAktif(sesiCheck)) {
+      st.lastBlockedReason = 'inactive_session';
+      return { success: false, inactive: true, closed: true, reason: 'inactive_session' };
+    }
     const options = opts && typeof opts === 'object' ? opts : {};
     const inp = document.getElementById('rfid-kiosk-scanner-input');
     const rawVal = rawOverride !== undefined ? String(rawOverride) : String((inp && inp.value) || '');
@@ -20760,8 +20820,8 @@
     const st = window.__rfidKioskState;
     st.open = false;
     st.idSesi = '';
+    st.isSesiAktif = true;
     st.activeProfile = null;
-    st.editingWelcome = false;
     st.searchL = '';
     st.searchP = '';
     st.hoverL = false;
@@ -20769,6 +20829,7 @@
     if (st.profileTimer) { clearTimeout(st.profileTimer); st.profileTimer = null; }
     if (st.popupTimer) { clearTimeout(st.popupTimer); st.popupTimer = null; }
     if (st.refocusTimer) { clearInterval(st.refocusTimer); st.refocusTimer = null; }
+    if (st.clockTimer) { clearInterval(st.clockTimer); st.clockTimer = null; }
     window.stopRfidKioskAutoScroll();
     try {
       if (document.fullscreenElement && document.exitFullscreen) {
@@ -20780,7 +20841,7 @@
     if (window.state.activeTab === 'presensi') window.renderPresensi();
   };
 
-  window.openPresensiRfidKiosk = function(idSesi) {
+  window.openPresensiRfidKiosk = function(idSesi, opts) {
     // Role Guard: hanya Pengurus / Admin yang memiliki izin presensi
     if (!window.hasPresensiPerm || !window.hasPresensiPerm('any')) {
       if (window.showToast) window.showToast('Akses Kiosk RFID hanya tersedia untuk Pengurus / Admin.', 'error');
@@ -20797,15 +20858,22 @@
       return false;
     }
 
-    // Bersihkan overlay lama jika masih ada
+    const options = opts && typeof opts === 'object' ? opts : {};
+    const st = window.__rfidKioskState;
+    if (st.profileTimer) { clearTimeout(st.profileTimer); st.profileTimer = null; }
+    if (st.popupTimer) { clearTimeout(st.popupTimer); st.popupTimer = null; }
+    if (st.refocusTimer) { clearInterval(st.refocusTimer); st.refocusTimer = null; }
+    if (st.clockTimer) { clearInterval(st.clockTimer); st.clockTimer = null; }
+    window.stopRfidKioskAutoScroll();
+
     const oldEl = document.getElementById('mq-rfid-kiosk-overlay');
     if (oldEl && oldEl.parentNode) oldEl.parentNode.removeChild(oldEl);
 
-    const st = window.__rfidKioskState;
+    const isSesiAktif = window.isSesiStatusAktif(sesi);
     st.open = true;
     st.idSesi = sid;
+    st.isSesiAktif = isSesiAktif;
     st.activeProfile = null;
-    st.editingWelcome = false;
     st.searchL = '';
     st.searchP = '';
     st.hoverL = false;
@@ -20813,102 +20881,110 @@
     st.cooldownMap = {};
     st.lastBlockedReason = '';
 
-    const welcomeText = String(sesi.teks_selamat_datang || '').trim() || 'Selamat Datang Peserta Kegiatan MQ12';
+    const welcomeText = window.sanitizeRfidWelcomeText(sesi.teks_selamat_datang);
     const sumberKode = String(sesi.sumber_kode_rfid || 'Otomatis').trim();
     const sumberLabel = sumberKode === 'Otomatis' ? 'Otomatis (No. KTA / No. KTM)' : sumberKode;
     const waktuInfo = (sesi.jam_mulai || sesi.batas_tepat_waktu || sesi.batas_akhir_presensi)
       ? ('Mulai ' + (sesi.jam_mulai || '-') + ' • Tepat s/d ' + (sesi.batas_tepat_waktu || '-') + ' • Tutup ' + (sesi.batas_akhir_presensi || '-') + ' WIB')
       : 'Tanpa Batas Jam';
+    const liveClockNow = window.formatWibFullDayDateTime(new Date());
+
+    const middleScanBlockHtml = isSesiAktif
+      ? [
+          '  <!-- KARTU SCAN & PROFIL AKUN (COMPACT HORIZONTAL, SHRINK-0) -->',
+          '  <section id="rfid-kiosk-scan-section" class="shrink-0 w-full max-w-4xl mx-auto">',
+          '    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-[#FFD700]/35 shadow-xl px-4 py-2.5 space-y-2">',
+          '      <div id="rfid-kiosk-profile-card"></div>',
+          '      <div class="pt-2 border-t border-white/15 flex items-center gap-2">',
+          '        <input type="text" id="rfid-kiosk-scanner-input" autocomplete="off" spellcheck="false" placeholder="Fokus Otomatis Scanner RFID (Tempelkan Kartu atau ketik kode lalu Enter)..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.handleRfidKioskScanInput();}" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
+          '        <button type="button" onclick="window.handleRfidKioskScanInput()" class="shrink-0 px-4 py-2 rounded-xl bg-[#FFD700] hover:bg-amber-300 text-slate-950 font-extrabold text-xs cursor-pointer transition-all whitespace-nowrap">Proses Kartu</button>',
+          '      </div>',
+          '    </div>',
+          '  </section>'
+        ].join('\n')
+      : [
+          '  <!-- LENCANA MODE ARSIP SAAT SESI NONAKTIF (KOTAK SCAN & INPUT SCANNER DISEMBUNYIKAN TOTAL) -->',
+          '  <section id="rfid-kiosk-inactive-badge" class="shrink-0 w-full max-w-4xl mx-auto text-center">',
+          '    <div class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amber-400/20 border border-[#FFD700]/60 text-[#FFD700] text-xs font-extrabold tracking-wider uppercase shadow-sm">',
+          '      SESI PRESENSI NONAKTIF — MODE RIWAYAT &amp; LAPORAN',
+          '    </div>',
+          '  </section>'
+        ].join('\n');
 
     const overlay = document.createElement('div');
     overlay.id = 'mq-rfid-kiosk-overlay';
-    overlay.className = 'fixed inset-0 z-[940] mq-rfid-kiosk-bg text-white overflow-y-auto overflow-x-hidden';
+    overlay.className = 'fixed inset-0 z-[940] h-screen w-screen overflow-hidden flex flex-col justify-between mq-rfid-kiosk-bg text-white px-4 sm:px-6 py-3 gap-2.5';
     overlay.innerHTML = [
       '<!-- POPUP STATUS RFID (MERAH / KUNING, AUTO-CLOSE 4 DETIK) -->',
       '<div id="mq-rfid-kiosk-popup" class="hidden"></div>',
       '',
-      '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">',
-      '  <!-- BARIS KONTROL ATAS MINIMALIS -->',
-      '  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">',
-      '    <div class="flex flex-wrap items-center gap-2">',
-      '      <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-bold text-indigo-100">Sumber RFID: ' + window.escapeHtml(sumberLabel) + '</span>',
-      '      <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-semibold text-indigo-100">' + window.escapeHtml(waktuInfo) + '</span>',
-      '    </div>',
-      '    <div class="flex items-center gap-2">',
-      '      <button type="button" onclick="window.toggleRfidKioskFullscreen()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold cursor-pointer transition-all">Layar Penuh</button>',
-      '      <button type="button" onclick="window.closePresensiRfidKiosk()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer transition-all">Keluar Kiosk</button>',
+      '<!-- BILAH ATAS KIOSK (SHRINK-0): INFO KIRI | JAM REAL-TIME TENGAH | AKSI KANAN -->',
+      '<div class="shrink-0 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-2 text-xs">',
+      '  <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5">',
+      '    <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-bold text-indigo-100 whitespace-nowrap">Sumber RFID: ' + window.escapeHtml(sumberLabel) + '</span>',
+      '    <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-semibold text-indigo-100 truncate max-w-full">' + window.escapeHtml(waktuInfo) + '</span>',
+      '  </div>',
+      '  <div class="text-center">',
+      '    <span id="rfid-kiosk-live-clock" class="inline-block px-3 py-1 rounded-full bg-slate-950/35 border border-[#FFD700]/40 text-[#FFD700] font-mono font-extrabold text-[11px] sm:text-xs tracking-wide whitespace-nowrap">' + window.escapeHtml(liveClockNow) + '</span>',
+      '  </div>',
+      '  <div class="flex items-center justify-center md:justify-end gap-2">',
+      '    <button type="button" onclick="window.toggleRfidKioskFullscreen()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold cursor-pointer transition-all whitespace-nowrap">Layar Penuh</button>',
+      '    <button type="button" id="btn-rfid-kiosk-exit" onclick="window.closePresensiRfidKiosk()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer transition-all whitespace-nowrap">Keluar</button>',
+      '  </div>',
+      '</div>',
+      '',
+      '<!-- HEADER TENGAH COMPACT (SHRINK-0): 1x TEKS EMAS -> LOGO BERPUTAR -> TEKS SELAMAT DATANG -> JUDUL AGENDA -->',
+      '<header class="shrink-0 w-full max-w-5xl mx-auto text-center space-y-1.5">',
+      '  <div class="text-xs sm:text-sm md:text-base font-extrabold tracking-wide" style="color:#FFD700;">Atas Berkat Rochmat Alloh Yang Maha Kuasa</div>',
+      '  <div class="flex justify-center">',
+      '    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1.5 bg-white/10 border-2 border-[#FFD700]/70 flex items-center justify-center shadow-lg">',
+      '      <img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain mq-rfid-logo-gold select-none">',
       '    </div>',
       '  </div>',
+      '  <h1 id="rfid-kiosk-welcome-text" class="text-lg sm:text-xl md:text-2xl font-black text-white tracking-tight leading-tight">' + window.escapeHtml(welcomeText) + '</h1>',
+      '  <div class="text-xs sm:text-sm font-bold text-indigo-100 leading-tight">' + window.escapeHtml(sesi.judul || 'Agenda Presensi RFID') + '</div>',
+      '</header>',
       '',
-      '  <!-- HEADER VERTIKAL: BASMALAH/DOA EMAS -> LOGO EMAS BERPUTAR -> TEKS SELAMAT DATANG + EDIT -> JUDUL AGENDA -->',
-      '  <header class="text-center space-y-3 pt-1">',
-      '    <div class="text-sm sm:text-base md:text-lg font-extrabold tracking-wide" style="color:#FFD700;">Atas Berkat Rochmat Alloh Yang Maha Kuasa</div>',
-      '    <div class="flex justify-center">',
-      '      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-2 bg-white/10 border-2 border-[#FFD700]/70 flex items-center justify-center shadow-xl">',
-      '        <img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain mq-rfid-logo-gold select-none">',
-      '      </div>',
-      '    </div>',
-      '    <div class="flex flex-wrap items-center justify-center gap-2">',
-      '      <h1 id="rfid-kiosk-welcome-text" class="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">' + window.escapeHtml(welcomeText) + '</h1>',
-      '      <button type="button" id="btn-rfid-edit-welcome" onclick="window.toggleRfidKioskWelcomeEdit(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-[#FFD700]/40 text-[#FFD700] text-[11px] font-bold cursor-pointer transition-all">Edit Teks</button>',
-      '    </div>',
-      '    <form id="rfid-edit-welcome-wrap" onsubmit="window.saveRfidKioskWelcomeText(event)" class="hidden max-w-xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">',
-      '      <input type="text" id="rfid-edit-welcome-input" maxlength="160" value="' + window.escapeHtml(welcomeText) + '" class="flex-1 px-3.5 py-2 rounded-xl bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD700]" placeholder="Masukkan teks selamat datang...">',
-      '      <div class="flex items-center gap-2 justify-end">',
-      '        <button type="submit" id="btn-rfid-save-welcome" class="px-4 py-2 rounded-xl bg-[#FFD700] text-slate-950 font-extrabold text-xs cursor-pointer">Simpan</button>',
-      '        <button type="button" onclick="window.toggleRfidKioskWelcomeEdit(false)" class="px-3 py-2 rounded-xl bg-white/15 text-white font-bold text-xs cursor-pointer">Batal</button>',
-      '      </div>',
-      '    </form>',
-      '    <div class="text-sm sm:text-base font-bold text-indigo-100">' + window.escapeHtml(sesi.judul || 'Agenda Presensi RFID') + '</div>',
-      '  </header>',
+      middleScanBlockHtml,
       '',
-      '  <!-- KARTU PROFIL AKUN + INPUT SCANNER RFID AUTO-FOCUS -->',
-      '  <section class="max-w-3xl mx-auto space-y-3">',
-      '    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-[#FFD700]/35 shadow-2xl p-4 sm:p-5">',
-      '      <div id="rfid-kiosk-profile-card"></div>',
-      '      <div class="mt-3 pt-3 border-t border-white/15 flex flex-col sm:flex-row items-center gap-2">',
-      '        <input type="text" id="rfid-kiosk-scanner-input" autocomplete="off" spellcheck="false" placeholder="Fokus Otomatis Scanner RFID (Tempelkan Kartu atau ketik kode lalu Enter)..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.handleRfidKioskScanInput();}" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs sm:text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
-      '        <button type="button" onclick="window.handleRfidKioskScanInput()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl bg-[#FFD700] hover:bg-amber-300 text-slate-950 font-extrabold text-xs cursor-pointer transition-all">Proses Kartu</button>',
-      '      </div>',
+      '<!-- BAGIAN BAWAH (FLEX-1 MIN-H-0): BILAH REKAP + 2 TABEL RIWAYAT BERDAMPINGAN -->',
+      '<div class="flex-1 min-h-0 w-full max-w-7xl mx-auto flex flex-col gap-2">',
+      '  <!-- BILAH REKAP & AKSI -->',
+      '  <section class="shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch">',
+      '    <div class="rounded-2xl bg-white/10 border border-white/15 px-3 py-2 text-center flex flex-col justify-center">',
+      '      <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Hadir Laki-laki</div>',
+      '      <div id="rfid-stat-l" class="text-xl sm:text-2xl font-black text-white leading-tight tabular-nums">0</div>',
       '    </div>',
-      '  </section>',
-      '',
-      '  <!-- BILAH REKAP & AKSI: 3 KARTU STATISTIK REAL-TIME + UNDUH LAPORAN -->',
-      '  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">',
-      '    <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">',
-      '      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Hadir Laki-laki</div>',
-      '      <div id="rfid-stat-l" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums">0</div>',
+      '    <div class="rounded-2xl bg-white/10 border border-white/15 px-3 py-2 text-center flex flex-col justify-center">',
+      '      <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Hadir Perempuan</div>',
+      '      <div id="rfid-stat-p" class="text-xl sm:text-2xl font-black text-white leading-tight tabular-nums">0</div>',
       '    </div>',
-      '    <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">',
-      '      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Hadir Perempuan</div>',
-      '      <div id="rfid-stat-p" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums">0</div>',
-      '    </div>',
-      '    <div class="rounded-2xl bg-white/10 border border-[#FFD700]/45 p-3.5 text-center">',
-      '      <div class="text-[11px] font-bold uppercase tracking-wider text-[#FFD700]">Total Hadir</div>',
-      '      <div id="rfid-stat-total" class="text-2xl sm:text-3xl font-black text-[#FFD700] mt-0.5 tabular-nums">0</div>',
+      '    <div class="rounded-2xl bg-white/10 border border-[#FFD700]/45 px-3 py-2 text-center flex flex-col justify-center">',
+      '      <div class="text-[10px] font-bold uppercase tracking-wider text-[#FFD700]">Total Hadir</div>',
+      '      <div id="rfid-stat-total" class="text-xl sm:text-2xl font-black text-[#FFD700] leading-tight tabular-nums">0</div>',
       '    </div>',
       '    <div class="flex items-stretch">',
-      '      <button type="button" id="btn-rfid-unduh-laporan" onclick="window.exportPresensiRfidPdf(\'' + window.escapeHtml(sid) + '\')" class="w-full rounded-2xl bg-[#FFD700] hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 shadow-lg cursor-pointer transition-all flex items-center justify-center">Unduh Laporan</button>',
+      '      <button type="button" id="btn-rfid-unduh-laporan" onclick="window.exportPresensiRfidPdf(\'' + window.escapeHtml(sid) + '\')" class="w-full rounded-2xl bg-[#FFD700] hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 shadow-lg cursor-pointer transition-all flex items-center justify-center whitespace-nowrap">Unduh Laporan</button>',
       '    </div>',
       '  </section>',
       '',
-      '  <!-- 2 TABEL RIWAYAT BERDAMPINGAN (LAKI-LAKI & PEREMPUAN) - TEPAT 5 KOLOM + SEARCH + AUTO-SCROLL -->',
-      '  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">',
+      '  <!-- 2 TABEL RIWAYAT BERDAMPINGAN (FLEX-1 MIN-H-0 OVERFLOW-HIDDEN) -->',
+      '  <section class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-3 overflow-hidden">',
       '    <!-- Tabel 1: Riwayat Laki-laki -->',
-      '    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 overflow-hidden flex flex-col">',
-      '      <div class="p-3.5 sm:p-4 border-b border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">',
-      '        <h2 class="font-extrabold text-sm sm:text-base text-[#FFD700]">Riwayat Laki-laki</h2>',
-      '        <input type="text" id="rfid-search-l" oninput="window.onRfidKioskSearchInput(\'L\', this.value)" placeholder="Cari Nama / KTA / KTM / Alamat..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
+      '    <div class="h-full min-h-0 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 overflow-hidden flex flex-col">',
+      '      <div class="shrink-0 px-3.5 py-2.5 border-b border-white/15 flex items-center justify-between gap-2">',
+      '        <h2 class="font-extrabold text-xs sm:text-sm text-[#FFD700] whitespace-nowrap">Riwayat Laki-laki</h2>',
+      '        <input type="text" id="rfid-search-l" oninput="window.onRfidKioskSearchInput(\'L\', this.value)" placeholder="Cari Nama / KTA / KTM / Alamat..." class="w-44 sm:w-56 px-3 py-1 rounded-lg bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
       '      </div>',
-      '      <div id="rfid-scroll-l" class="mq-rfid-table-scroll overflow-x-auto" onmouseenter="window.__rfidKioskState.hoverL=true" onmouseleave="window.__rfidKioskState.hoverL=false">',
+      '      <div id="rfid-scroll-l" class="mq-rfid-table-scroll flex-1 min-h-0 overflow-y-auto overflow-x-auto" onmouseenter="window.__rfidKioskState.hoverL=true" onmouseleave="window.__rfidKioskState.hoverL=false">',
       '        <table class="w-full text-left text-xs">',
       '          <thead class="sticky top-0 bg-indigo-950/95 text-[10px] uppercase tracking-wider text-indigo-200 border-b border-white/15">',
       '            <tr>',
-      '              <th class="py-2.5 px-3">Nama</th>',
-      '              <th class="py-2.5 px-3">No. KTA</th>',
-      '              <th class="py-2.5 px-3">No. KTM</th>',
-      '              <th class="py-2.5 px-3">Alamat</th>',
-      '              <th class="py-2.5 px-3">Waktu Kehadiran</th>',
+      '              <th class="py-2 px-3">Nama</th>',
+      '              <th class="py-2 px-3">No. KTA</th>',
+      '              <th class="py-2 px-3">No. KTM</th>',
+      '              <th class="py-2 px-3">Alamat</th>',
+      '              <th class="py-2 px-3">Waktu Kehadiran</th>',
       '            </tr>',
       '          </thead>',
       '          <tbody id="rfid-tbody-l"></tbody>',
@@ -20917,20 +20993,20 @@
       '    </div>',
       '',
       '    <!-- Tabel 2: Riwayat Perempuan -->',
-      '    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 overflow-hidden flex flex-col">',
-      '      <div class="p-3.5 sm:p-4 border-b border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">',
-      '        <h2 class="font-extrabold text-sm sm:text-base text-[#FFD700]">Riwayat Perempuan</h2>',
-      '        <input type="text" id="rfid-search-p" oninput="window.onRfidKioskSearchInput(\'P\', this.value)" placeholder="Cari Nama / KTA / KTM / Alamat..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
+      '    <div class="h-full min-h-0 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 overflow-hidden flex flex-col">',
+      '      <div class="shrink-0 px-3.5 py-2.5 border-b border-white/15 flex items-center justify-between gap-2">',
+      '        <h2 class="font-extrabold text-xs sm:text-sm text-[#FFD700] whitespace-nowrap">Riwayat Perempuan</h2>',
+      '        <input type="text" id="rfid-search-p" oninput="window.onRfidKioskSearchInput(\'P\', this.value)" placeholder="Cari Nama / KTA / KTM / Alamat..." class="w-44 sm:w-56 px-3 py-1 rounded-lg bg-slate-950/40 border border-white/20 text-white placeholder-indigo-200/60 text-xs focus:outline-none focus:ring-2 focus:ring-[#FFD700]">',
       '      </div>',
-      '      <div id="rfid-scroll-p" class="mq-rfid-table-scroll overflow-x-auto" onmouseenter="window.__rfidKioskState.hoverP=true" onmouseleave="window.__rfidKioskState.hoverP=false">',
+      '      <div id="rfid-scroll-p" class="mq-rfid-table-scroll flex-1 min-h-0 overflow-y-auto overflow-x-auto" onmouseenter="window.__rfidKioskState.hoverP=true" onmouseleave="window.__rfidKioskState.hoverP=false">',
       '        <table class="w-full text-left text-xs">',
       '          <thead class="sticky top-0 bg-indigo-950/95 text-[10px] uppercase tracking-wider text-indigo-200 border-b border-white/15">',
       '            <tr>',
-      '              <th class="py-2.5 px-3">Nama</th>',
-      '              <th class="py-2.5 px-3">No. KTA</th>',
-      '              <th class="py-2.5 px-3">No. KTM</th>',
-      '              <th class="py-2.5 px-3">Alamat</th>',
-      '              <th class="py-2.5 px-3">Waktu Kehadiran</th>',
+      '              <th class="py-2 px-3">Nama</th>',
+      '              <th class="py-2 px-3">No. KTA</th>',
+      '              <th class="py-2 px-3">No. KTM</th>',
+      '              <th class="py-2 px-3">Alamat</th>',
+      '              <th class="py-2 px-3">Waktu Kehadiran</th>',
       '            </tr>',
       '          </thead>',
       '          <tbody id="rfid-tbody-p"></tbody>',
@@ -20942,15 +21018,21 @@
     ].join('\n');
 
     document.body.appendChild(overlay);
-    window.renderRfidKioskProfileCard(null);
+    if (isSesiAktif) {
+      window.renderRfidKioskProfileCard(null);
+      window.focusRfidKioskScannerSafe(true);
+      st.refocusTimer = setInterval(function() {
+        window.focusRfidKioskScannerSafe(false);
+      }, 900);
+    }
     window.renderRfidKioskStatsAndTables();
     window.startRfidKioskAutoScroll();
-    window.focusRfidKioskScannerSafe(true);
+    st.clockTimer = setInterval(window.updateRfidKioskLiveClock, 1000);
 
-    if (st.refocusTimer) clearInterval(st.refocusTimer);
-    st.refocusTimer = setInterval(function() {
-      window.focusRfidKioskScannerSafe(false);
-    }, 900);
+    // Sesi Persisten: muat ulang catatan terbaru dari server Google Sheets agar selalu sinkron saat dibuka ulang
+    if (!options.skipServerSync) {
+      window.syncRfidKioskFromServer(sid);
+    }
 
     return true;
   };
