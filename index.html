@@ -2581,7 +2581,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.04.1015';
+  window.MQ12_APP_VERSION = 'v2026.12.04.1042';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -4747,11 +4747,17 @@
     const icons = window.NAV_TAB_ICONS || {};
     const activeTab = String((window.state && window.state.activeTab) || 'beranda').toLowerCase();
     const berandaLbl = window.getMenuLabel('beranda', 'Beranda');
+    const navGeoLbl = window.getMenuLabel('navigator_geo', 'Navigator Geolocation');
     const pengaturanLbl = window.getMenuLabel('pengaturan', 'Pengaturan');
+    const curUserNav = window.state && window.state.currentUser;
+    const canSeeGeoNav = !!(curUserNav && (window.isSA(curUserNav.role) || (typeof window.canViewMenu === 'function' && window.canViewMenu('navigator_geo'))));
 
     const berandaCls = activeTab === 'beranda'
       ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
       : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
+    const navGeoCls = (canSeeGeoNav ? '' : 'hidden ') + (activeTab === 'navigator_geo'
+      ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
+      : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold');
     const pengCls = activeTab === 'pengaturan'
       ? 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
       : 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold';
@@ -4798,6 +4804,9 @@
         '<i class="fas fa-home text-xs"></i> <span data-menu-label="beranda">' + window.escapeHtml(berandaLbl) + '</span>' +
       '</button>' +
       groupsHtml +
+      '<button type="button" onclick="window.switchTab(\'navigator_geo\')" id="nav-tab-navigator_geo" class="' + navGeoCls + '">' +
+        '<span data-menu-label="navigator_geo">' + window.escapeHtml(navGeoLbl) + '</span>' +
+      '</button>' +
       '<button type="button" onclick="window.switchTab(\'pengaturan\')" id="nav-tab-pengaturan" class="' + pengCls + '">' +
         '<i class="fas fa-cogs text-xs"></i> <span data-menu-label="pengaturan">' + window.escapeHtml(pengaturanLbl) + '</span>' +
       '</button>';
