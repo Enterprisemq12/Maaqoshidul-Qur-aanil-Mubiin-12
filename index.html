@@ -1446,6 +1446,132 @@
         display: none !important;
       }
     }
+
+    /* =========================================================================
+       NAVIGATOR GEOLOCATION (SPLIT-VIEW DESKTOP 32%/68% & STACKED MOBILE 55%/45%)
+       ========================================================================= */
+    .mq-geo-shell {
+      display: flex;
+      flex-direction: column-reverse;
+      height: calc(100dvh - 168px);
+      min-height: 490px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .mq-geo-list-pane {
+      height: 45%;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .mq-geo-map-pane {
+      height: 55%;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .mq-geo-shell {
+        flex-direction: row;
+        height: calc(100vh - 156px);
+        min-height: 540px;
+        max-height: 840px;
+      }
+      .mq-geo-list-pane {
+        width: 32%;
+        min-width: 280px;
+        max-width: 400px;
+        height: 100%;
+        border-top: none;
+        border-right: 1px solid #e2e8f0;
+      }
+      .mq-geo-map-pane {
+        flex: 1 1 68%;
+        width: auto;
+        height: 100%;
+      }
+    }
+    .mq-geo-map-pane .leaflet-pane { z-index: 10 !important; }
+    .mq-geo-map-pane .leaflet-top,
+    .mq-geo-map-pane .leaflet-bottom { z-index: 15 !important; }
+    .mq-geo-pin-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+    .mq-geo-pin-wrap {
+      position: relative;
+      width: 44px;
+      height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .mq-geo-pin-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: #FACC15;
+      border: 3px solid #FACC15;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.34);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mq-geo-pin-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mq-geo-pin-tail {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 9px solid #FACC15;
+      margin-top: -1px;
+      filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.28));
+    }
+    .mq-geo-pin-dot {
+      position: absolute;
+      top: 0;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .mq-geo-popup-photo {
+      background-color: #FACC15;
+      border: 2px solid #FACC15;
+      border-radius: 1rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 1rem !important;
+      padding: 0 !important;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22) !important;
+    }
+    .leaflet-popup-content {
+      margin: 0 !important;
+      min-width: 248px;
+      max-width: 280px;
+    }
   </style>
 </head>
 <body class="h-full text-slate-800 antialiased selection:bg-blue-600 selection:text-white bg-slate-50">
@@ -1713,6 +1839,11 @@
               </button>
             </div>
           </div>
+
+          <!-- 5b. Navigator Geolocation (Khusus Pengurus / Dev — Minimalis Tanpa Ikon) -->
+          <button type="button" onclick="window.switchTab('navigator_geo')" id="nav-tab-navigator_geo" class="hidden shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
+            <span data-menu-label="navigator_geo">Navigator Geolocation</span>
+          </button>
 
           <!-- 6. Pengaturan (Menu Inti Terlindungi — Sisi Kanan Baris Navigasi Atas) -->
           <button type="button" onclick="window.switchTab('pengaturan')" id="nav-tab-pengaturan" class="hidden shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold">
@@ -2450,7 +2581,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.04.0946';
+  window.MQ12_APP_VERSION = 'v2026.12.04.1015';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -4147,6 +4278,7 @@
     arsip: 'Sekretaris',
     presensi: 'Presensi & Tugas',
     akun: 'Akun',
+    navigator_geo: 'Navigator Geolocation',
     pengaturan: 'Pengaturan',
     sosial: 'Sosial Persaudaraan',
     jamaah: 'Kelompok Jamaah',
@@ -4824,6 +4956,14 @@
       html += '</div></div>';
     });
 
+    if (isSuper || (window.canViewMenu && window.canViewMenu('navigator_geo'))) {
+      const isGeoAct = activeTab === 'navigator_geo';
+      html += '<div class="pt-1"><button type="button" data-mobile-nav-tab="navigator_geo" onclick="window.closeMobileMenuDrawer(); window.switchTab(\'navigator_geo\')" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left transition-all cursor-pointer ' + (isGeoAct ? 'mq-grad-purple-navy text-white shadow-md font-extrabold' : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold') + '">' +
+        '<span class="flex-1 text-xs">' + window.escapeHtml(window.getMenuLabel('navigator_geo', 'Navigator Geolocation')) + '</span>' +
+        '<span class="text-[10px] font-bold opacity-70">' + (isGeoAct ? 'Aktif' : 'Buka') + '</span>' +
+      '</button></div>';
+    }
+
     if (isSuper || (window.canViewMenu && window.canViewMenu('pengaturan'))) {
       const isPengAct = activeTab === 'pengaturan';
       html += '<div class="pt-1"><button type="button" data-mobile-nav-tab="pengaturan" onclick="window.closeMobileMenuDrawer(); window.switchTab(\'pengaturan\')" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl flex items-center gap-3 text-left transition-all cursor-pointer ' + (isPengAct ? 'mq-grad-purple-navy text-white shadow-md font-extrabold' : 'bg-purple-50/90 hover:bg-purple-100 text-purple-950 border border-purple-200 font-bold') + '">' +
@@ -5236,6 +5376,9 @@
       if (typeof window.hasPresensiPerm === 'function') return window.hasPresensiPerm('any');
       return window.canAccess('presensi', null, 'view') || window.canAccess('presensi', null, 'active');
     }
+    if (mod === 'navigator_geo') {
+      return typeof window.isPengurusOrDevRole === 'function' ? window.isPengurusOrDevRole(user.role) : false;
+    }
     if (mod === 'pengaturan') {
       return window.canAccess('manage_menus') || window.canAccess('pengaturan', null, 'view') || window.canAccess('pengaturan', null, 'active');
     }
@@ -5251,7 +5394,7 @@
     if (!user) return;
     const isSuper = window.isSA(user.role);
 
-    const desktopTabs = ['beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan', 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'pengaturan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
+    const desktopTabs = ['beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan', 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geo', 'pengaturan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
     const visibleMap = {};
     desktopTabs.forEach(key => {
       const canSee = isSuper || window.canViewMenu(key);
@@ -6809,12 +6952,9 @@
         sessionStorage.removeItem('org_session_id');
         return;
       }
-      if (remember) {
-        localStorage.setItem('org_session_id', clean);
-        sessionStorage.setItem('org_session_id', clean);
-      } else {
-        sessionStorage.setItem('org_session_id', clean);
-      }
+      // Sesi Login Permanen: selalu simpan session_id di localStorage & sessionStorage
+      localStorage.setItem('org_session_id', clean);
+      sessionStorage.setItem('org_session_id', clean);
     } catch (e) {}
   };
 
@@ -6865,10 +7005,226 @@
     }
   };
 
+  /* --------------------------------------------------------------------------
+     5b. AUTO-RESUME LIVE GPS TRACKER ENGINE (OPSI 1 PWA — SMART THROTTLE)
+     - Berjalan otomatis saat login & saat buka ulang aplikasi dari sesi permanen
+     - Hemat baterai & kuota GAS: kirim HANYA jika pindah >= 25 meter ATAU >= 60 detik
+     - Update instan saat visibilitychange (kembali aktif); clearWatch + Offline saat pagehide / beforeunload / logout
+     -------------------------------------------------------------------------- */
+  window.__liveGpsTracker = {
+    watchId: null,
+    active: false,
+    eventsBound: false,
+    lastSentLat: null,
+    lastSentLng: null,
+    lastSentAt: 0,
+    lastLat: null,
+    lastLng: null,
+    lastAccuracy: null,
+    sending: false,
+    permissionDenied: false,
+    minDistanceMeters: 25,
+    minIntervalMs: 60000
+  };
+
+  window.calcLiveGpsDistanceMeters = function(lat1, lon1, lat2, lon2) {
+    const a1 = Number(lat1), o1 = Number(lon1), a2 = Number(lat2), o2 = Number(lon2);
+    if (!isFinite(a1) || !isFinite(o1) || !isFinite(a2) || !isFinite(o2)) return Infinity;
+    const toRad = function(deg) { return (deg * Math.PI) / 180; };
+    const R = 6371000;
+    const dLat = toRad(a2 - a1);
+    const dLon = toRad(o2 - o1);
+    const sinLat = Math.sin(dLat / 2);
+    const sinLon = Math.sin(dLon / 2);
+    const h = sinLat * sinLat + Math.cos(toRad(a1)) * Math.cos(toRad(a2)) * sinLon * sinLon;
+    return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+  };
+
+  window.sendLiveGpsLocation = function(coordsObj, statusSesi, opts) {
+    const options = opts || {};
+    const tracker = window.__liveGpsTracker;
+    const tok = window.__ORG_TOKEN__ || (typeof localStorage !== 'undefined' ? localStorage.getItem('org_session_token') : '') || (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('org_session_token') : '') || '';
+    if (!tok) return Promise.resolve({ skipped: true, reason: 'no_token' });
+
+    const st = String(statusSesi || 'Online').trim() === 'Offline' ? 'Offline' : 'Online';
+    const hasNewCoords = coordsObj && isFinite(Number(coordsObj.latitude)) && isFinite(Number(coordsObj.longitude));
+    const lat = hasNewCoords ? Number(coordsObj.latitude) : tracker.lastLat;
+    const lng = hasNewCoords ? Number(coordsObj.longitude) : tracker.lastLng;
+    const accRaw = hasNewCoords && isFinite(Number(coordsObj.accuracy)) ? Number(coordsObj.accuracy) : tracker.lastAccuracy;
+    const acc = (accRaw !== null && accRaw !== undefined && isFinite(Number(accRaw))) ? Math.round(Number(accRaw)) : '';
+
+    if (hasNewCoords) {
+      tracker.lastLat = lat;
+      tracker.lastLng = lng;
+      tracker.lastAccuracy = acc === '' ? null : acc;
+    }
+
+    if (st === 'Online') {
+      if (lat === null || lng === null || !isFinite(Number(lat)) || !isFinite(Number(lng))) {
+        return Promise.resolve({ skipped: true, reason: 'no_coords' });
+      }
+      if (!options.force) {
+        const nowTs = Date.now();
+        const elapsed = nowTs - (tracker.lastSentAt || 0);
+        const moved = (tracker.lastSentLat !== null && tracker.lastSentLng !== null)
+          ? window.calcLiveGpsDistanceMeters(tracker.lastSentLat, tracker.lastSentLng, lat, lng)
+          : Infinity;
+        if (tracker.lastSentAt > 0 && moved < tracker.minDistanceMeters && elapsed < tracker.minIntervalMs) {
+          return Promise.resolve({ skipped: true, reason: 'throttled', moved: Math.round(moved), elapsed: elapsed });
+        }
+      }
+      if (tracker.sending && !options.force) {
+        return Promise.resolve({ skipped: true, reason: 'in_flight' });
+      }
+    }
+
+    const payloadObj = {
+      latitude: (lat !== null && lat !== undefined && isFinite(Number(lat))) ? Number(Number(lat).toFixed(6)) : '',
+      longitude: (lng !== null && lng !== undefined && isFinite(Number(lng))) ? Number(Number(lng).toFixed(6)) : '',
+      akurasi_meter: acc,
+      status_sesi: st
+    };
+
+    if (st === 'Online') {
+      tracker.lastSentLat = Number(lat);
+      tracker.lastSentLng = Number(lng);
+      tracker.lastSentAt = Date.now();
+    }
+
+    if (options.keepalive) {
+      try {
+        const bodyStr = JSON.stringify({ action: 'updateLiveLocation', token: tok, data: payloadObj, payload: payloadObj });
+        if (typeof fetch === 'function') {
+          fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr,
+            keepalive: true
+          }).catch(function() {});
+        }
+      } catch (e) {}
+      return Promise.resolve({ success: true, keepalive: true });
+    }
+
+    tracker.sending = true;
+    return window.callBackend('updateLiveLocation', payloadObj).then(function(res) {
+      tracker.sending = false;
+      return res;
+    }).catch(function() {
+      tracker.sending = false;
+      return { success: false };
+    });
+  };
+
+  window.stopGlobalLiveGpsTracker = function(sendOfflineStatus) {
+    const tracker = window.__liveGpsTracker;
+    if (!tracker) return;
+    try {
+      if (tracker.watchId !== null && typeof navigator !== 'undefined' && navigator.geolocation && typeof navigator.geolocation.clearWatch === 'function') {
+        navigator.geolocation.clearWatch(tracker.watchId);
+      }
+    } catch (e) {}
+    tracker.watchId = null;
+    tracker.active = false;
+    if (sendOfflineStatus !== false) {
+      window.sendLiveGpsLocation(null, 'Offline', { force: true, keepalive: true });
+    }
+  };
+
+  window.startGlobalLiveGpsTracker = function(user) {
+    const tracker = window.__liveGpsTracker;
+    if (!tracker) return false;
+    const tok = window.__ORG_TOKEN__ || (typeof localStorage !== 'undefined' ? localStorage.getItem('org_session_token') : '') || (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('org_session_token') : '') || '';
+    const activeUser = user || (window.state && window.state.currentUser);
+    if (!tok || !activeUser) return false;
+    if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
+      return false;
+    }
+
+    // Bind event lifecycle browser hanya sekali (visibilitychange, pagehide, beforeunload)
+    if (!tracker.eventsBound) {
+      tracker.eventsBound = true;
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('visibilitychange', function() {
+          const hasSession = !!(window.__ORG_TOKEN__ || (typeof localStorage !== 'undefined' && localStorage.getItem('org_session_token')));
+          if (!hasSession || !window.state || !window.state.currentUser) return;
+          if (document.visibilityState === 'visible') {
+            if (!tracker.active) {
+              window.startGlobalLiveGpsTracker(window.state.currentUser);
+            }
+            // Segera kirim koordinat terbaru saat tab kembali aktif
+            if (typeof navigator !== 'undefined' && navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === 'function') {
+              try {
+                navigator.geolocation.getCurrentPosition(
+                  function(pos) {
+                    if (pos && pos.coords) {
+                      window.sendLiveGpsLocation(pos.coords, 'Online', { force: true });
+                    }
+                  },
+                  function() {
+                    if (tracker.lastLat !== null && tracker.lastLng !== null) {
+                      window.sendLiveGpsLocation(null, 'Online', { force: true });
+                    }
+                  },
+                  { enableHighAccuracy: true, maximumAge: 10000, timeout: 12000 }
+                );
+              } catch (e) {}
+            } else if (tracker.lastLat !== null && tracker.lastLng !== null) {
+              window.sendLiveGpsLocation(null, 'Online', { force: true });
+            }
+          }
+        });
+      }
+      if (typeof window !== 'undefined' && window.addEventListener) {
+        const handleUnloadStop = function() {
+          window.stopGlobalLiveGpsTracker(true);
+        };
+        window.addEventListener('pagehide', handleUnloadStop);
+        window.addEventListener('beforeunload', handleUnloadStop);
+      }
+    }
+
+    if (tracker.active && tracker.watchId !== null) return true;
+    tracker.active = true;
+    tracker.permissionDenied = false;
+
+    try {
+      tracker.watchId = navigator.geolocation.watchPosition(
+        function(pos) {
+          if (!pos || !pos.coords) return;
+          tracker.permissionDenied = false;
+          window.sendLiveGpsLocation(pos.coords, 'Online', { force: false });
+        },
+        function(err) {
+          if (err && Number(err.code) === 1) {
+            tracker.permissionDenied = true;
+          }
+        },
+        { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 }
+      );
+      return true;
+    } catch (e) {
+      tracker.active = false;
+      tracker.watchId = null;
+      return false;
+    }
+  };
+
+  window.isPengurusOrDevRole = function(role) {
+    if (window.isSA && window.isSA(role)) return true;
+    const raw = String(role || '').trim().toLowerCase();
+    if (!raw) return false;
+    const compact = raw.replace(/[^a-z0-9]/g, '');
+    if (!compact || compact === 'anggota' || compact === 'member' || compact === 'user' || compact === 'tamu') return false;
+    if (/(pengurus|dev|developer|superadmin|admin|ketua|sekretaris|bendahara|finance|mulazam|tabungan|sosial|misi|keilmuan|pustaka|koordinator|penanggung|operator|kiosk)/.test(compact)) return true;
+    if (compact.indexOf('anggota') === 0) return false;
+    return true;
+  };
+
   window.MQ12_LAST_ROUTE_KEY = 'mq12_last_active_route';
   window.VALID_ROUTE_TABS = [
     'beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan',
-    'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'pengaturan',
+    'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geo', 'pengaturan',
     'perpustakaan', 'spiritual', 'dokumentasi_tulis', 'sosial', 'jamaah', 'usaha'
   ];
 
@@ -6953,6 +7309,8 @@
      -------------------------------------------------------------------------- */
   window.forceLogout = function(e) {
     if (e && e.preventDefault) e.preventDefault();
+    if (typeof window.stopNavigatorGeoAutoRefresh === 'function') window.stopNavigatorGeoAutoRefresh();
+    if (typeof window.stopGlobalLiveGpsTracker === 'function') window.stopGlobalLiveGpsTracker(true);
     if (typeof window.stopSessionHeartbeat === 'function') window.stopSessionHeartbeat();
     const tok = window.__ORG_TOKEN__ || localStorage.getItem('org_session_token') || sessionStorage.getItem('org_session_token') || '';
     if (tok) {
@@ -8721,6 +9079,9 @@
     if (tabName !== 'beranda' && typeof window.stopBerandaBookSlider === 'function') {
       window.stopBerandaBookSlider();
     }
+    if (tabName !== 'navigator_geo' && typeof window.stopNavigatorGeoAutoRefresh === 'function') {
+      window.stopNavigatorGeoAutoRefresh();
+    }
     window.state.activeTab = tabName;
     if (typeof window.saveLastActiveRoute === 'function') {
       window.saveLastActiveRoute(tabName);
@@ -8751,7 +9112,7 @@
       }
     });
 
-    const tabIds = ['beranda', 'pengaturan'].concat((window.MQ12_MODULES || []).map(function(m) { return m.key; }));
+    const tabIds = ['beranda', 'navigator_geo', 'pengaturan'].concat((window.MQ12_MODULES || []).map(function(m) { return m.key; }));
     tabIds.forEach(id => {
       const btn = document.getElementById('nav-tab-' + id);
       if (btn) {
@@ -8861,6 +9222,7 @@
       case 'arsip': window.renderArsip(); break;
       case 'presensi': if (typeof window.renderPresensi === 'function') window.renderPresensi(); break;
       case 'akun': window.renderAkun(); break;
+      case 'navigator_geo': if (typeof window.renderNavigatorGeolocation === 'function') window.renderNavigatorGeolocation(); break;
       case 'pengaturan': window.renderPengaturan(); break;
       case 'spiritual':
       case 'perpustakaan':
@@ -30323,6 +30685,578 @@
 
 
   /* ==========================================================================
+     MODUL NAVIGATOR GEOLOCATION REAL-TIME (KHUSUS PENGURUS / DEV — LAZY LEAFLET)
+     - Lazy-load Leaflet.js + OpenStreetMap hanya saat menu dibuka (< 4 MB bundle)
+     - Desktop Split-View (32% Daftar / 68% Peta) & Mobile Stacked (55% Peta / 45% Daftar)
+     - Auto-refresh halus 15 detik dengan cleanup clearInterval wajib
+     ========================================================================== */
+  window.__navGeoState = {
+    items: [],
+    searchQuery: '',
+    focusedKta: '',
+    map: null,
+    tileLayer: null,
+    markersByKta: {},
+    timer: null,
+    loading: false,
+    initializedBounds: false,
+    lastSyncWib: '',
+    summary: { total: 0, online: 0, idle: 0, offline: 0 }
+  };
+
+  window.__leafletLoadPromise = null;
+
+  window.normalizeWaUrl = function(rawPhone) {
+    const raw = String(rawPhone || '').trim();
+    if (!raw) return '';
+    let digits = raw.replace(/[^\d]/g, '');
+    if (!digits || digits.length < 8) return '';
+    if (digits.indexOf('0') === 0) {
+      digits = '62' + digits.slice(1);
+    } else if (digits.indexOf('8') === 0) {
+      digits = '62' + digits;
+    }
+    return 'https://wa.me/' + digits;
+  };
+
+  window.openNavigatorGeoWa = function(rawPhone, ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    const url = window.normalizeWaUrl(rawPhone);
+    if (!url) return false;
+    try {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (e) {}
+    return true;
+  };
+
+  window.ensureLeafletLoaded = function() {
+    if (typeof window !== 'undefined' && window.L && typeof window.L.map === 'function') {
+      return Promise.resolve(window.L);
+    }
+    if (window.__leafletLoadPromise) return window.__leafletLoadPromise;
+    if (typeof document === 'undefined') {
+      return Promise.reject(new Error('DOM tidak tersedia untuk memuat Leaflet.'));
+    }
+
+    const loadCss = function(primaryHref, fallbackHref) {
+      return new Promise(function(resolve) {
+        if (document.getElementById('mq-leaflet-css')) {
+          resolve();
+          return;
+        }
+        const link = document.createElement('link');
+        link.id = 'mq-leaflet-css';
+        link.rel = 'stylesheet';
+        link.href = primaryHref;
+        link.onload = function() { resolve(); };
+        link.onerror = function() {
+          if (fallbackHref) {
+            link.onerror = function() { resolve(); };
+            link.href = fallbackHref;
+          } else {
+            resolve();
+          }
+        };
+        document.head.appendChild(link);
+      });
+    };
+
+    const loadScript = function(primarySrc, fallbackSrc) {
+      return new Promise(function(resolve, reject) {
+        if (window.L && typeof window.L.map === 'function') {
+          resolve(window.L);
+          return;
+        }
+        const existing = document.getElementById('mq-leaflet-js');
+        if (existing) {
+          existing.addEventListener('load', function() { resolve(window.L); });
+          existing.addEventListener('error', function() { reject(new Error('Gagal memuat pustaka peta Leaflet.')); });
+          return;
+        }
+        const script = document.createElement('script');
+        script.id = 'mq-leaflet-js';
+        script.src = primarySrc;
+        script.async = true;
+        script.onload = function() {
+          if (window.L && typeof window.L.map === 'function') resolve(window.L);
+          else reject(new Error('Pustaka Leaflet termuat namun objek L tidak tersedia.'));
+        };
+        script.onerror = function() {
+          if (fallbackSrc) {
+            const fb = document.createElement('script');
+            fb.id = 'mq-leaflet-js-fb';
+            fb.src = fallbackSrc;
+            fb.async = true;
+            fb.onload = function() {
+              if (window.L && typeof window.L.map === 'function') resolve(window.L);
+              else reject(new Error('Pustaka Leaflet fallback tidak tersedia.'));
+            };
+            fb.onerror = function() { reject(new Error('Gagal memuat Leaflet dari CDN. Periksa koneksi internet.')); };
+            document.head.appendChild(fb);
+          } else {
+            reject(new Error('Gagal memuat pustaka peta Leaflet.'));
+          }
+        };
+        document.head.appendChild(script);
+      });
+    };
+
+    window.__leafletLoadPromise = loadCss(
+      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'
+    ).then(function() {
+      return loadScript(
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+        'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
+      );
+    }).catch(function(err) {
+      window.__leafletLoadPromise = null;
+      throw err;
+    });
+
+    return window.__leafletLoadPromise;
+  };
+
+  window.stopNavigatorGeoAutoRefresh = function() {
+    const st = window.__navGeoState;
+    if (!st) return;
+    if (st.timer) {
+      clearInterval(st.timer);
+      st.timer = null;
+    }
+    if (st.map) {
+      try { st.map.remove(); } catch (e) {}
+      st.map = null;
+      st.tileLayer = null;
+      st.markersByKta = {};
+    }
+    st.initializedBounds = false;
+  };
+
+  window.startNavigatorGeoAutoRefresh = function() {
+    const st = window.__navGeoState;
+    if (!st) return;
+    if (st.timer) {
+      clearInterval(st.timer);
+      st.timer = null;
+    }
+    st.timer = setInterval(function() {
+      if (!window.state || window.state.activeTab !== 'navigator_geo') {
+        window.stopNavigatorGeoAutoRefresh();
+        return;
+      }
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      window.fetchNavigatorGeoLocations(true);
+    }, 15000);
+  };
+
+  window.__resolveNavGeoPhotoSrc = function(item) {
+    const rawUrl = String((item && item.Foto_URL) || '').trim();
+    if (rawUrl) {
+      if (typeof window.convertDriveImageUrl === 'function') {
+        const conv = window.convertDriveImageUrl(rawUrl);
+        if (conv) return conv;
+      }
+      return rawUrl;
+    }
+    return '';
+  };
+
+  window.__buildNavGeoInitialsSvg = function(nama) {
+    const parts = String(nama || 'MQ').trim().split(/\s+/).filter(Boolean);
+    const init = ((parts[0] ? parts[0][0] : 'M') + (parts[1] ? parts[1][0] : (parts[0] && parts[0][1] ? parts[0][1] : ''))).toUpperCase();
+    return '<span style="font-size:13px;font-weight:800;color:#1e293b;letter-spacing:-0.02em;">' + window.escapeHtml(init) + '</span>';
+  };
+
+  window.__getNavGeoStatusMeta = function(statusStr) {
+    const s = String(statusStr || '').trim().toLowerCase();
+    if (s === 'online') {
+      return { label: 'Online', dotColor: '#10b981', pillCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+    }
+    if (s === 'idle') {
+      return { label: 'Idle', dotColor: '#f59e0b', pillCls: 'bg-amber-100 text-amber-800 border-amber-200' };
+    }
+    return { label: 'Offline', dotColor: '#94a3b8', pillCls: 'bg-slate-100 text-slate-600 border-slate-200' };
+  };
+
+  window.__buildNavGeoWaSvg = function() {
+    return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.29.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.25.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>';
+  };
+
+  window.__buildNavGeoPopupHtml = function(item) {
+    const nama = String(item.Nama || item.No_KTA || '-').trim();
+    const lat = Number(item.Latitude);
+    const lng = Number(item.Longitude);
+    const coordText = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
+    const accText = (item.Akurasi_Meter !== null && item.Akurasi_Meter !== undefined && item.Akurasi_Meter !== '') ? ('±' + item.Akurasi_Meter + ' m') : 'Akurasi —';
+    const lastSeen = String(item.Last_Seen || '-').trim();
+    const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
+    const photoSrc = window.__resolveNavGeoPhotoSrc(item);
+    const waUrl = window.normalizeWaUrl(item.No_WA);
+    const safePhoneAttr = String(item.No_WA || '').replace(/'/g, '');
+    const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(lat.toFixed(6) + ',' + lng.toFixed(6));
+
+    const photoHtml = photoSrc
+      ? '<img src="' + window.escapeHtml(photoSrc) + '" alt="' + window.escapeHtml(nama) + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\';">'
+      : '<div class="w-full h-full flex items-center justify-center">' + window.__buildNavGeoInitialsSvg(nama) + '</div>';
+
+    const waBtnHtml = waUrl
+      ? '<button type="button" onclick="window.openNavigatorGeoWa(\'' + window.escapeHtml(safePhoneAttr) + '\', event)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors cursor-pointer">' + window.__buildNavGeoWaSvg() + '<span>WhatsApp</span></button>'
+      : '<button type="button" disabled title="Nomor WhatsApp belum terdaftar" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">' + window.__buildNavGeoWaSvg() + '<span>Tanpa WA</span></button>';
+
+    return '<div style="padding:12px;font-family:inherit;background:#ffffff;">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
+        '<div class="mq-geo-popup-photo rounded-2xl" style="width:52px;height:52px;background-color:#FACC15;">' + photoHtml + '</div>' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:13px;font-weight:800;color:#0f172a;line-height:1.25;word-break:break-word;">' + window.escapeHtml(nama) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">' +
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ' + stMeta.pillCls + '">' +
+              '<span style="width:6px;height:6px;border-radius:9999px;background:' + stMeta.dotColor + ';display:inline-block;"></span>' + stMeta.label +
+            '</span>' +
+            '<span style="font-size:10px;font-weight:700;color:#64748b;">' + window.escapeHtml(accText) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-bottom:10px;font-size:11px;color:#334155;">' +
+        '<div style="font-family:monospace;font-weight:700;color:#1e293b;">' + window.escapeHtml(coordText) + '</div>' +
+        '<div style="font-size:10px;color:#64748b;margin-top:2px;">Terlihat: ' + window.escapeHtml(lastSeen) + ' WIB</div>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;">' +
+        waBtnHtml +
+        '<a href="' + window.escapeHtml(mapsUrl) + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center px-2.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-bold text-center no-underline transition-colors" style="color:#ffffff;text-decoration:none;">Buka Rute Google Maps</a>' +
+      '</div>' +
+    '</div>';
+  };
+
+  window.__buildNavGeoDivIcon = function(item) {
+    const L = window.L;
+    if (!L || typeof L.divIcon !== 'function') return null;
+    const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
+    const photoSrc = window.__resolveNavGeoPhotoSrc(item);
+    const nama = String(item.Nama || item.No_KTA || '').trim();
+    const innerAvatar = photoSrc
+      ? '<img src="' + window.escapeHtml(photoSrc) + '" alt="' + window.escapeHtml(nama) + '" onerror="this.style.display=\'none\';">'
+      : window.__buildNavGeoInitialsSvg(nama);
+    const html = '<div class="mq-geo-pin-wrap">' +
+      '<div class="mq-geo-pin-avatar">' + innerAvatar + '</div>' +
+      '<div class="mq-geo-pin-tail"></div>' +
+      '<span class="mq-geo-pin-dot" style="background:' + stMeta.dotColor + ';"></span>' +
+    '</div>';
+    return L.divIcon({
+      className: 'mq-geo-pin-icon',
+      html: html,
+      iconSize: [44, 50],
+      iconAnchor: [22, 50],
+      popupAnchor: [0, -48]
+    });
+  };
+
+  window.getFilteredNavigatorGeoItems = function() {
+    const st = window.__navGeoState;
+    const list = Array.isArray(st && st.items) ? st.items : [];
+    const q = String((st && st.searchQuery) || '').trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(function(item) {
+      const nama = String(item.Nama || '').toLowerCase();
+      const kta = String(item.No_KTA || '').toLowerCase();
+      const coords = (isFinite(Number(item.Latitude)) && isFinite(Number(item.Longitude)))
+        ? (Number(item.Latitude).toFixed(6) + ', ' + Number(item.Longitude).toFixed(6))
+        : '';
+      return nama.indexOf(q) !== -1 || kta.indexOf(q) !== -1 || coords.indexOf(q) !== -1;
+    });
+  };
+
+  window.renderNavigatorGeoUserList = function() {
+    const listEl = document.getElementById('nav-geo-user-list');
+    const badgeEl = document.getElementById('nav-geo-online-badge');
+    const st = window.__navGeoState;
+    if (badgeEl && st && st.summary) {
+      badgeEl.innerText = String(st.summary.online || 0) + ' Online';
+    }
+    if (!listEl) return;
+
+    const items = window.getFilteredNavigatorGeoItems();
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-400 font-medium">' +
+        (st.loading ? 'Memuat lokasi anggota...' : (st.searchQuery ? 'Tidak ada pengguna cocok dengan pencarian.' : 'Belum ada titik lokasi anggota yang tercatat.')) +
+      '</div>';
+      return;
+    }
+
+    const focusedLow = String(st.focusedKta || '').trim().toLowerCase();
+    const html = items.map(function(item) {
+      const kta = String(item.No_KTA || '').trim();
+      const ktaEsc = window.escapeHtml(kta.replace(/'/g, ''));
+      const isFocused = focusedLow && kta.toLowerCase() === focusedLow;
+      const nama = String(item.Nama || kta || '-').trim();
+      const lat = Number(item.Latitude);
+      const lng = Number(item.Longitude);
+      const coordStr = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
+      const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
+      const waUrl = window.normalizeWaUrl(item.No_WA);
+      const safePhoneAttr = window.escapeHtml(String(item.No_WA || '').replace(/'/g, ''));
+
+      const rowCls = isFocused
+        ? 'bg-purple-50/90 border-purple-300 ring-1 ring-purple-200'
+        : 'bg-white hover:bg-slate-50 border-slate-100';
+
+      const waBtn = waUrl
+        ? '<button type="button" title="Chat WhatsApp ' + window.escapeHtml(nama) + '" aria-label="Chat WhatsApp ' + window.escapeHtml(nama) + '" onclick="window.openNavigatorGeoWa(\'' + safePhoneAttr + '\', event)" class="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 flex items-center justify-center transition-colors cursor-pointer">' + window.__buildNavGeoWaSvg() + '</button>'
+        : '<button type="button" disabled title="Nomor WA tidak tersedia" aria-label="Nomor WA tidak tersedia" onclick="event.stopPropagation()" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 text-slate-300 border border-slate-200 flex items-center justify-center cursor-not-allowed opacity-60">' + window.__buildNavGeoWaSvg() + '</button>';
+
+      return '<div data-geo-kta="' + ktaEsc + '" onclick="window.focusNavigatorGeoUser(\'' + ktaEsc + '\')" class="px-3 py-2.5 border-b transition-all cursor-pointer flex items-center justify-between gap-2.5 ' + rowCls + '">' +
+        '<div class="min-w-0 flex-1">' +
+          '<div class="flex items-center gap-2 min-w-0">' +
+            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + stMeta.dotColor + ';" title="' + stMeta.label + '"></span>' +
+            '<span class="text-xs sm:text-[13px] font-bold text-slate-900 truncate">' + window.escapeHtml(nama) + '</span>' +
+          '</div>' +
+          '<div class="pl-[18px] text-[11px] font-mono text-slate-500 truncate mt-0.5">' + window.escapeHtml(coordStr) + '</div>' +
+        '</div>' +
+        waBtn +
+      '</div>';
+    }).join('');
+
+    listEl.innerHTML = html;
+  };
+
+  window.syncNavigatorGeoMarkers = function(autoFitIfInitial) {
+    const st = window.__navGeoState;
+    const L = window.L;
+    if (!st || !st.map || !L) return;
+
+    const list = Array.isArray(st.items) ? st.items : [];
+    const seen = {};
+    const latLngs = [];
+
+    list.forEach(function(item) {
+      const kta = String(item.No_KTA || '').trim();
+      const lat = Number(item.Latitude);
+      const lng = Number(item.Longitude);
+      if (!kta || !isFinite(lat) || !isFinite(lng)) return;
+      seen[kta] = true;
+      latLngs.push([lat, lng]);
+
+      const icon = window.__buildNavGeoDivIcon(item);
+      const popupHtml = window.__buildNavGeoPopupHtml(item);
+      const existing = st.markersByKta[kta];
+      if (existing) {
+        existing.setLatLng([lat, lng]);
+        if (icon && typeof existing.setIcon === 'function') existing.setIcon(icon);
+        if (typeof existing.setPopupContent === 'function') existing.setPopupContent(popupHtml);
+      } else {
+        const marker = L.marker([lat, lng], icon ? { icon: icon } : {}).addTo(st.map);
+        marker.bindPopup(popupHtml, { maxWidth: 280, minWidth: 248, closeButton: true });
+        marker.on('click', function() {
+          st.focusedKta = kta;
+          window.renderNavigatorGeoUserList();
+        });
+        st.markersByKta[kta] = marker;
+      }
+    });
+
+    Object.keys(st.markersByKta).forEach(function(k) {
+      if (!seen[k]) {
+        try { st.map.removeLayer(st.markersByKta[k]); } catch (e) {}
+        delete st.markersByKta[k];
+      }
+    });
+
+    if ((autoFitIfInitial || !st.initializedBounds) && !st.focusedKta && latLngs.length > 0) {
+      st.initializedBounds = true;
+      window.fitNavigatorGeoBoundsFromCoords(latLngs);
+    }
+  };
+
+  window.fitNavigatorGeoBoundsFromCoords = function(latLngs) {
+    const st = window.__navGeoState;
+    const L = window.L;
+    if (!st || !st.map || !L || !Array.isArray(latLngs) || latLngs.length === 0) return;
+    try {
+      if (latLngs.length === 1) {
+        st.map.flyTo(latLngs[0], 15, { animate: true, duration: 0.7 });
+      } else {
+        const bounds = L.latLngBounds(latLngs);
+        st.map.fitBounds(bounds, { padding: [36, 36], maxZoom: 16, animate: true });
+      }
+    } catch (e) {}
+  };
+
+  window.resetNavigatorGeoToAllBounds = function() {
+    const st = window.__navGeoState;
+    if (!st) return;
+    st.focusedKta = '';
+    window.renderNavigatorGeoUserList();
+    if (st.map && typeof st.map.closePopup === 'function') {
+      try { st.map.closePopup(); } catch (e) {}
+    }
+    const coords = (st.items || [])
+      .filter(function(x) { return isFinite(Number(x.Latitude)) && isFinite(Number(x.Longitude)); })
+      .map(function(x) { return [Number(x.Latitude), Number(x.Longitude)]; });
+    if (coords.length > 0) {
+      window.fitNavigatorGeoBoundsFromCoords(coords);
+    }
+  };
+
+  window.focusNavigatorGeoUser = function(noKta) {
+    const st = window.__navGeoState;
+    if (!st) return;
+    const targetLow = String(noKta || '').trim().toLowerCase();
+    const item = (st.items || []).find(function(x) {
+      return String(x.No_KTA || '').trim().toLowerCase() === targetLow;
+    });
+    if (!item) return;
+
+    st.focusedKta = String(item.No_KTA || '').trim();
+    window.renderNavigatorGeoUserList();
+
+    const lat = Number(item.Latitude);
+    const lng = Number(item.Longitude);
+    if (!st.map || !isFinite(lat) || !isFinite(lng)) return;
+
+    try {
+      st.map.flyTo([lat, lng], 17, { animate: true, duration: 0.85 });
+      const marker = st.markersByKta[st.focusedKta];
+      if (marker && typeof marker.openPopup === 'function') {
+        setTimeout(function() {
+          if (st.map && st.focusedKta === String(item.No_KTA || '').trim()) {
+            try { marker.openPopup(); } catch (e) {}
+          }
+        }, 320);
+      }
+    } catch (e) {}
+  };
+
+  window.onNavigatorGeoSearchInput = function(val) {
+    if (!window.__navGeoState) return;
+    window.__navGeoState.searchQuery = String(val || '');
+    window.renderNavigatorGeoUserList();
+  };
+
+  window.fetchNavigatorGeoLocations = async function(isSilent) {
+    const st = window.__navGeoState;
+    if (!st) return [];
+    const curUser = window.state && window.state.currentUser;
+    if (!curUser || !window.isPengurusOrDevRole || !window.isPengurusOrDevRole(curUser.role)) return [];
+
+    if (!isSilent) {
+      st.loading = true;
+      const loadOverlay = document.getElementById('nav-geo-map-loading');
+      if (loadOverlay) loadOverlay.classList.remove('hidden');
+    }
+
+    try {
+      const res = await window.callBackend('getAllLiveLocations', {});
+      if (res && res.success && Array.isArray(res.data)) {
+        st.items = res.data;
+        st.summary = res.summary || {
+          total: res.data.length,
+          online: res.data.filter(function(x) { return x.computed_status === 'Online'; }).length,
+          idle: res.data.filter(function(x) { return x.computed_status === 'Idle'; }).length,
+          offline: res.data.filter(function(x) { return x.computed_status === 'Offline'; }).length
+        };
+        st.lastSyncWib = String(res.server_time_wib || '');
+        window.renderNavigatorGeoUserList();
+        window.syncNavigatorGeoMarkers(!st.initializedBounds);
+      } else if (!isSilent && res && res.message && typeof window.showToast === 'function') {
+        window.showToast(res.message, 'error');
+      }
+    } catch (e) {
+      if (!isSilent) console.warn('fetchNavigatorGeoLocations notice:', e);
+    } finally {
+      st.loading = false;
+      const loadOverlay = document.getElementById('nav-geo-map-loading');
+      if (loadOverlay) loadOverlay.classList.add('hidden');
+      if (!st.items || st.items.length === 0) window.renderNavigatorGeoUserList();
+    }
+    return st.items || [];
+  };
+
+  window.renderNavigatorGeolocation = function() {
+    const mainEl = document.getElementById('app-main');
+    if (!mainEl) return;
+    const curUser = window.state && window.state.currentUser;
+    if (!curUser || !window.isPengurusOrDevRole || !window.isPengurusOrDevRole(curUser.role)) {
+      mainEl.innerHTML = '<div class="max-w-lg mx-auto mt-8 bg-white border border-rose-200 rounded-2xl p-6 text-center shadow-sm">' +
+        '<h2 class="text-base font-extrabold text-slate-900">Akses Terbatas</h2>' +
+        '<p class="text-xs text-slate-500 mt-1.5">Menu Navigator Geolocation hanya tersedia bagi Pengurus dan Developer.</p>' +
+      '</div>';
+      return;
+    }
+
+    // Pastikan map & timer lama dibersihkan sebelum render ulang DOM kontainer
+    window.stopNavigatorGeoAutoRefresh();
+    const st = window.__navGeoState;
+    st.focusedKta = '';
+    st.initializedBounds = false;
+
+    mainEl.innerHTML =
+      '<section id="navigator-geo-view" class="mq-geo-shell">' +
+        '<!-- PANEL DAFTAR PENGGUNA (KIRI 32% DESKTOP / BAWAH 45% MOBILE) -->' +
+        '<aside class="mq-geo-list-pane">' +
+          '<div class="shrink-0 px-3.5 py-3 border-b border-slate-200 bg-slate-50/80 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Navigator Geolocation</h1>' +
+              '<span id="nav-geo-online-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">' + String((st.summary && st.summary.online) || 0) + ' Online</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<input type="search" id="nav-geo-search-input" value="' + window.escapeHtml(st.searchQuery || '') + '" oninput="window.onNavigatorGeoSearchInput(this.value)" placeholder="Cari nama atau koordinat..." aria-label="Cari pengguna Navigator Geolocation" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200">' +
+              '<button type="button" id="btn-nav-geo-all-desktop" onclick="window.resetNavigatorGeoToAllBounds()" class="hidden md:inline-flex shrink-0 px-3 py-2 rounded-xl mq-grad-purple-navy text-white text-[11px] font-bold shadow-xs hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap">Tampilkan Semua Lokasi</button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="nav-geo-user-list" class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-slate-100">' +
+            '<div class="p-6 text-center text-xs text-slate-400 font-medium">Memuat lokasi anggota...</div>' +
+          '</div>' +
+        '</aside>' +
+        '<!-- PANEL PETA INTERAKTIF (KANAN 68% DESKTOP / ATAS 55% MOBILE) -->' +
+        '<div class="mq-geo-map-pane">' +
+          '<div id="nav-geo-map-canvas" class="w-full h-full"></div>' +
+          '<button type="button" id="btn-nav-geo-all-mobile" onclick="window.resetNavigatorGeoToAllBounds()" class="md:hidden absolute top-3 right-3 z-[25] px-3 py-1.5 rounded-full mq-grad-purple-navy text-white text-[11px] font-bold shadow-md active:scale-95 transition-transform cursor-pointer">Semua Lokasi</button>' +
+          '<div id="nav-geo-map-loading" class="absolute inset-0 z-[20] bg-slate-900/20 backdrop-blur-[1px] flex items-center justify-center">' +
+            '<div class="px-4 py-2 rounded-xl bg-white/95 border border-slate-200 shadow-md text-xs font-bold text-slate-700">Memuat peta &amp; lokasi live...</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
+    window.renderNavigatorGeoUserList();
+
+    window.ensureLeafletLoaded().then(function(L) {
+      if (!window.state || window.state.activeTab !== 'navigator_geo') return;
+      const mapEl = document.getElementById('nav-geo-map-canvas');
+      if (!mapEl || !L || typeof L.map !== 'function') return;
+
+      const map = L.map(mapEl, { zoomControl: true, attributionControl: true }).setView([-7.55, 112.23], 10);
+      const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      st.map = map;
+      st.tileLayer = tileLayer;
+      st.markersByKta = {};
+
+      setTimeout(function() {
+        if (st.map && typeof st.map.invalidateSize === 'function') {
+          try { st.map.invalidateSize(); } catch (e) {}
+        }
+      }, 150);
+
+      window.fetchNavigatorGeoLocations(false);
+      window.startNavigatorGeoAutoRefresh();
+    }).catch(function(err) {
+      const loadOverlay = document.getElementById('nav-geo-map-loading');
+      if (loadOverlay) {
+        loadOverlay.innerHTML = '<div class="px-4 py-3 rounded-xl bg-white border border-rose-200 shadow-md text-xs font-bold text-rose-700 text-center max-w-xs">' +
+          window.escapeHtml((err && err.message) || 'Gagal memuat pustaka peta.') +
+        '</div>';
+      }
+      window.fetchNavigatorGeoLocations(false);
+    });
+  };
+
+
+
+  /* ==========================================================================
      INTERACTIVE MODALS, FORMS, EXCEL HANDLERS, & STARTUP LOGIC
      ========================================================================== */
 
@@ -42295,24 +43229,20 @@
           if (typeof window.saveAppCache === 'function') window.saveAppCache('singleSessionConfig', window.state.singleSessionConfig);
         }
         if (res.sessionId && typeof window.saveStoredSessionId === 'function') {
-          window.saveStoredSessionId(res.sessionId, remember);
+          window.saveStoredSessionId(res.sessionId, true);
         }
         window.__ORG_TOKEN__ = res.token;
         const userJson = JSON.stringify(res.user);
         const nowTsStr = String(Date.now());
-        // Selalu mirror ke sessionStorage agar refresh / pull-to-refresh tab aktif tidak pernah terlempar ke Login
+        // Sesi Login Permanen (Opsi 1 PWA): selalu simpan permanen ke localStorage + mirror sessionStorage tanpa batas kedaluwarsa
         try {
+          localStorage.setItem('org_session_token', res.token);
+          localStorage.setItem('org_user_data', userJson);
+          localStorage.setItem('org_session_timestamp', nowTsStr);
           sessionStorage.setItem('org_session_token', res.token);
           sessionStorage.setItem('org_user_data', userJson);
           sessionStorage.setItem('org_session_timestamp', nowTsStr);
         } catch (e) {}
-        if (remember) {
-          try {
-            localStorage.setItem('org_session_token', res.token);
-            localStorage.setItem('org_user_data', userJson);
-            localStorage.setItem('org_session_timestamp', nowTsStr);
-          } catch (e) {}
-        }
         // Login baru selalu memulai dari Beranda bersih (hapus sisa rute dari sesi sebelumnya)
         if (typeof window.clearLastActiveRoute === 'function') {
           window.clearLastActiveRoute();
@@ -42343,6 +43273,7 @@
         if (typeof window.syncOneSignalUser === 'function') window.syncOneSignalUser(res.user);
         if (typeof window.startNotifAutoPoller === 'function') window.startNotifAutoPoller();
         if (typeof window.startSessionHeartbeat === 'function') window.startSessionHeartbeat();
+        if (typeof window.startGlobalLiveGpsTracker === 'function') window.startGlobalLiveGpsTracker(res.user);
 
         // Tampilkan App Shell & Mobile Bottom Nav
         if (typeof window.resetAllPasswordVisibility === 'function') window.resetAllPasswordVisibility(document.getElementById('login-screen'));
@@ -42525,9 +43456,9 @@
       }
     }, true);
 
-    // Cek Restore Sesi (prioritaskan sessionStorage tab aktif, fallback ke localStorage agar refresh/pull-to-refresh tidak pernah memutus sesi)
-    const tok = sessionStorage.getItem('org_session_token') || localStorage.getItem('org_session_token');
-    const uStr = sessionStorage.getItem('org_user_data') || localStorage.getItem('org_user_data');
+    // Cek Restore Sesi Permanen (prioritaskan localStorage, fallback sessionStorage agar tab ditutup/HP restart langsung pulih tanpa login ulang)
+    const tok = localStorage.getItem('org_session_token') || sessionStorage.getItem('org_session_token');
+    const uStr = localStorage.getItem('org_user_data') || sessionStorage.getItem('org_user_data');
 
     if (!tok || !uStr) {
       // Bersihkan sisa cache pengguna sebelumnya saat sesi kosong / pasca forceLogout
@@ -42541,11 +43472,16 @@
         if (storedSid) {
           window.__ORG_SESSION_ID__ = storedSid;
         }
-        // Sinkronkan kembali ke sessionStorage agar pull-to-refresh / reload berikutnya menjaga sessionId & token identik
+        // Pastikan permanen di localStorage & tersinkron ke sessionStorage
         try {
+          localStorage.setItem('org_session_token', tok);
+          localStorage.setItem('org_user_data', uStr);
           sessionStorage.setItem('org_session_token', tok);
           sessionStorage.setItem('org_user_data', uStr);
-          if (storedSid) sessionStorage.setItem('org_session_id', storedSid);
+          if (storedSid) {
+            localStorage.setItem('org_session_id', storedSid);
+            sessionStorage.setItem('org_session_id', storedSid);
+          }
         } catch (e) {}
 
         // Pisahkan / bersihkan cache jika akun berbeda dari sesi terakhir
@@ -42622,6 +43558,7 @@
         if (typeof window.syncOneSignalUser === 'function') window.syncOneSignalUser(u);
         if (typeof window.startNotifAutoPoller === 'function') window.startNotifAutoPoller();
         if (typeof window.startSessionHeartbeat === 'function') window.startSessionHeartbeat();
+        if (typeof window.startGlobalLiveGpsTracker === 'function') window.startGlobalLiveGpsTracker(u);
         window.refreshLiveDashboard(true);
         if (typeof window.scheduleMembersBackgroundPrefetch === 'function') window.scheduleMembersBackgroundPrefetch();
         if (typeof window.fetchLiveNotifikasi === 'function') window.fetchLiveNotifikasi();
