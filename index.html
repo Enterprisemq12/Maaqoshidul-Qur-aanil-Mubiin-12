@@ -1815,6 +1815,9 @@
               <button type="button" onclick="window.switchTab('arsip')" id="nav-tab-arsip" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
                 <i class="fas fa-folder w-4 text-center text-purple-800"></i> <span data-menu-label="arsip">Sekretaris</span>
               </button>
+              <button type="button" onclick="window.openMenuOrDevTab('navigator_geolocation')" id="nav-tab-navigator_geolocation" class="hidden w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
+                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-map-marked-alt w-4 text-center text-purple-800 shrink-0"></i> <span data-menu-label="navigator_geolocation" class="truncate">Navigator Geolocation</span></span>
+              </button>
             </div>
           </div>
 
@@ -1846,11 +1849,6 @@
               </button>
             </div>
           </div>
-
-          <!-- 5b. Navigator Geolocation (Terkontrol Penuh RBAC & Saklar Dev/Aktif SuperAdmin — Minimalis Tanpa Ikon) -->
-          <button type="button" onclick="window.openMenuOrDevTab('navigator_geolocation')" id="nav-tab-navigator_geolocation" class="hidden shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
-            <span data-menu-label="navigator_geolocation">Navigator Geolocation</span>
-          </button>
 
           <!-- 6. Pengaturan (Menu Inti Terlindungi — Sisi Kanan Baris Navigasi Atas) -->
           <button type="button" onclick="window.switchTab('pengaturan')" id="nav-tab-pengaturan" class="hidden shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold">
@@ -2588,7 +2586,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.04.1137';
+  window.MQ12_APP_VERSION = 'v2026.12.04.1232';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -4303,11 +4301,11 @@
   window.DEFAULT_MENU_GROUPS = [
     { id: 'aktivitas', label: 'Aktivitas Saya', icon: 'fa-user-check', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
     { id: 'keuangan', label: 'Keuangan', icon: 'fa-wallet', core: false, items: ['keuangan', 'tabungan', 'finance'] },
-    { id: 'sekertariatan', label: 'Sekertariatan', icon: 'fa-folder-open', core: false, items: ['presensi', 'keanggotaan', 'arsip'] },
+    { id: 'sekertariatan', label: 'Sekertariatan', icon: 'fa-folder-open', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
     { id: 'lainnya', label: 'Layanan Lainnya', icon: 'fa-th-large', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
   ];
 
-  window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
+  window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'navigator_geolocation', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
 
   window.DEV_SERVICES_CATALOG = [
     {
@@ -4477,7 +4475,7 @@
   window.NAV_DROPDOWN_GROUPS = {
     aktivitas: ['pembayaran', 'absensi', 'riwayat', 'akun'],
     keuangan: ['keuangan', 'tabungan', 'finance'],
-    sekertariatan: ['presensi', 'keanggotaan', 'arsip'],
+    sekertariatan: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'],
     lainnya: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis']
   };
 
@@ -4584,7 +4582,7 @@
 
   window.STANDARD_RBAC_ROLES = [
     'Bendahara', 'Keuangan', 'Tabungan', 'Finance', 'Sekretaris',
-    'Sosial Persaudaraan', 'Ketua Misi', 'Keilmuan',
+    'Sosial Persaudaraan', 'Ketua Misi', 'Keilmuan', 'PJ Kelompok',
     'Ketua Umum', 'Ketua Penunjang', 'Anggota'
   ];
 
@@ -4762,21 +4760,11 @@
     const icons = window.NAV_TAB_ICONS || {};
     const activeTab = String((window.state && window.state.activeTab) || 'beranda').toLowerCase();
     const berandaLbl = window.getMenuLabel('beranda', 'Beranda');
-    const navGeoLbl = window.getMenuLabel('navigator_geolocation', 'Navigator Geolocation');
     const pengaturanLbl = window.getMenuLabel('pengaturan', 'Pengaturan');
-    const curUserNav = window.state && window.state.currentUser;
-    const canSeeGeoNav = !!(curUserNav && (window.isSA(curUserNav.role) || (typeof window.canAccessMenu === 'function' && window.canAccessMenu('navigator_geolocation'))));
-    const isGeoDevStatus = typeof window.isModuleInDevMode === 'function' && window.isModuleInDevMode('navigator_geolocation');
-    const isGeoMaintMenu = typeof window.isMenuInMaintenance === 'function' && window.isMenuInMaintenance('navigator_geolocation');
-    const geoMaintPill = isGeoMaintMenu ? '<span data-menu-maint-badge="navigator_geolocation" class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase shrink-0">Maintenance</span>' : '';
-    const geoDevPill = !isGeoMaintMenu && isGeoDevStatus ? '<span data-module-dev-pill="navigator_geolocation" class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase shrink-0">DEV</span>' : '';
 
     const berandaCls = activeTab === 'beranda'
       ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
       : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
-    const navGeoCls = (canSeeGeoNav ? '' : 'hidden ') + (activeTab === 'navigator_geolocation'
-      ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-      : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold');
     const pengCls = activeTab === 'pengaturan'
       ? 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
       : 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold';
@@ -4823,9 +4811,6 @@
         '<i class="fas fa-home text-xs"></i> <span data-menu-label="beranda">' + window.escapeHtml(berandaLbl) + '</span>' +
       '</button>' +
       groupsHtml +
-      '<button type="button" onclick="window.openMenuOrDevTab(\'navigator_geolocation\')" id="nav-tab-navigator_geolocation" class="' + navGeoCls + '">' +
-        '<span data-menu-label="navigator_geolocation">' + window.escapeHtml(navGeoLbl) + '</span>' + geoMaintPill + geoDevPill +
-      '</button>' +
       '<button type="button" onclick="window.switchTab(\'pengaturan\')" id="nav-tab-pengaturan" class="' + pengCls + '">' +
         '<i class="fas fa-cogs text-xs"></i> <span data-menu-label="pengaturan">' + window.escapeHtml(pengaturanLbl) + '</span>' +
       '</button>';
@@ -4983,16 +4968,6 @@
       });
       html += '</div></div>';
     });
-
-    if (isSuper || (window.canAccessMenu && window.canAccessMenu('navigator_geolocation'))) {
-      const isGeoAct = activeTab === 'navigator_geolocation';
-      const isGeoDevMob = typeof window.isModuleInDevMode === 'function' && window.isModuleInDevMode('navigator_geolocation');
-      const isGeoMaintMob = typeof window.isMenuInMaintenance === 'function' && window.isMenuInMaintenance('navigator_geolocation');
-      html += '<div class="pt-1"><button type="button" data-mobile-nav-tab="navigator_geolocation" onclick="window.closeMobileMenuDrawer(); window.openMenuOrDevTab(\'navigator_geolocation\')" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left transition-all cursor-pointer ' + (isGeoAct ? 'mq-grad-purple-navy text-white shadow-md font-extrabold' : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold') + '">' +
-        '<span class="flex-1 text-xs">' + window.escapeHtml(window.getMenuLabel('navigator_geolocation', 'Navigator Geolocation')) + '</span>' +
-        (isGeoMaintMob ? '<span data-menu-maint-badge="navigator_geolocation" class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase leading-none">Maintenance</span>' : (isGeoDevMob ? '<span data-module-dev-pill="navigator_geolocation" class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase leading-none">DEV</span>' : '<span class="text-[10px] font-bold opacity-70">' + (isGeoAct ? 'Aktif' : 'Buka') + '</span>')) +
-      '</button></div>';
-    }
 
     if (isSuper || (window.canViewMenu && window.canViewMenu('pengaturan'))) {
       const isPengAct = activeTab === 'pengaturan';
@@ -7052,8 +7027,11 @@
     watchId: null,
     active: false,
     eventsBound: false,
+    ownerId: '',
+    hasInitialFix: false,
     lastSentLat: null,
     lastSentLng: null,
+    lastSentAccuracy: null,
     lastSentAt: 0,
     lastLat: null,
     lastLng: null,
@@ -7061,7 +7039,23 @@
     sending: false,
     permissionDenied: false,
     minDistanceMeters: 25,
-    minIntervalMs: 60000
+    minIntervalMs: 60000,
+    maxStrictAccuracyMeters: 10
+  };
+
+  window.resetGlobalLiveGpsState = function() {
+    const t = window.__liveGpsTracker;
+    if (!t) return;
+    t.ownerId = '';
+    t.hasInitialFix = false;
+    t.lastSentLat = null;
+    t.lastSentLng = null;
+    t.lastSentAccuracy = null;
+    t.lastSentAt = 0;
+    t.lastLat = null;
+    t.lastLng = null;
+    t.lastAccuracy = null;
+    t.sending = false;
   };
 
   window.calcLiveGpsDistanceMeters = function(lat1, lon1, lat2, lon2) {
@@ -7090,17 +7084,31 @@
     const accRaw = hasNewCoords && isFinite(Number(coordsObj.accuracy)) ? Number(coordsObj.accuracy) : tracker.lastAccuracy;
     const acc = (accRaw !== null && accRaw !== undefined && isFinite(Number(accRaw))) ? Math.round(Number(accRaw)) : '';
 
-    if (hasNewCoords) {
-      tracker.lastLat = lat;
-      tracker.lastLng = lng;
-      tracker.lastAccuracy = acc === '' ? null : acc;
-    }
-
     if (st === 'Online') {
       if (lat === null || lng === null || !isFinite(Number(lat)) || !isFinite(Number(lng))) {
         return Promise.resolve({ skipped: true, reason: 'no_coords' });
       }
-      if (!options.force) {
+      // Filter Akurasi Presisi Tinggi (<= 10 meter):
+      // - Titik awal saat baru login tetap dicatat sebagai fallback (mis. laptop tanpa chip GPS)
+      // - Pembaruan reguler berikutnya HANYA menimpa koordinat bila akurasi <= 10 meter
+      // - Jika titik awal tadi fallback (> 10m) dan kini diterima sinyal <= 10m -> langsung koreksi instan!
+      const isAccNumeric = acc !== '' && isFinite(Number(acc));
+      const accNum = isAccNumeric ? Number(acc) : null;
+      const maxAcc = Number(tracker.maxStrictAccuracyMeters) || 10;
+      const isHighPrecision = accNum === null || accNum <= maxAcc;
+      const isPrecisionUpgrade = tracker.hasInitialFix && tracker.lastSentAccuracy !== null && Number(tracker.lastSentAccuracy) > maxAcc && accNum !== null && accNum <= maxAcc;
+
+      if (tracker.hasInitialFix && !isHighPrecision && !options.allowFallback) {
+        return Promise.resolve({ skipped: true, reason: 'low_accuracy', accuracy: accNum });
+      }
+
+      if (hasNewCoords) {
+        tracker.lastLat = lat;
+        tracker.lastLng = lng;
+        tracker.lastAccuracy = accNum;
+      }
+
+      if (!options.force && !isPrecisionUpgrade) {
         const nowTs = Date.now();
         const elapsed = nowTs - (tracker.lastSentAt || 0);
         const moved = (tracker.lastSentLat !== null && tracker.lastSentLng !== null)
@@ -7110,12 +7118,19 @@
           return Promise.resolve({ skipped: true, reason: 'throttled', moved: Math.round(moved), elapsed: elapsed });
         }
       }
-      if (tracker.sending && !options.force) {
+      if (tracker.sending && !options.force && !isPrecisionUpgrade) {
         return Promise.resolve({ skipped: true, reason: 'in_flight' });
       }
+    } else if (hasNewCoords) {
+      tracker.lastLat = lat;
+      tracker.lastLng = lng;
+      tracker.lastAccuracy = acc === '' ? null : Number(acc);
     }
 
+    const curUserObj = (window.state && window.state.currentUser) || {};
+    const explicitUserId = String(curUserObj.id_anggota || '').trim().toUpperCase();
     const payloadObj = {
+      user_id: explicitUserId,
       latitude: (lat !== null && lat !== undefined && isFinite(Number(lat))) ? Number(Number(lat).toFixed(6)) : '',
       longitude: (lng !== null && lng !== undefined && isFinite(Number(lng))) ? Number(Number(lng).toFixed(6)) : '',
       akurasi_meter: acc,
@@ -7123,8 +7138,10 @@
     };
 
     if (st === 'Online') {
+      tracker.hasInitialFix = true;
       tracker.lastSentLat = Number(lat);
       tracker.lastSentLng = Number(lng);
+      tracker.lastSentAccuracy = acc === '' ? null : Number(acc);
       tracker.lastSentAt = Date.now();
     }
 
@@ -7166,6 +7183,9 @@
     if (sendOfflineStatus !== false) {
       window.sendLiveGpsLocation(null, 'Offline', { force: true, keepalive: true });
     }
+    if (typeof window.resetGlobalLiveGpsState === 'function') {
+      window.resetGlobalLiveGpsState();
+    }
   };
 
   window.startGlobalLiveGpsTracker = function(user) {
@@ -7177,6 +7197,12 @@
     if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
       return false;
     }
+
+    const nextOwner = String(activeUser.id_anggota || '').trim().toUpperCase();
+    if (tracker.ownerId && nextOwner && tracker.ownerId !== nextOwner) {
+      window.stopGlobalLiveGpsTracker(false);
+    }
+    tracker.ownerId = nextOwner;
 
     // Bind event lifecycle browser hanya sekali (visibilitychange, pagehide, beforeunload)
     if (!tracker.eventsBound) {
@@ -30988,6 +31014,32 @@
     return '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.29.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.25.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>';
   };
 
+  window.__resolveNavGeoGroupInfo = function(item) {
+    if (!item || typeof item !== 'object') return { kelompok: '', pj: '' };
+    let kelompok = String(item.Kelompok || item.kelompok || '').trim();
+    let pj = String(item.PJ_Kelompok || item.pj_kelompok || '').trim();
+    if (kelompok && pj) return { kelompok: kelompok, pj: pj };
+
+    const members = (typeof window.getResolvedMembersList === 'function')
+      ? window.getResolvedMembersList()
+      : ((window.state && Array.isArray(window.state.anggota)) ? window.state.anggota : []);
+    if (Array.isArray(members) && members.length > 0) {
+      const uidLow = String(item.User_ID || item.id_anggota || '').trim().toLowerCase();
+      const ktaLow = String(item.No_KTA || item.no_kta || '').trim().toLowerCase();
+      const found = members.find(function(m) {
+        if (!m) return false;
+        const mId = String(m.id_anggota || '').trim().toLowerCase();
+        const mKta = String(m.no_kta || m.no_kta_opshid || '').trim().toLowerCase();
+        return (uidLow && mId === uidLow) || (ktaLow && (mId === ktaLow || (mKta && mKta !== '-' && mKta.indexOf('belum') === -1 && mKta === ktaLow)));
+      });
+      if (found) {
+        if (!kelompok) kelompok = String(found.kelompok || found.Kelompok || '').trim();
+        if (!pj) pj = String(found.pj_kelompok || found.PJ_Kelompok || '').trim();
+      }
+    }
+    return { kelompok: kelompok, pj: pj };
+  };
+
   window.__buildNavGeoPopupHtml = function(item) {
     const nama = String(item.Nama || item.No_KTA || '-').trim();
     const lat = Number(item.Latitude);
@@ -30995,6 +31047,10 @@
     const coordText = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
     const accText = (item.Akurasi_Meter !== null && item.Akurasi_Meter !== undefined && item.Akurasi_Meter !== '') ? ('±' + item.Akurasi_Meter + ' m') : 'Akurasi —';
     const lastSeen = String(item.Last_Seen || '-').trim();
+    const grpInfo = window.__resolveNavGeoGroupInfo(item);
+    const grpLine = grpInfo.kelompok
+      ? '<div style="font-size:10px;font-weight:700;color:#4f46e5;margin-top:2px;">' + window.escapeHtml(grpInfo.kelompok) + (grpInfo.pj ? (' • PJ: ' + window.escapeHtml(grpInfo.pj)) : '') + '</div>'
+      : '';
     const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
     const photoSrc = window.__resolveNavGeoPhotoSrc(item);
     const waUrl = window.normalizeWaUrl(item.No_WA);
@@ -31014,6 +31070,7 @@
         '<div class="mq-geo-popup-photo w-14 h-14 rounded-2xl bg-[#FACC15] overflow-hidden shrink-0 border-2 border-amber-300 shadow-sm">' + photoHtml + '</div>' +
         '<div style="min-width:0;flex:1;">' +
           '<div style="font-size:13px;font-weight:800;color:#0f172a;line-height:1.25;word-break:break-word;">' + window.escapeHtml(nama) + '</div>' +
+          grpLine +
           '<div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">' +
             '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ' + stMeta.pillCls + '">' +
               '<span style="width:6px;height:6px;border-radius:9999px;background:' + stMeta.dotColor + ';display:inline-block;"></span>' + stMeta.label +
@@ -31062,12 +31119,21 @@
     const q = String((st && st.searchQuery) || '').trim().toLowerCase();
     if (!q) return list;
     return list.filter(function(item) {
+      const grpInfo = window.__resolveNavGeoGroupInfo(item);
       const nama = String(item.Nama || '').toLowerCase();
       const kta = String(item.No_KTA || '').toLowerCase();
+      const uid = String(item.User_ID || '').toLowerCase();
+      const kelompok = String(grpInfo.kelompok || '').toLowerCase();
+      const pj = String(grpInfo.pj || '').toLowerCase();
       const coords = (isFinite(Number(item.Latitude)) && isFinite(Number(item.Longitude)))
         ? (Number(item.Latitude).toFixed(6) + ', ' + Number(item.Longitude).toFixed(6))
         : '';
-      return nama.indexOf(q) !== -1 || kta.indexOf(q) !== -1 || coords.indexOf(q) !== -1;
+      return nama.indexOf(q) !== -1 ||
+        kelompok.indexOf(q) !== -1 ||
+        pj.indexOf(q) !== -1 ||
+        kta.indexOf(q) !== -1 ||
+        uid.indexOf(q) !== -1 ||
+        coords.indexOf(q) !== -1;
     });
   };
 
@@ -31075,50 +31141,100 @@
     const listEl = document.getElementById('nav-geo-user-list');
     const badgeEl = document.getElementById('nav-geo-online-badge');
     const st = window.__navGeoState;
-    if (badgeEl && st && st.summary) {
-      badgeEl.innerText = String(st.summary.online || 0) + ' Online';
+    const items = window.getFilteredNavigatorGeoItems();
+    const onlineFiltered = items.filter(function(x) { return String(x.computed_status || x.Status_Sesi || '').toLowerCase() === 'online'; }).length;
+
+    if (badgeEl) {
+      const badgeNum = st.searchQuery ? onlineFiltered : ((st && st.summary && st.summary.online) || 0);
+      badgeEl.innerText = String(badgeNum) + ' Online';
     }
     if (!listEl) return;
 
-    const items = window.getFilteredNavigatorGeoItems();
     if (items.length === 0) {
       listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-400 font-medium">' +
-        (st.loading ? 'Memuat lokasi anggota...' : (st.searchQuery ? 'Tidak ada pengguna cocok dengan pencarian.' : 'Belum ada titik lokasi anggota yang tercatat.')) +
+        (st.loading ? 'Memuat lokasi anggota...' : (st.searchQuery ? 'Tidak ada pengguna / kelompok yang cocok dengan pencarian.' : 'Belum ada titik lokasi anggota yang tercatat.')) +
       '</div>';
       return;
     }
 
+    // Kelompokkan anggota berdasarkan nama Kelompok (urut natural: Kelompok 1, Kelompok 2, ..., lalu Belum Dikelompokkan)
+    const groupMap = {};
+    const groupOrder = [];
+    items.forEach(function(item) {
+      const grpInfo = window.__resolveNavGeoGroupInfo(item);
+      const grpLabel = grpInfo.kelompok || 'Belum Dikelompokkan';
+      const grpKey = grpLabel.toLowerCase();
+      if (!groupMap[grpKey]) {
+        groupMap[grpKey] = {
+          label: grpLabel,
+          isUnassigned: !grpInfo.kelompok,
+          pj: grpInfo.pj || '',
+          items: []
+        };
+        groupOrder.push(grpKey);
+      } else if (!groupMap[grpKey].pj && grpInfo.pj) {
+        groupMap[grpKey].pj = grpInfo.pj;
+      }
+      groupMap[grpKey].items.push(item);
+    });
+
+    groupOrder.sort(function(aKey, bKey) {
+      const ga = groupMap[aKey];
+      const gb = groupMap[bKey];
+      if (ga.isUnassigned && !gb.isUnassigned) return 1;
+      if (!ga.isUnassigned && gb.isUnassigned) return -1;
+      return ga.label.localeCompare(gb.label, 'id', { numeric: true, sensitivity: 'base' });
+    });
+
     const focusedLow = String(st.focusedKta || '').trim().toLowerCase();
-    const html = items.map(function(item) {
-      const kta = String(item.No_KTA || '').trim();
-      const ktaEsc = window.escapeHtml(kta.replace(/'/g, ''));
-      const isFocused = focusedLow && kta.toLowerCase() === focusedLow;
-      const nama = String(item.Nama || kta || '-').trim();
-      const lat = Number(item.Latitude);
-      const lng = Number(item.Longitude);
-      const coordStr = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
-      const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
-      const waUrl = window.normalizeWaUrl(item.No_WA);
-      const safePhoneAttr = window.escapeHtml(String(item.No_WA || '').replace(/'/g, ''));
+    const html = groupOrder.map(function(gKey) {
+      const grp = groupMap[gKey];
+      const grpTotal = grp.items.length;
+      const grpOnline = grp.items.filter(function(x) { return String(x.computed_status || x.Status_Sesi || '').toLowerCase() === 'online'; }).length;
+      const pjLabel = grp.pj ? ('PJ: ' + grp.pj) : 'PJ: Belum ditetapkan';
 
-      const rowCls = isFocused
-        ? 'bg-purple-50/90 border-purple-300 ring-1 ring-purple-200'
-        : 'bg-white hover:bg-slate-50 border-slate-100';
-
-      const waBtn = waUrl
-        ? '<button type="button" title="Chat WhatsApp ' + window.escapeHtml(nama) + '" aria-label="Chat WhatsApp ' + window.escapeHtml(nama) + '" onclick="window.openNavigatorGeoWa(\'' + safePhoneAttr + '\', event)" class="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 flex items-center justify-center transition-colors cursor-pointer">' + window.__buildNavGeoWaSvg() + '</button>'
-        : '<button type="button" disabled title="Nomor WA tidak tersedia" aria-label="Nomor WA tidak tersedia" onclick="event.stopPropagation()" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 text-slate-300 border border-slate-200 flex items-center justify-center cursor-not-allowed opacity-60">' + window.__buildNavGeoWaSvg() + '</button>';
-
-      return '<div data-geo-kta="' + ktaEsc + '" onclick="window.focusNavigatorGeoUser(\'' + ktaEsc + '\')" class="px-3 py-2.5 border-b transition-all cursor-pointer flex items-center justify-between gap-2.5 ' + rowCls + '">' +
+      const headerHtml = '<div data-geo-group-header="' + window.escapeHtml(grp.label) + '" style="background:linear-gradient(135deg,#4F5D95 0%,#312E81 100%);" class="sticky top-0 z-10 px-3.5 py-2.5 text-white flex items-center justify-between gap-2 shadow-2xs">' +
         '<div class="min-w-0 flex-1">' +
-          '<div class="flex items-center gap-2 min-w-0">' +
-            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + stMeta.dotColor + ';" title="' + stMeta.label + '"></span>' +
-            '<span class="text-xs sm:text-[13px] font-bold text-slate-900 truncate">' + window.escapeHtml(nama) + '</span>' +
-          '</div>' +
-          '<div class="pl-[18px] text-[11px] font-mono text-slate-500 truncate mt-0.5">' + window.escapeHtml(coordStr) + '</div>' +
+          '<div class="text-xs font-extrabold tracking-tight truncate leading-snug">' + window.escapeHtml(grp.label) + '</div>' +
+          '<div class="text-[11px] font-medium text-white/85 truncate leading-snug">' + window.escapeHtml(pjLabel) + '</div>' +
         '</div>' +
-        waBtn +
+        '<span class="shrink-0 px-2 py-0.5 rounded-full bg-white/20 border border-white/25 text-[10px] font-extrabold text-white whitespace-nowrap">' + grpOnline + ' / ' + grpTotal + ' Online</span>' +
       '</div>';
+
+      const rowsHtml = grp.items.map(function(item) {
+        const kta = String(item.No_KTA || '').trim();
+        const ktaEsc = window.escapeHtml(kta.replace(/'/g, ''));
+        const isFocused = focusedLow && kta.toLowerCase() === focusedLow;
+        const nama = String(item.Nama || kta || '-').trim();
+        const lat = Number(item.Latitude);
+        const lng = Number(item.Longitude);
+        const accSuffix = (item.Akurasi_Meter !== null && item.Akurasi_Meter !== undefined && item.Akurasi_Meter !== '') ? (' • ±' + item.Akurasi_Meter + 'm') : '';
+        const coordStr = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6) + accSuffix) : '-';
+        const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
+        const waUrl = window.normalizeWaUrl(item.No_WA);
+        const safePhoneAttr = window.escapeHtml(String(item.No_WA || '').replace(/'/g, ''));
+
+        const rowCls = isFocused
+          ? 'bg-purple-50/90 border-purple-300 ring-1 ring-purple-200'
+          : 'bg-white hover:bg-slate-50 border-slate-100';
+
+        const waBtn = waUrl
+          ? '<button type="button" title="Chat WhatsApp ' + window.escapeHtml(nama) + '" aria-label="Chat WhatsApp ' + window.escapeHtml(nama) + '" onclick="window.openNavigatorGeoWa(\'' + safePhoneAttr + '\', event)" class="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 flex items-center justify-center transition-colors cursor-pointer">' + window.__buildNavGeoWaSvg() + '</button>'
+          : '<button type="button" disabled title="Nomor WA tidak tersedia" aria-label="Nomor WA tidak tersedia" onclick="event.stopPropagation()" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 text-slate-300 border border-slate-200 flex items-center justify-center cursor-not-allowed opacity-60">' + window.__buildNavGeoWaSvg() + '</button>';
+
+        return '<div data-geo-kta="' + ktaEsc + '" onclick="window.focusNavigatorGeoUser(\'' + ktaEsc + '\')" class="px-3 py-2.5 border-b transition-all cursor-pointer flex items-center justify-between gap-2.5 ' + rowCls + '">' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + stMeta.dotColor + ';" title="' + stMeta.label + '"></span>' +
+              '<span class="text-xs sm:text-[13px] font-bold text-slate-900 truncate">' + window.escapeHtml(nama) + '</span>' +
+            '</div>' +
+            '<div class="pl-[18px] text-[11px] font-mono text-slate-500 truncate mt-0.5">' + window.escapeHtml(coordStr) + '</div>' +
+          '</div>' +
+          waBtn +
+        '</div>';
+      }).join('');
+
+      return '<div class="border-b border-slate-200/80">' + headerHtml + rowsHtml + '</div>';
     }).join('');
 
     listEl.innerHTML = html;
@@ -31129,7 +31245,7 @@
     const L = window.L;
     if (!st || !st.map || !L) return;
 
-    const list = Array.isArray(st.items) ? st.items : [];
+    const list = window.getFilteredNavigatorGeoItems();
     const seen = {};
     const latLngs = [];
 
@@ -31194,7 +31310,7 @@
     if (st.map && typeof st.map.closePopup === 'function') {
       try { st.map.closePopup(); } catch (e) {}
     }
-    const coords = (st.items || [])
+    const coords = window.getFilteredNavigatorGeoItems()
       .filter(function(x) { return isFinite(Number(x.Latitude)) && isFinite(Number(x.Longitude)); })
       .map(function(x) { return [Number(x.Latitude), Number(x.Longitude)]; });
     if (coords.length > 0) {
@@ -31234,7 +31350,9 @@
   window.onNavigatorGeoSearchInput = function(val) {
     if (!window.__navGeoState) return;
     window.__navGeoState.searchQuery = String(val || '');
+    window.__navGeoState.focusedKta = '';
     window.renderNavigatorGeoUserList();
+    window.syncNavigatorGeoMarkers(true);
   };
 
   window.fetchNavigatorGeoLocations = async function(isSilent) {
@@ -31304,7 +31422,7 @@
               '<span id="nav-geo-online-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">' + String((st.summary && st.summary.online) || 0) + ' Online</span>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
-              '<input type="search" id="nav-geo-search-input" value="' + window.escapeHtml(st.searchQuery || '') + '" oninput="window.onNavigatorGeoSearchInput(this.value)" placeholder="Cari nama atau koordinat..." aria-label="Cari pengguna Navigator Geolocation" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200">' +
+              '<input type="search" id="nav-geo-search-input" value="' + window.escapeHtml(st.searchQuery || '') + '" oninput="window.onNavigatorGeoSearchInput(this.value)" placeholder="Cari nama, kelompok, PJ, atau koordinat..." aria-label="Cari pengguna Navigator Geolocation" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200">' +
               '<button type="button" id="btn-nav-geo-all-desktop" onclick="window.resetNavigatorGeoToAllBounds()" class="hidden md:inline-flex shrink-0 px-3 py-2 rounded-xl mq-grad-purple-navy text-white text-[11px] font-bold shadow-xs hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap">Tampilkan Semua Lokasi</button>' +
             '</div>' +
           '</div>' +
@@ -32050,13 +32168,13 @@
     if (type === 'KEANGGOTAAN') {
       fileName = 'Template_Import_Keanggotaan.xlsx';
       if (isSuper) {
-        // 15 Kolom Lengkap SuperAdmin (Termasuk Jenis Kelamin, No. KTA OPSHID Opsional, & Kredensial Login)
-        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'no_hp', 'email_username', 'password', 'foto_url'];
-        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', '081234567890', 'ahmad@mq12.org', 'Pass123!', ''];
+        // 17 Kolom Lengkap SuperAdmin (Termasuk Kelompok, PJ_Kelompok, Jenis Kelamin, No. KTA OPSHID, & Kredensial Login)
+        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'Kelompok', 'PJ_Kelompok', 'no_hp', 'email_username', 'password', 'foto_url'];
+        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', 'Kelompok 1', 'Muhammad Muchtar Amin', '081234567890', 'ahmad@mq12.org', 'Pass123!', ''];
       } else {
-        // 13 Kolom untuk Non-SuperAdmin (Termasuk Jenis Kelamin & No. KTA OPSHID Opsional, Tanpa Kredensial demi Privasi)
-        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'no_hp', 'foto_url'];
-        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', '081234567890', ''];
+        // 15 Kolom untuk Non-SuperAdmin (Termasuk Kelompok, PJ_Kelompok, Jenis Kelamin & No. KTA OPSHID, Tanpa Kredensial demi Privasi)
+        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'Kelompok', 'PJ_Kelompok', 'no_hp', 'foto_url'];
+        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', 'Kelompok 1', 'Muhammad Muchtar Amin', '081234567890', ''];
       }
     } else if (type === 'KEUANGAN') {
       headers = ['tanggal', 'tipe', 'kategori', 'sumber_trx', 'nominal', 'keterangan'];
@@ -32177,6 +32295,8 @@
             nama_ayah: norm.nama_ayah || norm.ayah || '',
             role: norm.role || norm.peran || 'Anggota',
             jabatan_divisi: norm.jabatan_divisi || norm.jabatan || norm.divisi || 'Anggota',
+            kelompok: norm.kelompok || norm.nama_kelompok || norm.grup || '',
+            pj_kelompok: norm.pj_kelompok || norm.pj || norm.penanggung_jawab || norm.nama_pj || '',
             no_hp: norm.no_hp || norm.nomor_whatsapp || norm.whatsapp || norm.hp || norm.no_wa || '',
             status_akun: norm.status_akun || norm.status || 'Aktif',
             status_anggota: norm.status_anggota || norm.status || 'Aktif',
@@ -32282,6 +32402,8 @@
         'Nama Ayah': m.nama_ayah || '',
         'Role': m.role || 'Anggota',
         'Jabatan Divisi': m.jabatan_divisi || '',
+        'Kelompok': m.kelompok || m.Kelompok || '',
+        'PJ Kelompok': m.pj_kelompok || m.PJ_Kelompok || '',
         'No HP WhatsApp': m.no_hp || '',
         'Username': m.email_username || '',
         'Password': m.password || '******',
@@ -32301,6 +32423,8 @@
         'Nama Ayah': m.nama_ayah || '',
         'Role': m.role || 'Anggota',
         'Jabatan Divisi': m.jabatan_divisi || '',
+        'Kelompok': m.kelompok || m.Kelompok || '',
+        'PJ Kelompok': m.pj_kelompok || m.PJ_Kelompok || '',
         'No HP WhatsApp': m.no_hp || '',
         'Foto URL': m.foto_url || ''
       }));
@@ -33633,6 +33757,14 @@
               <label for="anggota-jabatan" class="block font-bold text-slate-700 mb-1.5">Jabatan / Divisi</label>
               <input type="text" id="anggota-jabatan" placeholder="Contoh: Divisi Dakwah" class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
             </div>
+            <div>
+              <label for="anggota-kelompok" class="block font-bold text-slate-700 mb-1.5">Kelompok</label>
+              <input type="text" id="anggota-kelompok" placeholder="Contoh: Kelompok 1" class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </div>
+            <div>
+              <label for="anggota-pj-kelompok" class="block font-bold text-slate-700 mb-1.5">PJ Kelompok</label>
+              <input type="text" id="anggota-pj-kelompok" placeholder="Nama penanggung jawab kelompok..." class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </div>
           </div>
 
           <!-- Kredensial Login (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
@@ -33812,6 +33944,14 @@
               <label for="anggota-jabatan" class="block font-bold text-slate-700 mb-1.5">Jabatan / Divisi</label>
               <input type="text" id="anggota-jabatan" value="${window.escapeHtml(item.jabatan_divisi || '')}" placeholder="Contoh: Divisi Dakwah" class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
             </div>
+            <div>
+              <label for="anggota-kelompok" class="block font-bold text-slate-700 mb-1.5">Kelompok</label>
+              <input type="text" id="anggota-kelompok" value="${window.escapeHtml(item.kelompok || item.Kelompok || '')}" placeholder="Contoh: Kelompok 1" class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </div>
+            <div>
+              <label for="anggota-pj-kelompok" class="block font-bold text-slate-700 mb-1.5">PJ Kelompok</label>
+              <input type="text" id="anggota-pj-kelompok" value="${window.escapeHtml(item.pj_kelompok || item.PJ_Kelompok || '')}" placeholder="Nama penanggung jawab kelompok..." class="w-full h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </div>
           </div>
 
           <!-- Kredensial Login (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
@@ -33864,6 +34004,8 @@
     const namaAyah = (document.getElementById('anggota-nama-ayah') || {}).value || '';
     const role = (document.getElementById('anggota-role') || {}).value || 'Anggota';
     const jabatan = (document.getElementById('anggota-jabatan') || {}).value || '';
+    const kelompok = ((document.getElementById('anggota-kelompok') || {}).value || '').trim();
+    const pjKelompok = ((document.getElementById('anggota-pj-kelompok') || {}).value || '').trim();
     const hp = (document.getElementById('anggota-hp') || {}).value || '';
     const mode = (document.getElementById('anggota-mode') || {}).value || 'add';
 
@@ -33881,6 +34023,8 @@
       nama_orang_tua: (namaIbu || namaAyah) ? `Ibu: ${namaIbu} | Ayah: ${namaAyah}` : '',
       role: role,
       jabatan_divisi: jabatan,
+      kelompok: kelompok,
+      pj_kelompok: pjKelompok,
       no_hp: hp,
       status_akun: 'Aktif',
       status_anggota: 'Aktif',
@@ -40647,13 +40791,15 @@
         const topManage = (it.key === 'manage_menus') ? window.resolveManageMenusPermission(stored) : null;
         const hasStored = Object.keys(stored).length > 0;
         const isKeilmuanRoleDraft = String(roleName || '').toLowerCase().indexOf('keilmuan') !== -1 || String(roleName || '').toLowerCase().indexOf('pustaka') !== -1;
+        const isPjKelompokRoleDraft = String(roleName || '').toLowerCase().indexOf('pj kelompok') !== -1 || String(roleName || '').toLowerCase().indexOf('pj_kelompok') !== -1;
         const defaultKasShodaqoh = (mod.key === 'perpustakaan' && it.key === 'kas_shodaqoh') ? isKeilmuanRoleDraft : null;
+        const defaultPjGeo = (mod.key === 'navigator_geolocation' && isPjKelompokRoleDraft && !hasStored) ? true : null;
         itemsObj[it.key] = {
-          active: iStored ? !!(iStored.active || iStored.aktif) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.active !== undefined ? !!(mStored.active || mStored.aktif) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key))))),
+          active: iStored ? !!(iStored.active || iStored.aktif) : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.active !== undefined ? !!(mStored.active || mStored.aktif) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key)))))),
           create: iStored ? !!(iStored.create || iStored.buat) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.create || mStored.buat))),
           edit: iStored ? !!(iStored.edit || iStored.ubah) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.edit || mStored.ubah))),
           delete: iStored ? !!(iStored.delete || iStored.hapus) : (defaultKasShodaqoh !== null ? false : !!(mStored.delete || mStored.hapus)),
-          view: iStored ? !!(iStored.view || iStored.lihat) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.view !== undefined ? !!(mStored.view || mStored.lihat) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key)))))
+          view: iStored ? !!(iStored.view || iStored.lihat) : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.view !== undefined ? !!(mStored.view || mStored.lihat) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key))))))
         };
       });
       normalized[mod.key] = {
@@ -40664,6 +40810,15 @@
         view: !!mStored.view,
         items: itemsObj
       };
+      if (mod.key === 'navigator_geolocation') {
+        const isPjRole = String(roleName || '').toLowerCase().indexOf('pj kelompok') !== -1 || String(roleName || '').toLowerCase().indexOf('pj_kelompok') !== -1;
+        const rawScope = String(mStored.scope_lokasi || mStored.Scope_Lokasi || stored.Scope_Lokasi || stored.scope_lokasi || '').trim().toLowerCase();
+        const resolvedScope = (rawScope === 'kelompok_sendiri' || rawScope === 'hanya_kelompok_sendiri' || rawScope === 'own_group')
+          ? 'kelompok_sendiri'
+          : (rawScope === 'global' || rawScope === 'semua_kelompok' ? 'global' : (isPjRole ? 'kelompok_sendiri' : 'global'));
+        normalized[mod.key].scope_lokasi = resolvedScope;
+        normalized.Scope_Lokasi = resolvedScope;
+      }
     });
 
     const mmItem = normalized.pengaturan && normalized.pengaturan.items && normalized.pengaturan.items.manage_menus;
@@ -40849,27 +41004,58 @@
 
     const mmItem = (perms.pengaturan && perms.pengaturan.items && perms.pengaturan.items.manage_menus) || {};
     const isManageMenusOn = !!(perms.manage_menus || mmItem.active || mmItem.edit);
+    const curGeoScope = String((perms.navigator_geolocation && perms.navigator_geolocation.scope_lokasi) || perms.Scope_Lokasi || (String(roleName || '').toLowerCase().indexOf('pj kelompok') !== -1 ? 'kelompok_sendiri' : 'global'));
     const manageMenusBanner = `
-      <div class="mb-4 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-700 text-white flex items-center justify-center shrink-0">
-            <i class="fas fa-tags text-xs"></i>
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5 flex-wrap">
-              <span>Izin Kelola Daftar Menu</span>
-              <span class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 font-mono text-[10px] text-indigo-700">manage_menus</span>
+      <div class="mb-4 grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-indigo-700 text-white flex items-center justify-center shrink-0">
+              <i class="fas fa-tags text-xs"></i>
             </div>
-            <p class="text-[11px] text-indigo-800/80 mt-0.5">Mengizinkan role <strong>${window.escapeHtml(roleName)}</strong> mengakses &amp; mengubah daftar/nama menu aplikasi. (SuperAdmin selalu aktif permanen)</p>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5 flex-wrap">
+                <span>Izin Kelola Daftar Menu</span>
+                <span class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 font-mono text-[10px] text-indigo-700">manage_menus</span>
+              </div>
+              <p class="text-[11px] text-indigo-800/80 mt-0.5 leading-snug">Mengizinkan role <strong>${window.escapeHtml(roleName)}</strong> mengakses &amp; mengubah daftar/nama menu aplikasi.</p>
+            </div>
           </div>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-indigo-200 shadow-2xs cursor-pointer shrink-0 self-start sm:self-center">
+            <input type="checkbox" ${isManageMenusOn ? 'checked' : ''} onchange="window.toggleRbacManageMenus(this.checked)" class="w-4 h-4 accent-indigo-700 cursor-pointer">
+            <span class="text-xs font-extrabold whitespace-nowrap ${isManageMenusOn ? 'text-indigo-800' : 'text-slate-500'}">${isManageMenusOn ? 'Diizinkan' : 'Tidak Diizinkan'}</span>
+          </label>
         </div>
-        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-indigo-200 shadow-2xs cursor-pointer shrink-0 self-start sm:self-auto">
-          <input type="checkbox" ${isManageMenusOn ? 'checked' : ''} onchange="window.toggleRbacManageMenus(this.checked)" class="w-4 h-4 accent-indigo-700 cursor-pointer">
-          <span class="text-xs font-extrabold ${isManageMenusOn ? 'text-indigo-800' : 'text-slate-500'}">${isManageMenusOn ? 'Diizinkan' : 'Tidak Diizinkan'}</span>
-        </label>
+
+        <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl mq-grad-purple-navy text-white flex items-center justify-center shrink-0">
+              <i class="fas fa-map-marked-alt text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-purple-950 flex items-center gap-1.5 flex-wrap">
+                <span>Cakupan Lokasi Geolocation</span>
+                <span class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-mono text-[10px] text-purple-700">Scope_Lokasi</span>
+              </div>
+              <p class="text-[11px] text-purple-900/80 mt-0.5 leading-snug">Batas kelompok yang terlihat oleh role <strong>${window.escapeHtml(roleName)}</strong> di Navigator Geolocation.</p>
+            </div>
+          </div>
+          <select id="rbac-geo-scope-select" onchange="window.onRbacGeoScopeChange(this.value)" class="shrink-0 w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-950 focus:outline-none focus:ring-2 focus:ring-purple-600 cursor-pointer">
+            <option value="global" ${curGeoScope !== 'kelompok_sendiri' ? 'selected' : ''}>Semua Kelompok (Global)</option>
+            <option value="kelompok_sendiri" ${curGeoScope === 'kelompok_sendiri' ? 'selected' : ''}>Hanya Kelompok Sendiri</option>
+          </select>
+        </div>
       </div>
     `;
     return manageMenusBanner + desktopHtml + mobileHtml;
+  };
+
+  window.onRbacGeoScopeChange = function(scopeVal) {
+    const roleName = window.state.rbacSelectedRole || 'Bendahara';
+    const perms = window.getRbacDraftForRole(roleName);
+    const clean = String(scopeVal || '').trim().toLowerCase() === 'kelompok_sendiri' ? 'kelompok_sendiri' : 'global';
+    if (!perms.navigator_geolocation) perms.navigator_geolocation = { active: false, create: false, edit: false, delete: false, view: false, items: {} };
+    perms.navigator_geolocation.scope_lokasi = clean;
+    perms.Scope_Lokasi = clean;
   };
 
   window.refreshRbacMatrixBody = function() {
@@ -41027,6 +41213,16 @@
     if (perms.keuangan && perms.keuangan.items) {
       const saItem = perms.keuangan.items.saldo_awal || null;
       perms.keuangan.saldo_awal = !!(saItem && (saItem.active || saItem.create || saItem.edit || saItem.view));
+    }
+
+    // Sinkronkan cakupan data lokasi (Scope_Lokasi) untuk Navigator Geolocation
+    if (perms.navigator_geolocation) {
+      const isPjRoleSave = String(roleName || '').toLowerCase().indexOf('pj kelompok') !== -1 || String(roleName || '').toLowerCase().indexOf('pj_kelompok') !== -1;
+      const scVal = String(perms.navigator_geolocation.scope_lokasi || perms.Scope_Lokasi || (isPjRoleSave ? 'kelompok_sendiri' : 'global')).trim().toLowerCase() === 'kelompok_sendiri'
+        ? 'kelompok_sendiri'
+        : 'global';
+      perms.navigator_geolocation.scope_lokasi = scVal;
+      perms.Scope_Lokasi = scVal;
     }
 
     const btns = [document.getElementById('btn-save-rbac'), document.getElementById('btn-save-rbac-mob')].filter(Boolean);
@@ -43386,6 +43582,8 @@
         if (typeof window.syncOneSignalUser === 'function') window.syncOneSignalUser(res.user);
         if (typeof window.startNotifAutoPoller === 'function') window.startNotifAutoPoller();
         if (typeof window.startSessionHeartbeat === 'function') window.startSessionHeartbeat();
+        if (typeof window.stopGlobalLiveGpsTracker === 'function') window.stopGlobalLiveGpsTracker(false);
+        if (typeof window.resetGlobalLiveGpsState === 'function') window.resetGlobalLiveGpsState();
         if (typeof window.startGlobalLiveGpsTracker === 'function') window.startGlobalLiveGpsTracker(res.user);
 
         // Tampilkan App Shell & Mobile Bottom Nav
