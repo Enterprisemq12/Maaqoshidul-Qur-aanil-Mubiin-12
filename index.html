@@ -1628,6 +1628,13 @@
         overflow: visible !important;
         max-height: none !important;
       }
+      body.printing-pusat-laporan #pusat-laporan-print-portal .overflow-x-auto,
+      body.printing-pusat-laporan #pusat-laporan-print-portal .overflow-y-auto,
+      body.printing-pusat-laporan #pusat-laporan-print-portal .overflow-auto {
+        overflow: visible !important;
+        max-height: none !important;
+        height: auto !important;
+      }
       body.printing-pusat-laporan .no-print {
         display: none !important;
       }
@@ -2628,7 +2635,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.05.2240';
+  window.MQ12_APP_VERSION = 'v2026.12.05.2335';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -8831,6 +8838,15 @@
     if (Array.isArray(d.laporanPresets)) {
       window.state.laporanPresets = d.laporanPresets;
       if (typeof window.saveAppCache === 'function') window.saveAppCache('laporanPresets', d.laporanPresets);
+    }
+    if (Array.isArray(d.logKeamananSesi)) {
+      window.state.logKeamananSesi = d.logKeamananSesi;
+    }
+    if (Array.isArray(d.logAktivitasCrud)) {
+      window.state.logAktivitasCrud = d.logAktivitasCrud;
+    }
+    if (Array.isArray(d.lokasiLiveUsers)) {
+      window.state.lokasiLiveUsers = d.lokasiLiveUsers;
     }
     if (Array.isArray(d.perpustakaanDrawers) && d.perpustakaanDrawers.length > 0) {
       window.state.perpustakaanDrawers = typeof window.normalizePerpustakaanDrawers === 'function' ? window.normalizePerpustakaanDrawers(d.perpustakaanDrawers) : d.perpustakaanDrawers;
@@ -32556,7 +32572,7 @@
      - Ekspor Excel Bersih (XLSX.utils.aoa_to_sheet) & Multi-Page Print Engine
      ========================================================================== */
   window.__pusatLaporanState = {
-    activeSection: 'Keuangan & Iuran',
+    activeSection: 'Keuangan',
     searchQuery: '',
     viewMode: 'catalog', // 'catalog' | 'draft'
     activeReportKey: '',
@@ -32569,54 +32585,66 @@
     lastPrintHtml: ''
   };
 
+  window.canAccessSecurityLaporan = function() {
+    const u = (window.state && window.state.currentUser) || {};
+    const roleLow = String(u.role || '').trim().toLowerCase();
+    const isSA = typeof window.isSA === 'function' ? window.isSA(u.role) : (roleLow === 'superadmin');
+    return Boolean(isSA || roleLow === 'dev' || roleLow === 'developer' || roleLow === 'ketum' || roleLow.indexOf('ketua umum') !== -1 || roleLow.indexOf('superadmin') !== -1);
+  };
+
   window.LAPORAN_CATEGORIES = [
-    { key: 'Keuangan & Iuran', label: 'Keuangan & Iuran', icon: 'wallet' },
+    { key: 'Keuangan', label: 'Keuangan', icon: 'wallet' },
     { key: 'Presensi & Agenda', label: 'Presensi & Agenda', icon: 'clipboard' },
     { key: 'Kesekretariatan & Anggota', label: 'Kesekretariatan & Anggota', icon: 'users' },
-    { key: 'Program & Misi', label: 'Program & Misi', icon: 'star' }
+    { key: 'Program & Misi', label: 'Program & Misi', icon: 'star' },
+    { key: 'Keamanan, Log & Geolocation', label: 'Keamanan, Log & Geolocation', icon: 'shield', securityOnly: true }
   ];
 
   window.LAPORAN_CATALOG = [
-    {
-      key: 'kas_organisasi',
-      title: 'Laporan Keuangan Kas Organisasi',
-      category: 'Keuangan & Iuran',
-      orientation: 'portrait',
-      paperLabel: 'A4 Portrait',
-      desc: 'Rekap resmi pemasukan, pengeluaran, saldo organisasi, perbandingan periode sebelumnya, & alokasi 10% Dana Pertahanan.'
-    },
-    {
-      key: 'pembayaran_rutin',
-      title: 'Laporan Matriks Pembayaran Rutin Bulanan',
-      category: 'Keuangan & Iuran',
-      orientation: 'landscape',
-      paperLabel: 'A4 Landscape',
-      desc: 'Matriks iuran 12 bulan (JAN–DES) per anggota atau komparasi seluruh kelompok lengkap dengan drill-down Rincian.'
-    },
-    {
-      key: 'presensi_harian',
-      title: 'Laporan Matriks Presensi Harian & Agenda',
-      category: 'Presensi & Agenda',
-      orientation: 'landscape',
-      paperLabel: 'A4 Landscape',
-      desc: 'Matriks kehadiran harian (01–31) per anggota dengan rekap H, TH, % hadir serta komparasi antar-kelompok.'
-    },
-    {
-      key: 'direktori_anggota',
-      title: 'Laporan Rekap Keanggotaan & Kelompok',
-      category: 'Kesekretariatan & Anggota',
-      orientation: 'landscape',
-      paperLabel: 'A4 Landscape',
-      desc: 'Daftar anggota aktif terstruktur per kelompok, PJ Kelompok, No. KTA/KTM, jabatan, dan domisili.'
-    },
-    {
-      key: 'rekap_safari',
-      title: 'Laporan Rekap Pembayaran Safari Jamaah',
-      category: 'Program & Misi',
-      orientation: 'portrait',
-      paperLabel: 'A4 Portrait',
-      desc: 'Pemantauan setoran Pembayaran Safari, target program, sisa kewajiban, dan persentase pelunasan per jamaah.'
-    }
+    // === KATEGORI 1: KEUANGAN ===
+    // Sub-Klasifikasi: Keuangan (Bendahara)
+    { key: 'rekening_koran', title: 'Laporan Rekening Koran (Keluar Masuk Keuangan)', category: 'Keuangan', subCategory: 'Keuangan (Bendahara)', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Mutasi kronologis uang masuk, keluar, sumber rekening, & saldo berjalan Kas Bendahara.' },
+    { key: 'kas_organisasi', title: 'Laporan Keuangan Kas', category: 'Keuangan', subCategory: 'Keuangan (Bendahara)', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Rekap resmi A. Pemasukan, B. Pengeluaran, KPI 3-kolom, perbandingan periode sebelumnya, & 10% Dana Pertahanan.' },
+    { key: 'piutang_organisasi', title: 'Laporan Piutang Organisasi', category: 'Keuangan', subCategory: 'Keuangan (Bendahara)', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Daftar pinjaman antar-kas / piutang aktif, realisasi angsuran, sisa piutang, & jatuh tempo.' },
+    // Sub-Klasifikasi: Arus Kas (Mulazammah)
+    { key: 'arus_kas_mulazammah', title: 'Aktivitas Arus Kas', category: 'Keuangan', subCategory: 'Arus Kas (Mulazammah)', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Catatan arus kas program Mulazammah/Finance, status verifikasi, & rekap nominal per periode.' },
+    { key: 'laporan_setoran', title: 'Laporan Setoran', category: 'Keuangan', subCategory: 'Arus Kas (Mulazammah)', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Rekap penyetoran kolektif dari Finance/Mulazammah ke Kas Bendahara beserta status approval.' },
+    { key: 'pembayaran_rutin', title: 'Laporan Pembayaran', category: 'Keuangan', subCategory: 'Arus Kas (Mulazammah)', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Matriks pembayaran 12 bulan (JAN–DES) mendukung Per Anggota, Per Kelompok, & Seluruh Kelompok + Rincian.' },
+    { key: 'tagihan_mulazammah', title: 'Laporan Tagihan', category: 'Keuangan', subCategory: 'Arus Kas (Mulazammah)', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Pemantauan tunggakan & sisa kewajiban iuran Mulazammah Per Anggota, Per Kelompok, atau Seluruh Kelompok.' },
+    // Sub-Klasifikasi: Tabungan Safari
+    { key: 'rekap_safari', title: 'Laporan Pembayaran Safari Lengkap', category: 'Keuangan', subCategory: 'Tabungan Safari', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Matriks 12 bulan (JAN–DES) & progres Tabungan Safari beserta kekurangan & % pelunasan (Per Anggota/Kelompok/Semua).' },
+    { key: 'tagihan_safari', title: 'Laporan Tagihan Safari', category: 'Keuangan', subCategory: 'Tabungan Safari', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Daftar kekurangan target Tabungan Safari yang belum lunas (Per Anggota, Per Kelompok, Seluruh Kelompok).' },
+    { key: 'aktivitas_safari', title: 'Aktivitas Pembayaran Safari', category: 'Keuangan', subCategory: 'Tabungan Safari', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Kronologi transaksi setoran & mutasi Tabungan Safari lengkap dengan tanggal, anggota, & pencatat.' },
+
+    // === KATEGORI 2: PRESENSI & AGENDA ===
+    // Sub-Klasifikasi: Presensi Harian & Kegiatan
+    { key: 'presensi_harian', title: 'Laporan Matriks Presensi Kegiatan Harian', category: 'Presensi & Agenda', subCategory: 'Presensi Harian & Kegiatan', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Matriks kehadiran harian (01–31) per anggota (H, TH, %) serta rekap Semua Kelompok + drill-down Rincian.' },
+    { key: 'rekap_agenda', title: 'Laporan Rekapitulasi Agenda & Kepanitiaan', category: 'Presensi & Agenda', subCategory: 'Presensi Harian & Kegiatan', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Rekap daftar agenda kegiatan, tanggal Masehi/Hijriyah, lokasi, jumlah hadir, izin, & status sesi.' },
+    // Sub-Klasifikasi: Kedisiplinan & Perizinan
+    { key: 'analisis_kedisiplinan', title: 'Laporan Analisis Kedisiplinan Anggota', category: 'Presensi & Agenda', subCategory: 'Kedisiplinan & Perizinan', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Analisis tepat waktu, keterlambatan (menit), rasio kehadiran, & peringkat kedisiplinan anggota.' },
+    { key: 'pengajuan_izin', title: 'Laporan Pengajuan & Verifikasi Izin', category: 'Presensi & Agenda', subCategory: 'Kedisiplinan & Perizinan', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Daftar ketidakhadiran berstatus Izin/Sakit/Dispensasi lengkap dengan agenda & pencatat verifikasi.' },
+
+    // === KATEGORI 3: KESEKRETARIATAN & ANGGOTA ===
+    // Sub-Klasifikasi: Database Keanggotaan
+    { key: 'direktori_anggota', title: 'Laporan Induk Anggota Aktif', category: 'Kesekretariatan & Anggota', subCategory: 'Database Keanggotaan', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Buku induk anggota aktif lengkap dengan No. KTA, No. KTM, kelompok, PJ Kelompok, jabatan, & alamat.' },
+    { key: 'kelengkapan_admin', title: 'Laporan Kelengkapan Administrasi (KTA/KTM)', category: 'Kesekretariatan & Anggota', subCategory: 'Database Keanggotaan', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Audit kelengkapan berkas KTA, KTM, Foto Profil, No. WA, & Alamat beserta skor kelengkapan per anggota.' },
+    // Sub-Klasifikasi: Struktur & Kelompok
+    { key: 'rekap_kelompok_pj', title: 'Laporan Rekapitulasi per Kelompok & PJ', category: 'Kesekretariatan & Anggota', subCategory: 'Struktur & Kelompok', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Ringkasan struktur kelompok, nama PJ Kelompok, komposisi L/P, & total anggota aktif tiap kelompok.' },
+
+    // === KATEGORI 4: PROGRAM & MISI ===
+    // Sub-Klasifikasi: Realisasi Kegiatan Misi
+    { key: 'sosial_persaudaraan', title: 'Laporan Sosial Persaudaraan', category: 'Program & Misi', subCategory: 'Realisasi Kegiatan Misi', orientation: 'portrait', paperLabel: 'A4 Portrait', desc: 'Rekap penghimpunan & penyaluran kegiatan Sosial Persaudaraan, santunan, & partisipasi anggota.' },
+    { key: 'keilmuan_perpus', title: 'Laporan Keilmuan & Perpustakaan Digital', category: 'Program & Misi', subCategory: 'Realisasi Kegiatan Misi', orientation: 'landscape', paperLabel: 'A4 Landscape', desc: 'Rekap katalog kitab/buku Perpustakaan Digital, penyusun, status verifikasi, jumlah baca, & shodaqoh.' },
+
+    // === KATEGORI 5: KEAMANAN, LOG & GEOLOCATION (KHUSUS PIMPINAN / SUPERADMIN / DEV) ===
+    // Sub-Klasifikasi: Log Aktivitas & Sesi Login
+    { key: 'audit_login_gagal', title: 'Laporan Audit Login & Percobaan Gagal', category: 'Keamanan, Log & Geolocation', subCategory: 'Log Aktivitas & Sesi Login', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Audit timestamp WIB, akun/PIN ter-masking, status Berhasil/Gagal, alasan gagal, metode login, & perangkat.' },
+    { key: 'sesi_login_aktif', title: 'Laporan Sesi Login & Durasi Aktif Anggota', category: 'Keamanan, Log & Geolocation', subCategory: 'Log Aktivitas & Sesi Login', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Pemantauan waktu masuk, terakhir aktif, status Online/Offline deterministik (<= 15 mnt), & durasi sesi.' },
+    { key: 'log_crud_audit', title: 'Laporan Log Perubahan Data (CRUD Audit Trail)', category: 'Keamanan, Log & Geolocation', subCategory: 'Log Aktivitas & Sesi Login', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Jejak audit perubahan penting transaksi keuangan, verifikasi setoran, presensi, & pengaturan menu.' },
+    // Sub-Klasifikasi: Navigator Geolocation & Wilayah
+    { key: 'sebaran_lokasi', title: 'Laporan Posisi & Sebaran Lokasi Anggota', category: 'Keamanan, Log & Geolocation', subCategory: 'Navigator Geolocation & Wilayah', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Sebaran koordinat GPS, alamat fisik, akurasi ±m, jarak (km), & waktu ping terakhir anggota.' },
+    { key: 'riwayat_pergerakan_gps', title: 'Laporan Riwayat Pergerakan & Kunjungan Lapangan', category: 'Keamanan, Log & Geolocation', subCategory: 'Navigator Geolocation & Wilayah', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Kronologi titik GPS & aktivitas lapangan anggota berdasarkan rentang tanggal terpilih.' },
+    { key: 'kepatuhan_gps_offline', title: 'Laporan Audit Kepatuhan GPS & Status Offline', category: 'Keamanan, Log & Geolocation', subCategory: 'Navigator Geolocation & Wilayah', orientation: 'landscape', paperLabel: 'A4 Landscape', securityOnly: true, desc: 'Evaluasi kepatuhan aktif GPS (Online <= 15 mnt vs Offline/Belum Ping) di seluruh kelompok.' }
   ];
 
   window.getLaporanAccessScope = function() {
@@ -32788,7 +32816,13 @@
   };
 
   window.setPusatLaporanSection = function(secKey) {
-    window.__pusatLaporanState.activeSection = String(secKey || 'Keuangan & Iuran');
+    let nextSec = String(secKey || 'Keuangan');
+    if (nextSec === 'Keuangan & Iuran') nextSec = 'Keuangan';
+    if (nextSec === 'Keamanan, Log & Geolocation' && !window.canAccessSecurityLaporan()) {
+      if (window.showToast) window.showToast('Akses ditolak. Kategori Keamanan, Log & Geolocation khusus SuperAdmin, Dev, atau Ketua Umum.', 'error');
+      return;
+    }
+    window.__pusatLaporanState.activeSection = nextSec;
     window.__pusatLaporanState.viewMode = 'catalog';
     window.__pusatLaporanState.drilldownGroup = '';
     window.renderPusatLaporan();
@@ -32874,9 +32908,15 @@
 
   window.buildPusatLaporanCardsHtml = function() {
     const st = window.__pusatLaporanState;
-    const sec = st.activeSection || 'Keuangan & Iuran';
+    let sec = st.activeSection || 'Keuangan';
+    if (sec === 'Keuangan & Iuran') sec = 'Keuangan';
+    const canSec = window.canAccessSecurityLaporan();
+    if (sec === 'Keamanan, Log & Geolocation' && !canSec) sec = 'Keuangan';
     const q = String(st.searchQuery || '').trim().toLowerCase();
-    const presets = window.getLaporanPresetsList();
+    const presets = window.getLaporanPresetsList().filter(function(p) {
+      if (!canSec && String(p.kategori || '').toLowerCase().indexOf('keamanan') !== -1) return false;
+      return true;
+    });
 
     if (sec === 'Tersimpan' || sec === 'Favorit') {
       const items = presets.filter(function(p) {
@@ -32923,9 +32963,10 @@
     }
 
     const cards = window.LAPORAN_CATALOG.filter(function(item) {
+      if (item.securityOnly && !canSec) return false;
       if (!q && item.category !== sec) return false;
       if (q) {
-        const hay = (item.title + ' ' + item.desc + ' ' + item.category + ' ' + item.key).toLowerCase();
+        const hay = (item.title + ' ' + item.desc + ' ' + item.category + ' ' + (item.subCategory || '') + ' ' + item.key).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -32933,28 +32974,49 @@
     if (cards.length === 0) {
       return '<div class="col-span-full py-10 text-center text-xs text-slate-400 font-medium">Tidak ada laporan yang cocok dengan pencarian Anda.</div>';
     }
-    return cards.map(function(item) {
-      const savedCount = presets.filter(function(p) { return p.jenisLaporan === item.key && String(p.id || '').indexOf('FAV-') !== 0; }).length;
-      const isFav = presets.some(function(p) { return p.jenisLaporan === item.key && p.isFavorit; });
-      return '<div role="button" tabindex="0" data-laporan-card="' + window.escapeHtml(item.key) + '" onclick="window.openLaporanParamModal(\'' + window.escapeHtml(item.key) + '\')" class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-[#5B21B6]/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3">' +
-        '<div class="flex items-start justify-between gap-2.5">' +
-          '<div class="flex items-start gap-3 min-w-0">' +
-            '<div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/80 flex items-center justify-center shrink-0">' + window.__lapBuildTableIconSvg() + '</div>' +
-            '<div class="min-w-0">' +
-              '<div class="text-sm font-extrabold text-slate-900 leading-snug break-words">' + window.escapeHtml(item.title) + '</div>' +
-              '<p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">' + window.escapeHtml(item.desc) + '</p>' +
+    const grouped = [];
+    const subMap = {};
+    cards.forEach(function(item) {
+      const subName = item.subCategory || item.category || 'Umum';
+      const gKey = (q ? (item.category + ' • ') : '') + subName;
+      if (!subMap[gKey]) {
+        subMap[gKey] = { title: gKey, subName: subName, items: [] };
+        grouped.push(subMap[gKey]);
+      }
+      subMap[gKey].items.push(item);
+    });
+    return grouped.map(function(grp) {
+      const headerHtml =
+        '<div data-laporan-subcategory="' + window.escapeHtml(grp.subName) + '" class="col-span-full flex items-center gap-2.5 pt-2 first:pt-0">' +
+          '<span class="w-2 h-2 rounded-full bg-[#5B21B6] shrink-0"></span>' +
+          '<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#000080]">' + window.escapeHtml(grp.title) + '</h3>' +
+          '<span class="px-2 py-0.5 rounded-full bg-purple-50 text-[#5B21B6] border border-purple-200/80 text-[10px] font-extrabold">' + grp.items.length + '</span>' +
+          '<div class="flex-1 h-px bg-slate-200"></div>' +
+        '</div>';
+      const cardsHtml = grp.items.map(function(item) {
+        const savedCount = presets.filter(function(p) { return p.jenisLaporan === item.key && String(p.id || '').indexOf('FAV-') !== 0; }).length;
+        const isFav = presets.some(function(p) { return p.jenisLaporan === item.key && p.isFavorit; });
+        return '<div role="button" tabindex="0" data-laporan-card="' + window.escapeHtml(item.key) + '" onclick="window.openLaporanParamModal(\'' + window.escapeHtml(item.key) + '\')" class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-[#5B21B6]/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3">' +
+          '<div class="flex items-start justify-between gap-2.5">' +
+            '<div class="flex items-start gap-3 min-w-0">' +
+              '<div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/80 flex items-center justify-center shrink-0">' + window.__lapBuildTableIconSvg() + '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="text-sm font-extrabold text-slate-900 leading-snug break-words">' + window.escapeHtml(item.title) + '</div>' +
+                '<p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">' + window.escapeHtml(item.desc) + '</p>' +
+              '</div>' +
             '</div>' +
+            '<button type="button" data-laporan-fav-btn="' + window.escapeHtml(item.key) + '" onclick="window.toggleLaporanCardFavorit(\'' + window.escapeHtml(item.key) + '\', \'\', event)" title="Tandai Favorit" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ' + (isFav ? 'bg-amber-50 text-amber-500 border border-amber-200' : 'bg-slate-50 text-slate-400 hover:text-amber-500') + ' cursor-pointer transition-all"><i class="' + (isFav ? 'fas' : 'far') + ' fa-star text-xs"></i></button>' +
           '</div>' +
-          '<button type="button" data-laporan-fav-btn="' + window.escapeHtml(item.key) + '" onclick="window.toggleLaporanCardFavorit(\'' + window.escapeHtml(item.key) + '\', \'\', event)" title="Tandai Favorit" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ' + (isFav ? 'bg-amber-50 text-amber-500 border border-amber-200' : 'bg-slate-50 text-slate-400 hover:text-amber-500') + ' cursor-pointer transition-all"><i class="' + (isFav ? 'fas' : 'far') + ' fa-star text-xs"></i></button>' +
-        '</div>' +
-        '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[10.5px]">' +
-          '<div class="flex items-center gap-1.5 flex-wrap">' +
-            '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">' + window.escapeHtml(item.paperLabel) + '</span>' +
-            (savedCount > 0 ? '<span class="px-2 py-0.5 rounded-md bg-purple-50 text-[#5B21B6] border border-purple-200 font-bold">' + savedCount + ' Filter Tersimpan</span>' : '') +
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[10.5px]">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">' + window.escapeHtml(item.paperLabel) + '</span>' +
+              (savedCount > 0 ? '<span class="px-2 py-0.5 rounded-md bg-purple-50 text-[#5B21B6] border border-purple-200 font-bold">' + savedCount + ' Filter Tersimpan</span>' : '') +
+            '</div>' +
+            '<span class="text-[#5B21B6] font-extrabold">Buka Parameter &rarr;</span>' +
           '</div>' +
-          '<span class="text-[#5B21B6] font-extrabold">Buka Parameter &rarr;</span>' +
-        '</div>' +
-      '</div>';
+        '</div>';
+      }).join('');
+      return headerHtml + cardsHtml;
     }).join('');
   };
 
@@ -33010,6 +33072,10 @@
 
   window.openLaporanParamModal = function(reportKey, presetId) {
     const def = window.LAPORAN_CATALOG.find(function(c) { return c.key === reportKey; }) || window.LAPORAN_CATALOG[0];
+    if (def && def.securityOnly && !window.canAccessSecurityLaporan()) {
+      if (window.showToast) window.showToast('Akses ditolak. Laporan Keamanan, Log & Geolocation khusus SuperAdmin, Dev, atau Ketua Umum.', 'error');
+      return;
+    }
     const presets = window.getLaporanPresetsList();
     const presetObj = presetId ? presets.find(function(p) { return p.id === presetId; }) : null;
     const prev = (presetObj && presetObj.filterJson && typeof presetObj.filterJson === 'object')
@@ -33203,10 +33269,37 @@
     return res;
   };
 
+  window.fetchHistoricalLogLaporanIfNeeded = async function(reportKey, filterObj) {
+    const def = window.LAPORAN_CATALOG.find(function(c) { return c.key === reportKey; });
+    if (!def || !def.securityOnly || !window.canAccessSecurityLaporan() || typeof window.callBackend !== 'function') return;
+    const f = filterObj || {};
+    let startIso = '', endIso = '';
+    if (f.periodMode === 'rentang') {
+      startIso = window.__lapParseDmyToIso(f.startDate);
+      endIso = window.__lapParseDmyToIso(f.endDate);
+    } else if (f.periodMode === 'bulan') {
+      const b = window.__lapMonthDateBounds(f.month, f.year);
+      startIso = b.startIso; endIso = b.endIso;
+    }
+    const jenis = reportKey === 'log_crud_audit' ? 'aktivitas_crud'
+      : ((reportKey === 'sebaran_lokasi' || reportKey === 'riwayat_pergerakan_gps' || reportKey === 'kepatuhan_gps_offline') ? 'riwayat_gps' : 'keamanan_sesi');
+    try {
+      const res = await window.callBackend('getLogLaporanByRange', { jenis: jenis, startDate: startIso, endDate: endIso });
+      if (res && res.success && Array.isArray(res.data)) {
+        if (jenis === 'aktivitas_crud') window.state.logAktivitasCrud = res.data;
+        else if (jenis === 'riwayat_gps') window.state.lokasiLiveUsers = res.data;
+        else window.state.logKeamananSesi = res.data;
+      }
+    } catch (e) {}
+  };
+
   window.submitLaporanParam = async function(exportDirectly) {
     const collected = window.collectLaporanParamFilter();
     if (collected.memorize) {
       await window.saveCurrentLaporanPreset(collected.reportKey, collected.filter, collected.presetName, collected.presetId);
+    }
+    if (collected.filter && collected.filter.periodMode === 'rentang') {
+      await window.fetchHistoricalLogLaporanIfNeeded(collected.reportKey, collected.filter);
     }
     window.__pusatLaporanState.activeReportKey = collected.reportKey;
     window.__pusatLaporanState.activeFilter = collected.filter;
@@ -33599,37 +33692,672 @@
     }
 
     // =========================================================================
-    // FORMAT TAMBAHAN: DIREKTORI ANGGOTA & REKAP PEMBAYARAN SAFARI
+    // HELPER RENDERER TABULAR RESMI & SELURUH 22 LAPORAN SUB-KLASIFIKASI LAINNYA
     // =========================================================================
-    const members = window.__lapGetScopedMembers(f);
-    if (reportKey === 'rekap_safari') {
-      const targetUser = Math.max(0, Number((window.state && window.state.tabunganConfig && window.state.tabunganConfig.target_per_anggota) || 1000000));
-      const tabRows = Array.isArray(window.state && window.state.tabunganSafari) ? window.state.tabunganSafari : [];
-      const aoa = [['LAPORAN REKAP PEMBAYARAN SAFARI JAMAAH MQ12'], ['Periode', periodLabel], [], ['No', 'No. KTA', 'Nama Lengkap', 'Kelompok', 'Terbayar (Rp)', 'Sisa (Rp)', '%']];
-      const rowsHtml = members.map(function(u, idx) {
-        const uid = String(u.id_anggota || '').trim().toLowerCase();
-        const paid = tabRows.filter(function(t) { return t && String(t.id_anggota || '').trim().toLowerCase() === uid && String(t.status_hapus || '').toLowerCase() !== 'dihapus' && window.__lapMatchesPeriod(t.tanggal, f); })
-          .reduce(function(s, t) { return s + (Number(t.nominal) || 0); }, 0);
-        const sisa = Math.max(0, targetUser - paid);
-        const pct = targetUser > 0 ? Math.min(100, Math.round((paid / targetUser) * 100)) : 100;
-        aoa.push([idx + 1, u.no_kta || u.id_anggota, u.nama_lengkap, u.kelompok || '-', paid, sisa, pct + '%']);
-        return '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-right font-bold text-emerald-700">' + fmtRp(paid) + '</td><td class="py-1.5 px-2 text-right font-bold text-rose-600">' + fmtRp(sisa) + '</td><td class="py-1.5 px-2 text-center font-extrabold text-[#5B21B6]">' + pct + '%</td></tr>';
+    const buildStdReport = function(cfg) {
+      const orient = cfg.orientation === 'landscape' ? 'landscape' : 'portrait';
+      const paperTxt = orient === 'landscape' ? 'A4 LANDSCAPE' : 'A4 PORTRAIT';
+      const scopeBadge = (f.scopeMode === 'kelompok' && f.kelompok) ? f.kelompok : (f.userId ? 'Filter Anggota' : 'Semua Kelompok');
+      const kpiHtml = (Array.isArray(cfg.kpi) && cfg.kpi.length > 0)
+        ? '<div class="grid grid-cols-2 sm:grid-cols-' + Math.min(4, cfg.kpi.length) + ' gap-2.5">' + cfg.kpi.map(function(k) {
+            return '<div class="rounded-xl p-2.5 border ' + (k.cls || 'bg-slate-50 border-slate-200') + '"><div class="text-[10px] font-bold uppercase text-slate-500">' + window.escapeHtml(k.label) + '</div><div class="text-sm font-extrabold ' + (k.valCls || 'text-slate-900') + ' mt-0.5">' + window.escapeHtml(k.val) + '</div></div>';
+          }).join('') + '</div>'
+        : '';
+      const theadCells = cfg.headers.map(function(h, idx) {
+        const align = (cfg.aligns && cfg.aligns[idx]) || 'left';
+        return '<th class="py-1.5 px-2 text-' + align + ' whitespace-nowrap">' + window.escapeHtml(h) + '</th>';
       }).join('');
-      const draftHtml = '<div class="bg-white rounded-2xl border border-slate-200 p-5 text-xs space-y-4">' + window.__lapBuildKopHtml('LAPORAN REKAP PEMBAYARAN SAFARI JAMAAH', 'MAQOOSHIDUL QUR-AANIL MUBIIN 12 • A4 PORTRAIT') +
-        '<div class="overflow-x-auto"><table class="w-full text-[11px] border border-slate-200"><thead class="bg-[#000080] text-white"><tr><th class="py-1.5 px-2">No</th><th class="py-1.5 px-2 text-left">No. KTA</th><th class="py-1.5 px-2 text-left">Nama</th><th class="py-1.5 px-2 text-left">Kelompok</th><th class="py-1.5 px-2 text-right">Terbayar</th><th class="py-1.5 px-2 text-right">Sisa</th><th class="py-1.5 px-2 text-center">%</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div></div>';
-      st.lastAoa = aoa; st.lastSheetName = 'Rekap_Safari'; st.lastFileName = 'Rekap_Pembayaran_Safari_MQ12.xlsx'; st.lastOrientation = 'portrait'; st.lastPrintHtml = draftHtml;
-      return draftHtml;
+      const tbodyHtml = cfg.htmlRows && cfg.htmlRows.length > 0
+        ? cfg.htmlRows.join('')
+        : '<tr><td colspan="' + cfg.headers.length + '" class="py-6 text-center text-slate-400">Tidak ada data pada periode &amp; filter terpilih.</td></tr>';
+      const aoa = [
+        [cfg.title + ' - MQ12'],
+        ['Periode', periodLabel, 'Cakupan', scopeBadge],
+        [],
+        cfg.headers
+      ].concat(cfg.aoaRows || []);
+      const html =
+        '<div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 text-xs text-slate-800 space-y-3">' +
+          (cfg.backBtnHtml || '') +
+          window.__lapBuildKopHtml(cfg.title, 'MAQOOSHIDUL QUR-AANIL MUBIIN 12 • ' + paperTxt) +
+          '<div class="flex flex-wrap gap-1.5 text-[11px]">' +
+            '<span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5B21B6] border border-purple-200 font-bold">Periode: ' + window.escapeHtml(periodLabel) + '</span>' +
+            '<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">Cakupan: ' + window.escapeHtml(scopeBadge) + '</span>' +
+            '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">Total Baris: ' + (cfg.aoaRows ? cfg.aoaRows.length : 0) + '</span>' +
+          '</div>' +
+          kpiHtml +
+          '<div class="overflow-x-auto"><table class="w-full text-[11px] border border-slate-200"><thead class="bg-[#000080] text-white"><tr>' + theadCells + '</tr></thead><tbody>' + tbodyHtml + '</tbody></table></div>' +
+        '</div>';
+      st.lastAoa = aoa;
+      st.lastSheetName = String(cfg.sheetName || 'Laporan_MQ12').slice(0, 31);
+      st.lastFileName = cfg.fileName || 'Laporan_MQ12.xlsx';
+      st.lastOrientation = orient;
+      st.lastPrintHtml = html;
+      return html;
+    };
+
+    const members = window.__lapGetScopedMembers(f);
+    const memberIdSet = {};
+    members.forEach(function(u) { memberIdSet[String(u.id_anggota || '').trim().toLowerCase()] = u; });
+
+    // --- KATEGORI 1: KEUANGAN (SUB-KLASIFIKASI TAMBAHAN) ---
+    if (reportKey === 'rekening_koran') {
+      const kasRows = (Array.isArray(window.state && window.state.keuangan) ? window.state.keuangan : []).filter(function(k) {
+        if (!k) return false;
+        const sh = String(k.status_hapus || '').trim().toLowerCase();
+        if (sh === 'dihapus' || sh === 'ditolak' || sh.indexOf('menunggu') !== -1) return false;
+        if (f.kasKategori && String(k.kategori || '').trim().toLowerCase() !== f.kasKategori.toLowerCase()) return false;
+        if (f.kasRekening && String(k.sumber_trx || '').trim().toLowerCase() !== f.kasRekening.toLowerCase()) return false;
+        return window.__lapMatchesPeriod(k.tanggal, f);
+      }).sort(function(a, b) { return String(a.tanggal || '').localeCompare(String(b.tanggal || '')); });
+      let saldoJalan = Number((window.state && window.state.saldoAwalKas && window.state.saldoAwalKas.nominal) || 0);
+      let totDeb = 0, totKre = 0;
+      const aoaRows = [], htmlRows = [];
+      kasRows.forEach(function(k, idx) {
+        const nom = Math.max(0, Number(k.nominal) || 0);
+        const isIn = String(k.tipe || '').trim().toLowerCase() === 'masuk';
+        if (isIn) { totKre += nom; saldoJalan += nom; } else { totDeb += nom; saldoJalan -= nom; }
+        aoaRows.push([idx + 1, k.tanggal || '-', k.kategori || '-', k.sumber_trx || '-', k.keterangan || '-', isIn ? nom : 0, isIn ? 0 : nom, saldoJalan]);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 whitespace-nowrap font-mono">' + window.escapeHtml(k.tanggal || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(k.kategori || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(k.sumber_trx || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(k.keterangan || '-') + '</td><td class="py-1.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">' + (isIn ? fmtRp(nom) : '-') + '</td><td class="py-1.5 px-2 text-right font-bold text-rose-600 whitespace-nowrap">' + (!isIn ? fmtRp(nom) : '-') + '</td><td class="py-1.5 px-2 text-right font-extrabold text-[#000080] whitespace-nowrap">' + fmtRp(saldoJalan) + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN REKENING KORAN (KELUAR MASUK KEUANGAN)',
+        orientation: 'portrait',
+        sheetName: 'Rekening_Koran',
+        fileName: 'Rekening_Koran_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Kategori', 'Rekening', 'Uraian', 'Masuk (Rp)', 'Keluar (Rp)', 'Saldo Berjalan (Rp)'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'right', 'right', 'right'],
+        kpi: [
+          { label: 'Total Masuk', val: fmtRp(totKre), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+          { label: 'Total Keluar', val: fmtRp(totDeb), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' },
+          { label: 'Saldo Akhir', val: fmtRp(saldoJalan), cls: 'bg-indigo-50 border-indigo-200', valCls: 'text-[#000080]' }
+        ],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
     }
 
-    const aoaDir = [['LAPORAN REKAP KEANGGOTAAN & KELOMPOK MQ12'], ['Periode', periodLabel], [], ['No', 'No. KTA', 'No. KTM', 'Nama Lengkap', 'Kelompok', 'PJ Kelompok', 'Jabatan', 'Alamat']];
-    const dirRows = members.map(function(u, idx) {
+    if (reportKey === 'piutang_organisasi') {
+      const pinjList = (Array.isArray(window.state && window.state.pinjaman) ? window.state.pinjaman : []).filter(function(p) {
+        return p && window.__lapMatchesPeriod(p.tgl_pengajuan || p.tanggal, f);
+      });
+      let totPinj = 0, totAngsur = 0, totSisa = 0;
+      const aoaRows = [], htmlRows = [];
+      pinjList.forEach(function(p, idx) {
+        const nom = Number(p.nominal) || 0, ang = Number(p.sudah_diangsur) || 0, sisa = Number(p.sisa_pinjaman !== undefined ? p.sisa_pinjaman : Math.max(0, nom - ang)) || 0;
+        totPinj += nom; totAngsur += ang; totSisa += sisa;
+        aoaRows.push([idx + 1, p.tgl_pengajuan || '-', p.tipe_pengajuan || 'Pinjaman', p.diajukan_oleh || '-', p.keterangan || '-', nom, ang, sisa, p.status || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(p.tgl_pengajuan || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(p.tipe_pengajuan || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(p.diajukan_oleh || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(p.keterangan || '-') + '</td><td class="py-1.5 px-2 text-right font-bold">' + fmtRp(nom) + '</td><td class="py-1.5 px-2 text-right text-emerald-700 font-bold">' + fmtRp(ang) + '</td><td class="py-1.5 px-2 text-right text-rose-600 font-extrabold">' + fmtRp(sisa) + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(p.status || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN PIUTANG ORGANISASI',
+        orientation: 'portrait',
+        sheetName: 'Piutang_Organisasi',
+        fileName: 'Piutang_Organisasi_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Jenis', 'Pengaju', 'Keterangan', 'Nominal (Rp)', 'Diangsur (Rp)', 'Sisa (Rp)', 'Status'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'center'],
+        kpi: [
+          { label: 'Total Piutang', val: fmtRp(totPinj) },
+          { label: 'Sudah Diangsur', val: fmtRp(totAngsur), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+          { label: 'Sisa Piutang', val: fmtRp(totSisa), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }
+        ],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'arus_kas_mulazammah') {
+      const pbRows = (Array.isArray(window.state && window.state.pengajuanBayar) ? window.state.pengajuanBayar : []).filter(function(p) {
+        if (!p) return false;
+        const uid = String(p.id_anggota || '').trim().toLowerCase();
+        if (members.length > 0 && !memberIdSet[uid]) return false;
+        return window.__lapMatchesPeriod(p.tgl_kirim || p.tanggal, f);
+      });
+      let totNom = 0;
+      const aoaRows = [], htmlRows = [];
+      pbRows.forEach(function(p, idx) {
+        const nom = Number(p.nominal) || 0; totNom += nom;
+        const u = memberIdSet[String(p.id_anggota || '').trim().toLowerCase()] || {};
+        aoaRows.push([idx + 1, p.tgl_kirim || '-', u.nama_lengkap || p.id_anggota || '-', u.kelompok || '-', p.nama_program || p.modul || '-', nom, p.status || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(p.tgl_kirim || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || p.id_anggota || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(p.nama_program || p.modul || '-') + '</td><td class="py-1.5 px-2 text-right font-bold text-emerald-700">' + fmtRp(nom) + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(p.status || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'AKTIVITAS ARUS KAS (MULAZAMMAH)',
+        orientation: 'portrait',
+        sheetName: 'Arus_Kas_Mulazammah',
+        fileName: 'Aktivitas_Arus_Kas_Mulazammah_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Anggota', 'Kelompok', 'Program', 'Nominal (Rp)', 'Status'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'right', 'center'],
+        kpi: [{ label: 'Total Transaksi', val: String(pbRows.length) }, { label: 'Total Nominal', val: fmtRp(totNom), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' }],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'laporan_setoran') {
+      const setRows = (Array.isArray(window.state && window.state.setoranFinance) ? window.state.setoranFinance : []).filter(function(s) {
+        return s && window.__lapMatchesPeriod(s.tanggal, f);
+      });
+      let totSet = 0;
+      const aoaRows = [], htmlRows = [];
+      setRows.forEach(function(s, idx) {
+        const nom = Number(s.nominal) || 0; totSet += nom;
+        aoaRows.push([idx + 1, s.tanggal || '-', s.periode_penagihan || '-', s.diajukan_oleh || '-', s.keterangan || '-', nom, s.status || '-', s.diproses_oleh || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(s.tanggal || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(s.periode_penagihan || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(s.diajukan_oleh || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(s.keterangan || '-') + '</td><td class="py-1.5 px-2 text-right font-extrabold text-emerald-700">' + fmtRp(nom) + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(s.status || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(s.diproses_oleh || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN SETORAN (MULAZAMMAH KE BENDAHARA)',
+        orientation: 'portrait',
+        sheetName: 'Laporan_Setoran',
+        fileName: 'Laporan_Setoran_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Periode', 'Pengaju', 'Keterangan', 'Nominal (Rp)', 'Status', 'Verifikator'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'right', 'center', 'left'],
+        kpi: [{ label: 'Jumlah Setoran', val: String(setRows.length) }, { label: 'Total Setoran', val: fmtRp(totSet), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' }],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'tagihan_mulazammah') {
+      const forms = Array.isArray(window.state && window.state.customForms) ? window.state.customForms : [];
+      const activeProg = f.programId ? forms.find(function(x) { return String(x.id_form || '') === String(f.programId); }) : forms[0];
+      const targetPerBulan = Math.max(0, Number((activeProg && (activeProg.nominal_tetap || activeProg.nominal_default)) || 50000));
+      const targetTahunan = targetPerBulan * 12;
+      const pbAll = Array.isArray(window.state && window.state.pengajuanBayar) ? window.state.pengajuanBayar : [];
+      const aoaRows = [], htmlRows = [];
+      let totKurang = 0;
+      members.forEach(function(u, idx) {
+        const uid = String(u.id_anggota || '').trim().toLowerCase();
+        const paid = pbAll.filter(function(p) {
+          if (!p || String(p.id_anggota || '').trim().toLowerCase() !== uid) return false;
+          const stp = String(p.status || '').toLowerCase();
+          return (stp.indexOf('setuju') !== -1 || stp.indexOf('verif') !== -1 || stp === 'lunas' || stp === 'valid') && window.__lapMatchesPeriod(p.tgl_kirim || p.tanggal, f);
+        }).reduce(function(s, p) { return s + (Number(p.nominal) || 0); }, 0);
+        const kurang = Math.max(0, targetTahunan - paid);
+        totKurang += kurang;
+        const pct = targetTahunan > 0 ? Math.min(100, Math.round((paid / targetTahunan) * 100)) : 100;
+        aoaRows.push([idx + 1, u.no_kta || u.id_anggota || '-', u.nama_lengkap || '-', u.kelompok || '-', targetTahunan, paid, kurang, pct + '%']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-right">' + fmtRp(targetTahunan) + '</td><td class="py-1.5 px-2 text-right font-bold text-emerald-700">' + fmtRp(paid) + '</td><td class="py-1.5 px-2 text-right font-extrabold text-rose-600">' + fmtRp(kurang) + '</td><td class="py-1.5 px-2 text-center font-extrabold text-[#5B21B6]">' + pct + '%</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN TAGIHAN MULAZAMMAH',
+        orientation: 'landscape',
+        sheetName: 'Tagihan_Mulazammah',
+        fileName: 'Laporan_Tagihan_Mulazammah_MQ12.xlsx',
+        headers: ['No', 'No. KTA', 'Nama Lengkap', 'Kelompok', 'Target (Rp)', 'Terbayar (Rp)', 'Kekurangan (Rp)', 'Progres %'],
+        aligns: ['center', 'left', 'left', 'left', 'right', 'right', 'right', 'center'],
+        kpi: [{ label: 'Anggota Terpantau', val: String(members.length) }, { label: 'Total Tunggakan', val: fmtRp(totKurang), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'rekap_safari') {
+      const access = window.getLaporanAccessScope();
+      const targetUser = Math.max(0, Number((window.state && window.state.tabunganConfig && window.state.tabunganConfig.target_per_anggota) || 1000000));
+      const tabRows = Array.isArray(window.state && window.state.tabunganSafari) ? window.state.tabunganSafari : [];
+      const effectiveGroup = drilldownGroup || (f.scopeMode === 'kelompok' ? f.kelompok : '');
+      const isAllGroupsView = !effectiveGroup && !f.userId && access.scope === 'all';
+      const targetYear = Number(f.year) || new Date().getFullYear();
+
+      if (isAllGroupsView) {
+        const grpMap = {};
+        members.forEach(function(u) {
+          const gk = String(u.kelompok || u.Kelompok || 'Tanpa Kelompok').trim();
+          if (!grpMap[gk]) grpMap[gk] = [];
+          grpMap[gk].push(u);
+        });
+        const aoaRows = [], htmlRows = [];
+        Object.keys(grpMap).sort().forEach(function(gk, idx) {
+          const gM = grpMap[gk];
+          let gPaid = 0, gTarget = gM.length * targetUser;
+          gM.forEach(function(u) {
+            const uid = String(u.id_anggota || '').trim().toLowerCase();
+            gPaid += tabRows.filter(function(t) { return t && String(t.id_anggota || '').trim().toLowerCase() === uid && String(t.status_hapus || '').toLowerCase() !== 'dihapus' && window.__lapMatchesPeriod(t.tanggal, f); })
+              .reduce(function(s, t) { return s + (Number(t.nominal) || 0); }, 0);
+          });
+          const gKurang = Math.max(0, gTarget - gPaid);
+          const pct = gTarget > 0 ? Math.min(100, Math.round((gPaid / gTarget) * 100)) : 100;
+          aoaRows.push([idx + 1, gk, gM.length, gTarget, gPaid, gKurang, pct + '%']);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-2 px-2 text-center">' + (idx + 1) + '</td><td class="py-2 px-2 font-extrabold">' + window.escapeHtml(gk) + '</td><td class="py-2 px-2 text-center font-bold">' + gM.length + '</td><td class="py-2 px-2 text-right">' + fmtRp(gTarget) + '</td><td class="py-2 px-2 text-right font-bold text-emerald-700">' + fmtRp(gPaid) + '</td><td class="py-2 px-2 text-right font-extrabold text-rose-600">' + fmtRp(gKurang) + '</td><td class="py-2 px-2 text-center font-extrabold text-[#5B21B6]">' + pct + '%</td><td class="py-2 px-2 text-center no-print"><button type="button" onclick="window.drillDownPusatLaporanKelompok(\'' + window.escapeHtml(gk).replace(/'/g, '\\\'') + '\')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-[#5B21B6] font-extrabold text-[11px] cursor-pointer">Rincian &rarr;</button></td></tr>');
+        });
+        return buildStdReport({
+          title: 'LAPORAN PEMBAYARAN SAFARI LENGKAP (SELURUH KELOMPOK)',
+          orientation: 'landscape',
+          sheetName: 'Safari_Kelompok',
+          fileName: 'Pembayaran_Safari_Lengkap_MQ12.xlsx',
+          headers: ['No', 'Kelompok', 'Anggota', 'Target (Rp)', 'Terbayar (Rp)', 'Kekurangan (Rp)', 'Progres %', 'Aksi'],
+          aligns: ['center', 'left', 'center', 'right', 'right', 'right', 'center', 'center'],
+          aoaRows: aoaRows, htmlRows: htmlRows
+        });
+      }
+
+      const scopedM = effectiveGroup ? members.filter(function(u) { return String(u.kelompok || u.Kelompok || '').trim().toLowerCase() === effectiveGroup.toLowerCase(); }) : members;
+      const aoaRows = [], htmlRows = [];
+      scopedM.forEach(function(u, idx) {
+        const uid = String(u.id_anggota || '').trim().toLowerCase();
+        const mPaid = new Array(12).fill(0);
+        let paid = 0;
+        tabRows.forEach(function(t) {
+          if (!t || String(t.id_anggota || '').trim().toLowerCase() !== uid || String(t.status_hapus || '').toLowerCase() === 'dihapus') return;
+          const nom = Number(t.nominal) || 0;
+          if (window.__lapMatchesPeriod(t.tanggal, f)) paid += nom;
+          const m = String(t.tanggal || '').match(/^(\d{4})-(\d{2})/);
+          if (m && Number(m[1]) === targetYear) mPaid[Number(m[2]) - 1] += nom;
+        });
+        const sisa = Math.max(0, targetUser - paid);
+        const pct = targetUser > 0 ? Math.min(100, Math.round((paid / targetUser) * 100)) : 100;
+        const marks = mPaid.map(function(v) { return v > 0 ? '✓' : '-'; });
+        aoaRows.push([idx + 1, u.no_kta || u.id_anggota || '-', u.nama_lengkap || '-'].concat(marks, [paid, sisa, pct + '%']));
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-1.5 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-1.5 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-1.5 font-bold whitespace-nowrap">' + window.escapeHtml(u.nama_lengkap || '-') + '</td>' +
+          marks.map(function(mk) { return '<td class="py-1.5 px-1 text-center ' + (mk === '✓' ? 'text-emerald-700 bg-emerald-50 font-extrabold' : 'text-slate-300') + '">' + mk + '</td>'; }).join('') +
+          '<td class="py-1.5 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">' + fmtRp(paid) + '</td><td class="py-1.5 px-2 text-right font-extrabold text-rose-600 whitespace-nowrap">' + fmtRp(sisa) + '</td><td class="py-1.5 px-1.5 text-center font-extrabold text-[#5B21B6]">' + pct + '%</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN PEMBAYARAN SAFARI LENGKAP (' + (effectiveGroup || 'SEMUA') + ')',
+        orientation: 'landscape',
+        sheetName: 'Rekap_Safari',
+        fileName: 'Rekap_Pembayaran_Safari_MQ12.xlsx',
+        backBtnHtml: drilldownGroup ? '<div class="mb-2 no-print"><button type="button" onclick="window.drillDownPusatLaporanKelompok(\'\')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">&larr; Kembali ke Rekap Semua Kelompok</button></div>' : '',
+        headers: ['No', 'No. KTA', 'Nama Lengkap'].concat(window.__lapMonthsShort, ['Terbayar (Rp)', 'Kekurangan (Rp)', '%']),
+        aligns: ['center', 'left', 'left'].concat(window.__lapMonthsShort.map(function() { return 'center'; }), ['right', 'right', 'center']),
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'tagihan_safari') {
+      const targetUser = Math.max(0, Number((window.state && window.state.tabunganConfig && window.state.tabunganConfig.target_per_anggota) || 1000000));
+      const tabRows = Array.isArray(window.state && window.state.tabunganSafari) ? window.state.tabunganSafari : [];
+      const aoaRows = [], htmlRows = [];
+      let totKurang = 0;
+      members.forEach(function(u) {
+        const uid = String(u.id_anggota || '').trim().toLowerCase();
+        const paid = tabRows.filter(function(t) { return t && String(t.id_anggota || '').trim().toLowerCase() === uid && String(t.status_hapus || '').toLowerCase() !== 'dihapus'; })
+          .reduce(function(s, t) { return s + (Number(t.nominal) || 0); }, 0);
+        const kurang = Math.max(0, targetUser - paid);
+        if (kurang <= 0) return;
+        totKurang += kurang;
+        const pct = targetUser > 0 ? Math.round((paid / targetUser) * 100) : 0;
+        const no = aoaRows.length + 1;
+        aoaRows.push([no, u.no_kta || u.id_anggota || '-', u.nama_lengkap || '-', u.kelompok || '-', targetUser, paid, kurang, pct + '%']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + no + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-right">' + fmtRp(targetUser) + '</td><td class="py-1.5 px-2 text-right text-emerald-700 font-bold">' + fmtRp(paid) + '</td><td class="py-1.5 px-2 text-right text-rose-600 font-extrabold">' + fmtRp(kurang) + '</td><td class="py-1.5 px-2 text-center font-bold">' + pct + '%</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN TAGIHAN SAFARI (BELUM LUNAS)',
+        orientation: 'portrait',
+        sheetName: 'Tagihan_Safari',
+        fileName: 'Tagihan_Safari_MQ12.xlsx',
+        headers: ['No', 'No. KTA', 'Nama Lengkap', 'Kelompok', 'Target (Rp)', 'Terbayar (Rp)', 'Kekurangan (Rp)', '%'],
+        aligns: ['center', 'left', 'left', 'left', 'right', 'right', 'right', 'center'],
+        kpi: [{ label: 'Belum Lunas', val: aoaRows.length + ' Anggota' }, { label: 'Total Kekurangan', val: fmtRp(totKurang), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'aktivitas_safari') {
+      const tabRows = (Array.isArray(window.state && window.state.tabunganSafari) ? window.state.tabunganSafari : []).filter(function(t) {
+        if (!t || String(t.status_hapus || '').toLowerCase() === 'dihapus') return false;
+        const uid = String(t.id_anggota || '').trim().toLowerCase();
+        if (members.length > 0 && !memberIdSet[uid]) return false;
+        return window.__lapMatchesPeriod(t.tanggal, f);
+      });
+      let tot = 0;
+      const aoaRows = [], htmlRows = [];
+      tabRows.forEach(function(t, idx) {
+        const nom = Number(t.nominal) || 0; tot += nom;
+        const u = memberIdSet[String(t.id_anggota || '').trim().toLowerCase()] || {};
+        aoaRows.push([idx + 1, t.tanggal || '-', u.nama_lengkap || t.id_anggota || '-', u.kelompok || '-', t.tipe || 'Setoran', nom, t.keterangan || '-', t.dicatat_oleh || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(t.tanggal || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || t.id_anggota || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(t.tipe || 'Setoran') + '</td><td class="py-1.5 px-2 text-right font-extrabold text-emerald-700">' + fmtRp(nom) + '</td><td class="py-1.5 px-2">' + window.escapeHtml(t.keterangan || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(t.dicatat_oleh || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'AKTIVITAS PEMBAYARAN SAFARI',
+        orientation: 'portrait',
+        sheetName: 'Aktivitas_Safari',
+        fileName: 'Aktivitas_Pembayaran_Safari_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Nama Lengkap', 'Kelompok', 'Tipe', 'Nominal (Rp)', 'Keterangan', 'Pencatat'],
+        aligns: ['center', 'left', 'left', 'left', 'center', 'right', 'left', 'left'],
+        kpi: [{ label: 'Total Transaksi', val: String(tabRows.length) }, { label: 'Total Setoran', val: fmtRp(tot), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' }],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    // --- KATEGORI 2: PRESENSI & AGENDA (SUB-KLASIFIKASI TAMBAHAN) ---
+    if (reportKey === 'rekap_agenda') {
+      const sessions = (Array.isArray(window.state && window.state.presensiSessions) ? window.state.presensiSessions : []).filter(function(s) {
+        return s && window.__lapMatchesPeriod(s.tanggal_masehi || s.waktu_buat, f);
+      });
+      const logs = Array.isArray(window.state && window.state.presensiLogs) ? window.state.presensiLogs : [];
+      const aoaRows = [], htmlRows = [];
+      sessions.forEach(function(s, idx) {
+        const sLogs = logs.filter(function(l) { return l && String(l.id_sesi || '') === String(s.id_sesi || ''); });
+        const hadir = sLogs.filter(function(l) { return String(l.status_kehadiran || '').toLowerCase().indexOf('izin') === -1 && String(l.status_kehadiran || '').toLowerCase().indexOf('tidak') === -1; }).length;
+        const izin = sLogs.length - hadir;
+        aoaRows.push([idx + 1, s.tanggal_masehi || '-', s.judul || '-', s.kategori || '-', s.nama_lokasi || '-', hadir, izin, s.status_sesi || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(s.tanggal_masehi || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(s.judul || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(s.kategori || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(s.nama_lokasi || '-') + '</td><td class="py-1.5 px-2 text-center font-extrabold text-emerald-700">' + hadir + '</td><td class="py-1.5 px-2 text-center font-bold text-amber-700">' + izin + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(s.status_sesi || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN REKAPITULASI AGENDA & KEPANITIAAN',
+        orientation: 'portrait',
+        sheetName: 'Rekap_Agenda',
+        fileName: 'Rekap_Agenda_Kepanitiaan_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Judul Agenda', 'Kategori', 'Lokasi', 'Hadir', 'Izin/Lain', 'Status'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'center', 'center'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'analisis_kedisiplinan') {
+      const logs = (Array.isArray(window.state && window.state.presensiLogs) ? window.state.presensiLogs : []).filter(function(l) {
+        return l && window.__lapMatchesPeriod(l.tanggal_absen || l.waktu_absen, f);
+      });
+      const aoaRows = [], htmlRows = [];
+      members.forEach(function(u, idx) {
+        const uid = String(u.id_anggota || '').trim().toLowerCase();
+        const uLogs = logs.filter(function(l) { return String(l.id_anggota || '').trim().toLowerCase() === uid; });
+        const tepat = uLogs.filter(function(l) { return (Number(l.keterlambatan_menit) || 0) <= 0 && String(l.status_kehadiran || '').toLowerCase().indexOf('izin') === -1; }).length;
+        const telat = uLogs.filter(function(l) { return (Number(l.keterlambatan_menit) || 0) > 0; }).length;
+        const avgLate = telat > 0 ? Math.round(uLogs.reduce(function(s, l) { return s + Math.max(0, Number(l.keterlambatan_menit) || 0); }, 0) / telat) : 0;
+        const pct = uLogs.length > 0 ? Math.round((tepat / uLogs.length) * 100) : 0;
+        aoaRows.push([idx + 1, u.no_kta || u.id_anggota || '-', u.nama_lengkap || '-', u.kelompok || '-', uLogs.length, tepat, telat, avgLate, pct + '%']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + uLogs.length + '</td><td class="py-1.5 px-2 text-center font-extrabold text-emerald-700">' + tepat + '</td><td class="py-1.5 px-2 text-center font-bold text-rose-600">' + telat + '</td><td class="py-1.5 px-2 text-center">' + avgLate + ' mnt</td><td class="py-1.5 px-2 text-center font-extrabold text-[#5B21B6]">' + pct + '%</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN ANALISIS KEDISIPLINAN ANGGOTA',
+        orientation: 'landscape',
+        sheetName: 'Analisis_Disiplin',
+        fileName: 'Analisis_Kedisiplinan_Anggota_MQ12.xlsx',
+        headers: ['No', 'No. KTA', 'Nama Lengkap', 'Kelompok', 'Total Absen', 'Tepat Waktu', 'Terlambat', 'Rata Telat (mnt)', 'Skor Disiplin'],
+        aligns: ['center', 'left', 'left', 'left', 'center', 'center', 'center', 'center', 'center'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'pengajuan_izin') {
+      const izinLogs = (Array.isArray(window.state && window.state.presensiLogs) ? window.state.presensiLogs : []).filter(function(l) {
+        if (!l) return false;
+        const stL = String(l.status_kehadiran || '').toLowerCase();
+        if (stL.indexOf('izin') === -1 && stL.indexOf('sakit') === -1 && stL.indexOf('dispensasi') === -1) return false;
+        const uid = String(l.id_anggota || '').trim().toLowerCase();
+        if (members.length > 0 && !memberIdSet[uid]) return false;
+        return window.__lapMatchesPeriod(l.tanggal_absen || l.waktu_absen, f);
+      });
+      const aoaRows = [], htmlRows = [];
+      izinLogs.forEach(function(l, idx) {
+        const u = memberIdSet[String(l.id_anggota || '').trim().toLowerCase()] || {};
+        aoaRows.push([idx + 1, l.tanggal_absen || '-', l.nama_anggota || u.nama_lengkap || '-', u.kelompok || '-', l.kategori || '-', l.status_kehadiran || 'Izin', l.dicatat_oleh || '-']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(l.tanggal_absen || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(l.nama_anggota || u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(l.kategori || '-') + '</td><td class="py-1.5 px-2 text-center font-bold text-amber-700">' + window.escapeHtml(l.status_kehadiran || 'Izin') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(l.dicatat_oleh || '-') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN PENGAJUAN & VERIFIKASI IZIN',
+        orientation: 'portrait',
+        sheetName: 'Verifikasi_Izin',
+        fileName: 'Pengajuan_Verifikasi_Izin_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Nama Anggota', 'Kelompok', 'Kegiatan', 'Status Izin', 'Verifikator'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'left'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    // --- KATEGORI 3: KESEKRETARIATAN & ANGGOTA ---
+    if (reportKey === 'kelengkapan_admin') {
+      const aoaRows = [], htmlRows = [];
+      members.forEach(function(u, idx) {
+        const hasKta = Boolean(u.no_kta && String(u.no_kta).trim() && String(u.no_kta).trim() !== '-');
+        const hasKtm = Boolean(u.no_ktm && String(u.no_ktm).trim() && String(u.no_ktm).trim() !== '-');
+        const hasFoto = Boolean(u.foto_url && String(u.foto_url).trim());
+        const hasWa = Boolean(u.no_hp && String(u.no_hp).trim());
+        const hasAlmt = Boolean(u.alamat && String(u.alamat).trim());
+        const score = Math.round(([hasKta, hasKtm, hasFoto, hasWa, hasAlmt].filter(Boolean).length / 5) * 100);
+        aoaRows.push([idx + 1, u.nama_lengkap || '-', u.kelompok || '-', hasKta ? u.no_kta : 'Belum', hasKtm ? u.no_ktm : 'Belum', hasFoto ? 'Ada' : 'Kosong', hasWa ? 'Ada' : 'Kosong', hasAlmt ? 'Ada' : 'Kosong', score + '%']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 font-mono ' + (hasKta ? 'text-emerald-700' : 'text-rose-600 font-bold') + '">' + window.escapeHtml(hasKta ? u.no_kta : 'Belum') + '</td><td class="py-1.5 px-2 font-mono ' + (hasKtm ? 'text-emerald-700' : 'text-rose-600 font-bold') + '">' + window.escapeHtml(hasKtm ? u.no_ktm : 'Belum') + '</td><td class="py-1.5 px-2 text-center">' + (hasFoto ? '✓' : '-') + '</td><td class="py-1.5 px-2 text-center">' + (hasWa ? '✓' : '-') + '</td><td class="py-1.5 px-2 text-center">' + (hasAlmt ? '✓' : '-') + '</td><td class="py-1.5 px-2 text-center font-extrabold text-[#5B21B6]">' + score + '%</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN KELENGKAPAN ADMINISTRASI (KTA/KTM)',
+        orientation: 'landscape',
+        sheetName: 'Kelengkapan_Admin',
+        fileName: 'Kelengkapan_Administrasi_MQ12.xlsx',
+        headers: ['No', 'Nama Lengkap', 'Kelompok', 'No. KTA', 'No. KTM', 'Foto', 'No. WA', 'Alamat', 'Skor %'],
+        aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'center', 'center', 'center'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'rekap_kelompok_pj') {
+      const grpMap = {};
+      members.forEach(function(u) {
+        const gk = String(u.kelompok || u.Kelompok || 'Tanpa Kelompok').trim();
+        if (!grpMap[gk]) grpMap[gk] = { pj: '', total: 0, l: 0, p: 0 };
+        grpMap[gk].total++;
+        if (!grpMap[gk].pj && (u.pj_kelompok || u.PJ_Kelompok)) grpMap[gk].pj = String(u.pj_kelompok || u.PJ_Kelompok).trim();
+        const jk = String(u.jenis_kelamin || '').trim().toLowerCase();
+        if (jk.indexOf('p') === 0 || jk.indexOf('wanita') !== -1 || jk.indexOf('putri') !== -1) grpMap[gk].p++;
+        else grpMap[gk].l++;
+      });
+      const aoaRows = [], htmlRows = [];
+      Object.keys(grpMap).sort().forEach(function(gk, idx) {
+        const g = grpMap[gk];
+        aoaRows.push([idx + 1, gk, g.pj || '-', g.l, g.p, g.total]);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-extrabold">' + window.escapeHtml(gk) + '</td><td class="py-1.5 px-2">' + window.escapeHtml(g.pj || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + g.l + '</td><td class="py-1.5 px-2 text-center font-bold">' + g.p + '</td><td class="py-1.5 px-2 text-center font-extrabold text-[#000080]">' + g.total + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN REKAPITULASI PER KELOMPOK & PJ',
+        orientation: 'portrait',
+        sheetName: 'Rekap_Kelompok_PJ',
+        fileName: 'Rekap_Kelompok_PJ_MQ12.xlsx',
+        headers: ['No', 'Nama Kelompok', 'PJ Kelompok', 'Laki-Laki', 'Perempuan', 'Total Anggota'],
+        aligns: ['center', 'left', 'left', 'center', 'center', 'center'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    // --- KATEGORI 4: PROGRAM & MISI ---
+    if (reportKey === 'sosial_persaudaraan') {
+      const kasSos = (Array.isArray(window.state && window.state.keuangan) ? window.state.keuangan : []).filter(function(k) {
+        if (!k || String(k.status_hapus || '').toLowerCase() === 'dihapus') return false;
+        const hay = (String(k.kategori || '') + ' ' + String(k.keterangan || '')).toLowerCase();
+        return (hay.indexOf('sosial') !== -1 || hay.indexOf('santunan') !== -1 || hay.indexOf('persaudaraan') !== -1) && window.__lapMatchesPeriod(k.tanggal, f);
+      });
+      let totIn = 0, totOut = 0;
+      const aoaRows = [], htmlRows = [];
+      kasSos.forEach(function(k, idx) {
+        const nom = Number(k.nominal) || 0;
+        const isIn = String(k.tipe || '').toLowerCase() === 'masuk';
+        if (isIn) totIn += nom; else totOut += nom;
+        aoaRows.push([idx + 1, k.tanggal || '-', k.tipe || '-', k.kategori || '-', k.keterangan || '-', nom]);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(k.tanggal || '-') + '</td><td class="py-1.5 px-2 text-center font-bold ' + (isIn ? 'text-emerald-700' : 'text-rose-600') + '">' + window.escapeHtml(k.tipe || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(k.kategori || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(k.keterangan || '-') + '</td><td class="py-1.5 px-2 text-right font-extrabold">' + fmtRp(nom) + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN SOSIAL PERSAUDARAAN',
+        orientation: 'portrait',
+        sheetName: 'Sosial_Persaudaraan',
+        fileName: 'Laporan_Sosial_Persaudaraan_MQ12.xlsx',
+        headers: ['No', 'Tanggal', 'Tipe', 'Kategori', 'Uraian Kegiatan', 'Nominal (Rp)'],
+        aligns: ['center', 'left', 'center', 'left', 'left', 'right'],
+        kpi: [
+          { label: 'Pemasukan Sosial', val: fmtRp(totIn), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+          { label: 'Penyaluran Sosial', val: fmtRp(totOut), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }
+        ],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    if (reportKey === 'keilmuan_perpus') {
+      const books = Array.isArray(window.state && window.state.perpustakaanBooks) ? window.state.perpustakaanBooks : [];
+      const readCounts = (window.state && window.state.perpustakaanReadCounts) || {};
+      const aoaRows = [], htmlRows = [];
+      books.forEach(function(b, idx) {
+        const rc = Number(readCounts[b.id_buku] || b.read_count || 0);
+        const shd = Number(b.nominal_shodaqoh || 0);
+        aoaRows.push([idx + 1, b.judul || '-', b.penyusun || '-', b.pengaju_nama || '-', b.status || '-', rc, shd]);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(b.judul || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(b.penyusun || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(b.pengaju_nama || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(b.status || '-') + '</td><td class="py-1.5 px-2 text-center font-extrabold text-[#5B21B6]">' + rc + '</td><td class="py-1.5 px-2 text-right font-bold text-emerald-700">' + (shd > 0 ? fmtRp(shd) : 'Gratis') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN KEILMUAN & PERPUSTAKAAN DIGITAL',
+        orientation: 'landscape',
+        sheetName: 'Keilmuan_Perpus',
+        fileName: 'Laporan_Keilmuan_Perpustakaan_MQ12.xlsx',
+        headers: ['No', 'Judul Kitab / Buku', 'Penyusun', 'Pengaju', 'Status', 'Total Baca', 'Shodaqoh (Rp)'],
+        aligns: ['center', 'left', 'left', 'left', 'center', 'center', 'right'],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    // --- KATEGORI 5: KEAMANAN, LOG & GEOLOCATION (RBAC TERKUNCI) ---
+    const secKeys = ['audit_login_gagal', 'sesi_login_aktif', 'log_crud_audit', 'sebaran_lokasi', 'riwayat_pergerakan_gps', 'kepatuhan_gps_offline'];
+    if (secKeys.indexOf(reportKey) !== -1) {
+      if (!window.canAccessSecurityLaporan()) {
+        return '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-center text-xs font-bold text-rose-700">Akses ditolak. Kategori Keamanan, Log &amp; Geolocation khusus SuperAdmin, Dev, atau Ketua Umum.</div>';
+      }
+      const secLogs = (Array.isArray(window.state && window.state.logKeamananSesi) ? window.state.logKeamananSesi : []).filter(function(l) {
+        return l && window.__lapMatchesPeriod(String(l.timestampWib || '').slice(0, 10), f);
+      });
+      const parseWibMs = function(s) {
+        const m = String(s || '').replace(/\s*WIB\s*$/i, '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+        return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0) - 7, Number(m[5] || 0), Number(m[6] || 0)) : 0;
+      };
+
+      if (reportKey === 'audit_login_gagal') {
+        let cntOk = 0, cntFail = 0;
+        const aoaRows = [], htmlRows = [];
+        secLogs.forEach(function(l, idx) {
+          const isOk = String(l.status || '').toLowerCase() === 'berhasil';
+          if (isOk) cntOk++; else cntFail++;
+          aoaRows.push([idx + 1, l.timestampWib || '-', l.inputIdentifier || '-', l.namaUser || '-', l.kelompok || '-', l.metodeLogin || 'Email/Password', l.status || '-', l.keterangan || '-', l.userAgent || '-']);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(l.timestampWib || '-') + '</td><td class="py-1.5 px-2 font-mono font-bold">' + window.escapeHtml(l.inputIdentifier || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(l.namaUser || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(l.kelompok || '-') + '</td><td class="py-1.5 px-2 text-center">' + window.escapeHtml(l.metodeLogin || '-') + '</td><td class="py-1.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isOk ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700') + '">' + window.escapeHtml(l.status || '-') + '</span></td><td class="py-1.5 px-2">' + window.escapeHtml(l.keterangan || '-') + '</td><td class="py-1.5 px-2 text-[10px] text-slate-500">' + window.escapeHtml(l.userAgent || '-') + '</td></tr>');
+        });
+        return buildStdReport({
+          title: 'LAPORAN AUDIT LOGIN & PERCOBAAN GAGAL',
+          orientation: 'landscape',
+          sheetName: 'Audit_Login',
+          fileName: 'Audit_Login_Keamanan_MQ12.xlsx',
+          headers: ['No', 'Waktu (WIB)', 'Akun / PIN Ter-masking', 'Nama User', 'Kelompok', 'Metode', 'Status', 'Alasan / Keterangan', 'Perangkat'],
+          aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'center', 'left', 'left'],
+          kpi: [
+            { label: 'Login Berhasil', val: String(cntOk), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+            { label: 'Percobaan Gagal', val: String(cntFail), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }
+          ],
+          aoaRows: aoaRows, htmlRows: htmlRows
+        });
+      }
+
+      if (reportKey === 'sesi_login_aktif') {
+        const okLogs = secLogs.filter(function(l) { return String(l.status || '').toLowerCase() === 'berhasil'; });
+        let cntOn = 0, cntOff = 0;
+        const aoaRows = [], htmlRows = [];
+        okLogs.forEach(function(l, idx) {
+          const inMs = parseWibMs(l.timestampWib), lastMs = parseWibMs(l.lastActiveWib || l.timestampWib);
+          const isOnline = String(l.statusSesi || '').toLowerCase() !== 'logout' && lastMs > 0 && (Date.now() - lastMs) <= (15 * 60 * 1000);
+          if (isOnline) cntOn++; else cntOff++;
+          const durMin = (inMs && lastMs && lastMs >= inMs) ? Math.max(1, Math.round((lastMs - inMs) / 60000)) : 0;
+          const stTxt = isOnline ? 'Online' : 'Offline';
+          aoaRows.push([idx + 1, l.namaUser || l.userId || '-', l.kelompok || '-', l.timestampWib || '-', l.lastActiveWib || '-', stTxt, durMin + ' menit', l.userAgent || '-']);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(l.namaUser || l.userId || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(l.kelompok || '-') + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(l.timestampWib || '-') + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(l.lastActiveWib || '-') + '</td><td class="py-1.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600') + '">' + stTxt + '</span></td><td class="py-1.5 px-2 text-center font-bold">' + durMin + ' mnt</td><td class="py-1.5 px-2 text-[10px] text-slate-500">' + window.escapeHtml(l.userAgent || '-') + '</td></tr>');
+        });
+        return buildStdReport({
+          title: 'LAPORAN SESI LOGIN & DURASI AKTIF ANGGOTA',
+          orientation: 'landscape',
+          sheetName: 'Sesi_Login_Aktif',
+          fileName: 'Sesi_Login_Durasi_Aktif_MQ12.xlsx',
+          headers: ['No', 'Nama Anggota', 'Kelompok', 'Waktu Masuk (WIB)', 'Terakhir Aktif (WIB)', 'Status (<=15m)', 'Durasi', 'Perangkat'],
+          aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'center', 'left'],
+          kpi: [
+            { label: 'Online (<=15 mnt)', val: String(cntOn), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+            { label: 'Offline / Logout', val: String(cntOff), cls: 'bg-slate-50 border-slate-200', valCls: 'text-slate-700' }
+          ],
+          aoaRows: aoaRows, htmlRows: htmlRows
+        });
+      }
+
+      if (reportKey === 'log_crud_audit') {
+        const crudLogs = (Array.isArray(window.state && window.state.logAktivitasCrud) ? window.state.logAktivitasCrud : []).filter(function(c) {
+          return c && window.__lapMatchesPeriod(String(c.timestampWib || '').slice(0, 10), f);
+        });
+        const aoaRows = [], htmlRows = [];
+        crudLogs.forEach(function(c, idx) {
+          aoaRows.push([idx + 1, c.timestampWib || '-', c.userId || '-', c.namaUser || '-', c.modul || '-', c.aksi || '-', c.ringkasanPerubahan || '-']);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(c.timestampWib || '-') + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(c.userId || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(c.namaUser || '-') + '</td><td class="py-1.5 px-2 font-bold text-[#5B21B6]">' + window.escapeHtml(c.modul || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(c.aksi || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(c.ringkasanPerubahan || '-') + '</td></tr>');
+        });
+        return buildStdReport({
+          title: 'LAPORAN LOG PERUBAHAN DATA (CRUD AUDIT TRAIL)',
+          orientation: 'landscape',
+          sheetName: 'CRUD_Audit_Trail',
+          fileName: 'Log_Perubahan_Data_CRUD_MQ12.xlsx',
+          headers: ['No', 'Waktu (WIB)', 'User ID', 'Nama User', 'Modul', 'Aksi', 'Ringkasan Perubahan'],
+          aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'left'],
+          aoaRows: aoaRows, htmlRows: htmlRows
+        });
+      }
+
+      const geoList = Array.isArray(window.state && window.state.lokasiLiveUsers) ? window.state.lokasiLiveUsers : [];
+      if (reportKey === 'sebaran_lokasi' || reportKey === 'riwayat_pergerakan_gps') {
+        const filteredGeo = geoList.filter(function(g) { return g && window.__lapMatchesPeriod(String(g.last_seen || g.Last_Seen || '').slice(0, 10), f); });
+        const aoaRows = [], htmlRows = [];
+        filteredGeo.forEach(function(g, idx) {
+          const lat = g.latitude !== undefined ? g.latitude : g.Latitude;
+          const lng = g.longitude !== undefined ? g.longitude : g.Longitude;
+          const coord = (lat && lng) ? (Number(lat).toFixed(5) + ', ' + Number(lng).toFixed(5)) : '-';
+          const acc = g.akurasi_meter !== undefined ? g.akurasi_meter : (g.Akurasi_Meter || '-');
+          const dist = g.jarak_km !== undefined ? (Number(g.jarak_km).toFixed(2) + ' km') : '-';
+          const lastPing = g.last_seen || g.Last_Seen || '-';
+          aoaRows.push([idx + 1, g.nama || g.Nama || '-', g.kelompok || g.Kelompok || '-', coord, g.alamat || '-', acc !== '-' ? ('±' + acc + ' m') : '-', dist, lastPing]);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(g.nama || g.Nama || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(g.kelompok || g.Kelompok || '-') + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(coord) + '</td><td class="py-1.5 px-2">' + window.escapeHtml(g.alamat || '-') + '</td><td class="py-1.5 px-2 text-center">' + window.escapeHtml(acc !== '-' ? ('±' + acc + ' m') : '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(dist) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(lastPing) + '</td></tr>');
+        });
+        return buildStdReport({
+          title: reportKey === 'sebaran_lokasi' ? 'LAPORAN POSISI & SEBARAN LOKASI ANGGOTA' : 'LAPORAN RIWAYAT PERGERAKAN & KUNJUNGAN LAPANGAN',
+          orientation: 'landscape',
+          sheetName: reportKey === 'sebaran_lokasi' ? 'Sebaran_Lokasi' : 'Riwayat_GPS',
+          fileName: (reportKey === 'sebaran_lokasi' ? 'Sebaran_Lokasi_MQ12.xlsx' : 'Riwayat_Pergerakan_GPS_MQ12.xlsx'),
+          headers: ['No', 'Nama Anggota', 'Kelompok', 'Koordinat', 'Alamat Fisik', 'Akurasi', 'Jarak', 'Ping Terakhir (WIB)'],
+          aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'center', 'left'],
+          aoaRows: aoaRows, htmlRows: htmlRows
+        });
+      }
+
+      // kepatuhan_gps_offline
+      const geoMap = {};
+      geoList.forEach(function(g) {
+        const k1 = String(g.no_kta || g.No_KTA || '').trim().toUpperCase();
+        const k2 = String(g.nama || g.Nama || '').trim().toLowerCase();
+        if (k1) geoMap[k1] = g;
+        if (k2) geoMap['N:' + k2] = g;
+      });
+      let cntGpsOn = 0, cntGpsOff = 0;
+      const aoaRows = [], htmlRows = [];
+      members.forEach(function(u, idx) {
+        const g = geoMap[String(u.no_kta || u.id_anggota || '').trim().toUpperCase()] || geoMap['N:' + String(u.nama_lengkap || '').trim().toLowerCase()] || null;
+        const lastPing = g ? (g.last_seen || g.Last_Seen || '') : '';
+        const pMs = parseWibMs(lastPing);
+        const isOnline = Boolean(g && pMs > 0 && (Date.now() - pMs) <= (15 * 60 * 1000) && String(g.status_sesi || g.Status_Sesi || '').toLowerCase() !== 'offline');
+        if (isOnline) cntGpsOn++; else cntGpsOff++;
+        const stTxt = isOnline ? 'Online' : (g ? 'Offline' : 'Belum Pernah Ping');
+        aoaRows.push([idx + 1, u.no_kta || u.id_anggota || '-', u.nama_lengkap || '-', u.kelompok || '-', stTxt, lastPing || '-', isOnline ? 'Patuh' : 'Perlu Tindak Lanjut']);
+        htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + (isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700') + '">' + stTxt + '</span></td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(lastPing || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + (isOnline ? 'Patuh' : 'Offline') + '</td></tr>');
+      });
+      return buildStdReport({
+        title: 'LAPORAN AUDIT KEPATUHAN GPS & STATUS OFFLINE',
+        orientation: 'landscape',
+        sheetName: 'Kepatuhan_GPS',
+        fileName: 'Audit_Kepatuhan_GPS_MQ12.xlsx',
+        headers: ['No', 'No. KTA', 'Nama Lengkap', 'Kelompok', 'Status GPS (<=15m)', 'Ping Terakhir (WIB)', 'Kepatuhan'],
+        aligns: ['center', 'left', 'left', 'left', 'center', 'left', 'center'],
+        kpi: [
+          { label: 'GPS Online (<=15 mnt)', val: String(cntGpsOn), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
+          { label: 'Offline / Belum Ping', val: String(cntGpsOff), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }
+        ],
+        aoaRows: aoaRows, htmlRows: htmlRows
+      });
+    }
+
+    // Default: Laporan Induk Anggota Aktif (direktori_anggota)
+    const aoaDir = [], dirRows = [];
+    members.forEach(function(u, idx) {
       aoaDir.push([idx + 1, u.no_kta || u.id_anggota || '-', u.no_ktm || '-', u.nama_lengkap || '-', u.kelompok || '-', u.pj_kelompok || '-', u.jabatan_divisi || u.role || '-', u.alamat || '-']);
-      return '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_ktm || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.pj_kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.jabatan_divisi || u.role || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.alamat || '-') + '</td></tr>';
-    }).join('');
-    const dirHtml = '<div class="bg-white rounded-2xl border border-slate-200 p-5 text-xs space-y-4">' + window.__lapBuildKopHtml('LAPORAN REKAP KEANGGOTAAN & KELOMPOK', 'MAQOOSHIDUL QUR-AANIL MUBIIN 12 • A4 LANDSCAPE') +
-      '<div class="overflow-x-auto"><table class="w-full text-[11px] border border-slate-200"><thead class="bg-[#000080] text-white"><tr><th class="py-1.5 px-2">No</th><th class="py-1.5 px-2 text-left">No. KTA</th><th class="py-1.5 px-2 text-left">No. KTM</th><th class="py-1.5 px-2 text-left">Nama</th><th class="py-1.5 px-2 text-left">Kelompok</th><th class="py-1.5 px-2 text-left">PJ</th><th class="py-1.5 px-2 text-left">Jabatan</th><th class="py-1.5 px-2 text-left">Alamat</th></tr></thead><tbody>' + dirRows + '</tbody></table></div></div>';
-    st.lastAoa = aoaDir; st.lastSheetName = 'Keanggotaan'; st.lastFileName = 'Rekap_Keanggotaan_MQ12.xlsx'; st.lastOrientation = 'landscape'; st.lastPrintHtml = dirHtml;
-    return dirHtml;
+      dirRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_kta || u.id_anggota || '-') + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(u.no_ktm || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(u.nama_lengkap || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.pj_kelompok || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.jabatan_divisi || u.role || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(u.alamat || '-') + '</td></tr>');
+    });
+    return buildStdReport({
+      title: 'LAPORAN INDUK ANGGOTA AKTIF',
+      orientation: 'landscape',
+      sheetName: 'Induk_Anggota',
+      fileName: 'Laporan_Induk_Anggota_MQ12.xlsx',
+      headers: ['No', 'No. KTA', 'No. KTM', 'Nama Lengkap', 'Kelompok', 'PJ Kelompok', 'Jabatan', 'Alamat'],
+      aligns: ['center', 'left', 'left', 'left', 'left', 'left', 'left', 'left'],
+      aoaRows: aoaDir, htmlRows: dirRows
+    });
   };
 
   window.exportActivePusatLaporanExcel = function() {
@@ -33764,7 +34492,7 @@
             '</div>' +
             '<div class="pt-2 border-t border-slate-100 space-y-1">' +
               '<div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Kategori Laporan</div>' +
-              window.LAPORAN_CATEGORIES.map(function(c) { return navBtn(c.key, c.label, c.icon); }).join('') +
+              window.LAPORAN_CATEGORIES.filter(function(c) { return !c.securityOnly || window.canAccessSecurityLaporan(); }).map(function(c) { return navBtn(c.key, c.label, c.icon); }).join('') +
             '</div>' +
           '</aside>' +
           '<!-- GALERI KANAN (grid-cols-1 md:grid-cols-2 gap-4) -->' +
