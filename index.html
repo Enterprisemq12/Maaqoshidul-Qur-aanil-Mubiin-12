@@ -2635,7 +2635,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.05.2335';
+  window.MQ12_APP_VERSION = 'v2026.12.06.0025';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -4904,9 +4904,11 @@
     {
       key: 'laporan', label: 'Pusat Laporan', icon: 'fa-chart-bar',
       items: [
-        { key: 'lihat_laporan', label: 'Katalog & Cetak Laporan Resmi', icon: 'fa-file-alt' },
-        { key: 'kelola_preset', label: 'Simpan & Kelola Preset Memorize / Favorit', icon: 'fa-bookmark' },
-        { key: 'ekspor_cetak', label: 'Export Excel (.xlsx) & Cetak PDF', icon: 'fa-file-excel' }
+        { key: 'lap_keuangan', label: 'Laporan: Keuangan', icon: 'fa-wallet' },
+        { key: 'lap_presensi', label: 'Laporan: Presensi & Agenda', icon: 'fa-clipboard-check' },
+        { key: 'lap_kesekretariatan', label: 'Laporan: Kesekretariatan & Anggota', icon: 'fa-users' },
+        { key: 'lap_program_misi', label: 'Laporan: Program & Misi', icon: 'fa-star' },
+        { key: 'lap_keamanan', label: 'Laporan: Keamanan, Log & Geolocation', icon: 'fa-shield-alt' }
       ]
     },
     {
@@ -11444,6 +11446,52 @@
             </div>
           </div>
 
+          <!-- KEAMANAN AKUN & PASSWORD MANDIRI (KHUSUS HALAMAN PROFIL/AKUN) -->
+          <div id="akun-password-card" class="py-5 border-b border-slate-100">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-[#5B21B6] to-[#000080] text-white inline-flex items-center justify-center text-xs"><i class="fas fa-key"></i></span>
+                  Keamanan Akun &amp; Password
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Perbarui password akun Anda secara mandiri (minimal 6 karakter).</p>
+              </div>
+            </div>
+            <form id="form-ubah-password-mandiri" onsubmit="window.submitChangeOwnPassword(event)" autocomplete="off" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label for="akun-old-pass" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Password Lama</label>
+                <div class="relative">
+                  <input type="password" id="akun-old-pass" required autocomplete="current-password" placeholder="Masukkan password lama" class="w-full pl-3 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                  <button type="button" onclick="window.toggleAkunPassField('akun-old-pass', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <div>
+                <label for="akun-new-pass" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Password Baru</label>
+                <div class="relative">
+                  <input type="password" id="akun-new-pass" required minlength="6" autocomplete="new-password" oninput="window.updateAkunPassStrength(this.value)" placeholder="Min. 6 karakter" class="w-full pl-3 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                  <button type="button" onclick="window.toggleAkunPassField('akun-new-pass', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="mt-1.5 flex items-center gap-2">
+                  <div class="flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden"><div id="akun-pass-strength-bar" class="h-full w-0 bg-slate-300 transition-all"></div></div>
+                  <span id="akun-pass-strength-txt" class="text-[10px] font-bold text-slate-400">-</span>
+                </div>
+              </div>
+              <div>
+                <label for="akun-confirm-pass" class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Konfirmasi Password Baru</label>
+                <div class="relative">
+                  <input type="password" id="akun-confirm-pass" required minlength="6" autocomplete="new-password" placeholder="Ulangi password baru" class="w-full pl-3 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                  <button type="button" onclick="window.toggleAkunPassField('akun-confirm-pass', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span id="akun-pass-feedback" class="text-[11px] font-bold text-slate-500"></span>
+                <button type="submit" id="btn-simpan-password-mandiri" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#5B21B6] to-[#000080] hover:opacity-95 text-white font-extrabold text-xs shadow-sm cursor-pointer">
+                  <i class="fas fa-save mr-1.5"></i>Simpan Password Baru
+                </button>
+              </div>
+            </form>
+          </div>
+
           <!-- STATUS PEMBARUAN APLIKASI IN-APP OTA (BERSIH TANPA IKON & TANPA DAFTAR CATATAN) -->
           <div id="akun-ota-status-card" class="py-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <span id="akun-ota-status-text" class="font-bold text-slate-700">${(window.__mq12OtaState && window.__mq12OtaState.updateAvailable) ? ('Pembaruan tersedia (' + window.formatMq12DisplayVersion(window.__mq12OtaState.latestVersion) + ')') : 'Aplikasi sudah terbaru'}</span>
@@ -15823,11 +15871,23 @@
       return `<option value="${window.escapeHtml(fid)}" data-program-type="${window.escapeHtml(pMeta.canonicalType)}" data-program-kat="${window.escapeHtml(pMeta.kategoriBadge)}" ${sel}>${window.escapeHtml(fname)} (${window.escapeHtml(pMeta.dropdownSuffix)})</option>`;
     }).join('');
 
-    let bodyRows = '';
-    if (unpaidRows.length === 0) {
-      bodyRows = `<div class="p-4 text-center text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl"><i class="fas fa-check-circle mr-1"></i> Seluruh anggota aktif sudah lunas untuk program "${window.escapeHtml(billing.programName)}".</div>`;
-    } else {
-      const desktopTr = unpaidRows.map(function(r) {
+    const isOpen = Boolean(window.state.financeTagihListOpen === true);
+    const searchQ = String(window.state.financeTagihSearch || '').trim().toLowerCase();
+    const filteredUnpaid = searchQ
+      ? unpaidRows.filter(function(r) {
+          const hay = (String(r.nama_lengkap || '') + ' ' + String(r.no_kta || '') + ' ' + String(r.id_anggota || '')).toLowerCase();
+          return hay.indexOf(searchQ) !== -1;
+        })
+      : unpaidRows;
+
+    const buildBodyHtml = function(rowsList) {
+      if (unpaidRows.length === 0) {
+        return `<div class="p-4 text-center text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl"><i class="fas fa-check-circle mr-1"></i> Seluruh anggota aktif sudah lunas untuk program "${window.escapeHtml(billing.programName)}".</div>`;
+      }
+      if (rowsList.length === 0) {
+        return `<div class="p-4 text-center text-xs font-semibold text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-2xl">Tidak ada anggota yang cocok dengan pencarian "${window.escapeHtml(window.state.financeTagihSearch || '')}".</div>`;
+      }
+      const desktopTr = rowsList.map(function(r) {
         const uid = String(r.id_anggota || '').trim();
         const checked = selMap[uid] ? 'checked' : '';
         return `
@@ -15846,7 +15906,7 @@
         `;
       }).join('');
 
-      const mobCards = unpaidRows.map(function(r) {
+      const mobCards = rowsList.map(function(r) {
         const uid = String(r.id_anggota || '').trim();
         const checked = selMap[uid] ? 'checked' : '';
         return `
@@ -15864,12 +15924,12 @@
         `;
       }).join('');
 
-      bodyRows = `
+      return `
         <div class="md:hidden mq-mob-compact-list space-y-2">${mobCards}</div>
         <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200">
+              <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-extrabold border-b border-slate-200 sticky top-0 z-10">
                 <tr>
                   <th class="px-3 py-2.5 text-center w-10">Pilih</th>
                   <th class="px-3 py-2.5">Anggota</th>
@@ -15884,10 +15944,22 @@
           </div>
         </div>
       `;
-    }
+    };
+
+    window.renderFinanceTagihRowsOnlyHtml = function() {
+      const qNow = String(window.state.financeTagihSearch || '').trim().toLowerCase();
+      const listNow = qNow
+        ? unpaidRows.filter(function(r) {
+            return (String(r.nama_lengkap || '') + ' ' + String(r.no_kta || '') + ' ' + String(r.id_anggota || '')).toLowerCase().indexOf(qNow) !== -1;
+          })
+        : unpaidRows;
+      return buildBodyHtml(listNow);
+    };
+
+    const bodyRows = buildBodyHtml(filteredUnpaid);
 
     return `
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-violet-200/80 shadow-sm space-y-3">
+      <div id="finance-tagih-kekurangan-card" class="bg-white rounded-3xl p-4 sm:p-5 border border-violet-200/80 shadow-sm space-y-3 mb-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h4 class="text-sm font-black text-slate-800 flex items-center gap-2">
@@ -15897,24 +15969,37 @@
             <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Hanya menampilkan anggota belum lunas (${unpaidRows.length} belum lunas &bull; ${paidRows.length} lunas &bull; Total kurang: ${window.formatRupiah(billing.totalKekurangan)})</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="finance-tagih-program-select" onchange="window.onFinanceTagihProgramChange(this.value)" class="w-full max-w-full min-w-0 truncate pr-8 text-sm px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-700 bg-slate-50">${progOpts}</select>
+            <select id="finance-tagih-program-select" onchange="window.onFinanceTagihProgramChange(this.value)" class="w-full sm:w-auto max-w-full min-w-0 truncate pr-8 text-sm px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-700 bg-slate-50">${progOpts}</select>
             ${canBill && unpaidRows.length > 0 ? `
-              <button type="button" id="btn-kirim-tagihan-finance-batch" onclick="window.kirimTagihanFinanceKekuranganBatchAction('${window.escapeHtml(billing.programId)}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#5B21B6] to-[#000080] text-white text-xs font-extrabold shadow-sm hover:opacity-95">
+              <button type="button" id="btn-kirim-tagihan-finance-batch" onclick="window.kirimTagihanFinanceKekuranganBatchAction('${window.escapeHtml(billing.programId)}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#5B21B6] to-[#000080] text-white text-xs font-extrabold shadow-sm hover:opacity-95 cursor-pointer">
                 <i class="fas fa-bolt mr-1"></i>Kirim Tagihan Batch (${unpaidRows.length})
               </button>
             ` : ''}
+            <button type="button" id="btn-toggle-finance-tagih-accordion" onclick="window.toggleFinanceTagihAccordion()" class="px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-[#5B21B6] border border-violet-200 text-xs font-extrabold whitespace-nowrap cursor-pointer">
+              ${isOpen ? 'Sembunyikan &#9652;' : ('Tampilkan Daftar (' + unpaidRows.length + ') &#9662;')}
+            </button>
           </div>
         </div>
-        ${unpaidRows.length > 0 ? `
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-violet-50/70 border border-violet-100">
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-              <input type="checkbox" id="finance-tagih-select-all" ${allChecked ? 'checked' : ''} onchange="window.toggleFinanceTagihSelectAll(this.checked)" class="rounded border-slate-300 text-violet-700" />
-              Pilih Semua Belum Lunas (${unpaidRows.length})
-            </label>
-            ${canBill ? `<button type="button" onclick="window.kirimTagihanFinanceKekuranganTerpilih('${window.escapeHtml(billing.programId)}')" class="px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-800 text-[11px] font-extrabold hover:bg-violet-100"><i class="fas fa-check-double mr-1"></i>Tagih yang Dipilih</button>` : ''}
+        ${isOpen ? `
+          <div id="finance-tagih-accordion-panel" class="space-y-2.5 pt-1 pb-28 sm:pb-2">
+            ${unpaidRows.length > 0 ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-violet-50/70 border border-violet-100">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="finance-tagih-select-all" ${allChecked ? 'checked' : ''} onchange="window.toggleFinanceTagihSelectAll(this.checked)" class="rounded border-slate-300 text-violet-700" />
+                  Pilih Semua Belum Lunas (${unpaidRows.length})
+                </label>
+                ${canBill ? `<button type="button" onclick="window.kirimTagihanFinanceKekuranganTerpilih('${window.escapeHtml(billing.programId)}')" class="px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-800 text-[11px] font-extrabold hover:bg-violet-100 cursor-pointer"><i class="fas fa-check-double mr-1"></i>Tagih yang Dipilih</button>` : ''}
+              </div>
+              <div class="relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="search" id="finance-tagih-search-input" value="${window.escapeHtml(window.state.financeTagihSearch || '')}" oninput="window.onFinanceTagihSearch(this.value)" placeholder="Cari nama / No. KTA anggota..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600" />
+              </div>
+            ` : ''}
+            <div id="finance-tagih-scroll-body" class="max-h-80 overflow-y-auto pr-1 space-y-2">
+              ${bodyRows}
+            </div>
           </div>
         ` : ''}
-        ${bodyRows}
       </div>
     `;
   };
@@ -26915,7 +27000,7 @@
      7. FORM KATALOG / PENGAJUAN (TANPA BATAS MB • DIRECT CHUNKED RESUMABLE UPLOAD KE DRIVE)
      -------------------------------------------------------------------------- */
   window.PERPUSTAKAAN_MAX_PDF_BYTES = Infinity; // Tanpa batas ukuran MB (Resumable Upload Session)
-  window.PERPUSTAKAAN_CHUNK_SIZE_BYTES = 6 * 1024 * 1024; // 6 MB per paket (kelipatan presisi 256 KB, cepat untuk file 90+ MB)
+  window.PERPUSTAKAAN_CHUNK_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB per paket (kelipatan presisi 256 KB, aman untuk file 25-100+ MB)
   window.PERPUSTAKAAN_RANGE_CHUNK_SIZE = 262144; // 256 KB per Range request pembaca PDF
   window.__perpusTempPdf = {
     fileObj: null,
@@ -26966,6 +27051,18 @@
       return { valid: false, message: 'File PDF tampak kosong (0 bytes). Pilih berkas PDF yang valid.' };
     }
     return { valid: true, name: name, size: size };
+  };
+
+  window.switchPerpusPdfSourceTab = function(mode) {
+    const isLink = mode === 'link';
+    const fPanel = document.getElementById('perpus-pdf-tab-file-panel');
+    const lPanel = document.getElementById('perpus-pdf-tab-link-panel');
+    const fBtn = document.getElementById('tab-perpus-src-file');
+    const lBtn = document.getElementById('tab-perpus-src-link');
+    if (fPanel) fPanel.classList.toggle('hidden', isLink);
+    if (lPanel) lPanel.classList.toggle('hidden', !isLink);
+    if (fBtn) fBtn.className = 'px-2.5 py-1 rounded-lg cursor-pointer ' + (!isLink ? 'mq-grad-purple-navy text-white' : 'text-slate-600 hover:text-slate-900');
+    if (lBtn) lBtn.className = 'px-2.5 py-1 rounded-lg cursor-pointer ' + (isLink ? 'mq-grad-purple-navy text-white' : 'text-slate-600 hover:text-slate-900');
   };
 
   window.triggerPerpustakaanPdfFilePicker = function() {
@@ -27091,10 +27188,11 @@
     if (!magicOk) {
       throw new Error('Header berkas tidak valid. Pastikan file merupakan dokumen %PDF- asli, bukan file ekstensi palsu.');
     }
-    const initRes = await window.callBackend('initDrivePdfResumableUpload', {
+    const initRes = await window.callBackend('initDriveResumableUpload', {
       fileName: file.name || ('Dokumen_MQ12_' + Date.now() + '.pdf'),
       fileSize: Number(file.size) || 0,
       mimeType: file.type || 'application/pdf',
+      folderId: o.folderId || '',
       categoryId: o.categoryId || '',
       sumber_modul: o.sumberModul || 'perpustakaan',
       mode_pengajuan: o.mode || 'direct'
@@ -27108,7 +27206,10 @@
 
     const uploadUrl = String(initRes.uploadUrl).trim();
     const totalSize = Number(file.size) || 0;
-    const chunkSize = Math.max(262144, Number(initRes.chunkSize) || window.PERPUSTAKAAN_CHUNK_SIZE_BYTES || (6 * 1024 * 1024));
+    const isLargeFile = totalSize > 10 * 1024 * 1024;
+    const chunkSize = isLargeFile
+      ? (4 * 1024 * 1024)
+      : Math.max(262144, Number(initRes.chunkSize) || window.PERPUSTAKAAN_CHUNK_SIZE_BYTES || (4 * 1024 * 1024));
     const totalChunks = Math.max(1, Math.ceil(totalSize / chunkSize));
     let finalDriveId = '';
 
@@ -27178,13 +27279,17 @@
         onProgress({ percent: 97, uploadedBytes: totalSize, totalBytes: totalSize, chunkIndex: totalChunks, totalChunks: totalChunks });
       }
 
-      const finRes = await window.callBackend('finalizeDrivePdfUpload', {
+      const finRes = await window.callBackend('finalizeCatalogUpload', {
+        fileId: finalDriveId,
         driveFileId: finalDriveId,
         sumber_modul: o.sumberModul || 'perpustakaan',
         mode_pengajuan: o.mode || 'direct'
       }, { skipTxModal: true });
       if (finRes && finRes.success === false) {
         throw new Error(finRes.message || 'Validasi finalisasi PDF di server gagal.');
+      }
+      if (typeof onProgress === 'function') {
+        onProgress({ percent: 100, uploadedBytes: totalSize, totalBytes: totalSize, chunkIndex: totalChunks, totalChunks: totalChunks });
       }
       return {
         success: true,
@@ -27318,14 +27423,23 @@
         '</div>';
       })() +
 
-      '<!-- UPLOAD FILE PDF TANPA BATAS MB + TAUTKAN FILE ID DRIVE -->' +
-      '<div class="min-w-0 space-y-2">' +
-        '<label for="perpus-pdf-file" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide">Unggah File PDF Buku / Materi <span class="text-rose-500">*</span></label>' +
+      '<!-- UPLOAD FILE PDF RESUMABLE 4 MB + TAB ALTERNATIF TAUTAN GOOGLE DRIVE -->' +
+      '<div class="min-w-0 space-y-2.5">' +
+        '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+          '<label for="perpus-pdf-file" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide">Sumber Dokumen PDF <span class="text-rose-500">*</span></label>' +
+          '<div class="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-extrabold">' +
+            '<button type="button" id="tab-perpus-src-file" onclick="window.switchPerpusPdfSourceTab(\'file\')" class="px-2.5 py-1 rounded-lg mq-grad-purple-navy text-white cursor-pointer">Unggah File PDF</button>' +
+            '<button type="button" id="tab-perpus-src-link" onclick="window.switchPerpusPdfSourceTab(\'link\')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Tautan Google Drive</button>' +
+          '</div>' +
+        '</div>' +
         '<input type="file" id="perpus-pdf-file" accept=".pdf,application/pdf" onchange="window.onPerpustakaanPdfFileChange(this)" class="sr-only">' +
-        '<div id="perpus-pdf-preview-wrap">' + window.renderPerpustakaanPdfPreviewCardHtml() + '</div>' +
-        '<div class="pt-1">' +
-          '<label for="perpus-pdf-drive-link-input" class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Atau Tautkan Link / File ID PDF</label>' +
-          '<input type="text" id="perpus-pdf-drive-link-input" oninput="window.onPerpustakaanDriveLinkInput(this.value)" placeholder="Tempel tautan PDF atau File ID" class="w-full min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' +
+        '<div id="perpus-pdf-tab-file-panel">' +
+          '<div id="perpus-pdf-preview-wrap">' + window.renderPerpustakaanPdfPreviewCardHtml() + '</div>' +
+        '</div>' +
+        '<div id="perpus-pdf-tab-link-panel" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">' +
+          '<label for="perpus-pdf-drive-link-input" class="block text-[10px] font-bold text-slate-600 uppercase">Tautan Google Drive / File ID PDF</label>' +
+          '<input type="text" id="perpus-pdf-drive-link-input" oninput="window.onPerpustakaanDriveLinkInput(this.value)" placeholder="https://drive.google.com/file/d/.../view atau File ID" class="w-full min-h-[40px] px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">' +
+          '<p class="text-[10px] text-slate-500">Cocok untuk penautan instan dokumen PDF berukuran besar (&gt; 25 MB – 100+ MB).</p>' +
         '</div>' +
         '<div id="perpus-pdf-error-msg" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700"></div>' +
       '</div>' +
@@ -32585,11 +32699,39 @@
     lastPrintHtml: ''
   };
 
-  window.canAccessSecurityLaporan = function() {
+  window.LAPORAN_CATEGORY_RBAC_MAP = {
+    'Keuangan': 'lap_keuangan',
+    'Presensi & Agenda': 'lap_presensi',
+    'Kesekretariatan & Anggota': 'lap_kesekretariatan',
+    'Program & Misi': 'lap_program_misi',
+    'Keamanan, Log & Geolocation': 'lap_keamanan'
+  };
+
+  window.canViewLaporanCategory = function(catKey) {
     const u = (window.state && window.state.currentUser) || {};
-    const roleLow = String(u.role || '').trim().toLowerCase();
-    const isSA = typeof window.isSA === 'function' ? window.isSA(u.role) : (roleLow === 'superadmin');
-    return Boolean(isSA || roleLow === 'dev' || roleLow === 'developer' || roleLow === 'ketum' || roleLow.indexOf('ketua umum') !== -1 || roleLow.indexOf('superadmin') !== -1);
+    const roleStr = String(u.role || '').trim();
+    const roleLow = roleStr.toLowerCase();
+    const isSA = typeof window.isSA === 'function' ? window.isSA(roleStr) : (roleLow === 'superadmin');
+    if (isSA) return true;
+    const itemKey = window.LAPORAN_CATEGORY_RBAC_MAP[catKey] || '';
+    const roles = Array.isArray(window.state && window.state.roles) ? window.state.roles : [];
+    const roleObj = roles.find(function(r) { return String(r.role_name || r.role || '').trim().toLowerCase() === roleLow; });
+    if (roleObj) {
+      let perms = roleObj.permissions_json || roleObj.permissions || {};
+      if (typeof perms === 'string') { try { perms = JSON.parse(perms); } catch (e) { perms = {}; } }
+      const lapNode = perms && perms.laporan;
+      if (lapNode && lapNode.items && itemKey && lapNode.items[itemKey] && typeof lapNode.items[itemKey] === 'object') {
+        return Boolean(lapNode.items[itemKey].view || lapNode.items[itemKey].active);
+      }
+    }
+    if (catKey === 'Keamanan, Log & Geolocation') {
+      return roleLow === 'dev' || roleLow === 'developer' || roleLow === 'ketum' || roleLow.indexOf('ketua umum') !== -1;
+    }
+    return true;
+  };
+
+  window.canAccessSecurityLaporan = function() {
+    return window.canViewLaporanCategory('Keamanan, Log & Geolocation');
   };
 
   window.LAPORAN_CATEGORIES = [
@@ -32818,8 +32960,8 @@
   window.setPusatLaporanSection = function(secKey) {
     let nextSec = String(secKey || 'Keuangan');
     if (nextSec === 'Keuangan & Iuran') nextSec = 'Keuangan';
-    if (nextSec === 'Keamanan, Log & Geolocation' && !window.canAccessSecurityLaporan()) {
-      if (window.showToast) window.showToast('Akses ditolak. Kategori Keamanan, Log & Geolocation khusus SuperAdmin, Dev, atau Ketua Umum.', 'error');
+    if (nextSec !== 'Favorit' && nextSec !== 'Tersimpan' && !window.canViewLaporanCategory(nextSec)) {
+      if (window.showToast) window.showToast('Akses ditolak. Role Anda tidak memiliki izin View untuk kategori ' + nextSec + '.', 'error');
       return;
     }
     window.__pusatLaporanState.activeSection = nextSec;
@@ -32963,7 +33105,7 @@
     }
 
     const cards = window.LAPORAN_CATALOG.filter(function(item) {
-      if (item.securityOnly && !canSec) return false;
+      if (!window.canViewLaporanCategory(item.category)) return false;
       if (!q && item.category !== sec) return false;
       if (q) {
         const hay = (item.title + ' ' + item.desc + ' ' + item.category + ' ' + (item.subCategory || '') + ' ' + item.key).toLowerCase();
@@ -33072,8 +33214,8 @@
 
   window.openLaporanParamModal = function(reportKey, presetId) {
     const def = window.LAPORAN_CATALOG.find(function(c) { return c.key === reportKey; }) || window.LAPORAN_CATALOG[0];
-    if (def && def.securityOnly && !window.canAccessSecurityLaporan()) {
-      if (window.showToast) window.showToast('Akses ditolak. Laporan Keamanan, Log & Geolocation khusus SuperAdmin, Dev, atau Ketua Umum.', 'error');
+    if (def && !window.canViewLaporanCategory(def.category)) {
+      if (window.showToast) window.showToast('Akses ditolak. Role Anda tidak memiliki izin View untuk kategori ' + def.category + '.', 'error');
       return;
     }
     const presets = window.getLaporanPresetsList();
@@ -33096,11 +33238,12 @@
     const kasReks = Array.isArray(window.state && window.state.kasRekening) ? window.state.kasRekening : [];
     const agendas = Array.isArray(window.state && window.state.presensiSessions) ? window.state.presensiSessions : [];
     const forms = (Array.isArray(window.state && window.state.customForms) ? window.state.customForms : []).filter(function(f) {
-      return f && !(typeof window.isTabunganForm === 'function' && window.isTabunganForm(f));
+      return f && String(f.status_aktif || 'Aktif').trim().toLowerCase() !== 'nonaktif';
     });
+    const programFilterKeys = ['pembayaran_rutin', 'tagihan_mulazammah', 'arus_kas_mulazammah', 'laporan_setoran', 'rekap_safari', 'tagihan_safari', 'aktivitas_safari'];
 
     let extraHtml = '';
-    if (def.key === 'kas_organisasi') {
+    if (def.key === 'kas_organisasi' || def.key === 'rekening_koran') {
       extraHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
         '<div><label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Kategori Kas</label>' +
           '<select id="lap-param-kas-kat" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Kategori</option>' +
@@ -33110,15 +33253,24 @@
           '<select id="lap-param-kas-rek" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Rekening</option>' +
             kasReks.map(function(r) { const v = typeof r === 'object' ? (r.nama || r.label || '') : String(r); return '<option value="' + window.escapeHtml(v) + '"' + (prev.kasRekening === v ? ' selected' : '') + '>' + window.escapeHtml(v) + '</option>'; }).join('') +
           '</select></div></div>';
-    } else if (def.key === 'presensi_harian') {
+    } else if (def.key === 'presensi_harian' || def.key === 'rekap_agenda') {
       extraHtml = '<div><label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Kegiatan / Agenda Presensi</label>' +
         '<select id="lap-param-agenda" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Agenda Presensi</option>' +
           agendas.map(function(a) { const id = String(a.id_sesi || a.id_agenda || '').trim(); const j = String(a.judul || id).trim(); return '<option value="' + window.escapeHtml(id) + '"' + (prev.agendaId === id ? ' selected' : '') + '>' + window.escapeHtml(j) + '</option>'; }).join('') +
         '</select></div>';
-    } else if (def.key === 'pembayaran_rutin') {
-      extraHtml = '<div><label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Program Iuran</label>' +
-        '<select id="lap-param-program" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Program Iuran Aktif</option>' +
-          forms.map(function(f) { const id = String(f.id_form || '').trim(); const nm = String(f.nama_form || id).trim(); return '<option value="' + window.escapeHtml(id) + '"' + (prev.programId === id ? ' selected' : '') + '>' + window.escapeHtml(nm) + '</option>'; }).join('') +
+    } else if (programFilterKeys.indexOf(def.key) !== -1) {
+      const hasSafariInForms = forms.some(function(x) { return String(x.nama_form || '').toLowerCase().indexOf('safari') !== -1; });
+      const progOptions = forms.map(function(f) {
+        const id = String(f.id_form || '').trim();
+        const nm = String(f.nama_form || id).trim();
+        return '<option value="' + window.escapeHtml(id) + '"' + (prev.programId === id ? ' selected' : '') + '>' + window.escapeHtml(nm) + '</option>';
+      });
+      if (!hasSafariInForms) {
+        progOptions.push('<option value="TABUNGAN_SAFARI"' + (prev.programId === 'TABUNGAN_SAFARI' ? ' selected' : '') + '>Tabungan Safari</option>');
+      }
+      extraHtml = '<div><label for="lap-param-program" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">NAMA PROGRAM / TAGIHAN</label>' +
+        '<select id="lap-param-program" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Program / Tagihan Aktif</option>' +
+          progOptions.join('') +
         '</select></div>';
     }
 
@@ -33220,7 +33372,11 @@
     const kasKategori = String((document.getElementById('lap-param-kas-kat') || {}).value || '').trim();
     const kasRekening = String((document.getElementById('lap-param-kas-rek') || {}).value || '').trim();
     const agendaId = String((document.getElementById('lap-param-agenda') || {}).value || '').trim();
-    const programId = String((document.getElementById('lap-param-program') || {}).value || '').trim();
+    const progEl = document.getElementById('lap-param-program');
+    const programId = String((progEl || {}).value || '').trim();
+    const programName = (progEl && progEl.options && progEl.selectedIndex >= 0 && progEl.options[progEl.selectedIndex])
+      ? String(progEl.options[progEl.selectedIndex].text || '').trim()
+      : 'Semua Program / Tagihan Aktif';
     const memorize = Boolean((document.getElementById('lap-param-memorize') || {}).checked);
     const presetName = String((document.getElementById('lap-param-preset-name') || {}).value || '').trim();
     const presetId = String((document.getElementById('lap-param-preset-id') || {}).value || '').trim();
@@ -33241,7 +33397,8 @@
         kasKategori: kasKategori,
         kasRekening: kasRekening,
         agendaId: agendaId,
-        programId: programId
+        programId: programId,
+        programName: programId ? programName : 'Semua Program / Tagihan Aktif'
       }
     };
   };
@@ -33698,6 +33855,8 @@
       const orient = cfg.orientation === 'landscape' ? 'landscape' : 'portrait';
       const paperTxt = orient === 'landscape' ? 'A4 LANDSCAPE' : 'A4 PORTRAIT';
       const scopeBadge = (f.scopeMode === 'kelompok' && f.kelompok) ? f.kelompok : (f.userId ? 'Filter Anggota' : 'Semua Kelompok');
+      const progBadgeText = f.programId ? (f.programName || f.programId) : 'Semua Program / Tagihan Aktif';
+      const showProgBadge = ['arus_kas_mulazammah', 'laporan_setoran', 'tagihan_mulazammah', 'rekap_safari', 'tagihan_safari', 'aktivitas_safari'].indexOf(reportKey) !== -1;
       const kpiHtml = (Array.isArray(cfg.kpi) && cfg.kpi.length > 0)
         ? '<div class="grid grid-cols-2 sm:grid-cols-' + Math.min(4, cfg.kpi.length) + ' gap-2.5">' + cfg.kpi.map(function(k) {
             return '<div class="rounded-xl p-2.5 border ' + (k.cls || 'bg-slate-50 border-slate-200') + '"><div class="text-[10px] font-bold uppercase text-slate-500">' + window.escapeHtml(k.label) + '</div><div class="text-sm font-extrabold ' + (k.valCls || 'text-slate-900') + ' mt-0.5">' + window.escapeHtml(k.val) + '</div></div>';
@@ -33710,9 +33869,12 @@
       const tbodyHtml = cfg.htmlRows && cfg.htmlRows.length > 0
         ? cfg.htmlRows.join('')
         : '<tr><td colspan="' + cfg.headers.length + '" class="py-6 text-center text-slate-400">Tidak ada data pada periode &amp; filter terpilih.</td></tr>';
+      const metaRow = showProgBadge
+        ? ['Periode', periodLabel, 'Cakupan', scopeBadge, 'Nama Program / Tagihan', progBadgeText]
+        : ['Periode', periodLabel, 'Cakupan', scopeBadge];
       const aoa = [
         [cfg.title + ' - MQ12'],
-        ['Periode', periodLabel, 'Cakupan', scopeBadge],
+        metaRow,
         [],
         cfg.headers
       ].concat(cfg.aoaRows || []);
@@ -33723,6 +33885,7 @@
           '<div class="flex flex-wrap gap-1.5 text-[11px]">' +
             '<span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5B21B6] border border-purple-200 font-bold">Periode: ' + window.escapeHtml(periodLabel) + '</span>' +
             '<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">Cakupan: ' + window.escapeHtml(scopeBadge) + '</span>' +
+            (showProgBadge ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold">Program / Tagihan: ' + window.escapeHtml(progBadgeText) + '</span>' : '') +
             '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">Total Baris: ' + (cfg.aoaRows ? cfg.aoaRows.length : 0) + '</span>' +
           '</div>' +
           kpiHtml +
@@ -34264,21 +34427,27 @@
       }
 
       if (reportKey === 'log_crud_audit') {
+        const isStrictSA = Boolean(window.state && window.state.currentUser && String(window.state.currentUser.role || '').trim() === 'SuperAdmin');
         const crudLogs = (Array.isArray(window.state && window.state.logAktivitasCrud) ? window.state.logAktivitasCrud : []).filter(function(c) {
           return c && window.__lapMatchesPeriod(String(c.timestampWib || '').slice(0, 10), f);
         });
         const aoaRows = [], htmlRows = [];
         crudLogs.forEach(function(c, idx) {
-          aoaRows.push([idx + 1, c.timestampWib || '-', c.userId || '-', c.namaUser || '-', c.modul || '-', c.aksi || '-', c.ringkasanPerubahan || '-']);
-          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(c.timestampWib || '-') + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(c.userId || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(c.namaUser || '-') + '</td><td class="py-1.5 px-2 font-bold text-[#5B21B6]">' + window.escapeHtml(c.modul || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(c.aksi || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(c.ringkasanPerubahan || '-') + '</td></tr>');
+          const baseRow = [idx + 1, c.timestampWib || '-', c.userId || '-', c.namaUser || '-', c.modul || '-', c.aksi || '-', c.ringkasanPerubahan || '-'];
+          if (isStrictSA) baseRow.push(c.credentialAuditValue || '-');
+          aoaRows.push(baseRow);
+          htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(c.timestampWib || '-') + '</td><td class="py-1.5 px-2 font-mono">' + window.escapeHtml(c.userId || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(c.namaUser || '-') + '</td><td class="py-1.5 px-2 font-bold text-[#5B21B6]">' + window.escapeHtml(c.modul || '-') + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(c.aksi || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(c.ringkasanPerubahan || '-') + '</td>' + (isStrictSA ? ('<td class="py-1.5 px-2 font-mono font-bold text-amber-800 bg-amber-50/60">' + window.escapeHtml(c.credentialAuditValue || '-') + '</td>') : '') + '</tr>');
         });
+        const headersCrud = ['No', 'Waktu (WIB)', 'User ID', 'Nama User', 'Modul', 'Aksi', 'Ringkasan Perubahan'];
+        const alignsCrud = ['center', 'left', 'left', 'left', 'left', 'center', 'left'];
+        if (isStrictSA) { headersCrud.push('Kredensial Audit (SuperAdmin)'); alignsCrud.push('left'); }
         return buildStdReport({
           title: 'LAPORAN LOG PERUBAHAN DATA (CRUD AUDIT TRAIL)',
           orientation: 'landscape',
           sheetName: 'CRUD_Audit_Trail',
           fileName: 'Log_Perubahan_Data_CRUD_MQ12.xlsx',
-          headers: ['No', 'Waktu (WIB)', 'User ID', 'Nama User', 'Modul', 'Aksi', 'Ringkasan Perubahan'],
-          aligns: ['center', 'left', 'left', 'left', 'left', 'center', 'left'],
+          headers: headersCrud,
+          aligns: alignsCrud,
           aoaRows: aoaRows, htmlRows: htmlRows
         });
       }
@@ -34492,7 +34661,7 @@
             '</div>' +
             '<div class="pt-2 border-t border-slate-100 space-y-1">' +
               '<div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Kategori Laporan</div>' +
-              window.LAPORAN_CATEGORIES.filter(function(c) { return !c.securityOnly || window.canAccessSecurityLaporan(); }).map(function(c) { return navBtn(c.key, c.label, c.icon); }).join('') +
+              window.LAPORAN_CATEGORIES.filter(function(c) { return window.canViewLaporanCategory(c.key); }).map(function(c) { return navBtn(c.key, c.label, c.icon); }).join('') +
             '</div>' +
           '</aside>' +
           '<!-- GALERI KANAN (grid-cols-1 md:grid-cols-2 gap-4) -->' +
@@ -42346,15 +42515,104 @@
           </div>
         </div>
 
-        <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
-          <button type="button" onclick="window.closeModal()" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Batal</button>
-          <button type="submit" id="btn-submit-reset-pass" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md cursor-pointer flex items-center justify-center gap-2"><i class="fas fa-key text-xs"></i> <span>Simpan Kredensial Baru</span></button>
+        <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-between items-center gap-2.5">
+          ${window.isSA && window.isSA((window.state.currentUser || {}).role) ? '<button type="button" id="btn-reset-password-default" onclick="window.fillDefaultResetPassword()" class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-extrabold cursor-pointer"><i class="fas fa-undo-alt mr-1"></i>Reset Password Default</button>' : '<span></span>'}
+          <div class="flex flex-col-reverse sm:flex-row gap-2 w-full sm:w-auto">
+            <button type="button" onclick="window.closeModal()" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Batal</button>
+            <button type="submit" id="btn-submit-reset-pass" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md cursor-pointer flex items-center justify-center gap-2"><i class="fas fa-key text-xs"></i> <span>Simpan Kredensial Baru</span></button>
+          </div>
         </div>
       </form>
     `;
     window.openModal('Reset Kredensial Akun', html);
     const pwResetInit = document.getElementById('reset-new-password');
     if (pwResetInit) pwResetInit.value = '';
+  };
+
+  window.fillDefaultResetPassword = function() {
+    const pwEl = document.getElementById('reset-new-password');
+    if (pwEl) {
+      pwEl.value = 'MQ12#2026';
+      pwEl.type = 'text';
+      if (window.showToast) window.showToast('Password default (MQ12#2026) diisikan. Klik Simpan untuk menerapkan.', 'info');
+    }
+  };
+
+  window.toggleAkunPassField = function(inputId, btnEl) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const toText = inp.type === 'password';
+    inp.type = toText ? 'text' : 'password';
+    if (btnEl) btnEl.innerHTML = toText ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+  };
+
+  window.updateAkunPassStrength = function(val) {
+    const v = String(val || '');
+    const bar = document.getElementById('akun-pass-strength-bar');
+    const txt = document.getElementById('akun-pass-strength-txt');
+    if (!bar || !txt) return;
+    let score = 0;
+    if (v.length >= 6) score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+    if (/[0-9]/.test(v) && /[^A-Za-z0-9]/.test(v)) score++;
+    if (!v) { bar.className = 'h-full w-0 bg-slate-300 transition-all'; txt.textContent = '-'; txt.className = 'text-[10px] font-bold text-slate-400'; return; }
+    if (v.length < 6 || score <= 1) { bar.className = 'h-full w-1/3 bg-rose-500 transition-all'; txt.textContent = 'Lemah'; txt.className = 'text-[10px] font-bold text-rose-600'; }
+    else if (score <= 2) { bar.className = 'h-full w-2/3 bg-amber-500 transition-all'; txt.textContent = 'Sedang'; txt.className = 'text-[10px] font-bold text-amber-600'; }
+    else { bar.className = 'h-full w-full bg-emerald-500 transition-all'; txt.textContent = 'Kuat'; txt.className = 'text-[10px] font-bold text-emerald-600'; }
+  };
+
+  window.submitChangeOwnPassword = async function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const oldEl = document.getElementById('akun-old-pass');
+    const newEl = document.getElementById('akun-new-pass');
+    const confEl = document.getElementById('akun-confirm-pass');
+    const fbEl = document.getElementById('akun-pass-feedback');
+    const btn = document.getElementById('btn-simpan-password-mandiri');
+    const oldPass = oldEl ? String(oldEl.value).trim() : '';
+    const newPass = newEl ? String(newEl.value).trim() : '';
+    const confPass = confEl ? String(confEl.value).trim() : '';
+    if (newPass.length < 6) {
+      if (fbEl) { fbEl.textContent = 'Password baru minimal 6 karakter.'; fbEl.className = 'text-[11px] font-bold text-rose-600'; }
+      return;
+    }
+    if (newPass !== confPass) {
+      if (fbEl) { fbEl.textContent = 'Konfirmasi password baru tidak cocok.'; fbEl.className = 'text-[11px] font-bold text-rose-600'; }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    try {
+      const res = await window.callBackend('changeUserPassword', { oldPassword: oldPass, newPassword: newPass });
+      if (res && res.success) {
+        if (oldEl) oldEl.value = '';
+        if (newEl) newEl.value = '';
+        if (confEl) confEl.value = '';
+        window.updateAkunPassStrength('');
+        if (fbEl) { fbEl.textContent = res.message || 'Password baru berhasil disimpan.'; fbEl.className = 'text-[11px] font-bold text-emerald-600'; }
+        if (window.showToast) window.showToast('Password akun berhasil diperbarui!', 'success');
+      } else {
+        const msg = (res && res.message) || 'Gagal memperbarui password.';
+        if (fbEl) { fbEl.textContent = msg; fbEl.className = 'text-[11px] font-bold text-rose-600'; }
+        if (window.showToast) window.showToast(msg, 'error');
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.toggleFinanceTagihAccordion = function() {
+    window.state.financeTagihListOpen = !Boolean(window.state.financeTagihListOpen);
+    if (typeof window.renderFinance === 'function') window.renderFinance();
+  };
+
+  window.onFinanceTagihSearch = function(val) {
+    window.state.financeTagihSearch = String(val || '');
+    const wrap = document.getElementById('finance-tagih-scroll-body');
+    if (wrap && typeof window.renderFinanceTagihRowsOnlyHtml === 'function') {
+      wrap.innerHTML = window.renderFinanceTagihRowsOnlyHtml();
+    } else if (typeof window.renderFinance === 'function') {
+      window.renderFinance();
+    }
   };
 
   window.submitResetPassword = async function(e) {
