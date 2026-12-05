@@ -1452,39 +1452,46 @@
        ========================================================================= */
     .mq-geo-shell {
       display: flex;
-      flex-direction: column-reverse;
-      height: calc(100dvh - 168px);
+      flex-direction: column;
+      height: calc(100dvh - 178px);
       min-height: 490px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 1rem;
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      position: relative;
     }
     .mq-geo-list-pane {
-      height: 45%;
+      height: 100%;
       min-height: 0;
       width: 100%;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid #e2e8f0;
       background: #ffffff;
       overflow: hidden;
     }
     .mq-geo-map-pane {
-      height: 55%;
+      height: 100%;
       min-height: 0;
       width: 100%;
       position: relative;
       background: #e2e8f0;
       overflow: hidden;
+      flex: 1 1 auto;
     }
-    @media (min-width: 768px) {
+    @media (max-width: 1023px) {
+      .mq-geo-shell.is-mobile-map-full .mq-geo-list-pane { display: none !important; }
+      .mq-geo-shell.is-mobile-map-full .mq-geo-map-pane { display: block !important; height: 100% !important; width: 100% !important; }
+      .mq-geo-shell.is-mobile-list-full .mq-geo-map-pane { display: none !important; }
+      .mq-geo-shell.is-mobile-list-full .mq-geo-list-pane { display: flex !important; height: 100% !important; width: 100% !important; }
+    }
+    @media (min-width: 1024px) {
       .mq-geo-shell {
         flex-direction: row;
-        height: calc(100vh - 156px);
+        height: calc(100vh - 140px);
         min-height: 540px;
-        max-height: 840px;
+        max-height: 860px;
       }
       .mq-geo-list-pane {
         width: 32%;
@@ -1498,6 +1505,13 @@
         flex: 1 1 68%;
         width: auto;
         height: 100%;
+      }
+      .mq-geo-shell.is-list-collapsed .mq-geo-list-pane {
+        display: none !important;
+      }
+      .mq-geo-shell.is-list-collapsed .mq-geo-map-pane {
+        flex: 1 1 100% !important;
+        width: 100% !important;
       }
     }
     .mq-geo-map-pane .leaflet-pane { z-index: 10 !important; }
@@ -1674,51 +1688,45 @@
           </button>
         </div>
       </div>
-      <!-- HEADER DESKTOP ICON-BOX AUTO-FIT (>= 1024px) -->
-      <div id="desktop-iconbox-header" class="hidden lg:flex flex-col w-full bg-gradient-to-r from-[#5B21B6] to-[#000080] text-white shadow-md">
-        <div class="w-full max-w-[1920px] mx-auto px-4 xl:px-6 pt-1.5 pb-2 flex flex-col">
-          <!-- Pita Motto Atas -->
-          <div id="desktop-header-motto" class="text-[10px] font-bold tracking-widest text-[#FFD700] text-center mb-1.5 uppercase select-none">ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA</div>
+      <!-- HEADER DESKTOP 10-MODUL UTUH & JUDUL 1 BARIS LURUS (>= 1024px — TANPA PITA MOTTO ATAS) -->
+      <div id="desktop-iconbox-header" class="hidden lg:flex w-full bg-gradient-to-r from-[#5B21B6] to-[#000080] text-white shadow-md py-2 px-3">
+        <div class="w-full max-w-[1920px] mx-auto flex items-center justify-between gap-2 xl:gap-3">
+          <!-- ZONA KIRI SATU BARIS LURUS (TANPA PEMBATAS LEBAR KAKU) -->
+          <div class="shrink-0 flex items-center gap-2 cursor-pointer select-none" onclick="window.switchTab('beranda')" title="Beranda MQ12">
+            <div class="w-8 h-8 rounded-full bg-white/15 border border-white/25 p-1 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col justify-center">
+              <span class="text-[11.5px] xl:text-[13px] font-extrabold tracking-[-0.02em] text-white whitespace-nowrap leading-none">Maqooshidul Qur-aanil Mubiin 12</span>
+              <span class="text-[9.5px] font-semibold tracking-wide text-amber-300 whitespace-nowrap leading-none mt-1">EnterpriceMQ12 | Cloud V2.0</span>
+            </div>
+          </div>
 
-          <!-- 3 Zona Kaku: Kiri (Logo+MQ12) | Tengah (Auto-Fit RBAC Icon-Box) | Kanan (Lonceng+Profil+Keluar) -->
-          <div class="flex items-center justify-between gap-4 w-full">
-            <!-- ZONA KIRI -->
-            <div class="shrink-0 flex items-center gap-2.5 cursor-pointer select-none" onclick="window.switchTab('beranda')" title="Beranda MQ12">
-              <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 p-1.5 shadow-sm flex items-center justify-center shrink-0">
-                <img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain">
+          <!-- ZONA TENGAH DINAMIS 10-MODUL UTUH (TANPA max-w-[84px] & TANPA truncate) -->
+          <nav id="desktop-grouped-nav" aria-label="Navigasi Utama Desktop" class="flex-1 min-w-0 flex items-center justify-center gap-1 xl:gap-1.5 overflow-x-auto no-scrollbar px-1">
+            <!-- Di-render dinamis oleh window.renderDynamicDesktopNav() -->
+          </nav>
+
+          <!-- ZONA KANAN: LONCENG, PEMISAH, FOTO KUNING, NAMA+ROLE, KELUAR -->
+          <div class="shrink-0 flex items-center gap-2 pl-1">
+            <button type="button" onclick="window.toggleNotifPanel()" aria-label="Notifikasi" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center relative transition-all cursor-pointer shrink-0">
+              <i class="fas fa-bell text-xs text-[#FFD700]"></i>
+              <span id="desktop-topbar-notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-sm">0</span>
+            </button>
+            <div class="h-7 w-px bg-white/20 shrink-0" aria-hidden="true"></div>
+            <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="window.switchTab('akun')" title="Profil &amp; Akun Saya">
+              <div id="desktop-topbar-user-avatar-wrap" class="w-8 h-8 rounded-xl bg-[#FACC15] overflow-hidden border border-white/30 shadow-sm shrink-0 flex items-center justify-center">
+                <span id="desktop-topbar-user-avatar" class="text-[11px] font-extrabold text-slate-900 select-none">MQ</span>
               </div>
-              <div class="flex flex-col leading-none">
-                <span class="font-extrabold text-white text-lg tracking-tight">MQ12</span>
-                <span class="text-[9px] font-semibold text-amber-200/90 tracking-wider uppercase mt-0.5">Cloud v2.0</span>
+              <div class="text-left leading-tight">
+                <div id="desktop-topbar-user-name" class="text-xs font-bold text-white whitespace-nowrap leading-tight">Pengguna</div>
+                <div id="desktop-topbar-user-role" class="text-[10px] text-amber-200 font-semibold whitespace-nowrap leading-tight mt-0.5">Anggota</div>
               </div>
             </div>
-
-            <!-- ZONA TENGAH AUTO-FIT: KATEGORI MENU RBAC DINAMIS -->
-            <nav id="desktop-grouped-nav" aria-label="Navigasi Utama Desktop" class="flex-1 min-w-0 flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar px-2">
-              <!-- Di-render dinamis oleh window.renderDynamicDesktopNav() -->
-            </nav>
-
-            <!-- ZONA KANAN: LONCENG, PEMISAH, FOTO KUNING, NAMA+ROLE, KELUAR -->
-            <div class="shrink-0 flex items-center gap-2.5 pl-2">
-              <button type="button" onclick="window.toggleNotifPanel()" aria-label="Notifikasi" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center relative transition-all cursor-pointer shrink-0">
-                <i class="fas fa-bell text-sm text-[#FFD700]"></i>
-                <span id="desktop-topbar-notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-sm">0</span>
-              </button>
-              <div class="h-7 w-px bg-white/20 shrink-0" aria-hidden="true"></div>
-              <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="window.switchTab('akun')" title="Profil &amp; Akun Saya">
-                <div id="desktop-topbar-user-avatar-wrap" class="w-9 h-9 rounded-xl bg-[#FACC15] overflow-hidden border border-white/30 shadow-sm shrink-0 flex items-center justify-center">
-                  <span id="desktop-topbar-user-avatar" class="text-xs font-extrabold text-slate-900 select-none">MQ</span>
-                </div>
-                <div class="text-left min-w-0 max-w-[135px]">
-                  <div id="desktop-topbar-user-name" class="text-xs font-bold text-white leading-tight truncate">Pengguna</div>
-                  <div id="desktop-topbar-user-role" class="text-[10px] text-amber-200 font-semibold leading-tight truncate mt-0.5">Anggota</div>
-                </div>
-              </div>
-              <button type="button" onclick="window.confirmLogout(event)" title="Keluar / Logout" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-100 border border-rose-300/30 cursor-pointer flex items-center justify-center gap-1.5 transition-all active:scale-95 shrink-0">
-                <i class="fas fa-sign-out-alt text-[11px]"></i>
-                <span>Keluar</span>
-              </button>
-            </div>
+            <button type="button" onclick="window.confirmLogout(event)" title="Keluar / Logout" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-100 border border-rose-300/30 cursor-pointer flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 whitespace-nowrap">
+              <i class="fas fa-sign-out-alt text-[10px]"></i>
+              <span>Keluar</span>
+            </button>
           </div>
         </div>
       </div>
@@ -2562,7 +2570,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.05.1634';
+  window.MQ12_APP_VERSION = 'v2026.12.05.1754';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -4275,11 +4283,138 @@
   };
 
   window.DEFAULT_MENU_GROUPS = [
-    { id: 'aktivitas', label: 'Aktivitas', icon: 'fa-user-check', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
-    { id: 'keuangan', label: 'Keuangan', icon: 'fa-wallet', core: false, items: ['keuangan', 'tabungan', 'finance'] },
-    { id: 'sekertariatan', label: 'Sekretariatan', icon: 'fa-folder-open', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
-    { id: 'lainnya', label: 'Lainnya', icon: 'fa-th-large', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
+    { id: 'aktivitas', label: 'Aktivitas', icon: 'user-check', status: 'aktif', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
+    { id: 'keuangan', label: 'Keuangan', icon: 'wallet', status: 'aktif', core: false, items: ['keuangan', 'tabungan', 'finance'] },
+    { id: 'sekertariatan', label: 'Sekretariatan', icon: 'folder', status: 'aktif', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
+    { id: 'lainnya', label: 'Lainnya', icon: 'grid', status: 'aktif', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
   ];
+
+  /* ==========================================================================
+     BUILT-IN MODERN VECTOR SVG ICON LIBRARY (44 IKON GARIS — 0 KB GAMBAR)
+     ========================================================================== */
+  window.MQ12_SVG_ICON_LIBRARY = [
+    // Umum & Navigasi
+    { key: 'home', label: 'Beranda', cat: 'Umum', paths: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/>' },
+    { key: 'grid', label: 'Grid / Lainnya', cat: 'Umum', paths: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>' },
+    { key: 'layers', label: 'Lapisan / Grup', cat: 'Umum', paths: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>' },
+    { key: 'compass', label: 'Kompas', cat: 'Umum', paths: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>' },
+    { key: 'star', label: 'Bintang', cat: 'Umum', paths: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+    { key: 'zap', label: 'Cepat / Kilat', cat: 'Umum', paths: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+    { key: 'bell', label: 'Notifikasi', cat: 'Umum', paths: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' },
+    { key: 'globe', label: 'Global / Web', cat: 'Umum', paths: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
+    { key: 'award', label: 'Penghargaan', cat: 'Umum', paths: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>' },
+    { key: 'bookmark', label: 'Penanda', cat: 'Umum', paths: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' },
+    // Keuangan & Transaksi
+    { key: 'wallet', label: 'Dompet / Kas', cat: 'Keuangan', paths: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>' },
+    { key: 'credit-card', label: 'Kartu Bayar', cat: 'Keuangan', paths: '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>' },
+    { key: 'coins', label: 'Koin / Safari', cat: 'Keuangan', paths: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>' },
+    { key: 'bar-chart', label: 'Grafik Batang', cat: 'Keuangan', paths: '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>' },
+    { key: 'trending-up', label: 'Pertumbuhan', cat: 'Keuangan', paths: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>' },
+    { key: 'receipt', label: 'Kwitansi', cat: 'Keuangan', paths: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>' },
+    { key: 'shopping-bag', label: 'Usaha / Toko', cat: 'Keuangan', paths: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+    { key: 'pie-chart', label: 'Diagram Lingkar', cat: 'Keuangan', paths: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>' },
+    // Organisasi & Sekretariat
+    { key: 'folder', label: 'Folder / Arsip', cat: 'Organisasi', paths: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
+    { key: 'folder-open', label: 'Folder Terbuka', cat: 'Organisasi', paths: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' },
+    { key: 'users', label: 'Anggota / Jamaah', cat: 'Organisasi', paths: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+    { key: 'user-check', label: 'Aktivitas User', cat: 'Organisasi', paths: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/>' },
+    { key: 'clipboard', label: 'Presensi / Tugas', cat: 'Organisasi', paths: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/>' },
+    { key: 'briefcase', label: 'Divisi / Kerja', cat: 'Organisasi', paths: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
+    { key: 'calendar', label: 'Jadwal / Agenda', cat: 'Organisasi', paths: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+    { key: 'file-text', label: 'Dokumen / Surat', cat: 'Organisasi', paths: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+    { key: 'heart', label: 'Sosial / Peduli', cat: 'Organisasi', paths: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+    { key: 'building', label: 'Kantor / Lembaga', cat: 'Organisasi', paths: '<rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/>' },
+    // Keilmuan & Dakwah
+    { key: 'book-open', label: 'Keilmuan / Kitab', cat: 'Keilmuan', paths: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+    { key: 'book', label: 'Perpustakaan', cat: 'Keilmuan', paths: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+    { key: 'graduation-cap', label: 'Pendidikan', cat: 'Keilmuan', paths: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>' },
+    { key: 'pen-tool', label: 'Tulis / Risalah', cat: 'Keilmuan', paths: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>' },
+    { key: 'sparkles', label: 'Spiritual / Amalan', cat: 'Keilmuan', paths: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>' },
+    { key: 'mic', label: 'Kajian / Dakwah', cat: 'Keilmuan', paths: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>' },
+    // Lokasi & Peta
+    { key: 'map-pin', label: 'Pin Lokasi', cat: 'Lokasi', paths: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
+    { key: 'map', label: 'Peta Wilayah', cat: 'Lokasi', paths: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>' },
+    { key: 'navigation', label: 'Navigator GPS', cat: 'Lokasi', paths: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
+    { key: 'radio', label: 'Live Sinyal', cat: 'Lokasi', paths: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>' },
+    // Sistem & Pengembang
+    { key: 'settings', label: 'Pengaturan', cat: 'Sistem', paths: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' },
+    { key: 'shield', label: 'Keamanan / RBAC', cat: 'Sistem', paths: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+    { key: 'code', label: 'Pengembang / Dev', cat: 'Sistem', paths: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+    { key: 'terminal', label: 'Terminal / Log', cat: 'Sistem', paths: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
+    { key: 'database', label: 'Database / Cloud', cat: 'Sistem', paths: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>' },
+    { key: 'cpu', label: 'Sistem / Mesin', cat: 'Sistem', paths: '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>' },
+    { key: 'lock', label: 'Kunci Akses', cat: 'Sistem', paths: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+    { key: 'message-circle', label: 'Komunikasi', cat: 'Sistem', paths: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' }
+  ];
+
+  window.MQ12_SVG_ICON_MAP = (function() {
+    const m = {};
+    window.MQ12_SVG_ICON_LIBRARY.forEach(function(item) { m[item.key] = item; });
+    return m;
+  })();
+
+  window.LEGACY_FA_TO_SVG_MAP = {
+    'fa-home': 'home',
+    'fa-user-check': 'user-check',
+    'fa-wallet': 'wallet',
+    'fa-folder-open': 'folder-open',
+    'fa-folder': 'folder',
+    'fa-th-large': 'grid',
+    'fa-layer-group': 'layers',
+    'fa-briefcase': 'briefcase',
+    'fa-star': 'star',
+    'fa-chart-pie': 'pie-chart',
+    'fa-chart-line': 'trending-up',
+    'fa-users': 'users',
+    'fa-user-friends': 'users',
+    'fa-user-circle': 'user-check',
+    'fa-cogs': 'settings',
+    'fa-credit-card': 'credit-card',
+    'fa-coins': 'coins',
+    'fa-receipt': 'receipt',
+    'fa-clipboard-check': 'clipboard',
+    'fa-fingerprint': 'shield',
+    'fa-map-marked-alt': 'map-pin',
+    'fa-hands-helping': 'heart',
+    'fa-store': 'shopping-bag',
+    'fa-mosque': 'sparkles',
+    'fa-book-open': 'book-open',
+    'fa-pen-nib': 'pen-tool'
+  };
+
+  window.resolveMenuIconKey = function(rawIcon) {
+    const clean = String(rawIcon || '').trim().toLowerCase();
+    if (!clean) return 'layers';
+    if (window.MQ12_SVG_ICON_MAP[clean]) return clean;
+    if (window.LEGACY_FA_TO_SVG_MAP[clean]) return window.LEGACY_FA_TO_SVG_MAP[clean];
+    const stripped = clean.replace(/^fa-/, '');
+    if (window.MQ12_SVG_ICON_MAP[stripped]) return stripped;
+    return 'layers';
+  };
+
+  window.renderMenuIconSvg = function(rawIcon, cls) {
+    const key = window.resolveMenuIconKey(rawIcon);
+    const def = window.MQ12_SVG_ICON_MAP[key] || window.MQ12_SVG_ICON_MAP.layers;
+    const finalCls = cls || 'w-4 h-4 text-[#FFD700] shrink-0';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="' + finalCls + '">' + def.paths + '</svg>';
+  };
+
+  /* Helper Normalisasi 3-Status Terpadu (aktif | dev | off) — Backward-Compatible Data Lama */
+  window.normalizeMenuStatus3 = function(rawStatus, legacyObj) {
+    if (rawStatus !== undefined && rawStatus !== null && rawStatus !== '') {
+      if (rawStatus === true || String(rawStatus).trim() === '1') return 'aktif';
+      if (rawStatus === false || String(rawStatus).trim() === '0') return 'off';
+      const low = String(rawStatus).trim().toLowerCase();
+      if (low === 'off' || low === 'hidden' || low === 'nonaktif' || low === 'disabled') return 'off';
+      if (low === 'dev' || low === 'development' || low === 'perbaikan') return 'dev';
+      if (low === 'aktif' || low === 'active' || low === 'on') return 'aktif';
+    }
+    if (legacyObj && typeof legacyObj === 'object') {
+      if (legacyObj.visible === false || legacyObj.hidden === true || legacyObj.enabled === false) return 'off';
+      if (legacyObj.isDev === true || legacyObj.devOnly === true) return 'dev';
+    }
+    return 'aktif';
+  };
 
   window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'navigator_geolocation', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
 
@@ -4470,8 +4605,8 @@
       while (seenIds[gid]) gid = gid + '_' + (idx + 1);
       seenIds[gid] = true;
       const customLbl = window.getMenuLabel ? window.getMenuLabel('grp_' + gid, g.label || ('Grup ' + (idx + 1))) : (g.label || ('Grup ' + (idx + 1)));
-      const iconRaw = String(g.icon || 'fa-layer-group').trim();
-      const icon = /^fa-[a-z0-9-]+$/i.test(iconRaw) ? iconRaw : 'fa-layer-group';
+      const icon = window.resolveMenuIconKey ? window.resolveMenuIconKey(g.icon) : String(g.icon || 'layers').trim();
+      const status = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif';
       const items = [];
       (Array.isArray(g.items) ? g.items : []).forEach(k => {
         const ck = String(k || '').trim().toLowerCase();
@@ -4480,20 +4615,27 @@
           items.push(ck);
         }
       });
-      result.push({ id: gid, label: customLbl, rawLabel: String(g.label || customLbl).trim(), icon: icon, core: Boolean(g.core || gid === 'aktivitas'), items: items });
+      result.push({ id: gid, label: customLbl, rawLabel: String(g.label || customLbl).trim(), icon: icon, status: status, core: Boolean(g.core || gid === 'aktivitas'), items: items });
     });
     if (result.length === 0) {
       return window.DEFAULT_MENU_GROUPS.map(g => Object.assign({}, g, { items: g.items.slice() }));
     }
     const missing = allowed.filter(k => !assigned[k]);
     if (missing.length > 0) {
-      let fb = result.find(g => g.id === 'lainnya') || result[0];
-      if (!fb) {
-        fb = { id: 'lainnya', label: 'Menu Lainnya', rawLabel: 'Menu Lainnya', icon: 'fa-th-large', core: false, items: [] };
-        result.push(fb);
-      }
       missing.forEach(mk => {
-        if (fb.items.indexOf(mk) === -1) fb.items.push(mk);
+        // Pastikan navigator_geolocation masuk ke grup sekertariatan jika belum ditetapkan pada data lama
+        let targetGrp = null;
+        if (mk === 'navigator_geolocation') {
+          targetGrp = result.find(g => g.id === 'sekertariatan');
+        }
+        if (!targetGrp) {
+          targetGrp = result.find(g => g.id === 'lainnya') || result[0];
+        }
+        if (!targetGrp) {
+          targetGrp = { id: 'lainnya', label: 'Lainnya', rawLabel: 'Lainnya', icon: 'grid', status: 'aktif', core: false, items: [] };
+          result.push(targetGrp);
+        }
+        if (targetGrp.items.indexOf(mk) === -1) targetGrp.items.push(mk);
       });
     }
     return result;
@@ -4748,7 +4890,7 @@
       avatarWrap.innerHTML = window.renderAvatarHtml(fotoUrl, nama, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
     }
 
-    // Desktop Icon-Box Header (Foto Kuning w-9 h-9 rounded-xl bg-[#FACC15] object-cover object-top scale-110)
+    // Desktop Icon-Box Header (Foto Kuning w-8 h-8 rounded-xl bg-[#FACC15] object-cover object-top scale-110)
     const dName = document.getElementById('desktop-topbar-user-name');
     const dRole = document.getElementById('desktop-topbar-user-role');
     const dWrap = document.getElementById('desktop-topbar-user-avatar-wrap');
@@ -4757,18 +4899,18 @@
     if (dWrap) {
       const resolvedUrl = (fotoUrl && typeof window.resolveDriveImgUrl === 'function') ? window.resolveDriveImgUrl(fotoUrl, 240) : fotoUrl;
       if (resolvedUrl) {
-        dWrap.innerHTML = '<img src="' + window.escapeHtml(resolvedUrl) + '" alt="' + window.escapeHtml(nama) + '" class="w-9 h-9 rounded-xl bg-[#FACC15] object-cover object-top scale-110 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-xs font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(initials) + '</span>\'">';
+        dWrap.innerHTML = '<img src="' + window.escapeHtml(resolvedUrl) + '" alt="' + window.escapeHtml(nama) + '" class="w-8 h-8 rounded-xl bg-[#FACC15] object-cover object-top scale-110 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-[11px] font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(initials) + '</span>\'">';
       } else {
-        dWrap.innerHTML = '<span id="desktop-topbar-user-avatar" class="text-xs font-extrabold text-slate-900 select-none">' + window.escapeHtml(initials) + '</span>';
+        dWrap.innerHTML = '<span id="desktop-topbar-user-avatar" class="text-[11px] font-extrabold text-slate-900 select-none">' + window.escapeHtml(initials) + '</span>';
       }
     }
   };
 
-  window.DESKTOP_ICONBOX_BASE_CLS = 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none';
+  window.DESKTOP_ICONBOX_BASE_CLS = 'w-auto shrink-0 px-1.5 xl:px-2 py-1.5 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none';
   window.DESKTOP_ICONBOX_ACTIVE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
   window.DESKTOP_ICONBOX_IDLE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
 
-  /* Rebuild Dinamis Top Navbar Desktop Icon-Box Auto-Fit dari Pengaturan SuperAdmin (MENU_GROUPS_JSON) */
+  /* Rebuild Dinamis Top Navbar Desktop 10-Modul Utuh (TANPA max-w-[84px] & TANPA truncate, 3-Status + Ikon SVG) */
   window.renderDynamicDesktopNav = function() {
     const nav = document.getElementById('desktop-grouped-nav');
     const flyoutWrap = document.getElementById('desktop-nav-flyout-container');
@@ -4776,60 +4918,77 @@
     if (!nav) return;
     const icons = window.NAV_TAB_ICONS || {};
     const activeTab = String((window.state && window.state.activeTab) || 'beranda').toLowerCase();
+    const curUser = (window.state && window.state.currentUser) || null;
+    const isSuper = curUser && typeof window.isSA === 'function' ? window.isSA(curUser.role) : false;
     const berandaLbl = window.getMenuLabel('beranda', 'Beranda');
     const pengaturanLbl = window.getMenuLabel('pengaturan', 'Pengaturan');
 
     const berandaCls = activeTab === 'beranda' ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
     const pengCls = activeTab === 'pengaturan' ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
+    const headerIconCls = 'w-4 h-4 xl:w-[18px] xl:h-[18px] text-[#FFD700] shrink-0';
 
     const flyoutHtmlArr = [];
     const groupsHtml = groups.map(g => {
+      const grpStatus = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif';
+      if (grpStatus === 'off') return '';
+      if (grpStatus === 'dev' && !isSuper) return '';
+
       const isGrpActive = g.items.includes(activeTab);
       const btnCls = isGrpActive ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
-      const itemsHtml = g.items.map(mk => {
-        const lbl = window.getMenuLabel(mk, (window.DEFAULT_MENU_LABELS || {})[mk] || mk);
-        const ic = icons[mk] || 'fa-folder';
-        const isDevStatus = typeof window.isModuleInDevMode === 'function' && window.isModuleInDevMode(mk);
-        const isAct = mk === activeTab;
-        const itemCls = isAct
-          ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 mq-grad-purple-navy text-white shadow-xs font-bold text-xs'
-          : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-800 hover:bg-purple-50 hover:text-purple-950 font-semibold text-xs';
-        const clickFn = 'window.openMenuOrDevTab(\'' + window.escapeHtml(mk) + '\')';
-        const isMaintMenu = typeof window.isMenuInMaintenance === 'function' && window.isMenuInMaintenance(mk);
-        const maintPill = isMaintMenu ? '<span data-menu-maint-badge="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase shrink-0">Maintenance</span>' : '';
-        const devPill = !isMaintMenu && isDevStatus ? '<span data-module-dev-pill="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase shrink-0">DEV</span>' : '';
-        return '<button type="button" onclick="' + clickFn + '" id="nav-tab-' + window.escapeHtml(mk) + '" role="menuitem" class="' + itemCls + '">' +
-          '<span class="flex items-center gap-2.5 min-w-0">' +
-            '<i class="fas ' + window.escapeHtml(ic) + ' w-4 text-center shrink-0 ' + (isAct ? 'text-[#FFD700]' : 'text-purple-700') + '"></i>' +
-            '<span data-menu-label="' + window.escapeHtml(mk) + '" class="truncate">' + window.escapeHtml(lbl) + '</span>' +
-          '</span>' +
-          maintPill + devPill +
-        '</button>';
-      }).join('');
+      const visibleMenuItems = (g.items || []).filter(mk => {
+        const mkSt = typeof window.getNormalizedMenuStatus === 'function' ? window.getNormalizedMenuStatus(mk) : 'aktif';
+        if (mkSt === 'off') return false;
+        if (mkSt === 'dev' && !isSuper) return false;
+        return true;
+      });
+      const itemsHtml = visibleMenuItems.length === 0
+        ? '<div class="px-3 py-2.5 text-[11px] text-slate-400 font-medium text-center">Belum ada sub-menu aktif di grup ini.</div>'
+        : visibleMenuItems.map(mk => {
+            const lbl = window.getMenuLabel(mk, (window.DEFAULT_MENU_LABELS || {})[mk] || mk);
+            const ic = icons[mk] || 'folder';
+            const mkSt = typeof window.getNormalizedMenuStatus === 'function' ? window.getNormalizedMenuStatus(mk) : 'aktif';
+            const isDevStatus = mkSt === 'dev';
+            const isAct = mk === activeTab;
+            const itemCls = isAct
+              ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 mq-grad-purple-navy text-white shadow-xs font-bold text-xs'
+              : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-800 hover:bg-purple-50 hover:text-purple-950 font-semibold text-xs';
+            const clickFn = 'window.openMenuOrDevTab(\'' + window.escapeHtml(mk) + '\')';
+            const isMaintMenu = typeof window.isMenuInMaintenance === 'function' && window.isMenuInMaintenance(mk);
+            const maintPill = isMaintMenu ? '<span data-menu-maint-badge="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase shrink-0">Maintenance</span>' : '';
+            const devPill = !isMaintMenu && isDevStatus ? '<span data-module-dev-pill="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase shrink-0">DEV</span>' : '';
+            return '<button type="button" onclick="' + clickFn + '" id="nav-tab-' + window.escapeHtml(mk) + '" role="menuitem" class="' + itemCls + '">' +
+              '<span class="flex items-center gap-2.5 min-w-0">' +
+                window.renderMenuIconSvg(ic, 'w-4 h-4 shrink-0 ' + (isAct ? 'text-[#FFD700]' : 'text-[#5B21B6]')) +
+                '<span data-menu-label="' + window.escapeHtml(mk) + '" class="whitespace-nowrap">' + window.escapeHtml(lbl) + '</span>' +
+              '</span>' +
+              maintPill + devPill +
+            '</button>';
+          }).join('');
 
       flyoutHtmlArr.push(
-        '<div id="nav-dropdown-' + window.escapeHtml(g.id) + '" role="menu" class="hidden fixed bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/90 p-2 min-w-[215px] max-w-[280px] z-[865] space-y-0.5 modal-animate">' +
+        '<div id="nav-dropdown-' + window.escapeHtml(g.id) + '" role="menu" class="hidden fixed bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/90 p-2 min-w-[215px] max-w-[290px] z-[865] space-y-0.5 modal-animate">' +
           itemsHtml +
         '</div>'
       );
 
-      return '<div id="nav-group-' + window.escapeHtml(g.id) + '" data-nav-group="' + window.escapeHtml(g.id) + '" class="flex-1 min-w-[62px] max-w-[84px] flex">' +
-        '<button type="button" id="nav-group-btn-' + window.escapeHtml(g.id) + '" aria-haspopup="true" aria-expanded="false" title="' + window.escapeHtml(g.label) + '" onclick="window.toggleNavDropdown(\'' + window.escapeHtml(g.id) + '\', event)" class="' + btnCls + ' w-full">' +
-          '<i class="fas ' + window.escapeHtml(g.icon) + ' w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
-          '<span data-menu-label="grp_' + window.escapeHtml(g.id) + '" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(g.label) + '</span>' +
+      const grpDevDot = grpStatus === 'dev' ? '<span class="ml-0.5 inline-block w-1.5 h-1.5 rounded-full bg-amber-400 align-middle" title="Mode Dev"></span>' : '';
+      return '<div id="nav-group-' + window.escapeHtml(g.id) + '" data-nav-group="' + window.escapeHtml(g.id) + '" data-group-status="' + window.escapeHtml(grpStatus) + '" class="w-auto shrink-0 flex">' +
+        '<button type="button" id="nav-group-btn-' + window.escapeHtml(g.id) + '" aria-haspopup="true" aria-expanded="false" title="' + window.escapeHtml(g.label) + '" onclick="window.toggleNavDropdown(\'' + window.escapeHtml(g.id) + '\', event)" class="' + btnCls + '">' +
+          window.renderMenuIconSvg(g.icon, headerIconCls) +
+          '<span data-menu-label="grp_' + window.escapeHtml(g.id) + '" class="text-[9px] xl:text-[10px] font-bold uppercase tracking-[-0.02em] whitespace-nowrap mt-1 leading-none">' + window.escapeHtml(g.label) + grpDevDot + '</span>' +
         '</button>' +
       '</div>';
     }).join('');
 
     nav.innerHTML =
       '<button type="button" onclick="window.switchTab(\'beranda\')" id="nav-tab-beranda" title="' + window.escapeHtml(berandaLbl) + '" class="' + berandaCls + '">' +
-        '<i class="fas fa-home w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
-        '<span data-menu-label="beranda" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(berandaLbl) + '</span>' +
+        window.renderMenuIconSvg('home', headerIconCls) +
+        '<span data-menu-label="beranda" class="text-[9px] xl:text-[10px] font-bold uppercase tracking-[-0.02em] whitespace-nowrap mt-1 leading-none">' + window.escapeHtml(berandaLbl) + '</span>' +
       '</button>' +
       groupsHtml +
       '<button type="button" onclick="window.switchTab(\'pengaturan\')" id="nav-tab-pengaturan" title="' + window.escapeHtml(pengaturanLbl) + '" class="' + pengCls + '">' +
-        '<i class="fas fa-cogs w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
-        '<span data-menu-label="pengaturan" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(pengaturanLbl) + '</span>' +
+        window.renderMenuIconSvg('settings', headerIconCls) +
+        '<span data-menu-label="pengaturan" class="text-[9px] xl:text-[10px] font-bold uppercase tracking-[-0.02em] whitespace-nowrap mt-1 leading-none">' + window.escapeHtml(pengaturanLbl) + '</span>' +
       '</button>';
 
     if (flyoutWrap) {
@@ -4962,11 +5121,19 @@
     '</button>';
 
     groups.forEach(g => {
-      const visibleItems = g.items.filter(mk => isSuper || (window.canViewMenu && window.canViewMenu(mk)));
+      const grpSt = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif';
+      if (grpSt === 'off') return;
+      if (grpSt === 'dev' && !isSuper) return;
+      const visibleItems = g.items.filter(mk => {
+        const mkSt = typeof window.getNormalizedMenuStatus === 'function' ? window.getNormalizedMenuStatus(mk) : 'aktif';
+        if (mkSt === 'off') return false;
+        if (mkSt === 'dev' && !isSuper) return false;
+        return isSuper || (window.canViewMenu && window.canViewMenu(mk));
+      });
       if (visibleItems.length === 0) return;
       html += '<div class="space-y-1.5">' +
         '<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-purple-900/75 flex items-center gap-1.5">' +
-          '<i class="fas ' + window.escapeHtml(g.icon) + ' text-purple-700 text-[10px]"></i> ' + window.escapeHtml(g.label) +
+          window.renderMenuIconSvg(g.icon, 'w-3.5 h-3.5 text-purple-700 shrink-0') + ' <span>' + window.escapeHtml(g.label) + '</span>' +
         '</div>' +
         '<div class="grid grid-cols-2 gap-2">';
       visibleItems.forEach(mk => {
@@ -5439,7 +5606,12 @@
     const desktopTabs = ['beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan', 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geolocation', 'pengaturan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
     const visibleMap = {};
     desktopTabs.forEach(key => {
-      const canSee = isSuper || window.canViewMenu(key);
+      const mkSt = (key === 'beranda' || key === 'pengaturan')
+        ? 'aktif'
+        : (typeof window.getNormalizedMenuStatus === 'function' ? window.getNormalizedMenuStatus(key) : 'aktif');
+      let canSee = isSuper || window.canViewMenu(key);
+      if (mkSt === 'off') canSee = false;
+      else if (mkSt === 'dev' && !isSuper) canSee = false;
       visibleMap[key] = canSee;
       const btn = document.getElementById('nav-tab-' + key);
       if (btn) {
@@ -5454,13 +5626,18 @@
       }
     });
 
-    // Sembunyikan otomatis grup dropdown induk apabila kosong atau seluruh sub-menunya tidak boleh dilihat oleh role saat ini
-    const groups = window.NAV_DROPDOWN_GROUPS || {};
-    Object.keys(groups).forEach(gKey => {
-      const grpEl = document.getElementById('nav-group-' + gKey);
+    // Terapkan 3-Status Grup (aktif | dev | off) — Grup baru kosong dengan status bukan 'off' tetap tampil di Header Desktop!
+    const effGroups = typeof window.getEffectiveMenuGroups === 'function' ? window.getEffectiveMenuGroups() : [];
+    effGroups.forEach(g => {
+      const grpEl = document.getElementById('nav-group-' + g.id);
       if (!grpEl) return;
-      const children = groups[gKey] || [];
-      const hasAnyVisible = children.length > 0 && children.some(ch => visibleMap[ch]);
+      const grpSt = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif';
+      if (grpSt === 'off' || (grpSt === 'dev' && !isSuper)) {
+        grpEl.classList.add('hidden');
+        return;
+      }
+      const children = Array.isArray(g.items) ? g.items : [];
+      const hasAnyVisible = children.length === 0 ? true : children.some(ch => visibleMap[ch]);
       if (hasAnyVisible) grpEl.classList.remove('hidden');
       else grpEl.classList.add('hidden');
     });
@@ -6310,6 +6487,11 @@
     Object.keys(def).forEach(function(k) {
       const rv = src[k];
       if (rv === undefined || rv === null || rv === '') return;
+      if (typeof rv === 'object') {
+        const stObj = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(rv.status, rv) : 'aktif';
+        out[k] = stObj.toUpperCase();
+        return;
+      }
       if (rv === false || String(rv).trim() === '0') {
         out[k] = 'DEV';
         return;
@@ -6319,7 +6501,9 @@
         return;
       }
       const low = String(rv).trim().toLowerCase();
-      if (low === 'dev' || low === 'development' || low === 'perbaikan' || low === 'off' || low === 'nonaktif') {
+      if (low === 'off' || low === 'hidden' || low === 'nonaktif' || low === 'disabled') {
+        out[k] = 'OFF';
+      } else if (low === 'dev' || low === 'development' || low === 'perbaikan') {
         out[k] = 'DEV';
       } else if (low === 'aktif' || low === 'active' || low === 'on') {
         out[k] = 'AKTIF';
@@ -6342,7 +6526,16 @@
     const mk = String(menuKey || '').trim().toLowerCase();
     if (!mk || mk === 'beranda' || mk === 'pengaturan') return 'AKTIF';
     const map = window.getModuleStatusMap();
+    if (map[mk] === 'OFF') return 'OFF';
     return map[mk] === 'DEV' ? 'DEV' : 'AKTIF';
+  };
+
+  window.getNormalizedMenuStatus = function(menuKey) {
+    return window.getModuleStatus(menuKey).toLowerCase();
+  };
+
+  window.isModuleOff = function(menuKey) {
+    return window.getModuleStatus(menuKey) === 'OFF';
   };
 
   window.isModuleInDevMode = function(menuKey) {
@@ -6350,6 +6543,7 @@
   };
 
   window.isModuleDevBlockedForCurrentUser = function(menuKey) {
+    if (window.isModuleOff(menuKey)) return true;
     if (!window.isModuleInDevMode(menuKey)) return false;
     const user = (window.state && window.state.currentUser) || null;
     if (user && typeof window.isSA === 'function' && window.isSA(user.role)) return false;
@@ -9286,15 +9480,15 @@
     // Update Topbar Desktop Icon-Box Auto-Fit & Flyout Active Styling
     const groups = window.NAV_DROPDOWN_GROUPS || {};
     const dropdownChildSet = new Set();
-    const iconBoxAct = window.DESKTOP_ICONBOX_ACTIVE_CLS || 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
-    const iconBoxIdle = window.DESKTOP_ICONBOX_IDLE_CLS || 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
+    const iconBoxAct = window.DESKTOP_ICONBOX_ACTIVE_CLS || 'w-auto shrink-0 px-1.5 xl:px-2 py-1.5 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
+    const iconBoxIdle = window.DESKTOP_ICONBOX_IDLE_CLS || 'w-auto shrink-0 px-1.5 xl:px-2 py-1.5 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
     Object.keys(groups).forEach(gKey => {
       const children = groups[gKey] || [];
       children.forEach(c => dropdownChildSet.add(c));
       const grpBtn = document.getElementById('nav-group-btn-' + gKey);
       if (grpBtn) {
         const isGrpActive = children.includes(tabName);
-        grpBtn.className = (isGrpActive ? iconBoxAct : iconBoxIdle) + ' w-full';
+        grpBtn.className = isGrpActive ? iconBoxAct : iconBoxIdle;
       }
     });
 
@@ -14401,21 +14595,12 @@
         </div>
       `;
     } else if (subTab === 'menu_groups') {
-      // SUB-TAB 3b: PENGATURAN PENGELOMPOKAN MENU SUPERADMIN (Master_Config: MENU_GROUPS_JSON)
+      // SUB-TAB 3b: PENGATURAN PENGELOMPOKAN MENU SUPERADMIN (Master_Config: MENU_GROUPS_JSON + 3-Status + SVG Icon Picker)
       const draftGroups = window.getMenuGroupsDraft ? window.getMenuGroupsDraft() : (window.getEffectiveMenuGroups ? window.getEffectiveMenuGroups() : []);
-      const iconChoices = [
-        { val: 'fa-user-check', label: 'Pengguna / Aktivitas' },
-        { val: 'fa-wallet', label: 'Dompet / Keuangan' },
-        { val: 'fa-folder-open', label: 'Folder / Sekretariat' },
-        { val: 'fa-th-large', label: 'Layanan Lainnya / Grid' },
-        { val: 'fa-layer-group', label: 'Grup Umum' },
-        { val: 'fa-briefcase', label: 'Divisi / Operasional' },
-        { val: 'fa-star', label: 'Unggulan / Khusus' },
-        { val: 'fa-chart-pie', label: 'Laporan / Analitik' },
-        { val: 'fa-users', label: 'Jamaah / Anggota' }
-      ];
       const menuIcons = window.NAV_TAB_ICONS || {};
       const hasLainnyaGroup = draftGroups.some(g => String(g.id || '').trim().toLowerCase() === 'lainnya');
+      const newGrpIconKey = (window.resolveMenuIconKey ? window.resolveMenuIconKey(window.__newMenuGroupIconDraft || 'layers') : (window.__newMenuGroupIconDraft || 'layers'));
+      const newGrpIconDef = (window.MQ12_SVG_ICON_MAP && window.MQ12_SVG_ICON_MAP[newGrpIconKey]) || { key: newGrpIconKey, label: newGrpIconKey };
 
       html += `
         <div id="pengaturan-menu-groups-panel" class="space-y-5 text-xs">
@@ -14424,10 +14609,10 @@
             <div class="min-w-0">
               <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2 flex-wrap">
                 <i class="fas fa-layer-group text-purple-700"></i>
-                <span>Pengelompokan Menu Aplikasi</span>
+                <span>Pengelompokan Menu, Status 3-Pilihan &amp; Ikon Vektor</span>
                 <span class="text-[10px] font-mono text-purple-800 bg-purple-50 px-2 py-0.5 rounded-lg border border-purple-200">MENU_GROUPS_JSON</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Tambah grup baru (termasuk <strong>Layanan Lainnya</strong>), ubah nama grup, urutkan/pindahkan menu antar-grup, atau hapus grup. Tersinkron otomatis ke Bar Navigasi Atas, Multi-Tab Workspace Desktop, Nama Menu, RBAC, dan Mobile.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Atur status terpadu (<strong>Aktif</strong>, <strong>Dev</strong>, atau <strong>Off</strong>) serta pilih <strong>40+ Ikon Vektor Modern</strong> pada setiap grup &amp; sub-menu. Tersinkron otomatis ke Header Desktop 10-Modul, Flyout Dropdown, dan Mobile.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button type="button" id="btn-reset-menu-groups" onclick="window.resetMenuGroupsDefault()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs cursor-pointer flex items-center gap-1.5">
@@ -14443,16 +14628,16 @@
           <div class="px-4 py-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px]">
             <div class="flex items-start gap-2 text-indigo-950">
               <i class="fas fa-shield-alt text-purple-700 mt-0.5 shrink-0"></i>
-              <span><strong>Menu Inti Terlindungi:</strong> <strong>Beranda</strong> dan <strong>Pengaturan</strong> selalu terkunci aman di bar navigasi atas. Jika suatu grup dihapus, item di dalamnya otomatis dialihkan ke <strong>Layanan Lainnya</strong> / grup inti tanpa <em>dead-link</em>.</span>
+              <span><strong>Saklar 3-Status:</strong> <span class="font-bold text-emerald-700">Aktif</span> (tampil normal sesuai RBAC), <span class="font-bold text-amber-700">Dev</span> (hanya SuperAdmin/Developer), <span class="font-bold text-rose-700">Off</span> (sembunyikan total tanpa menghapus data). Grup baru otomatis tampil di Header Desktop.</span>
             </div>
             ${!hasLainnyaGroup ? `
               <button type="button" id="btn-add-preset-lainnya" onclick="window.addLayananLainnyaPresetGroupDraft()" class="shrink-0 px-3 py-1.5 mq-grad-purple-navy text-white rounded-xl font-bold text-[11px] shadow-xs cursor-pointer flex items-center gap-1.5">
-                <i class="fas fa-th-large"></i> + Buat Grup Layanan Lainnya
+                <i class="fas fa-th-large"></i> + Buat Grup Lainnya
               </button>
             ` : ''}
           </div>
 
-          <!-- FORM TAMBAH GRUP BARU -->
+          <!-- FORM TAMBAH GRUP BARU DENGAN BUILT-IN SVG ICON PICKER -->
           <div class="bg-purple-50/50 rounded-3xl p-4 sm:p-5 border border-purple-200/80 shadow-xs">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-900 mb-3 flex items-center gap-1.5">
               <i class="fas fa-plus-circle text-purple-700"></i> Tambah Grup Menu Baru
@@ -14460,13 +14645,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
               <div class="sm:col-span-6">
                 <label for="new-menu-group-name" class="block font-bold text-slate-700 uppercase text-[10px] mb-1">Nama Grup Menu Baru</label>
-                <input type="text" id="new-menu-group-name" maxlength="40" placeholder="Contoh: Layanan Dakwah / Administrasi" class="w-full min-h-[40px] px-3.5 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <input type="text" id="new-menu-group-name" maxlength="40" placeholder="Contoh: Keilmuan / Dakwah / Pengembangan" class="w-full min-h-[40px] px-3.5 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
               </div>
               <div class="sm:col-span-4">
-                <label for="new-menu-group-icon" class="block font-bold text-slate-700 uppercase text-[10px] mb-1">Ikon Grup</label>
-                <select id="new-menu-group-icon" class="w-full min-h-[40px] px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold text-slate-800 cursor-pointer">
-                  ${iconChoices.map(ic => `<option value="${ic.val}">${ic.label}</option>`).join('')}
-                </select>
+                <label class="block font-bold text-slate-700 uppercase text-[10px] mb-1">Ikon Vektor Grup</label>
+                <input type="hidden" id="new-menu-group-icon" value="${window.escapeHtml(newGrpIconKey)}">
+                <button type="button" id="btn-pick-new-group-icon" onclick="window.openMenuIconPicker('new')" class="w-full min-h-[40px] px-3 py-1.5 bg-white hover:bg-purple-50 border border-purple-200 rounded-xl text-xs font-bold text-slate-800 flex items-center justify-between gap-2 cursor-pointer transition-all">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="w-7 h-7 rounded-lg mq-grad-purple-navy flex items-center justify-center shrink-0">${window.renderMenuIconSvg ? window.renderMenuIconSvg(newGrpIconKey, 'w-4 h-4 text-[#FFD700]') : ''}</span>
+                    <span class="truncate">${window.escapeHtml(newGrpIconDef.label || newGrpIconKey)} <span class="text-[10px] font-mono text-slate-400">(${window.escapeHtml(newGrpIconKey)})</span></span>
+                  </span>
+                  <span class="text-[10px] font-extrabold text-purple-700 shrink-0">Pilih</span>
+                </button>
               </div>
               <div class="sm:col-span-2">
                 <button type="button" id="btn-add-menu-group" onclick="window.addMenuGroupDraft()" class="w-full min-h-[40px] px-3.5 py-2 mq-grad-purple-navy mq-grad-purple-navy-hover text-white rounded-xl font-extrabold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
@@ -14476,31 +14666,42 @@
             </div>
           </div>
 
-          <!-- DAFTAR GRUP MENU & ITEM DI DALAMNYA -->
+          <!-- DAFTAR GRUP MENU & ITEM DI DALAMNYA (SAKLAR 3-STATUS + ICON PICKER) -->
           <div id="menu-groups-editor-list" class="space-y-4">
             ${draftGroups.map((g, gIdx) => {
               const isCore = Boolean(g.core || g.id === 'aktivitas');
+              const grpIconKey = window.resolveMenuIconKey ? window.resolveMenuIconKey(g.icon) : (g.icon || 'layers');
+              const grpIconDef = (window.MQ12_SVG_ICON_MAP && window.MQ12_SVG_ICON_MAP[grpIconKey]) || { key: grpIconKey, label: grpIconKey };
+              const grpSt = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif';
               return `
-                <div data-menu-group-card="${window.escapeHtml(g.id)}" class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3.5">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
+                <div data-menu-group-card="${window.escapeHtml(g.id)}" data-group-status="${window.escapeHtml(grpSt)}" class="bg-white rounded-3xl p-4 sm:p-5 border ${grpSt === 'off' ? 'border-rose-200 bg-rose-50/20 opacity-85' : (grpSt === 'dev' ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200/90')} shadow-sm space-y-3.5">
+                  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                      <span class="w-9 h-9 rounded-xl mq-grad-purple-navy text-white flex items-center justify-center shrink-0 text-sm shadow-xs">
-                        <i class="fas ${window.escapeHtml(g.icon || 'fa-layer-group')}"></i>
-                      </span>
+                      <button type="button" onclick="window.openMenuIconPicker('group', ${gIdx})" title="Klik untuk ganti ikon grup" class="w-10 h-10 rounded-xl mq-grad-purple-navy flex items-center justify-center shrink-0 shadow-xs hover:opacity-90 transition-all cursor-pointer">
+                        ${window.renderMenuIconSvg ? window.renderMenuIconSvg(grpIconKey, 'w-5 h-5 text-[#FFD700]') : ''}
+                      </button>
                       <div class="min-w-0 flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                           <label for="grp-name-${window.escapeHtml(g.id)}" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Nama Grup (${window.escapeHtml(g.id)})</label>
                           <input type="text" id="grp-name-${window.escapeHtml(g.id)}" value="${window.escapeHtml(g.rawLabel || g.label)}" maxlength="40" onchange="window.renameMenuGroupDraft(${gIdx}, this.value)" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">
                         </div>
                         <div>
-                          <label for="grp-icon-${window.escapeHtml(g.id)}" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Ikon Grup</label>
-                          <select id="grp-icon-${window.escapeHtml(g.id)}" onchange="window.changeMenuGroupIconDraft(${gIdx}, this.value)" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
-                            ${iconChoices.map(ic => `<option value="${ic.val}" ${(g.icon || 'fa-layer-group') === ic.val ? 'selected' : ''}>${ic.label}</option>`).join('')}
-                          </select>
+                          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Ikon Vektor</label>
+                          <button type="button" id="grp-icon-btn-${window.escapeHtml(g.id)}" onclick="window.openMenuIconPicker('group', ${gIdx})" class="w-full px-3 py-1.5 bg-slate-50 hover:bg-purple-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 flex items-center justify-between gap-2 cursor-pointer transition-all">
+                            <span class="truncate">${window.escapeHtml(grpIconDef.label || grpIconKey)} <span class="font-mono text-[10px] text-slate-400">(${window.escapeHtml(grpIconKey)})</span></span>
+                            <span class="text-[10px] font-extrabold text-purple-700 shrink-0">Ubah Ikon</span>
+                          </button>
                         </div>
                       </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+
+                    <!-- SAKLAR 3-STATUS GRUP (AKTIF | DEV | OFF) + URUTAN & HAPUS -->
+                    <div class="flex flex-wrap items-center gap-2 shrink-0 self-end lg:self-center">
+                      <div role="group" aria-label="Status grup ${window.escapeHtml(g.label)}" class="inline-grid grid-cols-3 gap-0.5 p-0.5 rounded-xl bg-slate-100 border border-slate-200/90">
+                        <button type="button" data-grp-status-btn="${window.escapeHtml(g.id)}:aktif" onclick="window.setMenuGroupStatusDraft(${gIdx}, 'aktif')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${grpSt === 'aktif' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">Aktif</button>
+                        <button type="button" data-grp-status-btn="${window.escapeHtml(g.id)}:dev" onclick="window.setMenuGroupStatusDraft(${gIdx}, 'dev')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${grpSt === 'dev' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">Dev</button>
+                        <button type="button" data-grp-status-btn="${window.escapeHtml(g.id)}:off" onclick="window.setMenuGroupStatusDraft(${gIdx}, 'off')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${grpSt === 'off' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">Off</button>
+                      </div>
                       <button type="button" onclick="window.moveMenuGroupDraft(${gIdx}, -1)" ${gIdx === 0 ? 'disabled' : ''} title="Naikkan Urutan Grup" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 disabled:opacity-40 flex items-center justify-center cursor-pointer"><i class="fas fa-arrow-up text-[11px]"></i></button>
                       <button type="button" onclick="window.moveMenuGroupDraft(${gIdx}, 1)" ${gIdx === draftGroups.length - 1 ? 'disabled' : ''} title="Turunkan Urutan Grup" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 disabled:opacity-40 flex items-center justify-center cursor-pointer"><i class="fas fa-arrow-down text-[11px]"></i></button>
                       ${isCore ? `
@@ -14511,30 +14712,36 @@
                     </div>
                   </div>
 
-                  <!-- ITEM MENU DI DALAM GRUP INI -->
+                  <!-- ITEM MENU DI DALAM GRUP INI (DENGAN SAKLAR 3-STATUS TERPADU) -->
                   <div class="space-y-2">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Item Menu dalam Grup (${(g.items || []).length})</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Sub-Menu dalam Grup (${(g.items || []).length})</div>
                     ${(g.items || []).length === 0 ? `
-                      <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-[11px] text-slate-400 text-center">Belum ada menu di grup ini. Pindahkan menu dari grup lain menggunakan pilihan "Pindah ke Grup".</div>
+                      <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-[11px] text-slate-500 text-center">Belum ada sub-menu di grup ini (grup tetap tampil di Header Desktop selama status bukan <strong>Off</strong>). Pindahkan menu dari grup lain menggunakan pilihan "Pindah ke Grup".</div>
                     ` : `
                       <div class="space-y-1.5">
                         ${g.items.map((mk, iIdx) => {
                           const mLbl = window.getMenuLabel ? window.getMenuLabel(mk, (window.DEFAULT_MENU_LABELS || {})[mk] || mk) : mk;
-                          const mIc = menuIcons[mk] || 'fa-folder';
-                          const isDevMk = typeof window.isModuleInDevMode === 'function' && window.isModuleInDevMode(mk);
+                          const mIc = menuIcons[mk] || 'folder';
+                          const mkSt = typeof window.getNormalizedMenuStatus === 'function' ? window.getNormalizedMenuStatus(mk) : 'aktif';
                           return `
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/90 border border-slate-200/80">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl border ${mkSt === 'off' ? 'bg-rose-50/40 border-rose-200/80 opacity-80' : (mkSt === 'dev' ? 'bg-amber-50/40 border-amber-200/80' : 'bg-slate-50/90 border-slate-200/80')}">
                               <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-purple-700 flex items-center justify-center shrink-0 text-xs"><i class="fas ${mIc}"></i></span>
+                                <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-purple-700 flex items-center justify-center shrink-0">${window.renderMenuIconSvg ? window.renderMenuIconSvg(mIc, 'w-3.5 h-3.5 text-purple-700') : ''}</span>
                                 <div class="min-w-0">
                                   <div class="font-extrabold text-slate-800 text-xs flex items-center gap-1.5 flex-wrap">
                                     <span class="truncate">${window.escapeHtml(mLbl)}</span>
-                                    ${isDevMk ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase">DEV</span>' : ''}
+                                    ${mkSt === 'dev' ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-extrabold uppercase">DEV</span>' : ''}
+                                    ${mkSt === 'off' ? '<span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase">OFF</span>' : ''}
                                   </div>
                                   <div class="text-[10px] font-mono text-slate-400">key: ${window.escapeHtml(mk)}</div>
                                 </div>
                               </div>
                               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                <div role="group" aria-label="Status sub-menu ${window.escapeHtml(mLbl)}" class="inline-grid grid-cols-3 gap-0.5 p-0.5 rounded-lg bg-white border border-slate-200">
+                                  <button type="button" data-sub-status-btn="${window.escapeHtml(mk)}:aktif" onclick="window.toggleModuleDevStatus('${window.escapeHtml(mk)}', 'AKTIF')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold cursor-pointer ${mkSt === 'aktif' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">Aktif</button>
+                                  <button type="button" data-sub-status-btn="${window.escapeHtml(mk)}:dev" onclick="window.toggleModuleDevStatus('${window.escapeHtml(mk)}', 'DEV')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold cursor-pointer ${mkSt === 'dev' ? 'bg-amber-500 text-white' : 'text-slate-600 hover:bg-slate-100'}">Dev</button>
+                                  <button type="button" data-sub-status-btn="${window.escapeHtml(mk)}:off" onclick="window.toggleModuleDevStatus('${window.escapeHtml(mk)}', 'OFF')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold cursor-pointer ${mkSt === 'off' ? 'bg-rose-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">Off</button>
+                                </div>
                                 <button type="button" onclick="window.moveMenuItemInGroupDraft(${gIdx}, ${iIdx}, -1)" ${iIdx === 0 ? 'disabled' : ''} title="Naikkan Menu" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-purple-50 text-slate-600 disabled:opacity-40 flex items-center justify-center cursor-pointer"><i class="fas fa-chevron-up text-[10px]"></i></button>
                                 <button type="button" onclick="window.moveMenuItemInGroupDraft(${gIdx}, ${iIdx}, 1)" ${iIdx === g.items.length - 1 ? 'disabled' : ''} title="Turunkan Menu" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-purple-50 text-slate-600 disabled:opacity-40 flex items-center justify-center cursor-pointer"><i class="fas fa-chevron-down text-[10px]"></i></button>
                                 <select aria-label="Pindah menu ${window.escapeHtml(mLbl)} ke grup lain" onchange="window.moveMenuItemToAnotherGroupDraft(${gIdx}, '${window.escapeHtml(mk)}', Number(this.value))" class="px-2.5 py-1 bg-white border border-purple-200 rounded-lg text-[11px] font-bold text-purple-900 cursor-pointer">
@@ -31016,6 +31223,11 @@
     focusedKta: '',
     map: null,
     tileLayer: null,
+    tileLayers: [],
+    mapLayerKey: 'hybrid',
+    layerMenuOpen: false,
+    listCollapsed: false,
+    mobileMode: 'map',
     markersByKta: {},
     timer: null,
     loading: false,
@@ -31023,6 +31235,46 @@
     lastSyncWib: '',
     summary: { total: 0, online: 0, idle: 0, offline: 0 }
   };
+
+  window.NAV_GEO_TILE_MODES = [
+    {
+      key: 'streets',
+      label: 'Peta Jalan',
+      desc: 'OpenStreetMap',
+      previewCls: 'bg-gradient-to-br from-emerald-100 via-amber-50 to-sky-100 text-slate-700',
+      layers: [
+        { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', opts: { maxZoom: 19, attribution: '&copy; OpenStreetMap' } }
+      ]
+    },
+    {
+      key: 'satellite',
+      label: 'Satelit',
+      desc: 'Citra Udara',
+      previewCls: 'bg-gradient-to-br from-slate-800 via-emerald-950 to-slate-900 text-emerald-200',
+      layers: [
+        { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', opts: { maxZoom: 19, attribution: '&copy; Esri World Imagery' } }
+      ]
+    },
+    {
+      key: 'hybrid',
+      label: 'Hibrida',
+      desc: 'Satelit + Label',
+      previewCls: 'bg-gradient-to-br from-indigo-950 via-emerald-900 to-slate-900 text-amber-200',
+      layers: [
+        { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', opts: { maxZoom: 19, attribution: '&copy; Esri World Imagery' } },
+        { url: 'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', opts: { maxZoom: 19, attribution: '&copy; Esri Reference' } }
+      ]
+    },
+    {
+      key: 'terrain',
+      label: 'Medan',
+      desc: 'Topografi',
+      previewCls: 'bg-gradient-to-br from-lime-100 via-amber-100 to-stone-200 text-stone-700',
+      layers: [
+        { url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', opts: { maxZoom: 17, attribution: '&copy; OpenTopoMap' } }
+      ]
+    }
+  ];
 
   window.__leafletLoadPromise = null;
 
@@ -31149,9 +31401,144 @@
       try { st.map.remove(); } catch (e) {}
       st.map = null;
       st.tileLayer = null;
+      st.tileLayers = [];
       st.markersByKta = {};
     }
     st.initializedBounds = false;
+  };
+
+  window.getNavigatorGeoTileModeDef = function(layerKey) {
+    const k = String(layerKey || (window.__navGeoState && window.__navGeoState.mapLayerKey) || 'hybrid').trim().toLowerCase();
+    const list = window.NAV_GEO_TILE_MODES || [];
+    return list.find(function(m) { return m.key === k; }) || list.find(function(m) { return m.key === 'hybrid'; }) || list[0];
+  };
+
+  window.syncNavigatorGeoLayerSwitcherUi = function() {
+    const st = window.__navGeoState || {};
+    const def = window.getNavigatorGeoTileModeDef(st.mapLayerKey || 'hybrid');
+    const lblEl = document.getElementById('nav-geo-active-layer-label');
+    if (lblEl && def) lblEl.innerText = def.label;
+    const popEl = document.getElementById('nav-geo-layer-popover');
+    if (popEl) {
+      if (st.layerMenuOpen) popEl.classList.remove('hidden');
+      else popEl.classList.add('hidden');
+    }
+    if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+      document.querySelectorAll('[data-geo-layer-card]').forEach(function(card) {
+        const isAct = card.getAttribute('data-geo-layer-card') === (def && def.key);
+        card.className = 'p-2 rounded-xl text-left transition-all cursor-pointer flex flex-col gap-1 ' +
+          (isAct ? 'border-2 border-[#5B21B6] bg-purple-50/70 shadow-xs' : 'border border-slate-200 bg-white hover:border-purple-300');
+      });
+    }
+  };
+
+  window.toggleNavigatorGeoLayerMenu = function(forceState, evt) {
+    if (evt && typeof evt.stopPropagation === 'function') evt.stopPropagation();
+    const st = window.__navGeoState;
+    if (!st) return;
+    st.layerMenuOpen = (typeof forceState === 'boolean') ? forceState : !st.layerMenuOpen;
+    window.syncNavigatorGeoLayerSwitcherUi();
+  };
+
+  window.setNavigatorGeoMapLayer = function(layerKey) {
+    const st = window.__navGeoState;
+    if (!st) return;
+    const def = window.getNavigatorGeoTileModeDef(layerKey);
+    if (!def) return;
+    st.mapLayerKey = def.key;
+    st.layerMenuOpen = false;
+
+    const L = window.L;
+    if (st.map && L && typeof L.tileLayer === 'function') {
+      // Hapus HANYA tile layer lama — marker user & popup terbuka TIDAK tersentuh!
+      (st.tileLayers || []).forEach(function(oldLyr) {
+        try { st.map.removeLayer(oldLyr); } catch (e) {}
+      });
+      if (st.tileLayer && (st.tileLayers || []).indexOf(st.tileLayer) === -1) {
+        try { st.map.removeLayer(st.tileLayer); } catch (e) {}
+      }
+      const nextLayers = [];
+      (def.layers || []).forEach(function(cfg) {
+        const tl = L.tileLayer(cfg.url, cfg.opts || {});
+        tl.addTo(st.map);
+        if (typeof tl.bringToBack === 'function') {
+          try { tl.bringToBack(); } catch (e) {}
+        }
+        nextLayers.push(tl);
+      });
+      // Pastikan lapisan dasar (index 0) paling belakang agar overlay label (index 1 pada Hibrida) tampil di atas satelit
+      if (nextLayers.length > 1 && typeof nextLayers[0].bringToBack === 'function') {
+        try { nextLayers[0].bringToBack(); } catch (e) {}
+      }
+      st.tileLayers = nextLayers;
+      st.tileLayer = nextLayers[0] || null;
+    }
+    window.syncNavigatorGeoLayerSwitcherUi();
+  };
+
+  window.toggleNavigatorGeoListPane = function(collapsed) {
+    const st = window.__navGeoState;
+    if (!st) return;
+    st.listCollapsed = (typeof collapsed === 'boolean') ? collapsed : !st.listCollapsed;
+    const shell = document.getElementById('navigator-geo-view');
+    const listPane = document.getElementById('nav-geo-list-pane');
+    const mapPane = document.getElementById('nav-geo-map-pane');
+    const showBtn = document.getElementById('btn-nav-geo-show-list');
+    if (shell) {
+      if (st.listCollapsed) shell.classList.add('is-list-collapsed');
+      else shell.classList.remove('is-list-collapsed');
+    }
+    if (listPane) {
+      if (st.listCollapsed) listPane.classList.add('hidden');
+      else listPane.classList.remove('hidden');
+    }
+    if (mapPane) {
+      if (st.listCollapsed) mapPane.classList.add('w-full');
+      else mapPane.classList.remove('w-full');
+    }
+    if (showBtn) {
+      if (st.listCollapsed) {
+        showBtn.classList.add('lg:inline-flex');
+        showBtn.setAttribute('data-visible-desktop', 'true');
+      } else {
+        showBtn.classList.remove('lg:inline-flex');
+        showBtn.setAttribute('data-visible-desktop', 'false');
+      }
+    }
+    setTimeout(function() {
+      if (st.map && typeof st.map.invalidateSize === 'function') {
+        try { st.map.invalidateSize(); } catch (e) {}
+      }
+    }, 250);
+  };
+
+  window.setNavigatorGeoMobileMode = function(mode) {
+    const st = window.__navGeoState;
+    if (!st) return;
+    const next = String(mode || 'map').trim().toLowerCase() === 'list' ? 'list' : 'map';
+    st.mobileMode = next;
+    const shell = document.getElementById('navigator-geo-view');
+    const btnList = document.getElementById('btn-nav-geo-mob-list');
+    const btnMap = document.getElementById('btn-nav-geo-mob-map');
+    if (shell) {
+      shell.classList.remove('is-mobile-map-full', 'is-mobile-list-full');
+      shell.classList.add(next === 'list' ? 'is-mobile-list-full' : 'is-mobile-map-full');
+    }
+    if (btnList) {
+      btnList.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ' +
+        (next === 'list' ? 'mq-grad-purple-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100');
+    }
+    if (btnMap) {
+      btnMap.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ' +
+        (next === 'map' ? 'mq-grad-purple-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100');
+    }
+    if (next === 'map') {
+      setTimeout(function() {
+        if (st.map && typeof st.map.invalidateSize === 'function') {
+          try { st.map.invalidateSize(); } catch (e) {}
+        }
+      }, 250);
+    }
   };
 
   window.startNavigatorGeoAutoRefresh = function() {
@@ -31380,10 +31767,12 @@
     const items = window.getFilteredNavigatorGeoItems();
     const onlineFiltered = items.filter(function(x) { return String(x.computed_status || x.Status_Sesi || '').toLowerCase() === 'online'; }).length;
 
-    if (badgeEl) {
-      const badgeNum = st.searchQuery ? onlineFiltered : ((st && st.summary && st.summary.online) || 0);
-      badgeEl.innerText = String(badgeNum) + ' Online';
-    }
+    const badgeNum = st.searchQuery ? onlineFiltered : ((st && st.summary && st.summary.online) || 0);
+    if (badgeEl) badgeEl.innerText = String(badgeNum) + ' Online';
+    const floatBadgeEl = document.getElementById('nav-geo-floating-online-badge');
+    if (floatBadgeEl) floatBadgeEl.innerText = String(badgeNum) + ' Online';
+    const mobOnlineEl = document.getElementById('nav-geo-mob-online-badge');
+    if (mobOnlineEl) mobOnlineEl.innerText = String(badgeNum);
     if (!listEl) return;
 
     if (items.length === 0) {
@@ -31566,6 +31955,11 @@
     st.focusedKta = String(item.No_KTA || '').trim();
     window.renderNavigatorGeoUserList();
 
+    // Pada layar Mobile (< 1024px), otomatis pindah ke mode Peta Penuh saat user memilih anggota dari Daftar
+    if (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024 && st.mobileMode === 'list') {
+      window.setNavigatorGeoMobileMode('map');
+    }
+
     const lat = Number(item.Latitude);
     const lng = Number(item.Longitude);
     if (!st.map || !isFinite(lat) || !isFinite(lng)) return;
@@ -31648,28 +32042,80 @@
     st.focusedKta = '';
     st.initializedBounds = false;
 
+    const activeModeDef = window.getNavigatorGeoTileModeDef(st.mapLayerKey || 'hybrid');
+    const onlineCountNow = (st.summary && st.summary.online) || 0;
+    const isCollapsed = Boolean(st.listCollapsed);
+    const mobMode = st.mobileMode === 'list' ? 'list' : 'map';
+    const layerCardsHtml = (window.NAV_GEO_TILE_MODES || []).map(function(m) {
+      const isAct = m.key === (activeModeDef && activeModeDef.key);
+      return '<button type="button" data-geo-layer-card="' + window.escapeHtml(m.key) + '" onclick="window.setNavigatorGeoMapLayer(\'' + window.escapeHtml(m.key) + '\')" class="p-2 rounded-xl text-left transition-all cursor-pointer flex flex-col gap-1 ' +
+        (isAct ? 'border-2 border-[#5B21B6] bg-purple-50/70 shadow-xs' : 'border border-slate-200 bg-white hover:border-purple-300') + '">' +
+        '<div class="w-full h-9 rounded-lg ' + m.previewCls + ' flex items-center justify-center text-[10px] font-extrabold border border-black/10">' +
+          '<i class="fas ' + (m.key === 'streets' ? 'fa-road' : (m.key === 'satellite' ? 'fa-satellite' : (m.key === 'hybrid' ? 'fa-globe-asia' : 'fa-mountain'))) + '"></i>' +
+        '</div>' +
+        '<div class="text-[11px] font-extrabold text-slate-900 leading-tight">' + window.escapeHtml(m.label) + '</div>' +
+        '<div class="text-[9px] text-slate-500 leading-tight">' + window.escapeHtml(m.desc) + '</div>' +
+      '</button>';
+    }).join('');
+
     mainEl.innerHTML =
-      '<section id="navigator-geo-view" class="mq-geo-shell">' +
-        '<!-- PANEL DAFTAR PENGGUNA (KIRI 32% DESKTOP / BAWAH 45% MOBILE) -->' +
-        '<aside class="mq-geo-list-pane">' +
+      '<!-- SWITCH CEPAT MOBILE (< 1024px): DAFTAR vs PETA PENUH (ANTI-TUMPUK) -->' +
+      '<div id="nav-geo-mobile-switch" class="lg:hidden mb-2.5 p-1 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center gap-1">' +
+        '<button type="button" id="btn-nav-geo-mob-list" onclick="window.setNavigatorGeoMobileMode(\'list\')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ' + (mobMode === 'list' ? 'mq-grad-purple-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100') + '">' +
+          '<i class="fas fa-list-ul"></i><span>Daftar</span><span id="nav-geo-mob-online-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-700 font-extrabold">' + String(onlineCountNow) + '</span>' +
+        '</button>' +
+        '<button type="button" id="btn-nav-geo-mob-map" onclick="window.setNavigatorGeoMobileMode(\'map\')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ' + (mobMode === 'map' ? 'mq-grad-purple-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100') + '">' +
+          '<i class="fas fa-map-marked-alt"></i><span>Peta Penuh</span>' +
+        '</button>' +
+      '</div>' +
+      '<section id="navigator-geo-view" class="mq-geo-shell ' + (isCollapsed ? 'is-list-collapsed ' : '') + (mobMode === 'list' ? 'is-mobile-list-full' : 'is-mobile-map-full') + '">' +
+        '<!-- PANEL DAFTAR PENGGUNA (KIRI 32% DESKTOP / FULL MODE DAFTAR MOBILE) -->' +
+        '<aside id="nav-geo-list-pane" class="mq-geo-list-pane ' + (isCollapsed ? 'hidden' : '') + '">' +
           '<div class="shrink-0 px-3.5 py-3 border-b border-slate-200 bg-slate-50/80 space-y-2.5">' +
             '<div class="flex items-center justify-between gap-2">' +
               '<h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Navigator Geolocation</h1>' +
-              '<span id="nav-geo-online-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">' + String((st.summary && st.summary.online) || 0) + ' Online</span>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<span id="nav-geo-online-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">' + String(onlineCountNow) + ' Online</span>' +
+                '<button type="button" id="btn-nav-geo-hide-list" onclick="window.toggleNavigatorGeoListPane(true)" title="Sembunyikan Daftar (Peta Penuh)" aria-label="Sembunyikan Daftar" class="hidden lg:inline-flex w-7 h-7 rounded-lg bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-300 text-slate-700 hover:text-purple-900 items-center justify-center font-extrabold text-sm leading-none transition-all cursor-pointer">&laquo;</button>' +
+              '</div>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
               '<input type="search" id="nav-geo-search-input" value="' + window.escapeHtml(st.searchQuery || '') + '" oninput="window.onNavigatorGeoSearchInput(this.value)" placeholder="Cari nama, kelompok, PJ, atau koordinat..." aria-label="Cari pengguna Navigator Geolocation" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200">' +
-              '<button type="button" id="btn-nav-geo-all-desktop" onclick="window.resetNavigatorGeoToAllBounds()" class="hidden md:inline-flex shrink-0 px-3 py-2 rounded-xl mq-grad-purple-navy text-white text-[11px] font-bold shadow-xs hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap">Tampilkan Semua Lokasi</button>' +
+              '<button type="button" id="btn-nav-geo-all-desktop" onclick="window.resetNavigatorGeoToAllBounds()" class="hidden md:inline-flex shrink-0 px-3 py-2 rounded-xl mq-grad-purple-navy text-white text-[11px] font-bold shadow-xs hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap">Semua Lokasi</button>' +
             '</div>' +
           '</div>' +
           '<div id="nav-geo-user-list" class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-slate-100">' +
             '<div class="p-6 text-center text-xs text-slate-400 font-medium">Memuat lokasi anggota...</div>' +
           '</div>' +
         '</aside>' +
-        '<!-- PANEL PETA INTERAKTIF (KANAN 68% DESKTOP / ATAS 55% MOBILE) -->' +
-        '<div class="mq-geo-map-pane">' +
+        '<!-- PANEL PETA INTERAKTIF (KANAN 68% / 100% FULL-WIDTH SAAT DAFTAR DISEMBUNYIKAN) -->' +
+        '<div id="nav-geo-map-pane" class="mq-geo-map-pane ' + (isCollapsed ? 'w-full' : '') + '">' +
           '<div id="nav-geo-map-canvas" class="w-full h-full"></div>' +
-          '<button type="button" id="btn-nav-geo-all-mobile" onclick="window.resetNavigatorGeoToAllBounds()" class="md:hidden absolute top-3 right-3 z-[25] px-3 py-1.5 rounded-full mq-grad-purple-navy text-white text-[11px] font-bold shadow-md active:scale-95 transition-transform cursor-pointer">Semua Lokasi</button>' +
+          '<!-- TOMBOL KAPSUL MELAYANG POJOK KIRI ATAS (SEBELAH ZOOM +/-): TAMPILKAN DAFTAR + BADGE ONLINE -->' +
+          '<button type="button" id="btn-nav-geo-show-list" data-visible-desktop="' + (isCollapsed ? 'true' : 'false') + '" onclick="window.toggleNavigatorGeoListPane(false)" class="hidden ' + (isCollapsed ? 'lg:inline-flex ' : '') + 'items-center gap-2 absolute top-3 left-[54px] z-[1000] px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 border border-slate-200 shadow-lg text-xs font-extrabold transition-all cursor-pointer">' +
+            '<span class="text-purple-700 font-black">&raquo;</span>' +
+            '<span>Tampilkan Daftar</span>' +
+            '<span id="nav-geo-floating-online-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">' + String(onlineCountNow) + ' Online</span>' +
+          '</button>' +
+          '<!-- FLOATING LAYER SWITCHER ALA GOOGLE MAPS (POJOK KANAN ATAS z-[1000]) -->' +
+          '<div id="nav-geo-layer-switcher" class="absolute top-3 right-3 z-[1000] flex flex-col items-end gap-2">' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" id="btn-nav-geo-all-mobile" onclick="window.resetNavigatorGeoToAllBounds()" class="lg:hidden px-3 py-1.5 rounded-full mq-grad-purple-navy text-white text-[11px] font-bold shadow-md active:scale-95 transition-transform cursor-pointer">Semua Lokasi</button>' +
+              '<button type="button" id="btn-nav-geo-layer-toggle" onclick="window.toggleNavigatorGeoLayerMenu(null, event)" aria-label="Pilih Lapisan Peta" class="px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-slate-800 border border-slate-200 shadow-md text-[11px] font-extrabold flex items-center gap-1.5 cursor-pointer transition-all">' +
+                '<i class="fas fa-layer-group text-[#5B21B6]"></i>' +
+                '<span id="nav-geo-active-layer-label">' + window.escapeHtml((activeModeDef && activeModeDef.label) || 'Hibrida') + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div id="nav-geo-layer-popover" class="hidden w-[224px] p-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl space-y-2 modal-animate">' +
+              '<div class="flex items-center justify-between px-0.5">' +
+                '<span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Tampilan Peta</span>' +
+                '<button type="button" onclick="window.toggleNavigatorGeoLayerMenu(false, event)" class="text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">&times;</button>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2">' +
+                layerCardsHtml +
+              '</div>' +
+            '</div>' +
+          '</div>' +
           '<div id="nav-geo-map-loading" class="absolute inset-0 z-[20] bg-slate-900/20 backdrop-blur-[1px] flex items-center justify-center">' +
             '<div class="px-4 py-2 rounded-xl bg-white/95 border border-slate-200 shadow-md text-xs font-bold text-slate-700">Memuat peta &amp; lokasi live...</div>' +
           '</div>' +
@@ -31693,14 +32139,12 @@
       if (!mapEl || !L || typeof L.map !== 'function') return;
 
       const map = L.map(mapEl, { zoomControl: true, attributionControl: true }).setView([-7.55, 112.23], 10);
-      const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
-
       st.map = map;
-      st.tileLayer = tileLayer;
+      st.tileLayers = [];
       st.markersByKta = {};
+
+      // Terapkan mode layer aktif (Default: Hibrida — tersimpan di state modul agar tidak reset saat auto-refresh)
+      window.setNavigatorGeoMapLayer(st.mapLayerKey || 'hybrid');
 
       setTimeout(function() {
         if (st.map && typeof st.map.invalidateSize === 'function') {
@@ -41499,43 +41943,58 @@
     }
   };
 
-  /* Saklar Status Akses Modul Aplikasi (Dev vs Aktif — Eksklusif SuperAdmin -> Master_Config: MODULE_STATUS_MAP) */
+  /* Saklar 3-Status Akses Modul Aplikasi (Aktif | Dev | Off — Eksklusif SuperAdmin -> Master_Config: MODULE_STATUS_MAP) */
   window.renderSuperAdminModuleStatusCardHtml = function() {
     const rawMods = Array.isArray(window.MQ12_MODULES) && window.MQ12_MODULES.length > 0
       ? window.MQ12_MODULES
       : (Array.isArray(window.MAINTENANCE_MANAGEABLE_MENUS) ? window.MAINTENANCE_MANAGEABLE_MENUS : []);
-    const menus = rawMods.map(m => ({ id: m.key || m.id, group: m.group || 'Modul', icon: m.icon || 'fa-folder' }));
+    const menus = rawMods.map(m => ({ id: m.key || m.id, group: m.group || 'Modul', icon: m.icon || 'folder' }));
     const statusMap = typeof window.getModuleStatusMap === 'function'
       ? window.getModuleStatusMap()
       : (window.DEFAULT_MODULE_STATUS_MAP || {});
     let aktifCount = 0;
     let devCount = 0;
+    let offCount = 0;
     menus.forEach(m => {
-      if ((statusMap[m.id] || 'AKTIF') === 'DEV') devCount++;
+      const st = String(statusMap[m.id] || 'AKTIF').toUpperCase();
+      if (st === 'OFF') offCount++;
+      else if (st === 'DEV') devCount++;
       else aktifCount++;
     });
 
     const cardsHtml = menus.map(m => {
       const lbl = window.getMenuLabel ? window.getMenuLabel(m.id, (window.DEFAULT_MENU_LABELS || {})[m.id] || m.id) : m.id;
-      const st = (statusMap[m.id] || 'AKTIF') === 'DEV' ? 'DEV' : 'AKTIF';
+      const st = String(statusMap[m.id] || 'AKTIF').toUpperCase();
       const isDev = st === 'DEV';
+      const isOff = st === 'OFF';
+      const isAktif = !isDev && !isOff;
+      const cardTone = isOff
+        ? 'bg-rose-50/60 border-rose-200 opacity-90'
+        : (isDev ? 'bg-amber-50/70 border-amber-300 shadow-2xs' : 'bg-slate-50/80 border-slate-200/90');
+      const badgeTone = isOff
+        ? 'bg-rose-100 text-rose-800 border border-rose-200'
+        : (isDev ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+      const badgeLabel = isOff ? 'Off' : (isDev ? 'Dev' : 'Aktif');
       return `
-        <div data-module-status-row="${window.escapeHtml(m.id)}" class="p-3.5 rounded-2xl border transition-all min-w-0 max-w-full ${isDev ? 'bg-purple-50/70 border-purple-300 shadow-2xs' : 'bg-slate-50/80 border-slate-200/90'} flex flex-col justify-between gap-2.5">
+        <div data-module-status-row="${window.escapeHtml(m.id)}" class="p-3.5 rounded-2xl border transition-all min-w-0 max-w-full ${cardTone} flex flex-col justify-between gap-2.5">
           <div class="min-w-0">
             <div class="flex items-start justify-between gap-2">
               <div class="text-xs font-extrabold text-slate-900 leading-snug break-words min-w-0">${window.escapeHtml(lbl)}</div>
-              <span class="shrink-0 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider ${isDev ? 'mq-grad-purple-navy text-white' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
-                ${isDev ? 'Dev' : 'Aktif'}
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider ${badgeTone}">
+                ${badgeLabel}
               </span>
             </div>
             <div class="text-[10px] font-semibold text-slate-500 mt-0.5">${window.escapeHtml(m.group || 'Modul')}</div>
           </div>
-          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-slate-200/90">
-            <button type="button" data-module-status-btn="${window.escapeHtml(m.id)}:AKTIF" onclick="window.toggleModuleDevStatus('${window.escapeHtml(m.id)}', 'AKTIF')" class="min-h-[34px] px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${!isDev ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white border border-slate-200/90">
+            <button type="button" data-module-status-btn="${window.escapeHtml(m.id)}:AKTIF" onclick="window.toggleModuleDevStatus('${window.escapeHtml(m.id)}', 'AKTIF')" class="min-h-[32px] px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${isAktif ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
               Aktif
             </button>
-            <button type="button" data-module-status-btn="${window.escapeHtml(m.id)}:DEV" onclick="window.toggleModuleDevStatus('${window.escapeHtml(m.id)}', 'DEV')" class="min-h-[34px] px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${isDev ? 'mq-grad-purple-navy text-white shadow-xs' : 'text-slate-600 hover:bg-purple-50 hover:text-purple-900'}">
+            <button type="button" data-module-status-btn="${window.escapeHtml(m.id)}:DEV" onclick="window.toggleModuleDevStatus('${window.escapeHtml(m.id)}', 'DEV')" class="min-h-[32px] px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${isDev ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'}">
               Dev
+            </button>
+            <button type="button" data-module-status-btn="${window.escapeHtml(m.id)}:OFF" onclick="window.toggleModuleDevStatus('${window.escapeHtml(m.id)}', 'OFF')" class="min-h-[32px] px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${isOff ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:bg-rose-50 hover:text-rose-800'}">
+              Off
             </button>
           </div>
         </div>
@@ -41547,14 +42006,14 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Status Akses Modul Aplikasi (Dev vs Aktif)</h3>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Status Akses Modul (Aktif | Dev | Off)</h3>
               <span class="px-2 py-0.5 rounded-lg bg-purple-50 border border-purple-200 font-mono text-[10px] font-bold text-purple-800">Master_Config: MODULE_STATUS_MAP</span>
             </div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Pilih status <strong>Aktif</strong> agar modul terbuka bagi role yang berizin RBAC, atau <strong>Dev</strong> agar role selain SuperAdmin langsung melihat Pop-Up Perbaikan saat mengklik modul sementara <strong>SuperAdmin tetap bebas mengakses modul</strong>.
+              Pilih <strong>Aktif</strong> (tampil sesuai RBAC), <strong>Dev</strong> (khusus Developer/SuperAdmin), atau <strong>Off</strong> (disembunyikan total dari navigasi Desktop, Dropdown, &amp; Mobile tanpa menghapus data).
             </p>
             <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-[11px] font-extrabold text-slate-700">
-              <span id="module-status-summary-counts">${aktifCount} Aktif &bull; ${devCount} Dev</span>
+              <span id="module-status-summary-counts">${aktifCount} Aktif &bull; ${devCount} Dev &bull; ${offCount} Off</span>
             </div>
           </div>
           <button type="button" id="btn-save-module-status-map" onclick="window.saveModuleStatusMap(false)" class="shrink-0 min-h-[42px] px-4 py-2.5 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs font-extrabold shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5 self-start sm:self-center">
@@ -41572,7 +42031,8 @@
   window.toggleModuleDevStatus = function(moduleKey, nextStatus) {
     const mk = String(moduleKey || '').trim().toLowerCase();
     if (!mk || mk === 'beranda' || mk === 'pengaturan') return;
-    const normNext = String(nextStatus || '').trim().toUpperCase() === 'DEV' ? 'DEV' : 'AKTIF';
+    const rawUp = String(nextStatus || '').trim().toUpperCase();
+    const normNext = rawUp === 'OFF' ? 'OFF' : (rawUp === 'DEV' ? 'DEV' : 'AKTIF');
     const current = typeof window.getModuleStatusMap === 'function'
       ? Object.assign({}, window.getModuleStatusMap())
       : {};
@@ -41593,6 +42053,9 @@
       } else if (nextCard) {
         cardEl.outerHTML = nextCard.outerHTML;
       }
+    }
+    if (window.state && window.state.activeTab === 'pengaturan' && window.state.pengaturanSubTab === 'menu_groups' && typeof window.renderPengaturan === 'function') {
+      window.renderPengaturan();
     }
     if (typeof window.applyMenuLabelsToNav === 'function') window.applyMenuLabelsToNav();
     const drawerEl = document.getElementById('mobile-menu-drawer');
@@ -41690,7 +42153,7 @@
   };
 
   /* --------------------------------------------------------------------------
-     9a-2. PENGATURAN PENGELOMPOKAN MENU SUPERADMIN (Master_Config: MENU_GROUPS_JSON)
+     9a-2. PENGATURAN PENGELOMPOKAN MENU, 3-STATUS & BUILT-IN SVG ICON PICKER
      -------------------------------------------------------------------------- */
   window.getMenuGroupsDraft = function() {
     if (!Array.isArray(window.__menuGroupsDraft) || window.__menuGroupsDraft.length === 0) {
@@ -41699,7 +42162,8 @@
         id: g.id,
         label: g.rawLabel || g.label,
         rawLabel: g.rawLabel || g.label,
-        icon: g.icon || 'fa-layer-group',
+        icon: window.resolveMenuIconKey ? window.resolveMenuIconKey(g.icon) : (g.icon || 'layers'),
+        status: window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif',
         core: Boolean(g.core || g.id === 'aktivitas'),
         items: Array.isArray(g.items) ? g.items.slice() : []
       }));
@@ -41707,11 +42171,116 @@
     return window.__menuGroupsDraft;
   };
 
+  window.setMenuGroupStatusDraft = function(gIdx, nextStatus) {
+    const draft = window.getMenuGroupsDraft();
+    if (!draft[gIdx]) return;
+    draft[gIdx].status = window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(nextStatus) : 'aktif';
+    window.renderPengaturan();
+  };
+
+  window.__menuIconPickerState = { targetType: 'new', gIdx: -1, category: 'Semua', query: '' };
+
+  window.renderMenuIconPickerGridHtml = function() {
+    const st = window.__menuIconPickerState || { targetType: 'new', gIdx: -1, category: 'Semua', query: '' };
+    const lib = Array.isArray(window.MQ12_SVG_ICON_LIBRARY) ? window.MQ12_SVG_ICON_LIBRARY : [];
+    const q = String(st.query || '').trim().toLowerCase();
+    const cat = String(st.category || 'Semua');
+    let currentKey = 'layers';
+    if (st.targetType === 'group' && st.gIdx >= 0) {
+      const draft = window.getMenuGroupsDraft();
+      if (draft[st.gIdx]) currentKey = window.resolveMenuIconKey(draft[st.gIdx].icon);
+    } else {
+      currentKey = window.resolveMenuIconKey(window.__newMenuGroupIconDraft || 'layers');
+    }
+    const filtered = lib.filter(item => {
+      if (cat !== 'Semua' && item.cat !== cat) return false;
+      if (q && item.key.indexOf(q) === -1 && item.label.toLowerCase().indexOf(q) === -1 && item.cat.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    if (filtered.length === 0) {
+      return '<div class="col-span-full py-8 text-center text-xs text-slate-400 font-semibold">Tidak ada ikon yang cocok dengan pencarian Anda.</div>';
+    }
+    return filtered.map(item => {
+      const isSel = item.key === currentKey;
+      return '<button type="button" data-icon-picker-key="' + window.escapeHtml(item.key) + '" onclick="window.selectMenuIconFromPicker(\'' + window.escapeHtml(item.key) + '\')" class="p-2.5 rounded-xl border transition-all flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer ' +
+        (isSel ? 'mq-grad-purple-navy text-white border-[#5B21B6] shadow-md ring-2 ring-purple-300' : 'bg-slate-50 hover:bg-purple-50 text-slate-700 border-slate-200 hover:border-purple-300') + '">' +
+        window.renderMenuIconSvg(item.key, 'w-5 h-5 ' + (isSel ? 'text-[#FFD700]' : 'text-[#5B21B6]')) +
+        '<span class="text-[10px] font-bold leading-tight truncate max-w-full">' + window.escapeHtml(item.label) + '</span>' +
+        '<span class="text-[9px] font-mono opacity-70 truncate max-w-full">' + window.escapeHtml(item.key) + '</span>' +
+      '</button>';
+    }).join('');
+  };
+
+  window.filterMenuIconPicker = function(query, category) {
+    if (!window.__menuIconPickerState) window.__menuIconPickerState = { targetType: 'new', gIdx: -1, category: 'Semua', query: '' };
+    if (query !== undefined && query !== null) window.__menuIconPickerState.query = String(query);
+    if (category !== undefined && category !== null) window.__menuIconPickerState.category = String(category);
+    const grid = document.getElementById('menu-icon-picker-grid');
+    if (grid) grid.innerHTML = window.renderMenuIconPickerGridHtml();
+    document.querySelectorAll('[data-icon-picker-cat]').forEach(btn => {
+      const active = btn.getAttribute('data-icon-picker-cat') === window.__menuIconPickerState.category;
+      btn.className = active
+        ? 'shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold mq-grad-purple-navy text-white cursor-pointer'
+        : 'shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-purple-50 hover:text-purple-900 cursor-pointer';
+    });
+  };
+
+  window.selectMenuIconFromPicker = function(iconKey) {
+    const clean = window.resolveMenuIconKey ? window.resolveMenuIconKey(iconKey) : String(iconKey || 'layers');
+    const st = window.__menuIconPickerState || { targetType: 'new', gIdx: -1 };
+    if (st.targetType === 'group' && st.gIdx >= 0) {
+      window.changeMenuGroupIconDraft(st.gIdx, clean);
+    } else {
+      window.__newMenuGroupIconDraft = clean;
+      const hiddenEl = document.getElementById('new-menu-group-icon');
+      if (hiddenEl) hiddenEl.value = clean;
+      window.renderPengaturan();
+    }
+    if (typeof window.closeModal === 'function') window.closeModal();
+  };
+
+  window.openMenuIconPicker = function(targetType, gIdx) {
+    window.__menuIconPickerState = {
+      targetType: targetType === 'group' ? 'group' : 'new',
+      gIdx: typeof gIdx === 'number' ? gIdx : -1,
+      category: 'Semua',
+      query: ''
+    };
+    const cats = ['Semua', 'Umum', 'Keuangan', 'Organisasi', 'Keilmuan', 'Lokasi', 'Sistem'];
+    const html =
+      '<div id="menu-icon-picker-modal" class="space-y-3.5 text-xs">' +
+        '<div class="flex items-center gap-2">' +
+          '<div class="relative flex-1">' +
+            '<i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>' +
+            '<input type="search" id="menu-icon-picker-search" oninput="window.filterMenuIconPicker(this.value, null)" placeholder="Cari nama ikon (misal: wallet, folder, map-pin, book)..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' +
+          '</div>' +
+          '<button type="button" onclick="window.closeModal()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Tutup</button>' +
+        '</div>' +
+        '<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">' +
+          cats.map(c =>
+            '<button type="button" data-icon-picker-cat="' + c + '" onclick="window.filterMenuIconPicker(null, \'' + c + '\')" class="' +
+              (c === 'Semua' ? 'shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold mq-grad-purple-navy text-white cursor-pointer' : 'shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-purple-50 hover:text-purple-900 cursor-pointer') +
+            '">' + c + '</button>'
+          ).join('') +
+        '</div>' +
+        '<div id="menu-icon-picker-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-[55vh] overflow-y-auto pr-1">' +
+          window.renderMenuIconPickerGridHtml() +
+        '</div>' +
+        '<div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">' +
+          '<span>' + ((window.MQ12_SVG_ICON_LIBRARY || []).length) + ' ikon vektor SVG bawaan (0 KB, tampil emas #FFD700 di Header).</span>' +
+          '<button type="button" onclick="window.closeModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer">Tutup</button>' +
+        '</div>' +
+      '</div>';
+    if (typeof window.openModal === 'function') {
+      window.openModal('Pilih Ikon Vektor Modern', html);
+    }
+  };
+
   window.addMenuGroupDraft = function() {
     const nameEl = document.getElementById('new-menu-group-name');
     const iconEl = document.getElementById('new-menu-group-icon');
     const label = nameEl ? String(nameEl.value || '').trim() : '';
-    const icon = iconEl ? String(iconEl.value || 'fa-layer-group').trim() : 'fa-layer-group';
+    const icon = window.resolveMenuIconKey ? window.resolveMenuIconKey((iconEl && iconEl.value) || window.__newMenuGroupIconDraft || 'layers') : 'layers';
     if (!label) {
       window.showToast('Masukkan nama grup menu terlebih dahulu.', 'error');
       return;
@@ -41721,8 +42290,9 @@
     let uniq = slug;
     let c = 2;
     while (draft.some(g => g.id === uniq)) { uniq = slug + '_' + c; c++; }
-    draft.push({ id: uniq, label: label, rawLabel: label, icon: icon, core: false, items: [] });
+    draft.push({ id: uniq, label: label, rawLabel: label, icon: icon, status: 'aktif', core: false, items: [] });
     if (nameEl) nameEl.value = '';
+    window.__newMenuGroupIconDraft = 'layers';
     window.renderPengaturan();
     window.showToast('Grup "' + label + '" ditambahkan ke draft. Klik Simpan Pengelompokan untuk menerapkan.', 'info');
   };
@@ -41739,7 +42309,7 @@
   window.changeMenuGroupIconDraft = function(gIdx, newIcon) {
     const draft = window.getMenuGroupsDraft();
     if (!draft[gIdx]) return;
-    draft[gIdx].icon = String(newIcon || 'fa-layer-group').trim();
+    draft[gIdx].icon = window.resolveMenuIconKey ? window.resolveMenuIconKey(newIcon) : String(newIcon || 'layers').trim();
     window.renderPengaturan();
   };
 
@@ -41815,15 +42385,16 @@
   };
 
   window.saveMenuGroupsSettings = async function() {
-    if (!window.isSA((window.state.currentUser || {}).role) && !(window.canAccess && window.canAccess('manage_menus'))) {
-      window.showToast('Anda tidak memiliki izin mengelola pengelompokan menu.', 'error');
+    if (!window.isSA((window.state.currentUser || {}).role)) {
+      window.showToast('Akses ditolak. Perubahan konfigurasi grup menu, status, & ikon khusus SuperAdmin.', 'error');
       return;
     }
     const draft = window.getMenuGroupsDraft();
     const payloadGroups = draft.map(g => ({
       id: g.id,
       label: String(g.rawLabel || g.label || g.id).trim(),
-      icon: g.icon || 'fa-layer-group',
+      icon: window.resolveMenuIconKey ? window.resolveMenuIconKey(g.icon) : (g.icon || 'layers'),
+      status: window.normalizeMenuStatus3 ? window.normalizeMenuStatus3(g.status, g) : 'aktif',
       core: Boolean(g.core || g.id === 'aktivitas'),
       items: Array.isArray(g.items) ? g.items.slice() : []
     }));
