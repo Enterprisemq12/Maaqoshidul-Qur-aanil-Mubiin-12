@@ -1551,6 +1551,9 @@
       transform: scale(1.1);
       display: block;
     }
+    .scale-105 {
+      transform: scale(1.05);
+    }
     .scale-110 {
       transform: scale(1.1);
     }
@@ -1578,7 +1581,7 @@
     }
     .mq-geo-popup-photo {
       background-color: #FACC15;
-      border-radius: 1rem;
+      border-radius: 0.75rem;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -1586,12 +1589,13 @@
       border-radius: 1rem !important;
       padding: 0 !important;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22) !important;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24) !important;
     }
     .leaflet-popup-content {
       margin: 0 !important;
-      min-width: 248px;
-      max-width: 280px;
+      width: auto !important;
+      min-width: min(300px, calc(100vw - 44px));
+      max-width: min(340px, calc(100vw - 32px));
     }
   </style>
 </head>
@@ -2570,7 +2574,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.05.1754';
+  window.MQ12_APP_VERSION = 'v2026.12.05.1827';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -10319,8 +10323,10 @@
       `;
     }
 
-    // Hitung jumlah Agenda Presensi Aktif untuk baris 3 Ringkasan Cepat
-    const allAgendas = Array.isArray(window.state.presensiAgenda) ? window.state.presensiAgenda : [];
+    // Hitung jumlah Agenda Presensi Aktif untuk baris 3 Ringkasan Cepat (sumber live presensiSessions + fallback presensiAgenda)
+    const allAgendas = (Array.isArray(window.state.presensiSessions) && window.state.presensiSessions.length > 0)
+      ? window.state.presensiSessions
+      : (Array.isArray(window.state.presensiAgenda) ? window.state.presensiAgenda : []);
     const activeAgendaCount = allAgendas.filter(function(ag) {
       if (!ag) return false;
       const st = String(ag.status || ag.status_aktif || '').trim().toLowerCase();
@@ -10332,61 +10338,43 @@
     const rawKtmBeranda = String(user.no_ktm || '').trim();
     const hasKtmBeranda = rawKtmBeranda !== '' && rawKtmBeranda !== '-';
     const alamatDisplay = String(user.alamat || user.alamat_lengkap || user.alamat_domisili || '').trim() || '-';
-    const roleDisplay = String(user.role || 'Anggota').trim() || 'Anggota';
+    const jabatanPillText = String(user.jabatan_divisi || user.role || 'Anggota Jamaah').trim() || 'Anggota Jamaah';
     const userInitials = String(user.nama_lengkap || 'MQ').trim().slice(0, 2).toUpperCase();
     const resolvedFotoBeranda = (user.foto_url && typeof window.resolveDriveImgUrl === 'function')
       ? window.resolveDriveImgUrl(user.foto_url, 320)
       : String(user.foto_url || '').trim();
     const berandaFotoHtml = resolvedFotoBeranda
-      ? '<img src="' + window.escapeHtml(resolvedFotoBeranda) + '" alt="' + window.escapeHtml(user.nama_lengkap || 'Foto Profil') + '" class="w-20 h-20 rounded-2xl bg-[#FACC15] object-cover object-top scale-110 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-xl font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(userInitials) + '</span>\'">'
+      ? '<img src="' + window.escapeHtml(resolvedFotoBeranda) + '" alt="' + window.escapeHtml(user.nama_lengkap || 'Foto Profil') + '" class="w-20 h-24 rounded-2xl bg-[#FACC15] object-cover object-top scale-105 shrink-0 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-xl font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(userInitials) + '</span>\'">'
       : '<span class="text-xl font-extrabold text-slate-900 select-none">' + window.escapeHtml(userInitials) + '</span>';
 
     html += `
       <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <!-- KOLOM KIRI (lg:col-span-7): KARTU PROFIL USER GRADIEN UNGU-NAVY -->
-          <div id="beranda-user-profile-card" class="lg:col-span-7 mq-grad-purple-navy rounded-3xl p-5 sm:p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between border border-white/15">
+          <!-- KOLOM KIRI (lg:col-span-7): KARTU PROFIL AKUN USER GRADIEN UNGU-NAVY -->
+          <div id="beranda-user-profile-card" class="lg:col-span-7 bg-gradient-to-r from-[#5B21B6] to-[#000080] rounded-3xl p-5 sm:p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between border border-white/15">
             <div class="relative z-10">
-              <!-- HEADER DESKTOP: BADGE ROLE, KODE ANGGOTA & BADGE DEV -->
-              <div class="hidden lg:flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-amber-200 border border-white/25 truncate">
-                    ${window.escapeHtml(roleDisplay)}
-                  </span>
-                  <span class="text-xs text-purple-100/85 font-mono font-semibold truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0">Dev</span>
-                </div>
+              <!-- BARIS ATAS KARTU: KODE ANGGOTA DI KIRI & TOMBOL PROFIL DI KANAN (TANPA LENCANA DEV) -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs text-purple-100/90 font-mono font-bold tracking-wide truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
                 <button type="button" onclick="window.switchTab('akun')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 shrink-0 cursor-pointer transition-all">
                   <i class="fas fa-id-card mr-1"></i> Profil
                 </button>
               </div>
 
-              <!-- HEADER RINGKAS MOBILE (< 1024px): KODE & TOMBOL PROFIL -->
-              <div class="flex lg:hidden items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs text-purple-100/85 font-mono font-semibold truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0">Dev</span>
-                </div>
-                <button type="button" onclick="window.switchTab('akun')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 shrink-0 cursor-pointer">
-                  <i class="fas fa-id-card mr-1"></i> Profil
-                </button>
-              </div>
-
-              <!-- BLOK UTAMA: FOTO KUNING & IDENTITAS (URUTAN DOM: NAMA -> NO. KTA/KTM -> ALAMAT -> ROLE) -->
+              <!-- BLOK UTAMA: FOTO KUNING PROPORSIONAL (w-20 h-24) & IDENTITAS RAPI -->
               <div class="flex items-start sm:items-center gap-4 mt-1">
-                <div class="w-20 h-20 rounded-2xl bg-[#FACC15] overflow-hidden border-2 border-white/30 shadow-md shrink-0 cursor-pointer flex items-center justify-center" onclick="window.zoomFoto('${window.escapeHtml(user.foto_url || '')}', '${window.escapeHtml(user.nama_lengkap || '')}')" title="Ketuk untuk perbesar foto profil">
+                <div class="w-20 h-24 rounded-2xl bg-[#FACC15] overflow-hidden border-2 border-white/30 shadow-md shrink-0 cursor-pointer flex items-center justify-center" onclick="window.zoomFoto('${window.escapeHtml(user.foto_url || '')}', '${window.escapeHtml(user.nama_lengkap || '')}')" title="Ketuk untuk perbesar foto profil">
                   ${berandaFotoHtml}
                 </div>
                 <div class="min-w-0 flex-1 space-y-1.5">
                   <h2 id="beranda-user-nama" class="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug break-words">
                     ${window.escapeHtml(user.nama_lengkap || 'Pengguna')}
                   </h2>
-                  <div id="beranda-user-kta-ktm" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-purple-100 font-medium">
+                  <div id="beranda-user-kta-ktm" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-purple-100 font-medium">
                     <span class="inline-flex items-center gap-1">
                       <span class="text-purple-200/80 text-[11px]">No. KTA:</span>
                       <strong class="text-white font-mono">${window.escapeHtml(ktaDisplay)}</strong>
                     </span>
-                    <span class="text-white/40">•</span>
                     <span class="inline-flex items-center gap-1">
                       <span class="text-purple-200/80 text-[11px]">No. KTM:</span>
                       ${hasKtmBeranda
@@ -10397,11 +10385,11 @@
                   <div id="beranda-user-alamat" class="text-xs text-purple-100/95 font-medium leading-snug break-words">
                     <i class="fas fa-map-marker-alt text-amber-300 mr-1.5"></i><span>Alamat: ${window.escapeHtml(alamatDisplay)}</span>
                   </div>
-                  <div id="beranda-user-role-row" class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] sm:text-xs text-purple-200/95 font-medium">
-                    <span class="lg:hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-amber-200 border border-white/25">
-                      Role: ${window.escapeHtml(roleDisplay)}
+                  <div id="beranda-user-jabatan-row" class="pt-0.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-amber-200 border border-white/25 max-w-full">
+                      <i class="fas fa-briefcase text-amber-300 shrink-0"></i>
+                      <span class="truncate">${window.escapeHtml(jabatanPillText)}</span>
                     </span>
-                    <span class="truncate"><i class="fas fa-briefcase text-amber-300/90 mr-1"></i>${window.escapeHtml(user.jabatan_divisi || 'Anggota Jamaah')}</span>
                   </div>
                 </div>
               </div>
@@ -10423,7 +10411,7 @@
             ` : ''}
           </div>
 
-          <!-- KOLOM KANAN (lg:col-span-5): KARTU PUTIH RINGKASAN CEPAT (3 BARIS) -->
+          <!-- KOLOM KANAN (lg:col-span-5): KARTU PUTIH RINGKASAN CEPAT (2-KOLOM SEIMBANG) -->
           <div id="beranda-status-finansial-card" class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -10431,47 +10419,62 @@
                 <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">Akun Aktif</span>
               </div>
 
-              <div class="space-y-4 mt-4">
+              <div class="mt-1">
                 <!-- Baris 1: Status Iuran -->
-                <div>
-                  <div class="flex items-center justify-between text-xs gap-2">
-                    <span class="text-slate-600 font-semibold">Status Iuran</span>
-                    <span id="beranda-tagihan-aktif-val" class="${totalNominalTagihan === 0 ? 'text-emerald-600 font-bold' : 'text-rose-600 font-extrabold'} whitespace-nowrap">
+                <div class="flex items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-b-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="text-xs font-bold text-slate-800 block">Status Iuran</span>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                      <div class="${totalNominalTagihan === 0 ? 'bg-emerald-500' : 'bg-rose-500'} h-full rounded-full transition-all duration-300" style="width: ${tagihanPersenLunas}%"></div>
+                    </div>
+                    <p class="text-[10px] ${totalNominalTagihan === 0 ? 'text-emerald-700/80' : 'text-slate-500'} mt-1 leading-snug break-words">${window.escapeHtml(tagihanSubText)}</p>
+                  </div>
+                  <div class="flex flex-col items-end shrink-0 gap-1.5">
+                    <span id="beranda-tagihan-aktif-val" class="text-xs ${totalNominalTagihan === 0 ? 'text-emerald-600 font-extrabold' : 'text-rose-600 font-extrabold'} whitespace-nowrap">
                       ${totalNominalTagihan === 0 ? 'Lunas' : window.formatRupiah(totalNominalTagihan)}
                     </span>
+                    <button type="button" id="btn-ringkasan-cek-iuran" onclick="window.switchTab('pembayaran')" class="min-w-[96px] h-7 px-3 rounded-full text-[11px] font-bold flex items-center justify-center gap-1 bg-[#000080] hover:bg-[#5B21B6] text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">
+                      <span>Cek &rarr;</span>
+                    </button>
                   </div>
-                  <div class="w-full bg-slate-100 h-2 rounded-full mt-1.5 overflow-hidden">
-                    <div class="${totalNominalTagihan === 0 ? 'bg-emerald-500' : 'bg-rose-500'} h-full rounded-full transition-all duration-300" style="width: ${tagihanPersenLunas}%"></div>
-                  </div>
-                  <p class="text-[10px] ${totalNominalTagihan === 0 ? 'text-emerald-700/80' : 'text-slate-500'} mt-1">${window.escapeHtml(tagihanSubText)}</p>
                 </div>
 
                 <!-- Baris 2: Pembayaran Safari -->
-                <div class="pt-3 border-t border-slate-100">
-                  <div class="flex items-center justify-between gap-2 text-xs min-w-0">
-                    <span class="text-slate-600 font-semibold">Pembayaran Safari</span>
-                    <span id="beranda-biaya-safari-val" class="${biayaSafariRightCls} whitespace-nowrap">${biayaSafariRightLabel}</span>
+                <div class="flex items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-b-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="text-xs font-bold text-slate-800 block">Pembayaran Safari</span>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                      <div id="beranda-biaya-safari-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: ${persenTerbayarSafari}%"></div>
+                    </div>
+                    <p id="beranda-biaya-safari-caption" class="text-[10px] text-slate-500 mt-1 leading-snug break-words">Terbayar: ${window.formatRupiah(totalTerbayarSafari)} / ${window.formatRupiah(totalBiayaSafari)}</p>
                   </div>
-                  <div class="w-full bg-slate-100 h-2 rounded-full mt-1.5 overflow-hidden">
-                    <div id="beranda-biaya-safari-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: ${persenTerbayarSafari}%"></div>
+                  <div class="flex flex-col items-end shrink-0 gap-1.5">
+                    <span id="beranda-biaya-safari-val" class="text-xs ${biayaSafariRightCls} whitespace-nowrap">${biayaSafariRightLabel}</span>
+                    <button type="button" id="btn-ringkasan-bayar-safari" onclick="window.openModalSetorTabungan()" class="min-w-[96px] h-7 px-3 rounded-full text-[11px] font-bold flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">
+                      <span>Bayar &rarr;</span>
+                    </button>
                   </div>
-                  <p id="beranda-biaya-safari-caption" class="text-[10px] text-slate-500 mt-1 break-words">Terbayar: ${window.formatRupiah(totalTerbayarSafari)} / Total Pembayaran Safari: ${window.formatRupiah(totalBiayaSafari)}</p>
                 </div>
 
                 <!-- Baris 3: Agenda Aktif -->
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                  <div class="min-w-0">
-                    <span class="text-slate-600 font-semibold block">Agenda Aktif</span>
-                    <span class="text-[10px] text-slate-500">Presensi &amp; kegiatan terbuka saat ini</span>
+                <div class="flex items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-b-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="text-xs font-bold text-slate-800 block">Agenda Aktif</span>
+                    <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">Presensi &amp; kegiatan terbuka saat ini</p>
                   </div>
-                  <button type="button" onclick="window.switchTab('absensi')" class="shrink-0 px-3 py-1.5 rounded-xl ${activeAgendaCount > 0 ? 'bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100' : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'} font-extrabold text-[11px] transition-all cursor-pointer whitespace-nowrap">
-                    ${activeAgendaCount > 0 ? (activeAgendaCount + ' Agenda Aktif') : '0 Agenda Aktif'}
-                  </button>
+                  <div class="flex flex-col items-end shrink-0 gap-1.5">
+                    <span id="beranda-agenda-aktif-val" class="text-xs font-extrabold ${activeAgendaCount > 0 ? 'text-[#5B21B6]' : 'text-slate-600'} whitespace-nowrap">
+                      ${activeAgendaCount > 0 ? (activeAgendaCount + ' Agenda Aktif') : '0 Agenda Aktif'}
+                    </span>
+                    <button type="button" id="btn-ringkasan-cek-agenda" onclick="window.switchTab('absensi')" class="min-w-[96px] h-7 px-3 rounded-full text-[11px] font-bold flex items-center justify-center gap-1 bg-purple-50 hover:bg-purple-100 text-[#5B21B6] border border-purple-200 transition-all cursor-pointer whitespace-nowrap">
+                      <span>Cek Agenda &rarr;</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span>Transaksi Terdaftar:</span>
               <span class="font-bold text-slate-800">${riwayat.length} Transaksi</span>
             </div>
@@ -14395,32 +14398,27 @@
             </button>
           </div>
 
-          <!-- DAFTAR ROLE TERDAFTAR (KLIK PILIH + TOMBOL EDIT NAMA ROLE, SUPERADMIN TERKUNCI) -->
-          <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
-            <div class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wide flex items-center gap-1.5">
-              <i class="fas fa-id-badge text-indigo-600"></i> Daftar Role Organisasi
+          <!-- DAFTAR ROLE ORGANISASI (GRID 4-KOLOM SERAGAM + PENCARIAN INSTAN + SUPERADMIN TERKUNCI) -->
+          <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wide flex items-center gap-1.5">
+                <i class="fas fa-id-badge text-indigo-600"></i> Daftar Role Organisasi
+              </div>
+              <div class="shrink-0">
+                <input
+                  type="search"
+                  id="rbac-role-list-search"
+                  value="${window.escapeHtml(window.state.rbacRoleListSearch || '')}"
+                  oninput="window.onRbacRoleListSearch(this.value)"
+                  placeholder="Cari role..."
+                  aria-label="Cari role organisasi"
+                  class="w-full sm:w-48 h-8 rounded-lg border border-slate-200 pl-8 pr-3 text-xs bg-white bg-no-repeat bg-[left_10px_center] text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-400 transition-all"
+                  style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2213%22 height=%2213%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2211%22 cy=%2211%22 r=%228%22/><line x1=%2221%22 y1=%2221%22 x2=%2216.65%22 y2=%2216.65%22/></svg>');"
+                >
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <!-- SuperAdmin (Terkunci Permanen — Tidak Bisa Diedit) -->
-              <span title="SuperAdmin permanen akses penuh & terkunci" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold">
-                <i class="fas fa-lock text-amber-600 text-[10px]"></i> SuperAdmin
-              </span>
-              ${roleList.map(rName => {
-                const rObj = (window.state.roles || []).find(x => String(x.role_name || x.role || x.name || '').trim().toLowerCase() === rName.toLowerCase()) || {};
-                const badgeHex = rObj.warna_badge || '#4f46e5';
-                const isSel = rName === selectedRole;
-                return `
-                  <div class="inline-flex items-center rounded-xl border transition-all ${isSel ? 'bg-indigo-900 text-white border-indigo-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
-                    <button type="button" onclick="window.onRbacRoleChange('${window.escapeHtml(rName)}')" title="${window.escapeHtml(rObj.deskripsi || 'Pilih role ' + rName)}" class="px-2.5 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                      <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/50" style="background-color: ${window.escapeHtml(badgeHex)};"></span>
-                      <span>${window.escapeHtml(rName)}</span>
-                    </button>
-                    <button type="button" onclick="window.openEditRoleModal('${window.escapeHtml(rName)}')" title="Edit Nama &amp; Info Role ${window.escapeHtml(rName)}" class="px-2 py-1.5 border-l ${isSel ? 'border-white/20 text-amber-300 hover:text-white' : 'border-slate-200 text-slate-400 hover:text-indigo-700'} cursor-pointer transition-colors">
-                      <i class="fas fa-pencil-alt text-[10px]"></i>
-                    </button>
-                  </div>
-                `;
-              }).join('')}
+            <div id="rbac-role-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+              ${typeof window.buildRbacRoleCardsGridHtml === 'function' ? window.buildRbacRoleCardsGridHtml() : ''}
             </div>
           </div>
 
@@ -31278,16 +31276,20 @@
 
   window.__leafletLoadPromise = null;
 
-  window.normalizeWaUrl = function(rawPhone) {
+  window.normalizeWaDigits = function(rawPhone) {
     const raw = String(rawPhone || '').trim();
     if (!raw) return '';
-    let digits = raw.replace(/[^\d]/g, '');
+    let digits = raw.replace(/\D/g, '').replace(/^0/, '62');
     if (!digits || digits.length < 8) return '';
-    if (digits.indexOf('0') === 0) {
-      digits = '62' + digits.slice(1);
-    } else if (digits.indexOf('8') === 0) {
+    if (digits.indexOf('8') === 0) {
       digits = '62' + digits;
     }
+    return digits;
+  };
+
+  window.normalizeWaUrl = function(rawPhone) {
+    const digits = window.normalizeWaDigits(rawPhone);
+    if (!digits) return '';
     return 'https://wa.me/' + digits;
   };
 
@@ -31663,52 +31665,270 @@
     return { kelompok: kelompok, pj: pj };
   };
 
+  window.__navGeoGeocodeCache = window.__navGeoGeocodeCache || {};
+
+  window.calcNavGeoDistanceKm = function(lat1, lng1, lat2, lng2) {
+    const a1 = Number(lat1), o1 = Number(lng1), a2 = Number(lat2), o2 = Number(lng2);
+    if (!isFinite(a1) || !isFinite(o1) || !isFinite(a2) || !isFinite(o2)) return null;
+    const toRad = function(d) { return (d * Math.PI) / 180; };
+    const R = 6371;
+    const dLat = toRad(a2 - a1);
+    const dLng = toRad(o2 - o1);
+    const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(a1)) * Math.cos(toRad(a2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const c = 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+    return R * c;
+  };
+
+  window.__getCurrentViewerGpsCoords = function() {
+    const tr = window.__liveGpsTracker || {};
+    const lat = (tr.lastLat !== null && tr.lastLat !== undefined && isFinite(Number(tr.lastLat)))
+      ? Number(tr.lastLat)
+      : ((tr.lastSentLat !== null && tr.lastSentLat !== undefined && isFinite(Number(tr.lastSentLat))) ? Number(tr.lastSentLat) : null);
+    const lng = (tr.lastLng !== null && tr.lastLng !== undefined && isFinite(Number(tr.lastLng)))
+      ? Number(tr.lastLng)
+      : ((tr.lastSentLng !== null && tr.lastSentLng !== undefined && isFinite(Number(tr.lastSentLng))) ? Number(tr.lastSentLng) : null);
+    if (lat === null || lng === null || (lat === 0 && lng === 0)) return null;
+    return { lat: lat, lng: lng };
+  };
+
+  window.__getNavGeoAccuracyMeta = function(accMeters) {
+    const n = (accMeters !== null && accMeters !== undefined && accMeters !== '' && isFinite(Number(accMeters))) ? Math.round(Number(accMeters)) : null;
+    if (n === null) return { text: 'Akurasi: -', tier: '', tierCls: 'bg-slate-100 text-slate-500' };
+    if (n < 15) return { text: 'Akurasi: ±' + n + ' m', tier: 'Sangat Presisi', tierCls: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
+    if (n <= 50) return { text: 'Akurasi: ±' + n + ' m', tier: 'Sedang', tierCls: 'bg-amber-100 text-amber-800 border border-amber-200' };
+    return { text: 'Akurasi: ±' + n + ' m', tier: 'Rendah', tierCls: 'bg-rose-100 text-rose-800 border border-rose-200' };
+  };
+
+  window.__formatNavGeoRelativeLogin = function(rawLastLogin) {
+    const clean = String(rawLastLogin || '').trim();
+    if (!clean || clean === '-') return 'Belum tercatat';
+    const m = clean.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return clean;
+    const isoWib = m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':' + (m[6] || '00') + '+07:00';
+    const parsedMs = Date.parse(isoWib);
+    if (!isFinite(parsedMs)) return clean;
+    const diffMin = Math.max(0, Math.floor((Date.now() - parsedMs) / 60000));
+    let rel = 'baru saja';
+    if (diffMin >= 1440) rel = Math.floor(diffMin / 1440) + ' hari lalu';
+    else if (diffMin >= 60) rel = Math.floor(diffMin / 60) + ' jam lalu';
+    else if (diffMin >= 1) rel = diffMin + ' mnt lalu';
+    return clean + ' (' + rel + ')';
+  };
+
+  window.copyNavGeoCoords = function(coordStr, btnEl) {
+    const txt = String(coordStr || '').trim();
+    if (!txt || txt === '-') return false;
+    const markDone = function() {
+      if (btnEl) {
+        const orig = btnEl.getAttribute('data-orig-label') || 'salin';
+        btnEl.setAttribute('data-orig-label', orig);
+        btnEl.innerText = 'Tersalin!';
+        btnEl.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+        setTimeout(function() {
+          if (btnEl) {
+            btnEl.innerText = orig;
+            btnEl.classList.remove('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+          }
+        }, 1800);
+      }
+    };
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(txt).then(markDone).catch(markDone);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if (typeof document !== 'undefined' && document.createElement) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    } catch (e2) {}
+    markDone();
+    return true;
+  };
+
+  window.resolveNavGeoAddressAsync = function(lat, lng, domId) {
+    const a = Number(lat), o = Number(lng);
+    if (!isFinite(a) || !isFinite(o)) return Promise.resolve('-');
+    const cacheKey = a.toFixed(4) + ',' + o.toFixed(4);
+    const fallbackCoord = a.toFixed(5) + ', ' + o.toFixed(5);
+    const setDom = function(val) {
+      if (!domId || typeof document === 'undefined') return;
+      const el = document.getElementById(domId);
+      if (el) el.innerText = val;
+    };
+    if (window.__navGeoGeocodeCache[cacheKey]) {
+      setDom(window.__navGeoGeocodeCache[cacheKey]);
+      return Promise.resolve(window.__navGeoGeocodeCache[cacheKey]);
+    }
+    if (typeof fetch !== 'function') {
+      setDom(fallbackCoord);
+      return Promise.resolve(fallbackCoord);
+    }
+    const url = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + encodeURIComponent(String(a)) + '&lon=' + encodeURIComponent(String(o)) + '&zoom=18&addressdetails=1';
+    return fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function(resp) {
+        if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 0));
+        return resp.json();
+      })
+      .then(function(data) {
+        const ad = (data && data.address && typeof data.address === 'object') ? data.address : {};
+        const parts = [
+          ad.road || ad.pedestrian || ad.neighbourhood || '',
+          ad.village || ad.suburb || ad.hamlet || '',
+          ad.city_district || ad.subdistrict || ad.district || '',
+          ad.city || ad.town || ad.county || ad.regency || '',
+          ad.postcode || ''
+        ].filter(Boolean);
+        const formatted = parts.length > 0 ? parts.join(', ') : String((data && data.display_name) || fallbackCoord).trim();
+        const finalAddr = formatted || fallbackCoord;
+        window.__navGeoGeocodeCache[cacheKey] = finalAddr;
+        setDom(finalAddr);
+        return finalAddr;
+      })
+      .catch(function() {
+        window.__navGeoGeocodeCache[cacheKey] = fallbackCoord;
+        setDom(fallbackCoord);
+        return fallbackCoord;
+      });
+  };
+
+  window.__resolveNavGeoProfileDetails = function(item) {
+    const grpInfo = window.__resolveNavGeoGroupInfo(item);
+    let noKtm = String(item.noKtm || item.no_ktm || '').trim();
+    let jabatan = String(item.jabatan || item.jabatan_divisi || '').trim();
+    let alamat = String(item.alamat || item.alamat_lengkap || '').trim();
+    let lastLogin = String(item.lastLogin || item.last_login || '').trim();
+    let noWa = String(item.noWa || item.No_WA || '').trim();
+
+    const members = (typeof window.getResolvedMembersList === 'function')
+      ? window.getResolvedMembersList()
+      : ((window.state && Array.isArray(window.state.anggota)) ? window.state.anggota : []);
+    if (Array.isArray(members) && members.length > 0) {
+      const uidLow = String(item.User_ID || item.id_anggota || '').trim().toLowerCase();
+      const ktaLow = String(item.noKta || item.No_KTA || '').trim().toLowerCase();
+      const found = members.find(function(m) {
+        if (!m) return false;
+        const mId = String(m.id_anggota || '').trim().toLowerCase();
+        const mKta = String(m.no_kta || m.no_kta_opshid || '').trim().toLowerCase();
+        return (uidLow && mId === uidLow) || (ktaLow && (mId === ktaLow || (mKta && mKta !== '-' && mKta.indexOf('belum') === -1 && mKta === ktaLow)));
+      });
+      if (found) {
+        if (!noKtm) noKtm = String(found.no_ktm || '').trim();
+        if (!jabatan) jabatan = String(found.jabatan_divisi || found.role || '').trim();
+        if (!alamat) alamat = String(found.alamat || found.alamat_lengkap || found.domisili || '').trim();
+        if (!lastLogin) lastLogin = String(found.lastLogin || found.lastlogin || found.last_login || '').trim();
+        if (!noWa) noWa = String(found.no_hp || '').trim();
+      }
+    }
+    jabatan = jabatan.replace(/^Role:\s*/i, '').trim() || 'Anggota Jamaah';
+    return {
+      noKta: String(item.noKta || item.No_KTA || item.User_ID || '-').trim() || '-',
+      noKtm: (noKtm && noKtm !== '-') ? noKtm : 'Belum Update',
+      jabatan: jabatan,
+      kelompok: grpInfo.kelompok || '',
+      pjKelompok: grpInfo.pj || '',
+      noWa: noWa,
+      alamat: alamat || '-',
+      lastLogin: lastLogin
+    };
+  };
+
   window.__buildNavGeoPopupHtml = function(item) {
-    const nama = String(item.Nama || item.No_KTA || '-').trim();
+    const nama = String(item.nama || item.Nama || item.No_KTA || '-').trim();
+    const prof = window.__resolveNavGeoProfileDetails(item);
     const lat = Number(item.Latitude);
     const lng = Number(item.Longitude);
-    const coordText = (isFinite(lat) && isFinite(lng)) ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
-    const accText = (item.Akurasi_Meter !== null && item.Akurasi_Meter !== undefined && item.Akurasi_Meter !== '') ? ('±' + item.Akurasi_Meter + ' m') : 'Akurasi —';
-    const lastSeen = String(item.Last_Seen || '-').trim();
-    const grpInfo = window.__resolveNavGeoGroupInfo(item);
-    const grpLine = grpInfo.kelompok
-      ? '<div style="font-size:10px;font-weight:700;color:#4f46e5;margin-top:2px;">' + window.escapeHtml(grpInfo.kelompok) + (grpInfo.pj ? (' • PJ: ' + window.escapeHtml(grpInfo.pj)) : '') + '</div>'
-      : '';
-    const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
-    const photoSrc = window.__resolveNavGeoPhotoSrc(item);
-    const waUrl = window.normalizeWaUrl(item.No_WA);
-    const safePhoneAttr = String(item.No_WA || '').replace(/'/g, '');
-    const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(lat.toFixed(6) + ',' + lng.toFixed(6));
+    const hasCoords = isFinite(lat) && isFinite(lng);
+    const coordText = hasCoords ? (lat.toFixed(6) + ', ' + lng.toFixed(6)) : '-';
+    const cacheKey = hasCoords ? (lat.toFixed(4) + ',' + lng.toFixed(4)) : '';
+    const cachedAddr = cacheKey && window.__navGeoGeocodeCache[cacheKey]
+      ? window.__navGeoGeocodeCache[cacheKey]
+      : (hasCoords ? 'Memuat alamat lokasi...' : '-');
+    const safeDomKey = String(prof.noKta || nama).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const addrDomId = 'nav-geo-addr-' + safeDomKey;
 
+    const stMeta = window.__getNavGeoStatusMeta(item.computed_status || item.Status_Sesi);
+    const accMeta = window.__getNavGeoAccuracyMeta(item.Akurasi_Meter);
+    const viewerGps = window.__getCurrentViewerGpsCoords();
+    const distKm = (viewerGps && hasCoords) ? window.calcNavGeoDistanceKm(viewerGps.lat, viewerGps.lng, lat, lng) : null;
+    const distText = distKm !== null ? (distKm < 1 ? (distKm.toFixed(2) + ' km') : (distKm.toFixed(1) + ' km')) : '-';
+    const lastLoginText = window.__formatNavGeoRelativeLogin(prof.lastLogin);
+    const lastSeen = String(item.Last_Seen || '-').trim();
+    const lastSeenDisplay = (lastSeen && lastSeen !== '-' && lastSeen.indexOf('WIB') === -1) ? (lastSeen + ' WIB') : lastSeen;
+
+    const photoSrc = window.__resolveNavGeoPhotoSrc(item);
     const photoHtml = photoSrc
-      ? '<img src="' + window.escapeHtml(photoSrc) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top scale-115" onerror="this.style.display=\'none\';">'
+      ? '<img src="' + window.escapeHtml(photoSrc) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-14 h-16 rounded-xl bg-[#FACC15] object-cover object-top scale-105 select-none" onerror="this.style.display=\'none\';">'
       : '<div class="w-full h-full flex items-center justify-center">' + window.__buildNavGeoInitialsSvg(nama) + '</div>';
 
-    const waBtnHtml = waUrl
-      ? '<button type="button" onclick="window.openNavigatorGeoWa(\'' + window.escapeHtml(safePhoneAttr) + '\', event)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors cursor-pointer">' + window.__buildNavGeoWaSvg() + '<span>WhatsApp</span></button>'
-      : '<button type="button" disabled title="Nomor WhatsApp belum terdaftar" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">' + window.__buildNavGeoWaSvg() + '<span>Tanpa WA</span></button>';
+    const waDigits = window.normalizeWaDigits(prof.noWa);
+    const waUrl = waDigits ? ('https://wa.me/' + waDigits) : '';
+    const waDisplay = waDigits ? ('+' + waDigits + ' (WhatsApp)') : 'Nomor WhatsApp belum terdaftar';
+    const safePhoneAttr = String(prof.noWa || '').replace(/'/g, '');
+    const mapsUrl = hasCoords
+      ? ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(lat.toFixed(6) + ',' + lng.toFixed(6)))
+      : '#';
 
-    return '<div style="padding:12px;font-family:inherit;background:#ffffff;">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
-        '<div class="mq-geo-popup-photo w-14 h-14 rounded-2xl bg-[#FACC15] overflow-hidden shrink-0 border-2 border-amber-300 shadow-sm">' + photoHtml + '</div>' +
-        '<div style="min-width:0;flex:1;">' +
-          '<div style="font-size:13px;font-weight:800;color:#0f172a;line-height:1.25;word-break:break-word;">' + window.escapeHtml(nama) + '</div>' +
-          grpLine +
-          '<div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">' +
-            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ' + stMeta.pillCls + '">' +
-              '<span style="width:6px;height:6px;border-radius:9999px;background:' + stMeta.dotColor + ';display:inline-block;"></span>' + stMeta.label +
-            '</span>' +
-            '<span style="font-size:10px;font-weight:700;color:#64748b;">' + window.escapeHtml(accText) + '</span>' +
-          '</div>' +
+    const grpPrefix = prof.kelompok
+      ? (/^kelompok\b/i.test(prof.kelompok) ? prof.kelompok : ('Kelompok ' + prof.kelompok))
+      : 'Belum Dikelompokkan';
+    const grpPjText = grpPrefix + (prof.pjKelompok ? (' • PJ: ' + prof.pjKelompok) : '');
+
+    const waBtnHtml = waUrl
+      ? '<button type="button" data-popup-wa-btn="active" onclick="window.openNavigatorGeoWa(\'' + window.escapeHtml(safePhoneAttr) + '\', event)" class="flex-1 h-9 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap">' + window.__buildNavGeoWaSvg() + '<span>WhatsApp</span></button>'
+      : '<button type="button" data-popup-wa-btn="disabled" disabled title="Nomor WhatsApp belum terdaftar" class="flex-1 h-9 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed whitespace-nowrap">' + window.__buildNavGeoWaSvg() + '<span>WhatsApp</span></button>';
+
+    return '<div data-geo-popup-card="' + window.escapeHtml(prof.noKta) + '" class="min-w-[300px] max-w-[340px] rounded-2xl bg-white p-3.5 text-slate-800 space-y-2.5" style="font-family:inherit;">' +
+      '<!-- BLOK 1: IDENTITAS RINGKAS -->' +
+      '<div class="flex items-center gap-3">' +
+        '<div class="mq-geo-popup-photo w-14 h-16 rounded-xl bg-[#FACC15] overflow-hidden shrink-0 border-2 border-amber-300 shadow-xs flex items-center justify-center">' + photoHtml + '</div>' +
+        '<div class="min-w-0 flex-1 space-y-1">' +
+          '<div class="text-sm font-extrabold text-slate-900 leading-snug break-words">' + window.escapeHtml(nama) + '</div>' +
+          '<div class="text-[11px] text-slate-600 font-medium leading-snug break-words">No. KTA: <strong class="text-slate-900 font-mono">' + window.escapeHtml(prof.noKta) + '</strong> &bull; No. KTM: <strong class="text-slate-900 font-mono">' + window.escapeHtml(prof.noKtm) + '</strong></div>' +
         '</div>' +
       '</div>' +
-      '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-bottom:10px;font-size:11px;color:#334155;">' +
-        '<div style="font-family:monospace;font-weight:700;color:#1e293b;">' + window.escapeHtml(coordText) + '</div>' +
-        '<div style="font-size:10px;color:#64748b;margin-top:2px;">Terlihat: ' + window.escapeHtml(lastSeen) + ' WIB</div>' +
+      '<!-- BLOK 2: JABATAN, KELOMPOK & KONTAK -->' +
+      '<div class="space-y-1 pt-2 border-t border-slate-100 text-[11px]">' +
+        '<div>' +
+          '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5B21B6] border border-purple-200 text-[10.5px] font-bold">' +
+            '<i class="fas fa-briefcase text-[10px]"></i><span>' + window.escapeHtml(prof.jabatan) + '</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="font-semibold text-indigo-800 leading-snug">' + window.escapeHtml(grpPjText) + '</div>' +
+        '<div class="text-emerald-700 font-semibold leading-snug">' + window.escapeHtml(waDisplay) + '</div>' +
+        '<div class="text-slate-600 leading-snug line-clamp-2"><span class="font-semibold text-slate-700">Alamat Domisili:</span> ' + window.escapeHtml(prof.alamat) + '</div>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:6px;">' +
+      '<!-- BLOK 3: KOTAK ABU-ABU DETAIL LOKASI & LOG AKTIVITAS -->' +
+      '<div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 space-y-1.5 text-[11px] text-slate-700">' +
+        '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border ' + stMeta.pillCls + '">' +
+            '<span style="width:6px;height:6px;border-radius:9999px;background:' + stMeta.dotColor + ';display:inline-block;"></span>' + stMeta.label +
+          '</span>' +
+          '<span class="font-bold text-slate-700 text-[10.5px]">' + window.escapeHtml(accMeta.text) + '</span>' +
+          (accMeta.tier ? '<span class="px-1.5 py-0.5 rounded-md text-[9.5px] font-extrabold ' + accMeta.tierCls + '">' + window.escapeHtml(accMeta.tier) + '</span>' : '') +
+        '</div>' +
+        '<div class="text-[10.5px] font-semibold text-slate-600">Jarak dari Anda: <strong class="text-slate-900">' + window.escapeHtml(distText) + '</strong></div>' +
+        '<div class="text-[10.5px] text-slate-600 leading-snug"><strong class="text-slate-800">Lokasi:</strong> <span id="' + window.escapeHtml(addrDomId) + '">' + window.escapeHtml(cachedAddr) + '</span></div>' +
+        '<div class="flex items-center justify-between gap-2 pt-0.5">' +
+          '<div class="min-w-0 truncate font-mono text-[10.5px] text-slate-800"><strong class="font-sans text-slate-700">Koordinat:</strong> ' + window.escapeHtml(coordText) + '</div>' +
+          '<button type="button" data-copy-coord-btn="true" onclick="window.copyNavGeoCoords(\'' + window.escapeHtml(coordText) + '\', this)" class="shrink-0 px-2 py-0.5 rounded-md bg-white hover:bg-purple-50 text-[#5B21B6] border border-slate-200 text-[10px] font-bold transition-colors cursor-pointer">salin</button>' +
+        '</div>' +
+        '<div class="text-[10.5px] text-slate-600 leading-snug"><strong class="text-slate-800">Terakhir Login:</strong> ' + window.escapeHtml(lastLoginText) + '</div>' +
+        '<div class="text-[10.5px] text-slate-500 leading-snug"><strong class="text-slate-700">Log GPS Ping:</strong> Terlihat: ' + window.escapeHtml(lastSeenDisplay) + '</div>' +
+      '</div>' +
+      '<!-- BLOK 4: FOOTER TOMBOL AKSI SEJAJAR -->' +
+      '<div class="flex items-center gap-2 pt-0.5">' +
         waBtnHtml +
-        '<a href="' + window.escapeHtml(mapsUrl) + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center px-2.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-bold text-center no-underline transition-colors" style="color:#ffffff;text-decoration:none;">Buka Rute Google Maps</a>' +
+        '<a href="' + window.escapeHtml(mapsUrl) + '" target="_blank" rel="noopener noreferrer" class="flex-1 h-9 inline-flex items-center justify-center px-2.5 rounded-xl bg-gradient-to-r from-[#5B21B6] to-[#000080] hover:opacity-95 text-white text-[11px] font-bold text-center no-underline transition-opacity whitespace-nowrap" style="color:#ffffff;text-decoration:none;">Buka Rute Google Maps</a>' +
       '</div>' +
     '</div>';
   };
@@ -31884,17 +32104,25 @@
 
       const icon = window.__buildNavGeoDivIcon(item);
       const popupHtml = window.__buildNavGeoPopupHtml(item);
+      const safeDomKey = String(item.noKta || item.No_KTA || item.Nama || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const addrDomId = 'nav-geo-addr-' + safeDomKey;
       const existing = st.markersByKta[kta];
       if (existing) {
         existing.setLatLng([lat, lng]);
+        existing.__mqGeoCoords = { lat: lat, lng: lng, addrDomId: addrDomId };
         if (icon && typeof existing.setIcon === 'function') existing.setIcon(icon);
         if (typeof existing.setPopupContent === 'function') existing.setPopupContent(popupHtml);
       } else {
         const marker = L.marker([lat, lng], icon ? { icon: icon } : {}).addTo(st.map);
-        marker.bindPopup(popupHtml, { maxWidth: 280, minWidth: 248, closeButton: true });
+        marker.__mqGeoCoords = { lat: lat, lng: lng, addrDomId: addrDomId };
+        marker.bindPopup(popupHtml, { maxWidth: 340, minWidth: 300, autoPan: true, autoPanPadding: [24, 24], closeButton: true });
         marker.on('click', function() {
           st.focusedKta = kta;
           window.renderNavigatorGeoUserList();
+        });
+        marker.on('popupopen', function() {
+          const c = marker.__mqGeoCoords || { lat: lat, lng: lng, addrDomId: addrDomId };
+          window.resolveNavGeoAddressAsync(c.lat, c.lng, c.addrDomId);
         });
         st.markersByKta[kta] = marker;
       }
@@ -41742,14 +41970,152 @@
     perms.Scope_Lokasi = clean;
   };
 
+  window.getRbacRoleCardStats = function(roleName) {
+    const catalog = Array.isArray(window.RBAC_MENU_CATALOG) ? window.RBAC_MENU_CATALOG : [];
+    const totalModules = catalog.length || 10;
+    const perms = typeof window.getRbacDraftForRole === 'function' ? window.getRbacDraftForRole(roleName) : {};
+    let activeModules = 0;
+    catalog.forEach(mod => {
+      const mp = perms && perms[mod.key];
+      if (!mp || typeof mp !== 'object') return;
+      const items = mp.items && typeof mp.items === 'object' ? Object.values(mp.items) : [];
+      const hasItemPerm = items.some(it => it && (it.active || it.view || it.create || it.edit || it.delete));
+      if (hasItemPerm || mp.active || mp.view) activeModules++;
+    });
+
+    const targetLow = String(roleName || '').trim().toLowerCase();
+    const members = (typeof window.getResolvedMembersList === 'function')
+      ? window.getResolvedMembersList()
+      : (Array.isArray(window.state && window.state.anggota) ? window.state.anggota : []);
+    let memberCount = 0;
+    if (Array.isArray(members) && members.length > 0) {
+      memberCount = members.filter(u => {
+        if (!u) return false;
+        const st = String(u.status_anggota || u.status || 'Aktif').trim().toLowerCase();
+        if (st === 'nonaktif' || st === 'inactive') return false;
+        const r = String(u.role || '').trim().toLowerCase();
+        return r === targetLow;
+      }).length;
+    }
+    return { activeModules, totalModules, memberCount };
+  };
+
+  window.buildRbacRoleCardsGridHtml = function() {
+    const roleList = window.getRbacRoleList ? window.getRbacRoleList() : (window.STANDARD_RBAC_ROLES || ['Bendahara', 'Anggota']);
+    const selectedRole = window.state.rbacSelectedRole || roleList[0] || 'Bendahara';
+    const q = String((window.state && window.state.rbacRoleListSearch) || '').trim().toLowerCase();
+    const showSuperCard = !q || 'superadmin'.indexOf(q) !== -1 || 'akses penuh'.indexOf(q) !== -1;
+
+    const cards = [];
+    if (showSuperCard) {
+      cards.push(
+        '<div data-rbac-role-card="SuperAdmin" title="SuperAdmin permanen akses penuh &amp; terkunci" class="rounded-xl p-3 border transition-all duration-200 relative flex flex-col justify-between h-20 min-h-[5rem] bg-amber-50/70 border-amber-200/60 select-none">' +
+          '<div class="flex items-center justify-between gap-2 min-w-0">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<i class="fas fa-lock text-amber-500 text-xs shrink-0" aria-hidden="true"></i>' +
+              '<span class="text-amber-800 text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis">SuperAdmin</span>' +
+            '</div>' +
+            '<span class="px-1.5 py-0.5 rounded-md bg-amber-100/80 text-amber-700 text-[9px] font-extrabold uppercase shrink-0">Kunci</span>' +
+          '</div>' +
+          '<div class="text-[10.5px] text-amber-700/80 font-medium truncate">Akses Penuh 100% &bull; Terkunci</div>' +
+        '</div>'
+      );
+    }
+
+    const filteredRoles = roleList.filter(rName => !q || String(rName || '').toLowerCase().indexOf(q) !== -1);
+    filteredRoles.forEach(rName => {
+      const rLow = String(rName || '').trim().toLowerCase();
+      const rObj = (window.state.roles || []).find(x => String(x.role_name || x.role || x.name || '').trim().toLowerCase() === rLow) || {};
+      const isSel = rName === selectedRole;
+      const isKetuaMisi = rLow.indexOf('ketua misi') !== -1;
+      const stats = window.getRbacRoleCardStats(rName);
+      const safeRole = window.escapeHtml(rName);
+      const safeJsRole = safeRole.replace(/'/g, '&#39;');
+
+      const cardCls = isSel
+        ? 'rounded-xl p-3 border transition-all duration-200 cursor-pointer relative flex flex-col justify-between h-20 min-h-[5rem] bg-gradient-to-r from-[#5B21B6] to-[#000080] border-[#FFD700]/70 shadow-md ring-1 ring-[#FFD700]/50 text-white'
+        : 'rounded-xl p-3 border transition-all duration-200 cursor-pointer relative flex flex-col justify-between h-20 min-h-[5rem] bg-white border-slate-200 hover:border-purple-300 hover:shadow-sm text-slate-800';
+      const dotCls = isSel
+        ? 'w-2.5 h-2.5 rounded-full shrink-0 bg-white shadow-2xs'
+        : (isKetuaMisi ? 'w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-500' : 'w-2.5 h-2.5 rounded-full shrink-0 bg-[#5B21B6]');
+      const dotStyle = (!isSel && !isKetuaMisi && rObj.warna_badge)
+        ? (' style="background-color:' + window.escapeHtml(rObj.warna_badge) + ';"')
+        : '';
+      const nameCls = isSel
+        ? 'text-white text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px]'
+        : 'text-slate-800 text-sm font-semibold whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px]';
+      const editBtnCls = isSel
+        ? 'w-7 h-7 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 text-white/90 transition-all cursor-pointer shrink-0'
+        : 'w-7 h-7 rounded-full flex items-center justify-center bg-slate-50 hover:bg-purple-100/85 text-slate-500 hover:text-[#5B21B6] transition-all cursor-pointer shrink-0';
+      const subCls = isSel
+        ? 'text-[10.5px] text-purple-200 font-medium truncate'
+        : 'text-[10.5px] text-slate-400 font-medium truncate';
+      const activeArrow = isSel
+        ? '<span aria-hidden="true" class="hidden lg:block absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#2d119b] border-r border-b border-[#FFD700]/70"></span>'
+        : '';
+
+      cards.push(
+        '<div role="button" tabindex="0" data-rbac-role-card="' + safeRole + '" data-rbac-selected="' + (isSel ? 'true' : 'false') + '" onclick="window.selectRole(\'' + safeJsRole + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();window.selectRole(\'' + safeJsRole + '\');}" title="' + window.escapeHtml(rObj.deskripsi || ('Pilih role ' + rName)) + '" class="' + cardCls + '">' +
+          '<div class="flex items-center justify-between gap-1.5 min-w-0">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="' + dotCls + '"' + dotStyle + '></span>' +
+              '<span class="' + nameCls + '">' + safeRole + '</span>' +
+            '</div>' +
+            '<button type="button" data-edit-role-btn="' + safeRole + '" onclick="event.stopPropagation(); window.showEditRoleModal(\'' + safeJsRole + '\', \'' + safeJsRole + '\', event)" title="Edit Nama &amp; Info Role ' + safeRole + '" aria-label="Edit Role ' + safeRole + '" class="' + editBtnCls + '">' +
+              '<i class="fas fa-pencil-alt text-[10px]"></i>' +
+            '</button>' +
+          '</div>' +
+          '<div class="' + subCls + '">' + stats.activeModules + '/' + stats.totalModules + ' Modul &bull; ' + stats.memberCount + ' Anggota</div>' +
+          activeArrow +
+        '</div>'
+      );
+    });
+
+    if (cards.length === 0) {
+      return '<div class="col-span-full py-6 text-center text-xs text-slate-400 font-medium">Tidak ada role yang cocok dengan pencarian "' + window.escapeHtml(q) + '".</div>';
+    }
+    return cards.join('');
+  };
+
+  window.refreshRbacRoleCardsGrid = function() {
+    const gridEl = document.getElementById('rbac-role-cards-grid');
+    if (gridEl) gridEl.innerHTML = window.buildRbacRoleCardsGridHtml();
+  };
+
+  window.onRbacRoleListSearch = function(query) {
+    if (!window.state) return;
+    window.state.rbacRoleListSearch = String(query || '');
+    window.refreshRbacRoleCardsGrid();
+  };
+
+  window.selectRole = function(roleId) {
+    if (!roleId || (typeof window.isSA === 'function' && window.isSA(roleId))) return;
+    window.state.rbacSelectedRole = roleId;
+    const dSel = document.getElementById('rbac-role-select');
+    const mSel = document.getElementById('rbac-role-select-mob');
+    if (dSel) dSel.value = roleId;
+    if (mSel) mSel.value = roleId;
+    window.refreshRbacRoleCardsGrid();
+    window.refreshRbacMatrixBody();
+  };
+
+  window.showEditRoleModal = function(roleId, roleName, evt) {
+    if (evt && typeof evt.stopPropagation === 'function') evt.stopPropagation();
+    const targetName = String(roleName || roleId || '').trim();
+    if (!targetName) return;
+    if (typeof window.openEditRoleModal === 'function') {
+      window.openEditRoleModal(targetName);
+    }
+  };
+
   window.refreshRbacMatrixBody = function() {
     const bodyEl = document.getElementById('rbac-matrix-body');
     if (bodyEl) bodyEl.innerHTML = window.buildRbacMatrixBodyHtml();
+    window.refreshRbacRoleCardsGrid();
   };
 
   window.onRbacRoleChange = function(roleName) {
-    window.state.rbacSelectedRole = roleName;
-    window.renderPengaturan();
+    window.selectRole(roleName);
   };
 
   window.selectRbacModule = function(modKey) {
