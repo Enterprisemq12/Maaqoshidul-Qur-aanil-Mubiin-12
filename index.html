@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>MAQOOSHIDUL QUR-AAN 12 (MQ12) — Sistem Tata Kelola Terpadu</title>
-  <meta name="description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.">
+  <meta name="description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, pembayaran safari, arsip digital, serta presensi dan tugas.">
   <link rel="canonical" href="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/">
 
   <!-- PWA & Identitas Aplikasi (iPhone Safari/Chrome/Google App, iPad, Android, Desktop) -->
@@ -32,7 +32,7 @@
   <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/">
   <meta property="og:title" content="MAQOOSHIDUL QUR-AAN 12 (MQ12) — Sistem Tata Kelola Terpadu">
-  <meta property="og:description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.">
+  <meta property="og:description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, pembayaran safari, arsip digital, serta presensi dan tugas.">
   <meta property="og:image" content="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/og-mq12.png">
   <meta property="og:image:secure_url" content="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/og-mq12.png">
   <meta property="og:image:type" content="image/png">
@@ -44,7 +44,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/">
   <meta name="twitter:title" content="MAQOOSHIDUL QUR-AAN 12 (MQ12) — Sistem Tata Kelola Terpadu">
-  <meta name="twitter:description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, tabungan safari, arsip digital, serta presensi dan tugas.">
+  <meta name="twitter:description" content="Aplikasi web terpadu MAQOOSHIDUL QUR-AAN 12 untuk pengelolaan keanggotaan, keuangan, mulazammah, pembayaran safari, arsip digital, serta presensi dan tugas.">
   <meta name="twitter:image" content="https://enterprisemq12.github.io/Maaqoshidul-Qur-aanil-Mubiin-12/og-mq12.png">
   <meta name="twitter:image:alt" content="Logo &amp; Pratinjau Aplikasi Web MAQOOSHIDUL QUR-AAN 12 (MQ12)">
 
@@ -1674,7 +1674,86 @@
           </button>
         </div>
       </div>
-      <div class="w-full max-w-7xl mx-auto px-3 sm:px-6">
+      <!-- HEADER DESKTOP ICON-BOX AUTO-FIT (>= 1024px) -->
+      <div id="desktop-iconbox-header" class="hidden lg:flex flex-col w-full bg-gradient-to-r from-[#5B21B6] to-[#000080] text-white shadow-md">
+        <div class="w-full max-w-[1920px] mx-auto px-4 xl:px-6 pt-1.5 pb-2 flex flex-col">
+          <!-- Pita Motto Atas -->
+          <div id="desktop-header-motto" class="text-[10px] font-bold tracking-widest text-[#FFD700] text-center mb-1.5 uppercase select-none">ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA</div>
+
+          <!-- 3 Zona Kaku: Kiri (Logo+MQ12) | Tengah (Auto-Fit RBAC Icon-Box) | Kanan (Lonceng+Profil+Keluar) -->
+          <div class="flex items-center justify-between gap-4 w-full">
+            <!-- ZONA KIRI -->
+            <div class="shrink-0 flex items-center gap-2.5 cursor-pointer select-none" onclick="window.switchTab('beranda')" title="Beranda MQ12">
+              <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                <img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain">
+              </div>
+              <div class="flex flex-col leading-none">
+                <span class="font-extrabold text-white text-lg tracking-tight">MQ12</span>
+                <span class="text-[9px] font-semibold text-amber-200/90 tracking-wider uppercase mt-0.5">Cloud v2.0</span>
+              </div>
+            </div>
+
+            <!-- ZONA TENGAH AUTO-FIT: KATEGORI MENU RBAC DINAMIS -->
+            <nav id="desktop-grouped-nav" aria-label="Navigasi Utama Desktop" class="flex-1 min-w-0 flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar px-2">
+              <!-- Di-render dinamis oleh window.renderDynamicDesktopNav() -->
+            </nav>
+
+            <!-- ZONA KANAN: LONCENG, PEMISAH, FOTO KUNING, NAMA+ROLE, KELUAR -->
+            <div class="shrink-0 flex items-center gap-2.5 pl-2">
+              <button type="button" onclick="window.toggleNotifPanel()" aria-label="Notifikasi" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center relative transition-all cursor-pointer shrink-0">
+                <i class="fas fa-bell text-sm text-[#FFD700]"></i>
+                <span id="desktop-topbar-notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-sm">0</span>
+              </button>
+              <div class="h-7 w-px bg-white/20 shrink-0" aria-hidden="true"></div>
+              <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="window.switchTab('akun')" title="Profil &amp; Akun Saya">
+                <div id="desktop-topbar-user-avatar-wrap" class="w-9 h-9 rounded-xl bg-[#FACC15] overflow-hidden border border-white/30 shadow-sm shrink-0 flex items-center justify-center">
+                  <span id="desktop-topbar-user-avatar" class="text-xs font-extrabold text-slate-900 select-none">MQ</span>
+                </div>
+                <div class="text-left min-w-0 max-w-[135px]">
+                  <div id="desktop-topbar-user-name" class="text-xs font-bold text-white leading-tight truncate">Pengguna</div>
+                  <div id="desktop-topbar-user-role" class="text-[10px] text-amber-200 font-semibold leading-tight truncate mt-0.5">Anggota</div>
+                </div>
+              </div>
+              <button type="button" onclick="window.confirmLogout(event)" title="Keluar / Logout" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-100 border border-rose-300/30 cursor-pointer flex items-center justify-center gap-1.5 transition-all active:scale-95 shrink-0">
+                <i class="fas fa-sign-out-alt text-[11px]"></i>
+                <span>Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTAL FLYOUT DROPDOWN DESKTOP (FIXED ANTI-CLIPPING OVERFLOW-X-AUTO) -->
+      <div id="desktop-nav-flyout-container" class="relative z-[865]"></div>
+
+      <!-- PANEL NOTIFIKASI FLOATING TERPADU (MOBILE & DESKTOP) -->
+      <div id="notif-dropdown" class="hidden fixed left-3 right-3 top-[72px] w-auto max-w-none max-h-[75dvh] flex flex-col z-[870] sm:left-auto sm:right-6 sm:top-[76px] lg:top-[84px] sm:w-96 sm:max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 modal-animate">
+        <div class="shrink-0 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 min-w-0 break-words">
+            <i class="fas fa-bell text-blue-600 shrink-0"></i> <span>Notifikasi Sistem</span>
+          </h4>
+          <button type="button" onclick="window.markNotifRead()" class="shrink-0 text-xs text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">Tandai Dibaca</button>
+        </div>
+        <!-- TOMBOL AKTIFKAN NOTIFIKASI HP (ONESIGNAL WEB PUSH) -->
+        <div id="btn-enable-push-notif-wrap" class="shrink-0 mt-2.5">
+          <button type="button" id="btn-enable-push-notif" onclick="window.enableMobilePushNotifications()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-900 to-blue-800 hover:from-indigo-800 hover:to-blue-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fas fa-mobile-alt"></i> <span>Aktifkan Notifikasi HP</span>
+          </button>
+        </div>
+        <!-- TAB FILTER NOTIFIKASI (CASE-INSENSITIVE) -->
+        <div id="notif-tab-bar" class="shrink-0 flex items-center gap-1 mt-2.5 pb-2 border-b border-slate-100 overflow-x-auto no-scrollbar scrollbar-none">
+          <button type="button" data-notif-tab="Semua" onclick="window.switchNotifTab('Semua')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900 text-white whitespace-nowrap cursor-pointer">Semua</button>
+          <button type="button" data-notif-tab="Tagihan" onclick="window.switchNotifTab('Tagihan')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Tagihan</button>
+          <button type="button" data-notif-tab="Pengumuman" onclick="window.switchNotifTab('Pengumuman')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Pengumuman</button>
+          <button type="button" data-notif-tab="Approval" onclick="window.switchNotifTab('Approval')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Approval</button>
+        </div>
+        <div id="notif-list-container" class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-slate-100 py-1 text-xs">
+          <p class="text-center text-slate-400 py-6">Tidak ada notifikasi baru.</p>
+        </div>
+      </div>
+
+      <!-- HEADER MOBILE & TABLET (< 1024px — DIPERTAHANKAN UTUH) -->
+      <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:hidden">
         <!-- BARIS ATAS: BRANDING & AKUN -->
         <div class="flex items-center justify-between min-h-[60px] py-2 gap-2 sm:gap-3">
           <!-- LOGO & JUDUL -->
@@ -1699,32 +1778,6 @@
                 <i class="fas fa-bell text-sm"></i>
                 <span id="topbar-notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-sm">0</span>
               </button>
-
-              <!-- PANEL NOTIFIKASI FLOATING (MOBILE FIXED TENGAH 12px MARGIN / DESKTOP DROPDOWN KANAN) -->
-              <div id="notif-dropdown" class="hidden fixed left-3 right-3 top-[72px] w-auto max-w-none max-h-[75dvh] flex flex-col z-50 sm:z-[850] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 modal-animate">
-                <div class="shrink-0 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                  <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 min-w-0 break-words">
-                    <i class="fas fa-bell text-blue-600 shrink-0"></i> <span>Notifikasi Sistem</span>
-                  </h4>
-                  <button type="button" onclick="window.markNotifRead()" class="shrink-0 text-xs text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">Tandai Dibaca</button>
-                </div>
-                <!-- TOMBOL AKTIFKAN NOTIFIKASI HP (ONESIGNAL WEB PUSH) -->
-                <div id="btn-enable-push-notif-wrap" class="shrink-0 mt-2.5">
-                  <button type="button" id="btn-enable-push-notif" onclick="window.enableMobilePushNotifications()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-900 to-blue-800 hover:from-indigo-800 hover:to-blue-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fas fa-mobile-alt"></i> <span>Aktifkan Notifikasi HP</span>
-                  </button>
-                </div>
-                <!-- TAB FILTER NOTIFIKASI (CASE-INSENSITIVE) -->
-                <div id="notif-tab-bar" class="shrink-0 flex items-center gap-1 mt-2.5 pb-2 border-b border-slate-100 overflow-x-auto no-scrollbar scrollbar-none">
-                  <button type="button" data-notif-tab="Semua" onclick="window.switchNotifTab('Semua')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900 text-white whitespace-nowrap cursor-pointer">Semua</button>
-                  <button type="button" data-notif-tab="Tagihan" onclick="window.switchNotifTab('Tagihan')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Tagihan</button>
-                  <button type="button" data-notif-tab="Pengumuman" onclick="window.switchNotifTab('Pengumuman')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Pengumuman</button>
-                  <button type="button" data-notif-tab="Approval" onclick="window.switchNotifTab('Approval')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap cursor-pointer">Approval</button>
-                </div>
-                <div id="notif-list-container" class="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-slate-100 py-1 text-xs">
-                  <p class="text-center text-slate-400 py-6">Tidak ada notifikasi baru.</p>
-                </div>
-              </div>
             </div>
 
             <!-- INFO USER PROFIL DENGAN FOTO / AVATAR (PAS FOTO 3:4) -->
@@ -1748,124 +1801,8 @@
           </div>
         </div>
 
-        <!-- BARIS BAWAH DESKTOP (>= 768px): TOP NAVBAR DROPDOWN TERKELOMPOK (0 TEKS TERPOTONG + RBAC + NAMA MENU DINAMIS) -->
-        <nav id="desktop-grouped-nav" aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center gap-1.5 py-2 border-t border-slate-100 text-xs font-semibold relative">
-          <!-- 1. Beranda (Akses Langsung) -->
-          <button type="button" onclick="window.switchTab('beranda')" id="nav-tab-beranda" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold">
-            <i class="fas fa-home"></i> <span data-menu-label="beranda">Beranda</span>
-          </button>
-
-          <!-- 2. Dropdown: Aktivitas Saya -->
-          <div id="nav-group-aktivitas" class="relative shrink-0">
-            <button type="button" id="nav-group-btn-aktivitas" onclick="window.toggleNavDropdown('aktivitas', event)" aria-expanded="false" class="whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
-              <i class="fas fa-user-check text-purple-700"></i>
-              <span data-menu-label="grp_aktivitas">Aktivitas Saya</span>
-              <i class="fas fa-chevron-down text-[10px] opacity-75 ml-0.5"></i>
-            </button>
-            <div id="nav-dropdown-aktivitas" class="hidden absolute left-0 top-full mt-1.5 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-[860] space-y-0.5 modal-animate">
-              <button type="button" onclick="window.switchTab('pembayaran')" id="nav-tab-pembayaran" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-credit-card w-4 text-center text-purple-700"></i> <span data-menu-label="pembayaran">Pembayaran Saya</span>
-              </button>
-              <button type="button" onclick="window.switchTab('absensi')" id="nav-tab-absensi" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-fingerprint w-4 text-center text-purple-700"></i> <span data-menu-label="absensi">Absensi Saya</span>
-              </button>
-              <button type="button" onclick="window.switchTab('riwayat')" id="nav-tab-riwayat" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-receipt w-4 text-center text-purple-700"></i> <span data-menu-label="riwayat">Riwayat</span>
-              </button>
-              <button type="button" onclick="window.switchTab('akun')" id="nav-tab-akun" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-user-circle w-4 text-center text-purple-700"></i> <span data-menu-label="akun">Akun</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Dropdown: Keuangan -->
-          <div id="nav-group-keuangan" class="relative shrink-0">
-            <button type="button" id="nav-group-btn-keuangan" onclick="window.toggleNavDropdown('keuangan', event)" aria-expanded="false" class="whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
-              <i class="fas fa-wallet text-indigo-800"></i>
-              <span data-menu-label="grp_keuangan">Keuangan</span>
-              <i class="fas fa-chevron-down text-[10px] opacity-75 ml-0.5"></i>
-            </button>
-            <div id="nav-dropdown-keuangan" class="hidden absolute left-0 top-full mt-1.5 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-[860] space-y-0.5 modal-animate">
-              <button type="button" onclick="window.switchTab('keuangan')" id="nav-tab-keuangan" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-wallet w-4 text-center text-indigo-800"></i> <span data-menu-label="keuangan">Bendahara</span>
-              </button>
-              <button type="button" onclick="window.switchTab('tabungan')" id="nav-tab-tabungan" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-coins w-4 text-center text-indigo-800"></i> <span data-menu-label="tabungan">Tabungan Safari CWMI</span>
-              </button>
-              <button type="button" onclick="window.switchTab('finance')" id="nav-tab-finance" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-chart-line w-4 text-center text-indigo-800"></i> <span data-menu-label="finance">Mulazamah</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. Dropdown: Sekertariatan -->
-          <div id="nav-group-sekertariatan" class="relative shrink-0">
-            <button type="button" id="nav-group-btn-sekertariatan" onclick="window.toggleNavDropdown('sekertariatan', event)" aria-expanded="false" class="whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
-              <i class="fas fa-folder-open text-purple-800"></i>
-              <span data-menu-label="grp_sekertariatan">Sekertariatan</span>
-              <i class="fas fa-chevron-down text-[10px] opacity-75 ml-0.5"></i>
-            </button>
-            <div id="nav-dropdown-sekertariatan" class="hidden absolute left-0 top-full mt-1.5 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-[860] space-y-0.5 modal-animate">
-              <button type="button" onclick="window.switchTab('presensi')" id="nav-tab-presensi" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-clipboard-check w-4 text-center text-purple-800"></i> <span data-menu-label="presensi">Presensi &amp; Tugas</span>
-              </button>
-              <button type="button" onclick="window.switchTab('keanggotaan')" id="nav-tab-keanggotaan" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-users w-4 text-center text-purple-800"></i> <span data-menu-label="keanggotaan">Keanggotaan</span>
-              </button>
-              <button type="button" onclick="window.switchTab('arsip')" id="nav-tab-arsip" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <i class="fas fa-folder w-4 text-center text-purple-800"></i> <span data-menu-label="arsip">Sekretaris</span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('navigator_geolocation')" id="nav-tab-navigator_geolocation" class="hidden w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-map-marked-alt w-4 text-center text-purple-800 shrink-0"></i> <span data-menu-label="navigator_geolocation" class="truncate">Navigator Geolocation</span></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 5. Dropdown: Layanan Lainnya (Menyatu Satu Baris di Samping Grup Menu Atas — Terkontrol RBAC & Pengelompokan SuperAdmin) -->
-          <div id="nav-group-lainnya" class="relative shrink-0">
-            <button type="button" id="nav-group-btn-lainnya" onclick="window.toggleNavDropdown('lainnya', event)" aria-expanded="false" class="whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold">
-              <i class="fas fa-th-large text-purple-700"></i>
-              <span data-menu-label="grp_lainnya">Layanan Lainnya</span>
-              <i class="fas fa-chevron-down text-[10px] opacity-75 ml-0.5"></i>
-            </button>
-            <div id="nav-dropdown-lainnya" class="hidden absolute left-0 top-full mt-1.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-[860] space-y-0.5 modal-animate">
-              <button type="button" onclick="window.openMenuOrDevTab('sosial')" id="nav-tab-sosial" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-hands-helping w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="sosial" class="truncate">Sosial Persaudaraan</span></span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('jamaah')" id="nav-tab-jamaah" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-user-friends w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="jamaah" class="truncate">Kelompok Jamaah</span></span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('usaha')" id="nav-tab-usaha" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-store w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="usaha" class="truncate">Pengembangan Usaha</span></span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('spiritual')" id="nav-tab-spiritual" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-mosque w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="spiritual" class="truncate">Spiritual &amp; Amalan</span></span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('perpustakaan')" id="nav-tab-perpustakaan" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-book-open w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="perpustakaan" class="truncate">Perpustakaan Digital</span></span>
-              </button>
-              <button type="button" onclick="window.openMenuOrDevTab('dokumentasi_tulis')" id="nav-tab-dokumentasi_tulis" class="w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold">
-                <span class="flex items-center gap-2.5 min-w-0"><i class="fas fa-pen-nib w-4 text-center text-purple-700 shrink-0"></i> <span data-menu-label="dokumentasi_tulis" class="truncate">Dokumentasi Tulis</span></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 6. Pengaturan (Menu Inti Terlindungi — Sisi Kanan Baris Navigasi Atas) -->
-          <button type="button" onclick="window.switchTab('pengaturan')" id="nav-tab-pengaturan" class="hidden shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold">
-            <i class="fas fa-cogs"></i> <span data-menu-label="pengaturan">Pengaturan</span>
-          </button>
-        </nav>
-
-        <!-- BARIS MULTI-TAB WORKSPACE KHUSUS DESKTOP (>= 768px — TERSEMBUNYI TOTAL DI MOBILE) -->
-        <div id="desktop-multitab-bar" class="hidden md:flex items-center justify-between gap-2 py-1.5 border-t border-slate-100/90 bg-slate-50/70 -mx-3 sm:-mx-6 px-3 sm:px-6 text-xs">
-          <div id="desktop-multitab-list" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none">
-            <!-- Di-render dinamis oleh window.renderDesktopMultiTabBar() -->
-          </div>
-          <div id="desktop-multitab-actions" class="shrink-0 flex items-center gap-1.5"></div>
-        </div>
-
-        <!-- HEADER RINGKAS KHUSUS MOBILE (< 768px — PENGGANTI BAR TAB HORIZONTAL TERPOTONG) -->
-        <nav id="mobile-top-nav" aria-label="Header Ringkas Mobile" class="flex md:hidden w-full items-center justify-between gap-2 py-2 border-t border-slate-100/90 text-xs">
+        <!-- HEADER RINGKAS KHUSUS MOBILE & TABLET (< 1024px) -->
+        <nav id="mobile-top-nav" aria-label="Header Ringkas Mobile" class="flex lg:hidden w-full items-center justify-between gap-2 py-2 border-t border-slate-100/90 text-xs">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <span id="mobile-active-menu-icon" class="w-8 h-8 rounded-xl mq-grad-purple-navy text-white flex items-center justify-center text-xs shrink-0 shadow-xs">
               <i class="fas fa-home"></i>
@@ -1880,6 +1817,14 @@
             <span>Menu</span>
           </button>
         </nav>
+      </div>
+
+      <!-- BARIS MULTI-TAB WORKSPACE KHUSUS DESKTOP (>= 1024px — TERSEMBUNYI TOTAL DI MOBILE) -->
+      <div id="desktop-multitab-bar" class="hidden lg:flex items-center justify-between gap-2 py-1.5 border-t border-slate-100/90 bg-slate-50/90 px-4 xl:px-6 text-xs">
+        <div id="desktop-multitab-list" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none">
+          <!-- Di-render dinamis oleh window.renderDesktopMultiTabBar() -->
+        </div>
+        <div id="desktop-multitab-actions" class="shrink-0 flex items-center gap-1.5"></div>
       </div>
     </header>
 
@@ -2050,6 +1995,37 @@
         <!-- Judul & Subteks Status Transaksi -->
         <h3 id="tx-status-heading" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">Transaksi sedang diproses</h3>
         <p id="tx-status-subtext" class="text-xs text-slate-500 mt-1 leading-relaxed">Mohon tunggu sebentar, jangan tutup halaman sampai proses selesai.</p>
+
+        <!-- Bilah Progres Loading Visual (Khusus Proses Katalog / Upload Berprogres) -->
+        <div id="tx-status-progress-wrap" class="hidden w-full mt-3.5 space-y-1.5 text-left">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span id="tx-status-progress-pct" class="font-extrabold text-[#5B21B6] tabular-nums">0%</span>
+            <span id="tx-status-progress-size" class="font-mono text-[11px] font-semibold text-slate-500 tabular-nums">0.00 MB / 0.00 MB</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div id="tx-status-progress-bar" class="h-full rounded-full transition-all duration-200" style="width:0%;background:linear-gradient(90deg,#5B21B6 0%,#000080 100%);"></div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Informasi Katalog Perpustakaan (Tetap tampil saat Loading & Sukses 100%) -->
+        <div id="tx-status-catalog-box" class="hidden w-full mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left space-y-1.5 text-xs text-slate-600">
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-slate-500 font-semibold shrink-0">Judul Katalog</span>
+            <span id="tx-cat-judul" class="font-bold text-slate-900 text-right break-words min-w-0">-</span>
+          </div>
+          <div class="flex items-start justify-between gap-3 pt-1.5 border-t border-slate-200/70">
+            <span class="text-slate-500 font-semibold shrink-0">Berkas / Ukuran</span>
+            <span id="tx-cat-file" class="font-semibold text-slate-700 text-right break-all min-w-0">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-1.5 border-t border-slate-200/70">
+            <span class="text-slate-500 font-semibold shrink-0">Minimal Waktu Baca</span>
+            <span id="tx-cat-min-baca" class="font-bold text-slate-800 text-right whitespace-nowrap">15 Menit</span>
+          </div>
+          <div id="tx-cat-status-row" class="flex items-center justify-between gap-3 pt-1.5 border-t border-slate-200/70">
+            <span class="text-slate-500 font-semibold shrink-0">Status</span>
+            <span id="tx-cat-status" class="font-extrabold text-purple-800 text-right whitespace-nowrap">Sedang diproses</span>
+          </div>
+        </div>
 
         <!-- Ringkasan Informasi Transaksi / Proses -->
         <div id="tx-status-summary-box" class="w-full mt-4 p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-left space-y-2 text-xs">
@@ -2586,7 +2562,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.04.1232';
+  window.MQ12_APP_VERSION = 'v2026.12.05.1634';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -2772,7 +2748,7 @@
 
   try { window.initMq12OtaAutoCheck(); } catch (eInitOta) {}
 
-  /* Helper Konfigurasi Target Tabungan Safari Persisten (Master_Config via getDashboard.tabunganConfig) */
+  /* Helper Konfigurasi Target Pembayaran Safari Persisten (Master_Config via getDashboard.tabunganConfig) */
   window.getEffectiveTabunganConfig = function() {
     const cfg = (window.state && window.state.tabunganConfig && typeof window.state.tabunganConfig === 'object')
       ? window.state.tabunganConfig
@@ -2788,7 +2764,7 @@
       tahun_program: tahunProgram,
       jatuh_tempo: String(cfg.jatuh_tempo || '-').trim() || '-',
       nama_rekening: String(cfg.nama_rekening || cfg.keterangan || '').trim(),
-      nama_program: 'Tabungan Safari ' + tahunProgram
+      nama_program: 'Pembayaran Safari ' + tahunProgram
     };
   };
 
@@ -2968,7 +2944,7 @@
   window.PAYMENT_MODULE_META = [
     { key: 'pembayaran_finance', label: 'Iuran & Keuangan Umum (Pembayaran & Finance)', short: 'Iuran & Keuangan Umum' },
     { key: 'setoran_kas', label: 'Iuran & Keuangan Umum (Tujuan Setoran ke Kas Pusat)', short: 'Setoran Kas Umum' },
-    { key: 'tabungan_safari', label: 'Tabungan Safari', short: 'Tabungan Safari' },
+    { key: 'tabungan_safari', label: 'Pembayaran Safari', short: 'Pembayaran Safari' },
     { key: 'perpustakaan_digital', label: 'Perpustakaan Digital (Shodaqoh Masuk & Materi)', short: 'Perpustakaan Digital' },
     { key: 'bendahara_kas', label: 'Bendahara / Buku Kas Umum', short: 'Bendahara Kas' }
   ];
@@ -4278,7 +4254,7 @@
     riwayat: 'Riwayat',
     keanggotaan: 'Keanggotaan',
     keuangan: 'Bendahara',
-    tabungan: 'Tabungan Safari CWMI',
+    tabungan: 'Pembayaran Safari',
     finance: 'Mulazamah',
     arsip: 'Sekretaris',
     presensi: 'Presensi & Tugas',
@@ -4292,17 +4268,17 @@
     spiritual: 'Spiritual & Amalan',
     perpustakaan: 'Perpustakaan Digital',
     dokumentasi_tulis: 'Dokumentasi Tulis',
-    grp_aktivitas: 'Aktivitas Saya',
+    grp_aktivitas: 'Aktivitas',
     grp_keuangan: 'Keuangan',
-    grp_sekertariatan: 'Sekertariatan',
-    grp_lainnya: 'Layanan Lainnya'
+    grp_sekertariatan: 'Sekretariatan',
+    grp_lainnya: 'Lainnya'
   };
 
   window.DEFAULT_MENU_GROUPS = [
-    { id: 'aktivitas', label: 'Aktivitas Saya', icon: 'fa-user-check', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
+    { id: 'aktivitas', label: 'Aktivitas', icon: 'fa-user-check', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
     { id: 'keuangan', label: 'Keuangan', icon: 'fa-wallet', core: false, items: ['keuangan', 'tabungan', 'finance'] },
-    { id: 'sekertariatan', label: 'Sekertariatan', icon: 'fa-folder-open', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
-    { id: 'lainnya', label: 'Layanan Lainnya', icon: 'fa-th-large', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
+    { id: 'sekertariatan', label: 'Sekretariatan', icon: 'fa-folder-open', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
+    { id: 'lainnya', label: 'Lainnya', icon: 'fa-th-large', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
   ];
 
   window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'navigator_geolocation', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
@@ -4635,7 +4611,7 @@
       ]
     },
     {
-      key: 'tabungan', label: 'Tabungan Safari', icon: 'fa-coins',
+      key: 'tabungan', label: 'Pembayaran Safari', icon: 'fa-coins',
       items: [
         { key: 'antrean_approval', label: 'Antrean Approval Tabungan', icon: 'fa-clipboard-check' },
         { key: 'rekening_koran', label: 'Rekening Koran Kas Tabungan', icon: 'fa-file-alt' },
@@ -4752,9 +4728,50 @@
     }
   };
 
-  /* Rebuild Dinamis Top Navbar Desktop Terkelompok dari Pengaturan SuperAdmin (MENU_GROUPS_JSON) */
+  /* Helper Sinkronisasi Info User Topbar (Desktop Icon-Box Header + Mobile Topbar) */
+  window.syncTopbarUserInfo = function(u) {
+    if (!u || typeof u !== 'object') return;
+    const nama = String(u.nama_lengkap || u.id_anggota || 'Pengguna').trim() || 'Pengguna';
+    const role = String(u.role || 'Anggota').trim() || 'Anggota';
+    const initials = nama.slice(0, 2).toUpperCase();
+    const fotoUrl = String(u.foto_url || '').trim();
+
+    // Mobile/Tablet Topbar
+    const nameEl = document.getElementById('topbar-user-name');
+    const roleEl = document.getElementById('topbar-user-role');
+    const avatarEl = document.getElementById('topbar-user-avatar');
+    if (nameEl) nameEl.innerText = nama;
+    if (roleEl) roleEl.innerText = role;
+    if (avatarEl) avatarEl.innerText = initials;
+    const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
+    if (avatarWrap && typeof window.renderAvatarHtml === 'function') {
+      avatarWrap.innerHTML = window.renderAvatarHtml(fotoUrl, nama, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+    }
+
+    // Desktop Icon-Box Header (Foto Kuning w-9 h-9 rounded-xl bg-[#FACC15] object-cover object-top scale-110)
+    const dName = document.getElementById('desktop-topbar-user-name');
+    const dRole = document.getElementById('desktop-topbar-user-role');
+    const dWrap = document.getElementById('desktop-topbar-user-avatar-wrap');
+    if (dName) dName.innerText = nama;
+    if (dRole) dRole.innerText = role;
+    if (dWrap) {
+      const resolvedUrl = (fotoUrl && typeof window.resolveDriveImgUrl === 'function') ? window.resolveDriveImgUrl(fotoUrl, 240) : fotoUrl;
+      if (resolvedUrl) {
+        dWrap.innerHTML = '<img src="' + window.escapeHtml(resolvedUrl) + '" alt="' + window.escapeHtml(nama) + '" class="w-9 h-9 rounded-xl bg-[#FACC15] object-cover object-top scale-110 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-xs font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(initials) + '</span>\'">';
+      } else {
+        dWrap.innerHTML = '<span id="desktop-topbar-user-avatar" class="text-xs font-extrabold text-slate-900 select-none">' + window.escapeHtml(initials) + '</span>';
+      }
+    }
+  };
+
+  window.DESKTOP_ICONBOX_BASE_CLS = 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none';
+  window.DESKTOP_ICONBOX_ACTIVE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
+  window.DESKTOP_ICONBOX_IDLE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
+
+  /* Rebuild Dinamis Top Navbar Desktop Icon-Box Auto-Fit dari Pengaturan SuperAdmin (MENU_GROUPS_JSON) */
   window.renderDynamicDesktopNav = function() {
     const nav = document.getElementById('desktop-grouped-nav');
+    const flyoutWrap = document.getElementById('desktop-nav-flyout-container');
     const groups = window.rebuildNavDropdownGroupsMap();
     if (!nav) return;
     const icons = window.NAV_TAB_ICONS || {};
@@ -4762,58 +4779,62 @@
     const berandaLbl = window.getMenuLabel('beranda', 'Beranda');
     const pengaturanLbl = window.getMenuLabel('pengaturan', 'Pengaturan');
 
-    const berandaCls = activeTab === 'beranda'
-      ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-      : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
-    const pengCls = activeTab === 'pengaturan'
-      ? 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-      : 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold';
+    const berandaCls = activeTab === 'beranda' ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
+    const pengCls = activeTab === 'pengaturan' ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
 
+    const flyoutHtmlArr = [];
     const groupsHtml = groups.map(g => {
       const isGrpActive = g.items.includes(activeTab);
-      const btnCls = isGrpActive
-        ? 'whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-        : 'whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
+      const btnCls = isGrpActive ? window.DESKTOP_ICONBOX_ACTIVE_CLS : window.DESKTOP_ICONBOX_IDLE_CLS;
       const itemsHtml = g.items.map(mk => {
         const lbl = window.getMenuLabel(mk, (window.DEFAULT_MENU_LABELS || {})[mk] || mk);
         const ic = icons[mk] || 'fa-folder';
         const isDevStatus = typeof window.isModuleInDevMode === 'function' && window.isModuleInDevMode(mk);
         const isAct = mk === activeTab;
         const itemCls = isAct
-          ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 mq-grad-purple-navy text-white shadow-xs font-bold'
-          : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold';
+          ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 mq-grad-purple-navy text-white shadow-xs font-bold text-xs'
+          : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-800 hover:bg-purple-50 hover:text-purple-950 font-semibold text-xs';
         const clickFn = 'window.openMenuOrDevTab(\'' + window.escapeHtml(mk) + '\')';
         const isMaintMenu = typeof window.isMenuInMaintenance === 'function' && window.isMenuInMaintenance(mk);
         const maintPill = isMaintMenu ? '<span data-menu-maint-badge="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[9px] font-extrabold uppercase shrink-0">Maintenance</span>' : '';
         const devPill = !isMaintMenu && isDevStatus ? '<span data-module-dev-pill="' + window.escapeHtml(mk) + '" class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-extrabold uppercase shrink-0">DEV</span>' : '';
         return '<button type="button" onclick="' + clickFn + '" id="nav-tab-' + window.escapeHtml(mk) + '" role="menuitem" class="' + itemCls + '">' +
           '<span class="flex items-center gap-2.5 min-w-0">' +
-            '<i class="fas ' + window.escapeHtml(ic) + ' w-4 text-center shrink-0 ' + (isAct ? 'text-white' : 'text-purple-700') + '"></i>' +
+            '<i class="fas ' + window.escapeHtml(ic) + ' w-4 text-center shrink-0 ' + (isAct ? 'text-[#FFD700]' : 'text-purple-700') + '"></i>' +
             '<span data-menu-label="' + window.escapeHtml(mk) + '" class="truncate">' + window.escapeHtml(lbl) + '</span>' +
           '</span>' +
           maintPill + devPill +
         '</button>';
       }).join('');
-      return '<div class="relative shrink-0" id="nav-group-' + window.escapeHtml(g.id) + '" data-nav-group="' + window.escapeHtml(g.id) + '">' +
-        '<button type="button" id="nav-group-btn-' + window.escapeHtml(g.id) + '" aria-haspopup="true" aria-expanded="false" onclick="window.toggleNavDropdown(\'' + window.escapeHtml(g.id) + '\', event)" class="' + btnCls + '">' +
-          '<i class="fas ' + window.escapeHtml(g.icon) + ' text-xs opacity-90"></i>' +
-          '<span data-menu-label="grp_' + window.escapeHtml(g.id) + '">' + window.escapeHtml(g.label) + '</span>' +
-          '<i class="fas fa-chevron-down text-[10px] opacity-75 ml-0.5"></i>' +
-        '</button>' +
-        '<div id="nav-dropdown-' + window.escapeHtml(g.id) + '" role="menu" class="hidden absolute left-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-[860] space-y-0.5">' +
+
+      flyoutHtmlArr.push(
+        '<div id="nav-dropdown-' + window.escapeHtml(g.id) + '" role="menu" class="hidden fixed bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/90 p-2 min-w-[215px] max-w-[280px] z-[865] space-y-0.5 modal-animate">' +
           itemsHtml +
-        '</div>' +
+        '</div>'
+      );
+
+      return '<div id="nav-group-' + window.escapeHtml(g.id) + '" data-nav-group="' + window.escapeHtml(g.id) + '" class="flex-1 min-w-[62px] max-w-[84px] flex">' +
+        '<button type="button" id="nav-group-btn-' + window.escapeHtml(g.id) + '" aria-haspopup="true" aria-expanded="false" title="' + window.escapeHtml(g.label) + '" onclick="window.toggleNavDropdown(\'' + window.escapeHtml(g.id) + '\', event)" class="' + btnCls + ' w-full">' +
+          '<i class="fas ' + window.escapeHtml(g.icon) + ' w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
+          '<span data-menu-label="grp_' + window.escapeHtml(g.id) + '" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(g.label) + '</span>' +
+        '</button>' +
       '</div>';
     }).join('');
 
     nav.innerHTML =
-      '<button type="button" onclick="window.switchTab(\'beranda\')" id="nav-tab-beranda" class="' + berandaCls + '">' +
-        '<i class="fas fa-home text-xs"></i> <span data-menu-label="beranda">' + window.escapeHtml(berandaLbl) + '</span>' +
+      '<button type="button" onclick="window.switchTab(\'beranda\')" id="nav-tab-beranda" title="' + window.escapeHtml(berandaLbl) + '" class="' + berandaCls + '">' +
+        '<i class="fas fa-home w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
+        '<span data-menu-label="beranda" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(berandaLbl) + '</span>' +
       '</button>' +
       groupsHtml +
-      '<button type="button" onclick="window.switchTab(\'pengaturan\')" id="nav-tab-pengaturan" class="' + pengCls + '">' +
-        '<i class="fas fa-cogs text-xs"></i> <span data-menu-label="pengaturan">' + window.escapeHtml(pengaturanLbl) + '</span>' +
+      '<button type="button" onclick="window.switchTab(\'pengaturan\')" id="nav-tab-pengaturan" title="' + window.escapeHtml(pengaturanLbl) + '" class="' + pengCls + '">' +
+        '<i class="fas fa-cogs w-5 h-5 flex items-center justify-center text-base text-[#FFD700]"></i>' +
+        '<span data-menu-label="pengaturan" class="text-[10px] font-bold uppercase whitespace-nowrap truncate max-w-full mt-1 leading-tight">' + window.escapeHtml(pengaturanLbl) + '</span>' +
       '</button>';
+
+    if (flyoutWrap) {
+      flyoutWrap.innerHTML = flyoutHtmlArr.join('');
+    }
   };
 
   /* TOP ACTION BAR / SUB-HEADER MENU CEPAT DESKTOP (>= 768px — PENGGANTI GRID KARTU BAWAH) */
@@ -5019,6 +5040,13 @@
     const notifDd = document.getElementById('notif-dropdown');
     if (notifDd) notifDd.classList.add('hidden');
     if (willOpen) {
+      if (btn && typeof btn.getBoundingClientRect === 'function' && dd.style) {
+        const rect = btn.getBoundingClientRect();
+        const vw = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1280;
+        const leftPos = Math.max(12, Math.min(rect.left, vw - 250));
+        dd.style.top = Math.round(rect.bottom + 8) + 'px';
+        dd.style.left = Math.round(leftPos) + 'px';
+      }
       dd.classList.remove('hidden');
       if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', 'true');
       if (window.state) window.state.openNavDropdown = g;
@@ -5029,8 +5057,11 @@
     window.__mqNavDropdownBound = true;
     document.addEventListener('click', function(ev) {
       const nav = document.getElementById('desktop-grouped-nav');
-      if (nav && window.state && window.state.openNavDropdown) {
-        if (ev && ev.target && typeof nav.contains === 'function' && !nav.contains(ev.target)) {
+      const fly = document.getElementById('desktop-nav-flyout-container');
+      if (window.state && window.state.openNavDropdown) {
+        const inNav = nav && ev && ev.target && typeof nav.contains === 'function' && nav.contains(ev.target);
+        const inFly = fly && ev && ev.target && typeof fly.contains === 'function' && fly.contains(ev.target);
+        if (!inNav && !inFly) {
           window.closeAllNavDropdowns();
         }
       }
@@ -5565,7 +5596,7 @@
         const sheet = String(p.sheetName || '').trim();
         const r = p.rowArray;
         if (sheet === 'Pengajuan_Bayar') {
-          judul = String(r[4] || (r[2] === 'Tabungan' ? 'Setoran Tabungan Safari' : 'Pembayaran Iuran')).trim();
+          judul = String(r[4] || (r[2] === 'Tabungan' ? 'Setoran Pembayaran Safari' : 'Pembayaran Iuran')).trim();
           nominal = Number(r[5]) || 0;
           tanggal = r[10] || '';
           let metaObj = {};
@@ -5581,7 +5612,7 @@
           tanggal = r[1] || '';
           meta = [String(r[4] || '').trim(), String(r[6] || '').trim()].filter(Boolean).join(' • ');
         } else if (sheet === 'Tabungan_Safari') {
-          judul = 'Setoran Tabungan Safari';
+          judul = 'Setoran Pembayaran Safari';
           nominal = Number(r[4] || r[5]) || 0;
           tanggal = r[1] || '';
         }
@@ -5591,7 +5622,7 @@
         meta = String(p.rekening || p.sumber_trx || 'Kas Organisasi').trim();
       } else if (act === 'ajukanPinjaman') {
         const isExt = String(p.sumber || '').toUpperCase().indexOf('EKSTERNAL') !== -1;
-        judul = isExt ? 'Pengajuan Pinjaman Eksternal' : 'Pengajuan Pinjaman Tabungan Safari';
+        judul = isExt ? 'Pengajuan Pinjaman Eksternal' : 'Pengajuan Pinjaman Pembayaran Safari';
         nominal = Number(p.nominal) || 0;
         tanggal = p.tanggal || '';
         meta = [String(p.pemberiPinjaman || '').trim(), String(p.keterangan || '').trim()].filter(Boolean).join(' • ');
@@ -5745,14 +5776,27 @@
         : (isCatalog ? 'Proses Katalog Perpustakaan' : 'Transaksi MQ12'))).trim(),
       pendingHeading: String(data.pendingHeading || '').trim(),
       successHeading: String(data.successHeading || '').trim(),
-      errorHeading: String(data.errorHeading || '').trim()
+      errorHeading: String(data.errorHeading || '').trim(),
+      closeBtnText: String(data.closeBtnText || '').trim(),
+      hasCatalogProgress: Boolean(data.showProgress || data.catalogInfo)
     };
+    window.__txOnCloseCallback = (typeof data.onClose === 'function') ? data.onClose : null;
 
     const logo = document.getElementById('tx-status-logo');
     const ring = document.getElementById('tx-status-logo-ring');
     const badge = document.getElementById('tx-status-badge');
     const heading = document.getElementById('tx-status-heading');
     const subtext = document.getElementById('tx-status-subtext');
+    const progWrap = document.getElementById('tx-status-progress-wrap');
+    const progBar = document.getElementById('tx-status-progress-bar');
+    const progPct = document.getElementById('tx-status-progress-pct');
+    const progSize = document.getElementById('tx-status-progress-size');
+    const catBox = document.getElementById('tx-status-catalog-box');
+    const catJudul = document.getElementById('tx-cat-judul');
+    const catFile = document.getElementById('tx-cat-file');
+    const catMinBaca = document.getElementById('tx-cat-min-baca');
+    const catStatus = document.getElementById('tx-cat-status');
+    const sumBox = document.getElementById('tx-status-summary-box');
     const sumTitleLabel = document.getElementById('tx-sum-title-label');
     const sumTitle = document.getElementById('tx-sum-title');
     const sumNomRow = document.getElementById('tx-sum-nominal-row');
@@ -5774,9 +5818,52 @@
     if (badge) badge.classList.add('hidden');
     if (heading) {
       heading.textContent = window.__txActiveCustomConfig.pendingHeading ||
-        (isPerpusInfo ? 'Menyimpan Pengaturan Lembar Informasi...' : (isCatalog ? 'Proses Katalog diproses' : 'Transaksi sedang diproses'));
+        (isPerpusInfo ? 'Menyimpan Pengaturan Lembar Informasi...' : (isCatalog ? 'Katalog sedang diproses' : 'Transaksi sedang diproses'));
     }
     if (subtext) subtext.textContent = data.subtext || 'Mohon tunggu sebentar, jangan tutup halaman sampai proses selesai.';
+
+    const catInfo = (data.catalogInfo && typeof data.catalogInfo === 'object') ? data.catalogInfo : null;
+    if (data.showProgress || catInfo) {
+      const fSize = Math.max(0, Number(catInfo && catInfo.fileSize) || 0);
+      if (progWrap) {
+        if (data.showProgress) progWrap.classList.remove('hidden');
+        else progWrap.classList.add('hidden');
+      }
+      if (progBar && progBar.style) progBar.style.width = '0%';
+      if (progPct) progPct.textContent = '0%';
+      if (progSize) {
+        progSize.textContent = fSize > 0
+          ? ('0.00 MB / ' + (fSize / (1024 * 1024)).toFixed(2) + ' MB')
+          : 'Menyiapkan berkas...';
+      }
+      if (catBox) {
+        if (catInfo) {
+          catBox.classList.remove('hidden');
+          if (catJudul) catJudul.textContent = String(catInfo.judul || window.__txActiveCustomConfig.judul || '-');
+          if (catFile) {
+            const fn = String(catInfo.fileName || '').trim();
+            const szLabel = fSize > 0 ? ((fSize / (1024 * 1024)).toFixed(2) + ' MB') : '';
+            catFile.textContent = fn ? (szLabel ? (fn + ' (' + szLabel + ')') : fn) : (szLabel || '-');
+          }
+          if (catMinBaca) {
+            const mb = Math.max(1, Number(catInfo.minWaktuBaca) || 15);
+            catMinBaca.textContent = mb + ' Menit';
+          }
+          if (catStatus) {
+            catStatus.textContent = String(catInfo.status || 'Sedang diproses');
+            catStatus.className = 'font-extrabold text-purple-800 text-right whitespace-nowrap';
+          }
+        } else {
+          catBox.classList.add('hidden');
+        }
+      }
+      if (sumBox) sumBox.classList.add('hidden');
+    } else {
+      if (progWrap) progWrap.classList.add('hidden');
+      if (catBox) catBox.classList.add('hidden');
+      if (sumBox) sumBox.classList.remove('hidden');
+    }
+
     if (sumTitleLabel) sumTitleLabel.textContent = window.__txActiveCustomConfig.label;
 
     if (sumTitle) sumTitle.textContent = window.__txActiveCustomConfig.judul;
@@ -5811,6 +5898,26 @@
     modal.setAttribute('data-tx-context', ctxType);
     modal.setAttribute('data-tx-state', 'loading');
     modal.classList.remove('hidden');
+  };
+
+  window.updateTxStatusModalProgress = function(percent, uploadedBytes, totalBytes) {
+    const pct = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
+    const progWrap = document.getElementById('tx-status-progress-wrap');
+    const progBar = document.getElementById('tx-status-progress-bar');
+    const progPct = document.getElementById('tx-status-progress-pct');
+    const progSize = document.getElementById('tx-status-progress-size');
+    if (progWrap) progWrap.classList.remove('hidden');
+    if (progBar && progBar.style) progBar.style.width = pct + '%';
+    if (progPct) progPct.textContent = pct + '%';
+    if (progSize) {
+      const tot = Math.max(0, Number(totalBytes) || 0);
+      const up = Math.max(0, Math.min(tot || Number(uploadedBytes) || 0, Number(uploadedBytes) || 0));
+      if (tot > 0) {
+        progSize.textContent = (up / (1024 * 1024)).toFixed(2) + ' MB / ' + (tot / (1024 * 1024)).toFixed(2) + ' MB';
+      } else {
+        progSize.textContent = pct >= 100 ? 'Selesai' : 'Memproses berkas...';
+      }
+    }
   };
 
   window.openTxStatusModal = function(titleOrInfo, categoryLabel) {
@@ -5868,12 +5975,23 @@
     if (badgeIcon) badgeIcon.className = 'fas fa-check';
     if (heading) {
       heading.textContent = customCfg.successHeading ||
-        (isPerpusInfo ? 'Pengaturan Lembar Informasi Berhasil Disimpan' : (isCatalog ? 'Proses Katalog Berhasil' : 'Transaksi berhasil'));
+        (isPerpusInfo ? 'Pengaturan Lembar Informasi Berhasil Disimpan' : (isCatalog ? 'Katalog Berhasil di proses' : 'Transaksi berhasil'));
     }
     if (subtext) {
       subtext.textContent = String(detailMsg || (isPerpusInfo
         ? 'Konfigurasi Pengelola, Tanda Tangan & Stempel Perpustakaan Digital'
         : (isCatalog ? 'Data katalog Perpustakaan Digital berhasil diproses.' : 'Data transaksi Anda telah tercatat dengan aman.')));
+    }
+    if (customCfg.hasCatalogProgress) {
+      const progBar = document.getElementById('tx-status-progress-bar');
+      const progPct = document.getElementById('tx-status-progress-pct');
+      const catStatus = document.getElementById('tx-cat-status');
+      if (progBar && progBar.style) progBar.style.width = '100%';
+      if (progPct) progPct.textContent = '100%';
+      if (catStatus) {
+        catStatus.textContent = String(customCfg.catalogStatusText || 'Tersimpan');
+        catStatus.className = 'font-extrabold text-emerald-700 text-right whitespace-nowrap';
+      }
     }
     if (sumTitleLabel && customCfg.label) {
       sumTitleLabel.textContent = String(customCfg.label);
@@ -5882,7 +6000,7 @@
       sumTitle.textContent = String(customCfg.judul);
     }
 
-    if (closeBtnText) closeBtnText.textContent = 'Selesai / Tutup';
+    if (closeBtnText) closeBtnText.textContent = customCfg.closeBtnText || 'Selesai / Tutup';
     if (footer) footer.classList.remove('hidden');
     modal.setAttribute('data-tx-state', 'success');
     modal.classList.remove('hidden');
@@ -5937,6 +6055,13 @@
     if (sumTitle && customCfg.judul) {
       sumTitle.textContent = String(customCfg.judul);
     }
+    if (customCfg.hasCatalogProgress) {
+      const catStatus = document.getElementById('tx-cat-status');
+      if (catStatus) {
+        catStatus.textContent = 'Gagal diproses';
+        catStatus.className = 'font-extrabold text-rose-700 text-right whitespace-nowrap';
+      }
+    }
     if (closeBtnText) closeBtnText.textContent = 'Tutup';
     if (footer) footer.classList.remove('hidden');
     modal.setAttribute('data-tx-state', 'error');
@@ -5950,6 +6075,11 @@
     if (modal) {
       modal.classList.add('hidden');
       modal.setAttribute('data-tx-state', 'idle');
+    }
+    const cb = window.__txOnCloseCallback;
+    window.__txOnCloseCallback = null;
+    if (typeof cb === 'function') {
+      try { cb(); } catch (e) {}
     }
   };
 
@@ -5974,7 +6104,7 @@
     { key: 'riwayat', id: 'riwayat', label: 'Riwayat', group: 'Aktivitas Saya', icon: 'fa-receipt', defaultStatus: 'AKTIF' },
     { key: 'akun', id: 'akun', label: 'Akun', group: 'Aktivitas Saya', icon: 'fa-user-circle', defaultStatus: 'AKTIF' },
     { key: 'keuangan', id: 'keuangan', label: 'Bendahara', group: 'Keuangan', icon: 'fa-wallet', defaultStatus: 'AKTIF' },
-    { key: 'tabungan', id: 'tabungan', label: 'Tabungan Safari CWMI', group: 'Keuangan', icon: 'fa-coins', defaultStatus: 'AKTIF' },
+    { key: 'tabungan', id: 'tabungan', label: 'Pembayaran Safari', group: 'Keuangan', icon: 'fa-coins', defaultStatus: 'AKTIF' },
     { key: 'finance', id: 'finance', label: 'Mulazamah', group: 'Keuangan', icon: 'fa-chart-line', defaultStatus: 'AKTIF' },
     { key: 'presensi', id: 'presensi', label: 'Presensi & Tugas', group: 'Sekertariatan', icon: 'fa-clipboard-check', defaultStatus: 'AKTIF' },
     { key: 'keanggotaan', id: 'keanggotaan', label: 'Keanggotaan', group: 'Sekertariatan', icon: 'fa-users', defaultStatus: 'AKTIF' },
@@ -7601,12 +7731,15 @@
   window.updateNotifBadge = function() {
     const list = Array.isArray(window.state.notifications) ? window.state.notifications : [];
     const unreadCount = list.filter(window.isNotifUnread).length;
-    const badge = document.getElementById('topbar-notif-badge');
-    if (badge) {
-      badge.innerText = unreadCount > 99 ? '99+' : String(unreadCount);
-      if (unreadCount > 0) badge.classList.remove('hidden');
-      else badge.classList.add('hidden');
-    }
+    const unreadText = unreadCount > 99 ? '99+' : String(unreadCount);
+    ['topbar-notif-badge', 'desktop-topbar-notif-badge'].forEach(function(bid) {
+      const badge = document.getElementById(bid);
+      if (badge) {
+        badge.innerText = unreadText;
+        if (unreadCount > 0) badge.classList.remove('hidden');
+        else badge.classList.add('hidden');
+      }
+    });
     return unreadCount;
   };
 
@@ -7925,11 +8058,11 @@
       modul: 'TABUNGAN',
       judul_atas: 'BISMILLAHIRRAHMANIRRAHIM',
       nama_lembaga: 'MAQOOSHIDUL QUR-AAN 12',
-      alamat_kontak: 'Sistem Tata Kelola Terpadu • Program Tabungan Safari MQ12',
-      judul: 'KWITANSI TABUNGAN SAFARI',
+      alamat_kontak: 'Sistem Tata Kelola Terpadu • Program Pembayaran Safari MQ12',
+      judul: 'KWITANSI PEMBAYARAN SAFARI',
       prefix_no: 'KW-SAF-',
       nama_ttd: 'Bendahara Tabungan MQ12',
-      jabatan_ttd: 'Pengelola Tabungan Safari',
+      jabatan_ttd: 'Pengelola Pembayaran Safari',
       logo_url: './logo-mq12.png',
       ttd_url: '',
       stempel_url: ''
@@ -8832,11 +8965,11 @@
   /* --------------------------------------------------------------------------
      8. ROUTER & TAB SWITCHER
      -------------------------------------------------------------------------- */
-  /* Helper Pemisahan Modul Penagihan (Finance vs Tabungan Safari) */
+  /* Helper Pemisahan Modul Penagihan (Finance vs Pembayaran Safari) */
   window.isTabunganForm = function(f) {
     if (!f) return false;
     const m = String(f.modul || '').trim().toLowerCase();
-    return m === 'tabungan safari' || m === 'tabungan' || m.indexOf('tabungan') !== -1;
+    return m === 'pembayaran safari' || m === 'tabungan' || m.indexOf('tabungan') !== -1;
   };
 
   window.isFinanceForm = function(f) {
@@ -8852,7 +8985,7 @@
     return st === 'aktif' || st === 'open' || st === 'active';
   };
 
-  /* Perhitungan Target Tagihan, Terbayar, & Kurang Per Anggota Tabungan Safari (TIDAK mengubah KPI Saldo Utama) */
+  /* Perhitungan Target Tagihan, Terbayar, & Kurang Per Anggota Pembayaran Safari (TIDAK mengubah KPI Saldo Utama) */
   window.computeTabunganUserBilling = function() {
     const listMutasi = window.state.tabunganSafari || [];
     const listBayar = window.state.pengajuanBayar || [];
@@ -8865,9 +8998,9 @@
     });
 
     // Tentukan program & target per user permanen dari Master_Config (data.tabunganConfig)
-    const tabCfg = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : { target_per_anggota: Number(kpi.targetTabunganPerAnggota) || 1000000, nama_program: 'Tabungan Safari' };
+    const tabCfg = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : { target_per_anggota: Number(kpi.targetTabunganPerAnggota) || 1000000, nama_program: 'Pembayaran Safari' };
     const targetPerUser = tabCfg.target_per_anggota > 0 ? tabCfg.target_per_anggota : (Number(kpi.targetTabunganPerAnggota) || 1000000);
-    const programName = tabCfg.nama_program || 'Tabungan Safari';
+    const programName = tabCfg.nama_program || 'Pembayaran Safari';
 
     const rows = anggotaAktif.map(a => {
       const idStr = String(a.id_anggota || '').trim();
@@ -9150,18 +9283,18 @@
       window.openDesktopWorkspaceTab(tabName);
     }
 
-    // Update Topbar Desktop Grouped Dropdown & Direct Tab Styling (Aksen Ungu Gradasi Biru Navy)
+    // Update Topbar Desktop Icon-Box Auto-Fit & Flyout Active Styling
     const groups = window.NAV_DROPDOWN_GROUPS || {};
     const dropdownChildSet = new Set();
+    const iconBoxAct = window.DESKTOP_ICONBOX_ACTIVE_CLS || 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
+    const iconBoxIdle = window.DESKTOP_ICONBOX_IDLE_CLS || 'flex-1 min-w-[62px] max-w-[84px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer select-none text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
     Object.keys(groups).forEach(gKey => {
       const children = groups[gKey] || [];
       children.forEach(c => dropdownChildSet.add(c));
       const grpBtn = document.getElementById('nav-group-btn-' + gKey);
       if (grpBtn) {
         const isGrpActive = children.includes(tabName);
-        grpBtn.className = isGrpActive
-          ? 'whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-          : 'whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
+        grpBtn.className = (isGrpActive ? iconBoxAct : iconBoxIdle) + ' w-full';
       }
     });
 
@@ -9172,16 +9305,10 @@
         const keepHidden = btn.classList.contains('hidden');
         if (dropdownChildSet.has(id)) {
           btn.className = (id === tabName)
-            ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 mq-grad-purple-navy text-white shadow-xs font-bold'
-            : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2.5 text-slate-700 hover:bg-purple-50 hover:text-purple-950 font-semibold';
-        } else if (id === 'pengaturan') {
-          btn.className = (id === tabName)
-            ? 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-            : 'shrink-0 whitespace-nowrap ml-auto px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 font-bold';
+            ? 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 mq-grad-purple-navy text-white shadow-xs font-bold text-xs'
+            : 'w-full text-left px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 text-slate-800 hover:bg-purple-50 hover:text-purple-950 font-semibold text-xs';
         } else {
-          btn.className = (id === tabName)
-            ? 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 mq-grad-purple-navy text-white shadow-sm font-bold'
-            : 'shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 font-semibold';
+          btn.className = (id === tabName) ? iconBoxAct : iconBoxIdle;
         }
         if (keepHidden) btn.classList.add('hidden');
       }
@@ -9998,118 +10125,167 @@
       `;
     }
 
-    // HERO CARD PROFIL & KPI PRIBADI (TEMA UNGU GRADASI BIRU NAVY — MOBILE & DESKTOP)
+    // Hitung jumlah Agenda Presensi Aktif untuk baris 3 Ringkasan Cepat
+    const allAgendas = Array.isArray(window.state.presensiAgenda) ? window.state.presensiAgenda : [];
+    const activeAgendaCount = allAgendas.filter(function(ag) {
+      if (!ag) return false;
+      const st = String(ag.status || ag.status_aktif || '').trim().toLowerCase();
+      return st === 'aktif' || st === 'buka' || st === 'dibuka' || st === 'open' || st === 'true';
+    }).length;
+
+    // HERO CARD PROFIL (KIRI 7 KOLOM) & RINGKASAN CEPAT (KANAN 5 KOLOM) — DESKTOP 2-KOLOM & MOBILE 1-KOLOM
     const ktaDisplay = String(user.no_kta || user.no_kta_opshid || user.id_anggota || '-').trim() || '-';
     const rawKtmBeranda = String(user.no_ktm || '').trim();
     const hasKtmBeranda = rawKtmBeranda !== '' && rawKtmBeranda !== '-';
+    const alamatDisplay = String(user.alamat || user.alamat_lengkap || user.alamat_domisili || '').trim() || '-';
+    const roleDisplay = String(user.role || 'Anggota').trim() || 'Anggota';
+    const userInitials = String(user.nama_lengkap || 'MQ').trim().slice(0, 2).toUpperCase();
+    const resolvedFotoBeranda = (user.foto_url && typeof window.resolveDriveImgUrl === 'function')
+      ? window.resolveDriveImgUrl(user.foto_url, 320)
+      : String(user.foto_url || '').trim();
+    const berandaFotoHtml = resolvedFotoBeranda
+      ? '<img src="' + window.escapeHtml(resolvedFotoBeranda) + '" alt="' + window.escapeHtml(user.nama_lengkap || 'Foto Profil') + '" class="w-20 h-20 rounded-2xl bg-[#FACC15] object-cover object-top scale-110 select-none" decoding="async" onerror="this.outerHTML=\'<span class=&quot;text-xl font-extrabold text-slate-900 select-none&quot;>' + window.escapeHtml(userInitials) + '</span>\'">'
+      : '<span class="text-xl font-extrabold text-slate-900 select-none">' + window.escapeHtml(userInitials) + '</span>';
+
     html += `
       <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8">
-        <!-- KARTU HERO IDENTITAS ANGGOTA (KARTU PROFIL USER UNGU-NAVY) -->
-        <div id="beranda-user-profile-card" class="mq-grad-purple-navy rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col justify-between border border-white/15">
-          <div class="relative z-10">
-            <!-- HEADER PIL ROLE + ID ANGGOTA -->
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-amber-200 border border-white/25 truncate">
-                  ${window.escapeHtml(user.role || 'Anggota')}
-                </span>
-                <span class="text-xs text-purple-100/80 font-mono font-semibold truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- KOLOM KIRI (lg:col-span-7): KARTU PROFIL USER GRADIEN UNGU-NAVY -->
+          <div id="beranda-user-profile-card" class="lg:col-span-7 mq-grad-purple-navy rounded-3xl p-5 sm:p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between border border-white/15">
+            <div class="relative z-10">
+              <!-- HEADER DESKTOP: BADGE ROLE, KODE ANGGOTA & BADGE DEV -->
+              <div class="hidden lg:flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-amber-200 border border-white/25 truncate">
+                    ${window.escapeHtml(roleDisplay)}
+                  </span>
+                  <span class="text-xs text-purple-100/85 font-mono font-semibold truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0">Dev</span>
+                </div>
+                <button type="button" onclick="window.switchTab('akun')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 shrink-0 cursor-pointer transition-all">
+                  <i class="fas fa-id-card mr-1"></i> Profil
+                </button>
               </div>
-              <button type="button" onclick="window.switchTab('akun')" class="md:hidden px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 shrink-0 cursor-pointer">
-                <i class="fas fa-id-card mr-1"></i> Profil
-              </button>
+
+              <!-- HEADER RINGKAS MOBILE (< 1024px): KODE & TOMBOL PROFIL -->
+              <div class="flex lg:hidden items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs text-purple-100/85 font-mono font-semibold truncate">${window.escapeHtml(user.id_anggota || 'MQ12')}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0">Dev</span>
+                </div>
+                <button type="button" onclick="window.switchTab('akun')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 shrink-0 cursor-pointer">
+                  <i class="fas fa-id-card mr-1"></i> Profil
+                </button>
+              </div>
+
+              <!-- BLOK UTAMA: FOTO KUNING & IDENTITAS (URUTAN DOM: NAMA -> NO. KTA/KTM -> ALAMAT -> ROLE) -->
+              <div class="flex items-start sm:items-center gap-4 mt-1">
+                <div class="w-20 h-20 rounded-2xl bg-[#FACC15] overflow-hidden border-2 border-white/30 shadow-md shrink-0 cursor-pointer flex items-center justify-center" onclick="window.zoomFoto('${window.escapeHtml(user.foto_url || '')}', '${window.escapeHtml(user.nama_lengkap || '')}')" title="Ketuk untuk perbesar foto profil">
+                  ${berandaFotoHtml}
+                </div>
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <h2 id="beranda-user-nama" class="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug break-words">
+                    ${window.escapeHtml(user.nama_lengkap || 'Pengguna')}
+                  </h2>
+                  <div id="beranda-user-kta-ktm" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-purple-100 font-medium">
+                    <span class="inline-flex items-center gap-1">
+                      <span class="text-purple-200/80 text-[11px]">No. KTA:</span>
+                      <strong class="text-white font-mono">${window.escapeHtml(ktaDisplay)}</strong>
+                    </span>
+                    <span class="text-white/40">•</span>
+                    <span class="inline-flex items-center gap-1">
+                      <span class="text-purple-200/80 text-[11px]">No. KTM:</span>
+                      ${hasKtmBeranda
+                        ? '<strong class="text-white font-mono">' + window.escapeHtml(rawKtmBeranda) + '</strong>'
+                        : '<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35 text-[10px] font-bold">Belum Update KTM</span>'}
+                    </span>
+                  </div>
+                  <div id="beranda-user-alamat" class="text-xs text-purple-100/95 font-medium leading-snug break-words">
+                    <i class="fas fa-map-marker-alt text-amber-300 mr-1.5"></i><span>Alamat: ${window.escapeHtml(alamatDisplay)}</span>
+                  </div>
+                  <div id="beranda-user-role-row" class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] sm:text-xs text-purple-200/95 font-medium">
+                    <span class="lg:hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-amber-200 border border-white/25">
+                      Role: ${window.escapeHtml(roleDisplay)}
+                    </span>
+                    <span class="truncate"><i class="fas fa-briefcase text-amber-300/90 mr-1"></i>${window.escapeHtml(user.jabatan_divisi || 'Anggota Jamaah')}</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- BLOK UTAMA: FOTO KIRI & IDENTITAS KANAN (NAMA LENGKAP, NO. KTA, NO. KTM) -->
-            <div class="flex items-center gap-4 sm:gap-5 mt-2">
-              <div class="shrink-0 cursor-pointer" onclick="window.zoomFoto('${window.escapeHtml(user.foto_url || '')}', '${window.escapeHtml(user.nama_lengkap || '')}')" title="Ketuk untuk perbesar foto profil">
-                ${window.renderAvatarHtml(user.foto_url, user.nama_lengkap, 'w-16 h-20 sm:w-20 sm:h-[106px] rounded-2xl', 'border-2 border-white/30 shadow-md')}
+            <!-- 3 TOMBOL AKSI UTAMA (DIKONTROL RBAC beranda.akses_cepat) -->
+            ${canShowAksesCepat ? `
+              <div class="mt-5 pt-4 border-t border-white/15 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 relative z-10">
+                <button onclick="window.openPaymentGuard('ALL')" class="min-h-[42px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-white text-purple-950 hover:bg-purple-50 font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fas fa-hand-holding-usd text-purple-700"></i> <span>Bayar Iuran</span>
+                </button>
+                <button onclick="window.openModalSetorTabungan()" class="min-h-[42px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fas fa-coins"></i> <span>Pembayaran Safari</span>
+                </button>
+                <button onclick="window.switchTab('riwayat')" class="col-span-2 sm:col-span-1 min-h-[40px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fas fa-receipt"></i> <span>Riwayat Transaksi</span>
+                </button>
               </div>
-              <div class="min-w-0 flex-1 space-y-1.5">
-                <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug break-words">
-                  ${window.escapeHtml(user.nama_lengkap || 'Pengguna')}
-                </h2>
-                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-purple-100 font-medium">
-                  <span class="inline-flex items-center gap-1">
-                    <span class="text-purple-200/80 text-[11px]">No. KTA:</span>
-                    <strong class="text-white font-mono">${window.escapeHtml(ktaDisplay)}</strong>
-                  </span>
-                  <span class="hidden sm:inline text-white/30">•</span>
-                  <span class="inline-flex items-center gap-1">
-                    <span class="text-purple-200/80 text-[11px]">No. KTM:</span>
-                    ${hasKtmBeranda
-                      ? '<strong class="text-white font-mono">' + window.escapeHtml(rawKtmBeranda) + '</strong>'
-                      : '<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35 text-[10px] font-bold">Belum Update KTM</span>'}
-                  </span>
-                </div>
-                <div class="text-[11px] sm:text-xs text-purple-200/90 font-medium truncate">
-                  <i class="fas fa-briefcase text-amber-300/90 mr-1"></i>${window.escapeHtml(user.jabatan_divisi || 'Anggota Jamaah')}
-                </div>
-              </div>
-            </div>
+            ` : ''}
           </div>
 
-          <!-- 3 TOMBOL AKSI UTAMA (DIKONTROL RBAC beranda.akses_cepat) -->
-          ${canShowAksesCepat ? `
-            <div class="mt-5 pt-4 border-t border-white/15 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 relative z-10">
-              <button onclick="window.openPaymentGuard('ALL')" class="min-h-[42px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-white text-purple-950 hover:bg-purple-50 font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fas fa-hand-holding-usd text-purple-700"></i> <span>Bayar Iuran</span>
-              </button>
-              <button onclick="window.openModalSetorTabungan()" class="min-h-[42px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fas fa-coins"></i> <span>Setor Tabungan</span>
-              </button>
-              <button onclick="window.switchTab('riwayat')" class="col-span-2 sm:col-span-1 min-h-[40px] sm:min-h-0 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fas fa-receipt"></i> <span>Riwayat Transaksi</span>
-              </button>
+          <!-- KOLOM KANAN (lg:col-span-5): KARTU PUTIH RINGKASAN CEPAT (3 BARIS) -->
+          <div id="beranda-status-finansial-card" class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Ringkasan Cepat</span>
+                <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">Akun Aktif</span>
+              </div>
+
+              <div class="space-y-4 mt-4">
+                <!-- Baris 1: Status Iuran -->
+                <div>
+                  <div class="flex items-center justify-between text-xs gap-2">
+                    <span class="text-slate-600 font-semibold">Status Iuran</span>
+                    <span id="beranda-tagihan-aktif-val" class="${totalNominalTagihan === 0 ? 'text-emerald-600 font-bold' : 'text-rose-600 font-extrabold'} whitespace-nowrap">
+                      ${totalNominalTagihan === 0 ? 'Lunas' : window.formatRupiah(totalNominalTagihan)}
+                    </span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full mt-1.5 overflow-hidden">
+                    <div class="${totalNominalTagihan === 0 ? 'bg-emerald-500' : 'bg-rose-500'} h-full rounded-full transition-all duration-300" style="width: ${tagihanPersenLunas}%"></div>
+                  </div>
+                  <p class="text-[10px] ${totalNominalTagihan === 0 ? 'text-emerald-700/80' : 'text-slate-500'} mt-1">${window.escapeHtml(tagihanSubText)}</p>
+                </div>
+
+                <!-- Baris 2: Pembayaran Safari -->
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between gap-2 text-xs min-w-0">
+                    <span class="text-slate-600 font-semibold">Pembayaran Safari</span>
+                    <span id="beranda-biaya-safari-val" class="${biayaSafariRightCls} whitespace-nowrap">${biayaSafariRightLabel}</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2 rounded-full mt-1.5 overflow-hidden">
+                    <div id="beranda-biaya-safari-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: ${persenTerbayarSafari}%"></div>
+                  </div>
+                  <p id="beranda-biaya-safari-caption" class="text-[10px] text-slate-500 mt-1 break-words">Terbayar: ${window.formatRupiah(totalTerbayarSafari)} / Total Pembayaran Safari: ${window.formatRupiah(totalBiayaSafari)}</p>
+                </div>
+
+                <!-- Baris 3: Agenda Aktif -->
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <span class="text-slate-600 font-semibold block">Agenda Aktif</span>
+                    <span class="text-[10px] text-slate-500">Presensi &amp; kegiatan terbuka saat ini</span>
+                  </div>
+                  <button type="button" onclick="window.switchTab('absensi')" class="shrink-0 px-3 py-1.5 rounded-xl ${activeAgendaCount > 0 ? 'bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100' : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'} font-extrabold text-[11px] transition-all cursor-pointer whitespace-nowrap">
+                    ${activeAgendaCount > 0 ? (activeAgendaCount + ' Agenda Aktif') : '0 Agenda Aktif'}
+                  </button>
+                </div>
+              </div>
             </div>
-          ` : ''}
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Transaksi Terdaftar:</span>
+              <span class="font-bold text-slate-800">${riwayat.length} Transaksi</span>
+            </div>
+          </div>
         </div>
 
         <!-- BANNER CAROUSEL LANDSCAPE AUTO-SLIDER: REKOMENDASI KITAB & BUKU (KHUSUS LACI KITAB & REFERENSI BUKU) -->
         ${typeof window.renderBerandaRecommendedBooksSection === 'function' ? window.renderBerandaRecommendedBooksSection() : ''}
-
-        <!-- KARTU RINGKASAN PRIBADI (STATUS FINANSIAL PRIBADI: TAGIHAN & TABUNGAN) -->
-        <div id="beranda-status-finansial-card" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Status Finansial Pribadi</span>
-              <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">Akun Aktif</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-4">
-              <!-- Tagihan Aktif -->
-              <div>
-                <div class="flex items-center justify-between text-xs gap-2">
-                  <span class="text-slate-600 font-medium">Tagihan Aktif Saya</span>
-                  <span id="beranda-tagihan-aktif-val" class="${totalNominalTagihan === 0 ? 'text-emerald-600 font-bold' : 'text-rose-600 font-extrabold'}">
-                    ${totalNominalTagihan === 0 ? 'Tagihan Telah Lunas' : window.formatRupiah(totalNominalTagihan)}
-                  </span>
-                </div>
-                <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
-                  <div class="${totalNominalTagihan === 0 ? 'bg-emerald-500' : 'bg-rose-500'} h-full rounded-full transition-all duration-300" style="width: ${tagihanPersenLunas}%"></div>
-                </div>
-                <p class="text-[10px] ${totalNominalTagihan === 0 ? 'text-emerald-700/80' : 'text-slate-500'} mt-1.5">${window.escapeHtml(tagihanSubText)}</p>
-              </div>
-
-              <!-- Biaya Safari (Target Role Tabungan dikurangi pembayaran terverifikasi) -->
-              <div>
-                <div class="flex items-center justify-between gap-2 text-xs min-w-0">
-                  <span class="text-slate-600 font-medium">Biaya Safari</span>
-                  <span id="beranda-biaya-safari-val" class="${biayaSafariRightCls} whitespace-nowrap">${biayaSafariRightLabel}</span>
-                </div>
-                <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
-                  <div id="beranda-biaya-safari-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: ${persenTerbayarSafari}%"></div>
-                </div>
-                <p id="beranda-biaya-safari-caption" class="text-[10px] text-slate-500 mt-1.5 break-words">Terbayar: ${window.formatRupiah(totalTerbayarSafari)} / Total Biaya Safari: ${window.formatRupiah(totalBiayaSafari)}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>Transaksi Terdaftar:</span>
-            <span class="font-bold text-slate-800">${riwayat.length} Transaksi</span>
-          </div>
-        </div>
       </div>
     `;
 
@@ -10128,13 +10304,13 @@
             </div>
           </div>
 
-          <!-- Tabungan Safari Organisasi -->
+          <!-- Pembayaran Safari Organisasi -->
           <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center gap-3.5 min-w-0">
             <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl shrink-0 border border-blue-100">
               <i class="fas fa-coins"></i>
             </div>
             <div class="min-w-0 flex-1">
-              <span class="text-xs font-semibold text-slate-500 block break-words">Tabungan Safari</span>
+              <span class="text-xs font-semibold text-slate-500 block break-words">Pembayaran Safari</span>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 break-words">${window.formatRupiah(kpi.saldoTabungan || 0)}</h3>
             </div>
           </div>
@@ -10328,7 +10504,7 @@
       return st === '' || st === 'aktif' || st === 'open' || st === 'active';
     });
 
-    // Cek Target Tabungan Safari dari tabunganConfig dengan parser angka aman
+    // Cek Target Pembayaran Safari dari tabunganConfig dengan parser angka aman
     const rawCfgObj = (window.state && window.state.tabunganConfig && typeof window.state.tabunganConfig === 'object')
       ? window.state.tabunganConfig
       : (typeof window.state.tabunganConfig === 'string'
@@ -10369,14 +10545,14 @@
               ${totalItemTagihan} Tagihan Aktif
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Daftar penagihan resmi Finance &amp; Tabungan Safari untuk pembayaran mandiri jamaah.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Daftar penagihan resmi Finance &amp; Pembayaran Safari untuk pembayaran mandiri jamaah.</p>
         </div>
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
           <button onclick="window.openPaymentGuard('ALL')" class="min-h-[42px] sm:min-h-0 px-3 sm:px-4 py-2.5 mq-grad-purple-navy mq-grad-purple-navy-hover text-white rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fas fa-plus-circle"></i> <span class="truncate">Bayar Tagihan</span>
           </button>
           <button onclick="window.openModalSetorTabungan()" class="min-h-[42px] sm:min-h-0 px-3 sm:px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fas fa-coins"></i> <span class="truncate">Setor Tabungan</span>
+            <i class="fas fa-coins"></i> <span class="truncate">Pembayaran Safari</span>
           </button>
         </div>
       </div>
@@ -10397,7 +10573,7 @@
       // MOBILE STACKED COMPACT LIST (< 768px) — LANGSUNG TERBACA TANPA GESER LAYAR
       html += `<div class="md:hidden mq-mob-compact-list space-y-2.5 mb-4">`;
       if (hasTabunganTagihan) {
-        const tabJudulM = ('Tabungan Safari ' + (rawTabCfg.tahun_program || '')).trim();
+        const tabJudulM = ('Pembayaran Safari ' + (rawTabCfg.tahun_program || '')).trim();
         const tabStatusBadgeM = tabSisa === 0
           ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>'
           : (tabHasPending
@@ -10496,9 +10672,9 @@
               <tbody class="divide-y divide-slate-100 text-slate-700">
       `;
 
-      // BARIS OTOMATIS TABUNGAN SAFARI DI PALING ATAS JIKA target_per_anggota > 0
+      // BARIS OTOMATIS PEMBAYARAN SAFARI DI PALING ATAS JIKA target_per_anggota > 0
       if (hasTabunganTagihan) {
-        const tabJudul = ('Tabungan Safari ' + (rawTabCfg.tahun_program || '')).trim();
+        const tabJudul = ('Pembayaran Safari ' + (rawTabCfg.tahun_program || '')).trim();
         const tabStatusBadge = tabSisa === 0
           ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>'
           : (tabHasPending
@@ -10523,7 +10699,7 @@
               </div>
             </td>
             <td class="py-3.5 px-4 whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Tabungan Safari</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Pembayaran Safari</span>
               ${rawTabCfg.tahun_program ? '<div class="text-[10px] text-slate-400 mt-1">Periode ' + window.escapeHtml(rawTabCfg.tahun_program) + '</div>' : ''}
             </td>
             <td class="py-3.5 px-4 whitespace-nowrap">
@@ -10839,21 +11015,24 @@
                 <i class="fas fa-search-plus"></i>
               </div>
             </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h2 class="text-xl font-extrabold text-slate-900">${window.escapeHtml(user.nama_lengkap || 'Pengguna')}</h2>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
-                  ${window.escapeHtml(user.role || 'Anggota')}
-                </span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1 font-medium">
+            <div class="min-w-0 flex-1 space-y-1">
+              <h2 class="text-xl font-extrabold text-slate-900 break-words">${window.escapeHtml(user.nama_lengkap || 'Pengguna')}</h2>
+              <p class="text-xs text-slate-500 font-medium">
                 No. KTA: <strong class="text-slate-800">${window.escapeHtml(user.no_kta || user.id_anggota || '-')}</strong>
                 <span class="mx-1">•</span>
                 No. KTM: <strong class="text-slate-800">${window.escapeHtml(user.no_ktm || '-')}</strong>
               </p>
-              <p class="text-xs text-slate-500 mt-0.5">
-                Jabatan / Divisi: <strong class="text-slate-700">${window.escapeHtml(user.jabatan_divisi || 'Anggota Jamaah')}</strong>
+              <p class="text-xs text-slate-600 font-medium break-words">
+                <i class="fas fa-map-marker-alt text-purple-700 mr-1"></i>Alamat: <strong class="text-slate-800">${window.escapeHtml(String(user.alamat || user.alamat_lengkap || user.alamat_domisili || '').trim() || '-')}</strong>
               </p>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                  Role: ${window.escapeHtml(user.role || 'Anggota')}
+                </span>
+                <span class="text-xs text-slate-500">
+                  Jabatan / Divisi: <strong class="text-slate-700">${window.escapeHtml(user.jabatan_divisi || 'Anggota Jamaah')}</strong>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -11967,7 +12146,7 @@
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-800">Daftar Pinjaman Kas (Internal &amp; Eksternal)</h3>
-            <p class="text-[11px] text-slate-500">Riwayat pinjaman antar-kas Tabungan Safari maupun pinjaman pihak eksternal.</p>
+            <p class="text-[11px] text-slate-500">Riwayat pinjaman antar-kas Pembayaran Safari maupun pinjaman pihak eksternal.</p>
           </div>
           ${canCreateKas ? `
             <button onclick="window.openAjukanPinjaman()" class="hidden md:flex px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer items-center gap-1.5">
@@ -11994,7 +12173,7 @@
           const pId = String(p.id_pinj || p.id_pinjaman || p.id || '-').trim();
           const tipeRaw = String(p.tipe_pengajuan || p.sumber || 'INTERNAL_TABUNGAN').trim().toUpperCase();
           const isExt = tipeRaw.indexOf('EKSTERNAL') !== -1;
-          const pemberi = String(p.pemberi_pinjaman || p.pemberiPinjaman || (isExt ? 'Pihak Eksternal' : 'Tabungan Safari')).trim();
+          const pemberi = String(p.pemberi_pinjaman || p.pemberiPinjaman || (isExt ? 'Pihak Eksternal' : 'Pembayaran Safari')).trim();
           const nomVal = Number(p.nominal) || 0;
           const sudahVal = Number(p.sudah_diangsur || 0) || 0;
           const sisaVal = p.sisa_pinjaman !== undefined && p.sisa_pinjaman !== '' ? (Number(p.sisa_pinjaman) || 0) : Math.max(0, nomVal - sudahVal);
@@ -12100,7 +12279,7 @@
 
 
   /* --------------------------------------------------------------------------
-     MODUL 7: TABUNGAN SAFARI (RENDERTABUNGAN — TANGGAL GANDA HIJRIYYAH)
+     MODUL 7: PEMBAYARAN SAFARI (RENDERTABUNGAN — TANGGAL GANDA HIJRIYYAH)
      -------------------------------------------------------------------------- */
   window.renderTabungan = function() {
     const listMutasi = window.state.tabunganSafari || [];
@@ -12128,7 +12307,7 @@
       <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Tabungan Safari Jamaah</h2>
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Pembayaran Safari Jamaah</h2>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
               Total: ${window.formatRupiah(totalTerkumpul)}
             </span>
@@ -12138,7 +12317,7 @@
 
         <div id="tabungan-desktop-actions" class="hidden md:flex flex-wrap items-center gap-2">
           <button onclick="window.openModalSetorTabungan()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
-            <i class="fas fa-plus"></i> <span>+ Setor Tabungan</span>
+            <i class="fas fa-plus"></i> <span>+ Pembayaran Safari</span>
           </button>
           <button onclick="window.downloadImportTemplate('TABUNGAN')" title="Unduh Format Excel" class="px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
             <i class="fas fa-file-excel text-emerald-600"></i> <span class="hidden sm:inline">Template</span>
@@ -12152,7 +12331,7 @@
         </div>
       </div>
 
-      <!-- 3 KARTU KPI LIVE TABUNGAN SAFARI (RINGKAS 2 KOLOM DI MOBILE, 3 KOLOM DI DESKTOP) -->
+      <!-- 3 KARTU KPI LIVE PEMBAYARAN SAFARI (RINGKAS 2 KOLOM DI MOBILE, 3 KOLOM DI DESKTOP) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 mb-5">
         <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 min-w-0">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Total Terkumpul</span>
@@ -12196,7 +12375,7 @@
     if (subTab === 'rekap') {
       // SUB-TAB 1: REKAP TARGET PER USER, TERBAYAR, KURANGNYA & KIRIM TAGIHAN INDIVIDUAL
       // (TIDAK mengubah hitungan saldo / 3 kartu KPI utama di atas)
-      const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { rows: [], kurangList: [], targetPerUser: 1000000, programName: 'Tabungan Safari', activeForms: [] };
+      const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { rows: [], kurangList: [], targetPerUser: 1000000, programName: 'Pembayaran Safari', activeForms: [] };
       const rekapAnggota = billing.rows || [];
       const kurangList = billing.kurangList || [];
       const safariForms = billing.activeForms || [];
@@ -12223,12 +12402,12 @@
         : '';
 
       html += `
-        <!-- PANEL PENAGIHAN TABUNGAN SAFARI (TERPISAH DARI FINANCE) -->
+        <!-- PANEL PENAGIHAN PEMBAYARAN SAFARI (TERPISAH DARI FINANCE) -->
         <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 mb-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base"><i class="fas fa-bell text-amber-500 mr-1.5"></i> Penagihan Tabungan Safari Per User</h3>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base"><i class="fas fa-bell text-amber-500 mr-1.5"></i> Penagihan Pembayaran Safari Per User</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
                   Target/User: ${window.formatRupiah(billing.targetPerUser)}
                 </span>
@@ -12322,7 +12501,7 @@
           </div>
         </div>
 
-        <!-- MODE KARTU MOBILE (< md) REKAP TABUNGAN SAFARI (SUMBER FOTO EKSKLUSIF KEANGGOTAAN — ZERO PLACEHOLDER) -->
+        <!-- MODE KARTU MOBILE (< md) REKAP PEMBAYARAN SAFARI (SUMBER FOTO EKSKLUSIF KEANGGOTAAN — ZERO PLACEHOLDER) -->
         <div id="tabungan-rekap-mobile-cards" class="md:hidden space-y-2.5 mb-4">
           ${rekapMobileCardsHtml}
         </div>
@@ -12357,11 +12536,11 @@
               <i class="fas fa-check-circle"></i>
             </div>
             <h3 class="text-base font-bold text-slate-800">Semua Setoran Telah Diverifikasi</h3>
-            <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Tidak ada pengajuan setoran tabungan safari yang menunggu persetujuan saat ini.</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Tidak ada pengajuan setoran pembayaran safari yang menunggu persetujuan saat ini.</p>
           </div>
         `;
       } else {
-        // Helper parsing meta & resolusi Nama Lengkap + KTA untuk verifikasi Tabungan Safari
+        // Helper parsing meta & resolusi Nama Lengkap + KTA untuk verifikasi Pembayaran Safari
         const resolveTabVerifRow = function(a) {
           let metaObj = {};
           try {
@@ -12473,7 +12652,7 @@
       const formattedTarget = window.formatRibuanStr ? window.formatRibuanStr(tabCfg.target_per_anggota) : String(tabCfg.target_per_anggota || 1000000);
       html += `
         <div class="bg-white rounded-3xl p-5 sm:p-8 pb-8 mb-6 shadow-sm border border-slate-200/80 max-w-2xl">
-          <h3 class="font-extrabold text-slate-900 text-base mb-2">Konfigurasi Target Tabungan Safari</h3>
+          <h3 class="font-extrabold text-slate-900 text-base mb-2">Konfigurasi Target Pembayaran Safari</h3>
           <p class="text-xs text-slate-500 mb-6">Atur nominal target safari per anggota (tersimpan permanen di server Master_Config agar tidak ter-reset saat logout/login).</p>
 
           <form onsubmit="window.submitPengaturanTargetTabungan(event)" class="space-y-4 text-xs">
@@ -12493,7 +12672,7 @@
             </div>
             <div>
               <label for="target-tabungan-ket" class="block font-bold text-slate-700 uppercase mb-1">Info Rekening / Keterangan Tabungan</label>
-              <textarea id="target-tabungan-ket" rows="2" placeholder="Contoh: BSI 7123456789 a.n. Tabungan Safari MQ12" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">${window.escapeHtml(tabCfg.nama_rekening || '')}</textarea>
+              <textarea id="target-tabungan-ket" rows="2" placeholder="Contoh: BSI 7123456789 a.n. Pembayaran Safari MQ12" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">${window.escapeHtml(tabCfg.nama_rekening || '')}</textarea>
             </div>
             <button type="submit" id="btn-save-target-tabungan" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 mq-grad-purple-navy mq-grad-purple-navy-hover text-white rounded-xl font-extrabold text-xs shadow-md transition-all cursor-pointer">
               Simpan Pengaturan Target
@@ -12506,7 +12685,7 @@
       if (listMutasi.length === 0) {
         html += `
           <div class="bg-white rounded-3xl p-10 text-center border border-slate-200/80 shadow-sm text-xs text-slate-400">
-            Belum ada mutasi tabungan safari tercatat (100% Rp 0).
+            Belum ada mutasi pembayaran safari tercatat (100% Rp 0).
           </div>
         `;
       } else {
@@ -14141,7 +14320,7 @@
         { key: 'riwayat', icon: 'fa-receipt', def: 'Riwayat' },
         { key: 'keanggotaan', icon: 'fa-users', def: 'Keanggotaan' },
         { key: 'keuangan', icon: 'fa-wallet', def: 'Bendahara' },
-        { key: 'tabungan', icon: 'fa-coins', def: 'Tabungan Safari CWMI' },
+        { key: 'tabungan', icon: 'fa-coins', def: 'Pembayaran Safari' },
         { key: 'finance', icon: 'fa-chart-line', def: 'Mulazamah' },
         { key: 'arsip', icon: 'fa-folder', def: 'Sekretaris' },
         { key: 'presensi', icon: 'fa-clipboard-check', def: 'Presensi & Tugas' },
@@ -14385,7 +14564,7 @@
         target: 50000, terkumpul: 0, sisa: 50000, jatuh_tempo: '28 Bulan Ini', rekening: 'BSI 7123456789 a.n. MQ12'
       };
       const tabSample = {
-        nama: 'Ahmad Fauzi', program: 'Tabungan Safari 2026', nominal: 350000,
+        nama: 'Ahmad Fauzi', program: 'Pembayaran Safari 2026', nominal: 350000,
         target: 1000000, terkumpul: 650000, sisa: 350000, jatuh_tempo: '15 Rajab 1448 H', rekening: 'BSI 7123456789 a.n. Tabungan MQ12'
       };
 
@@ -14445,7 +14624,7 @@
               <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
                 <i class="fas fa-comment-dots text-indigo-600"></i> Template Pesan Notifikasi Tagihan
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Kustomisasi pesan tagihan Finance &amp; Tabungan Safari. Variabel angka diformat otomatis ke Rupiah dan baris rincian kosong dihapus otomatis.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Kustomisasi pesan tagihan Finance &amp; Pembayaran Safari. Variabel angka diformat otomatis ke Rupiah dan baris rincian kosong dihapus otomatis.</p>
             </div>
             <button type="submit" id="btn-save-notif-templates" class="shrink-0 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer self-start sm:self-auto">
               <i class="fas fa-save"></i> Simpan Template Pesan
@@ -14495,13 +14674,13 @@
               </div>
             </div>
 
-            <!-- EDITOR 2: TAGIHAN TABUNGAN SAFARI -->
+            <!-- EDITOR 2: TAGIHAN PEMBAYARAN SAFARI -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2">
                   <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fas fa-coins"></i></span>
                   <div>
-                    <h4 class="font-extrabold text-slate-900 text-sm">Tagihan Tabungan Safari</h4>
+                    <h4 class="font-extrabold text-slate-900 text-sm">Tagihan Pembayaran Safari</h4>
                     <p class="text-[11px] text-slate-400">Digunakan untuk Tagih Per User &amp; Tagih Semua yang Kurang</p>
                   </div>
                 </div>
@@ -14511,13 +14690,13 @@
               </div>
 
               <div>
-                <label for="tpl-tabungan-judul" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px]">Judul Notifikasi Tabungan Safari</label>
+                <label for="tpl-tabungan-judul" class="block font-bold text-slate-700 uppercase mb-1.5 text-[11px]">Judul Notifikasi Pembayaran Safari</label>
                 <input type="text" id="tpl-tabungan-judul" value="${window.escapeHtml(tpls.tabungan_judul)}" oninput="window.updateNotifTemplateLivePreview()" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
               </div>
 
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <label for="tpl-tabungan-pesan" class="font-bold text-slate-700 uppercase text-[11px]">Isi Pesan Tagihan Tabungan Safari</label>
+                  <label for="tpl-tabungan-pesan" class="font-bold text-slate-700 uppercase text-[11px]">Isi Pesan Tagihan Pembayaran Safari</label>
                   <span class="text-[10px] text-slate-400">Klik variabel untuk menyisipkan:</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5 mb-2">
@@ -14530,7 +14709,7 @@
 
               <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <div class="text-[10px] font-extrabold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fas fa-eye"></i> Live Preview (Data Contoh Tabungan Safari)
+                  <i class="fas fa-eye"></i> Live Preview (Data Contoh Pembayaran Safari)
                 </div>
                 <div id="tpl-tabungan-preview-judul" class="font-extrabold text-slate-900 text-xs">${window.escapeHtml(window.formatNotifTemplate(tpls.tabungan_judul, tabSample))}</div>
                 <pre id="tpl-tabungan-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed m-0">${window.escapeHtml(window.formatNotifTemplate(tpls.tabungan_pesan, tabSample))}</pre>
@@ -14631,7 +14810,7 @@
                 </label>
                 <select id="kwitansi-modul" onchange="window.onKwitansiModulChange(this.value)" class="w-full h-10 px-3.5 bg-white border border-purple-300 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600 cursor-pointer">
                   <option value="PEMBAYARAN" ${activeModul === 'PEMBAYARAN' ? 'selected' : ''}>Pembayaran User ke Finance</option>
-                  <option value="TABUNGAN" ${activeModul === 'TABUNGAN' ? 'selected' : ''}>Pembayaran User ke Tabungan Safari</option>
+                  <option value="TABUNGAN" ${activeModul === 'TABUNGAN' ? 'selected' : ''}>Pembayaran User ke Pembayaran Safari</option>
                   <option value="FINANCE" ${activeModul === 'FINANCE' ? 'selected' : ''}>Setoran Finance ke Keuangan</option>
                 </select>
               </div>
@@ -14990,7 +15169,7 @@
               <select id="reset-data-target" onchange="window.onResetDataTargetChange()" class="w-full min-h-[46px] px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-[16px] sm:text-sm font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
                 <option value="keuangan_kas" ${selTarget === 'keuangan_kas' ? 'selected' : ''}>Keuangan Kas / Bendahara (Buku Kas &amp; Mutasi + Pinjaman Kas)</option>
                 <option value="mulazamah_finance" ${selTarget === 'mulazamah_finance' ? 'selected' : ''}>Mulazamah / Finance (Program/Tagihan, Pengajuan Pembayaran, Setoran Finance, Arus Kas Finance)</option>
-                <option value="tabungan_safari" ${selTarget === 'tabungan_safari' ? 'selected' : ''}>Tabungan Safari CWMI (Transaksi &amp; Pengajuan Tabungan Safari)</option>
+                <option value="tabungan_safari" ${selTarget === 'tabungan_safari' ? 'selected' : ''}>Pembayaran Safari (Transaksi &amp; Pengajuan Pembayaran Safari)</option>
                 <option value="arsip_dokumen" ${selTarget === 'arsip_dokumen' ? 'selected' : ''}>Arsip &amp; Dokumen Resmi (Sekretaris)</option>
                 <option value="keanggotaan" ${selTarget === 'keanggotaan' ? 'selected' : ''}>Database Keanggotaan (Hapus anggota non-ADM-001; ADM-001 tetap aman)</option>
                 <option value="log_aktivitas" ${selTarget === 'log_aktivitas' ? 'selected' : ''}>Log Audit Aktivitas Sistem</option>
@@ -15650,7 +15829,7 @@
       label: 'Pinjaman Internal (Bendahara → Ketua Penunjang)',
       icon: 'fa-handshake',
       judul: 'Verifikasi Pinjaman Internal [{kategori}]',
-      pesan: '{nama} mengajukan pinjaman internal dari Tabungan Safari sebesar {nominal} ({kegiatan}). Mohon verifikasi Ketua Penunjang.'
+      pesan: '{nama} mengajukan pinjaman internal dari Pembayaran Safari sebesar {nominal} ({kegiatan}). Mohon verifikasi Ketua Penunjang.'
     },
     pinjaman_internal_tembusan: {
       label: 'Pinjaman Internal Tembusan (Bendahara → Ketua Umum)',
@@ -15671,10 +15850,10 @@
       pesan: 'Pengajuan pinjaman {kegiatan} sebesar {nominal} telah diproses oleh {nama} dengan status {status}.'
     },
     tabungan_safari_bayar: {
-      label: 'Setoran Tabungan Safari (User → Role Tabungan)',
+      label: 'Setoran Pembayaran Safari (User → Role Tabungan)',
       icon: 'fa-coins',
-      judul: 'Setoran Tabungan Safari: {kegiatan}',
-      pesan: '{nama} mengajukan setoran Tabungan Safari "{kegiatan}" sebesar {nominal}. Mohon segera verifikasi.'
+      judul: 'Setoran Pembayaran Safari: {kegiatan}',
+      pesan: '{nama} mengajukan setoran Pembayaran Safari "{kegiatan}" sebesar {nominal}. Mohon segera verifikasi.'
     }
   };
 
@@ -26361,8 +26540,8 @@
   /* --------------------------------------------------------------------------
      7. FORM KATALOG / PENGAJUAN (TANPA BATAS MB • DIRECT CHUNKED RESUMABLE UPLOAD KE DRIVE)
      -------------------------------------------------------------------------- */
-  window.PERPUSTAKAAN_MAX_PDF_BYTES = Infinity; // Tanpa batas ukuran MB (Direct Chunked Resumable Upload)
-  window.PERPUSTAKAAN_CHUNK_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB per slice (kelipatan 256 KB)
+  window.PERPUSTAKAAN_MAX_PDF_BYTES = Infinity; // Tanpa batas ukuran MB (Resumable Upload Session)
+  window.PERPUSTAKAAN_CHUNK_SIZE_BYTES = 6 * 1024 * 1024; // 6 MB per paket (kelipatan presisi 256 KB, cepat untuk file 90+ MB)
   window.PERPUSTAKAAN_RANGE_CHUNK_SIZE = 262144; // 256 KB per Range request pembaca PDF
   window.__perpusTempPdf = {
     fileObj: null,
@@ -26430,7 +26609,7 @@
       return '<div id="perpus-pdf-upload-zone" onclick="window.triggerPerpustakaanPdfFilePicker()" class="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/50 hover:bg-purple-50 transition-all cursor-pointer text-center space-y-2">' +
         '<div class="w-11 h-11 mx-auto rounded-2xl mq-grad-purple-navy text-white flex items-center justify-center text-lg shadow-sm"><i class="fas fa-file-pdf"></i></div>' +
         '<div class="text-xs sm:text-sm font-extrabold text-purple-950">Pilih / Unggah File PDF Buku</div>' +
-        '<div class="text-[11px] text-slate-600">Format <strong>.pdf</strong> (Tanpa batas ukuran MB &bull; Direct Streaming ke Google Drive MQ12).</div>' +
+        '<div class="text-[11px] text-slate-600">Format <strong>.pdf</strong> (Mendukung berkas ukuran besar &bull; Pengunggahan cepat).</div>' +
         '<div class="pt-1"><span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl mq-grad-purple-navy text-white text-xs font-extrabold shadow-xs"><i class="fas fa-upload"></i><span>Pilih File PDF</span></span></div>' +
       '</div>';
     }
@@ -26443,7 +26622,7 @@
     const dispSize = hasNew
       ? window.formatPerpustakaanFileSize(st.fileSize)
       : (hasDriveLink ? 'Direct Link Drive' : (st.existingFileSize > 0 ? window.formatPerpustakaanFileSize(st.existingFileSize) : 'Tersimpan di Google Drive'));
-    const pillText = hasNew ? 'File PDF Siap Upload Chunked' : (hasDriveLink ? 'Link Drive Terhubung' : 'File PDF Tersimpan Saat Ini');
+    const pillText = hasNew ? 'File PDF Siap Diproses' : (hasDriveLink ? 'Tautan PDF Terhubung' : 'File PDF Tersimpan Saat Ini');
     const pillCls = (hasNew || hasDriveLink) ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-purple-50 text-purple-800 border-purple-200';
 
     return '<div id="perpus-pdf-preview-card" class="p-3.5 sm:p-4 rounded-2xl bg-white border border-purple-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">' +
@@ -26528,7 +26707,7 @@
     }
   };
 
-  /* Direct Chunked Resumable Upload ke Google Drive (Slice 4 MB + 3x Auto-Retry + Progress Real-Time + Anti-Orphan Cleanup) */
+  /* Direct Resumable Upload Berkecepatan Tinggi (Paket 6 MB Tanpa Jeda + Auto-Retry 2x Per Paket + Progress Real-Time) */
   window.uploadPdfChunkedToDrive = async function(file, onProgress, opts) {
     const o = opts || {};
     if (!file || !Number(file.size)) {
@@ -26548,19 +26727,19 @@
     }, { skipTxModal: true });
 
     if (!initRes || !initRes.success || !initRes.uploadUrl) {
-      const err = new Error((initRes && initRes.message) || 'Gagal menginisiasi Resumable Upload Google Drive.');
+      const err = new Error((initRes && initRes.message) || 'Gagal menginisiasi sesi unggah berkas PDF.');
       err.resumableInitFailed = true;
       throw err;
     }
 
     const uploadUrl = String(initRes.uploadUrl).trim();
     const totalSize = Number(file.size) || 0;
-    const chunkSize = Math.max(262144, Number(initRes.chunkSize) || window.PERPUSTAKAAN_CHUNK_SIZE_BYTES || (4 * 1024 * 1024));
+    const chunkSize = Math.max(262144, Number(initRes.chunkSize) || window.PERPUSTAKAAN_CHUNK_SIZE_BYTES || (6 * 1024 * 1024));
     const totalChunks = Math.max(1, Math.ceil(totalSize / chunkSize));
     let finalDriveId = '';
 
     if (typeof onProgress === 'function') {
-      onProgress({ percent: 1, uploadedBytes: 0, totalBytes: totalSize, chunkIndex: 0, totalChunks: totalChunks });
+      onProgress({ percent: 2, uploadedBytes: 0, totalBytes: totalSize, chunkIndex: 0, totalChunks: totalChunks });
     }
 
     try {
@@ -26572,8 +26751,9 @@
 
         let chunkResp = null;
         let lastErr = null;
-        const maxRetries = 3;
-        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        // 1 percobaan awal + 2x auto-retry per paket tanpa jeda buatan
+        const maxAttempts = 3;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
           try {
             const resp = await window.fetch(uploadUrl, {
               method: 'PUT',
@@ -26588,14 +26768,14 @@
               chunkResp = resp;
               break;
             }
-            if (attempt < maxRetries && (status >= 500 || status === 429 || status === 408 || status === 0)) {
-              lastErr = new Error('HTTP ' + status + ' pada chunk ' + (idx + 1));
+            if (attempt < maxAttempts && (status >= 500 || status === 429 || status === 408 || status === 0)) {
+              lastErr = new Error('Koneksi terganggu pada paket #' + (idx + 1) + ' (HTTP ' + status + ').');
               continue;
             }
-            throw new Error('Gagal mengunggah potongan #' + (idx + 1) + ' (HTTP ' + status + ').');
+            throw new Error('Gagal memproses paket #' + (idx + 1) + ' (HTTP ' + status + ').');
           } catch (netErr) {
             lastErr = netErr;
-            if (attempt >= maxRetries) {
+            if (attempt >= maxAttempts) {
               throw lastErr;
             }
           }
@@ -26610,14 +26790,18 @@
           } catch (eJson) {}
         }
 
-        const pct = Math.min(100, Math.round((end / totalSize) * 100));
+        const pct = Math.min(95, Math.max(2, Math.round((end / totalSize) * 95)));
         if (typeof onProgress === 'function') {
           onProgress({ percent: pct, uploadedBytes: end, totalBytes: totalSize, chunkIndex: idx + 1, totalChunks: totalChunks });
         }
       }
 
       if (!finalDriveId) {
-        throw new Error('Upload potongan selesai, namun File ID Google Drive tidak diterima.');
+        throw new Error('Pengiriman berkas selesai, namun identitas berkas tidak diterima dari server.');
+      }
+
+      if (typeof onProgress === 'function') {
+        onProgress({ percent: 97, uploadedBytes: totalSize, totalBytes: totalSize, chunkIndex: totalChunks, totalChunks: totalChunks });
       }
 
       const finRes = await window.callBackend('finalizeDrivePdfUpload', {
@@ -26765,18 +26949,9 @@
         '<label for="perpus-pdf-file" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide">Unggah File PDF Buku / Materi <span class="text-rose-500">*</span></label>' +
         '<input type="file" id="perpus-pdf-file" accept=".pdf,application/pdf" onchange="window.onPerpustakaanPdfFileChange(this)" class="sr-only">' +
         '<div id="perpus-pdf-preview-wrap">' + window.renderPerpustakaanPdfPreviewCardHtml() + '</div>' +
-        '<div id="perpus-pdf-upload-progress-wrap" class="hidden p-3 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">' +
-          '<div class="flex items-center justify-between text-[11px] font-extrabold text-purple-950">' +
-            '<span id="perpus-pdf-upload-progress-text">Menyiapkan streaming Google Drive (0%)...</span>' +
-            '<span id="perpus-pdf-upload-progress-mb" class="font-mono text-[10px] text-purple-700">0 MB</span>' +
-          '</div>' +
-          '<div class="w-full h-2 rounded-full bg-purple-200/80 overflow-hidden">' +
-            '<div id="perpus-pdf-upload-progress-bar" class="h-full mq-grad-purple-navy transition-all duration-200" style="width:0%"></div>' +
-          '</div>' +
-        '</div>' +
         '<div class="pt-1">' +
-          '<label for="perpus-pdf-drive-link-input" class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Atau Tautkan Link / File ID Google Drive</label>' +
-          '<input type="text" id="perpus-pdf-drive-link-input" oninput="window.onPerpustakaanDriveLinkInput(this.value)" placeholder="Tempel link Google Drive (https://drive.google.com/file/d/...) atau File ID" class="w-full min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' +
+          '<label for="perpus-pdf-drive-link-input" class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Atau Tautkan Link / File ID PDF</label>' +
+          '<input type="text" id="perpus-pdf-drive-link-input" oninput="window.onPerpustakaanDriveLinkInput(this.value)" placeholder="Tempel tautan PDF atau File ID" class="w-full min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' +
         '</div>' +
         '<div id="perpus-pdf-error-msg" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700"></div>' +
       '</div>' +
@@ -26843,29 +27018,57 @@
     }
 
     const btn = document.getElementById('btn-submit-perpus-book');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Mengunggah PDF...</span>'; }
-    try {
-      let resolvedDriveId = '';
-      let resolvedPdfLink = '';
-      let resolvedBase64 = hasLegacyBase64 ? tmpPdf.base64 : '';
-      let resolvedFileName = (hasFileObj || hasLegacyBase64) ? tmpPdf.fileName : (tmpPdf.existingFileName || '');
-      let resolvedFileSize = (hasFileObj || hasLegacyBase64) ? tmpPdf.fileSize : (tmpPdf.existingFileSize || 0);
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Memproses...</span>'; }
 
+    let resolvedDriveId = '';
+    let resolvedPdfLink = '';
+    let resolvedBase64 = hasLegacyBase64 ? tmpPdf.base64 : '';
+    let resolvedFileName = (hasFileObj || hasLegacyBase64) ? tmpPdf.fileName : (tmpPdf.existingFileName || (judul.replace(/[^\w.\-\s]/g, '_') + '.pdf'));
+    let resolvedFileSize = (hasFileObj || hasLegacyBase64) ? (Number(tmpPdf.fileSize) || 0) : (Number(tmpPdf.existingFileSize) || 0);
+
+    // Tutup modal form input & tampilkan Pop-up Loading Terpusat (standar pop-up pembayaran MQ12)
+    if (typeof window.closeModal === 'function') window.closeModal();
+    const refreshAfterCatalogClose = function() {
+      const tab = String((window.state && window.state.activeTab) || '').toLowerCase();
+      if (tab === 'perpustakaan' && typeof window.renderPerpustakaanDigital === 'function') window.renderPerpustakaanDigital();
+      else if (typeof window.renderDevModulePage === 'function') window.renderDevModulePage(tab);
+    };
+    if (typeof window.showTxStatusModal === 'function') {
+      window.showTxStatusModal({
+        contextType: 'katalog',
+        label: 'Katalog',
+        judul: judul,
+        pendingHeading: 'Katalog sedang diproses',
+        successHeading: 'Katalog Berhasil di proses',
+        errorHeading: 'Katalog gagal diproses',
+        subtext: 'Mohon tunggu sebentar, jangan tutup halaman sampai proses selesai.',
+        closeBtnText: 'Selesai',
+        showProgress: true,
+        catalogInfo: {
+          judul: judul,
+          fileName: resolvedFileName,
+          fileSize: resolvedFileSize,
+          minWaktuBaca: minWaktuBaca,
+          status: 'Sedang diproses'
+        },
+        onClose: refreshAfterCatalogClose
+      });
+    }
+
+    try {
       if (hasDriveLink) {
         resolvedDriveId = tmpPdf.driveLinkId;
         resolvedPdfLink = tmpPdf.driveLinkUrl || ('https://drive.google.com/file/d/' + tmpPdf.driveLinkId + '/view');
         resolvedFileName = resolvedFileName || (judul.replace(/[^\w.\-\s]/g, '_') + '.pdf');
+        if (typeof window.updateTxStatusModalProgress === 'function') {
+          window.updateTxStatusModalProgress(60, 0, resolvedFileSize);
+        }
       } else if (hasFileObj) {
-        const progWrap = document.getElementById('perpus-pdf-upload-progress-wrap');
-        const progBar = document.getElementById('perpus-pdf-upload-progress-bar');
-        const progTxt = document.getElementById('perpus-pdf-upload-progress-text');
-        const progMb = document.getElementById('perpus-pdf-upload-progress-mb');
-        if (progWrap) progWrap.classList.remove('hidden');
         try {
           const chunkedRes = await window.uploadPdfChunkedToDrive(tmpPdf.fileObj, function(pr) {
-            if (progBar && progBar.style) progBar.style.width = pr.percent + '%';
-            if (progTxt) progTxt.textContent = 'Mengunggah ke Google Drive (' + pr.percent + '%)...';
-            if (progMb) progMb.textContent = window.formatPerpustakaanFileSize(pr.uploadedBytes) + ' / ' + window.formatPerpustakaanFileSize(pr.totalBytes);
+            if (typeof window.updateTxStatusModalProgress === 'function') {
+              window.updateTxStatusModalProgress(pr.percent, pr.uploadedBytes, pr.totalBytes);
+            }
           }, { categoryId: categoryId, sumberModul: sumberModul, mode: mode });
           resolvedDriveId = chunkedRes.driveFileId;
           resolvedPdfLink = chunkedRes.pdfUrl;
@@ -26873,6 +27076,9 @@
           resolvedFileSize = chunkedRes.fileSize;
         } catch (chunkErr) {
           if (chunkErr && chunkErr.resumableInitFailed && Number(tmpPdf.fileObj.size) <= 10 * 1024 * 1024) {
+            if (typeof window.updateTxStatusModalProgress === 'function') {
+              window.updateTxStatusModalProgress(45, Math.round(resolvedFileSize * 0.45), resolvedFileSize);
+            }
             resolvedBase64 = await new Promise(function(resolve, reject) {
               const rdr = new FileReader();
               rdr.onerror = function() { reject(new Error('Gagal membaca berkas PDF.')); };
@@ -26882,12 +27088,22 @@
               };
               rdr.readAsDataURL(tmpPdf.fileObj);
             });
+            if (typeof window.updateTxStatusModalProgress === 'function') {
+              window.updateTxStatusModalProgress(80, Math.round(resolvedFileSize * 0.8), resolvedFileSize);
+            }
           } else {
             throw chunkErr;
           }
         }
       } else if (canKeepOld && !resolvedBase64) {
         resolvedDriveId = tmpPdf.existingDriveId || '';
+        if (typeof window.updateTxStatusModalProgress === 'function') {
+          window.updateTxStatusModalProgress(65, resolvedFileSize, resolvedFileSize);
+        }
+      }
+
+      if (typeof window.updateTxStatusModalProgress === 'function') {
+        window.updateTxStatusModalProgress(98, resolvedFileSize, resolvedFileSize);
       }
 
       const tmpCover = window.__perpusTempCover || {};
@@ -26914,7 +27130,7 @@
         cover_filename: tmpCover.fileName || '',
         pengaju_kta: String(user.no_kta_opshid || user.no_kta || user.id_anggota || '').trim()
       };
-      const res = await window.callBackend('savePerpustakaanBook', payload);
+      const res = await window.callBackend('savePerpustakaanBook', payload, { skipTxModal: true });
       if (res && res.success) {
         window.__perpusTempPdf = {
           fileObj: null, base64: '', fileName: '', fileSize: 0, driveLinkId: '', driveLinkUrl: '',
@@ -26924,8 +27140,18 @@
           window.state.perpustakaanBooks = res.books;
           if (typeof window.saveAppCache === 'function') window.saveAppCache('perpustakaanBooks', res.books);
         }
-        if (window.closeModal) window.closeModal();
-        if (window.showToast) window.showToast(res.message || 'Data katalog berhasil disimpan.', 'success');
+        if (typeof window.updateTxStatusModalProgress === 'function') {
+          window.updateTxStatusModalProgress(100, resolvedFileSize, resolvedFileSize);
+        }
+        if (typeof window.setTxStatusModalSuccess === 'function') {
+          window.setTxStatusModalSuccess('Data katalog telah tersimpan di Perpustakaan Digital MQ12.', {
+            contextType: 'katalog',
+            successHeading: 'Katalog Berhasil di proses',
+            closeBtnText: 'Selesai',
+            hasCatalogProgress: true,
+            catalogStatusText: res.status === 'MENUNGGU_VERIFIKASI' ? 'Menunggu Verifikasi' : 'Tersimpan'
+          });
+        }
         if (res.status === 'MENUNGGU_VERIFIKASI') {
           const tpls = window.getPerpustakaanNotifTemplates();
           const vars = { judul: judul, kategori: window.getPerpustakaanDrawerLabel(categoryId), pengaju: String(user.nama_lengkap || 'Anggota'), catatan: '' };
@@ -26934,11 +27160,21 @@
             window.renderPerpustakaanNotifTemplateText(tpls.pengajuan_masuk.pesan, vars)
           );
         }
-        const tab = String((window.state && window.state.activeTab) || '').toLowerCase();
-        if (tab === 'perpustakaan') window.renderPerpustakaanDigital();
-        else if (typeof window.renderDevModulePage === 'function') window.renderDevModulePage(tab);
+        refreshAfterCatalogClose();
       } else {
-        if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan katalog buku.', 'error');
+        const failMsg = (res && res.message) || 'Gagal menyimpan katalog buku.';
+        if (typeof window.setTxStatusModalError === 'function') {
+          window.setTxStatusModalError(failMsg, { contextType: 'katalog', errorHeading: 'Katalog gagal diproses' });
+        } else if (window.showToast) {
+          window.showToast(failMsg, 'error');
+        }
+      }
+    } catch (err) {
+      const errMsg = (err && err.message) || 'Terjadi gangguan koneksi saat memproses katalog.';
+      if (typeof window.setTxStatusModalError === 'function') {
+        window.setTxStatusModalError(errMsg, { contextType: 'katalog', errorHeading: 'Katalog gagal diproses' });
+      } else if (window.showToast) {
+        window.showToast(errMsg, 'error');
       }
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = 'Simpan'; }
@@ -31636,7 +31872,7 @@
       const canCreateTab = typeof window.checkRbacAccess === 'function' ? window.checkRbacAccess('tabungan', '', 'buat') : false;
       if (canCreateTab) {
         primary.push(
-          { label: '+ Setor Tabungan', icon: 'fas fa-plus', badgeCls: 'bg-emerald-700 text-white', fn: () => window.openModalSetorTabungan && window.openModalSetorTabungan() }
+          { label: '+ Pembayaran Safari', icon: 'fas fa-plus', badgeCls: 'bg-emerald-700 text-white', fn: () => window.openModalSetorTabungan && window.openModalSetorTabungan() }
         );
         secondary.push(
           { label: 'Template', icon: 'fas fa-file-excel text-emerald-600', fn: () => window.downloadImportTemplate && window.downloadImportTemplate('TABUNGAN') },
@@ -32056,7 +32292,7 @@
             riwayat: 'riwayat',
             keanggotaan: 'keanggotaan', anggota: 'keanggotaan',
             keuangan: 'keuangan', kas: 'keuangan', pinjaman: 'keuangan',
-            tabungan: 'tabungan', 'tabungan safari': 'tabungan', safari: 'tabungan',
+            tabungan: 'tabungan', 'pembayaran safari': 'tabungan', safari: 'tabungan',
             finance: 'finance', mulazammah: 'finance',
             arsip: 'arsip',
             presensi: 'presensi',
@@ -32070,7 +32306,7 @@
             akun: 'akun', profil: 'akun',
             pengaturan: 'pengaturan'
           };
-          const resolvedTab = mapTab[destRaw] || '';
+          const resolvedTab = mapTab[destRaw] || (destRaw.indexOf('tabungan') !== -1 ? 'tabungan' : '');
           if (destRaw === 'ota_update' || String(linkObj.action || '').trim().toLowerCase() === 'ota_update') {
             const p = document.getElementById('notif-dropdown');
             if (p) p.classList.add('hidden');
@@ -32181,7 +32417,7 @@
       sampleRow = ['2026-01-15', 'Masuk', 'Infaq', 'Kas Utama', 500000, 'Infaq Jumat Jamaah'];
     } else if (type === 'TABUNGAN') {
       headers = ['id_anggota', 'tanggal', 'tipe', 'nominal', 'keterangan'];
-      sampleRow = ['MQ12-001', '2026-01-15', 'Setoran', 250000, 'Setoran Tabungan Safari ke-1'];
+      sampleRow = ['MQ12-001', '2026-01-15', 'Setoran', 250000, 'Setoran Pembayaran Safari ke-1'];
     } else if (type === 'FINANCE') {
       headers = ['id_anggota', 'tanggal', 'nama_program', 'nominal', 'metode', 'keterangan'];
       sampleRow = ['MQ12-001', '2026-01-15', 'Iuran Wajib 2026', 100000, 'Transfer Bank', 'Lunas Periode Januari'];
@@ -32490,7 +32726,7 @@
       return;
     }
 
-    // Bypass Custom_Forms untuk Tabungan Safari -> gunakan validasi tabunganConfig.target_per_anggota > 0
+    // Bypass Custom_Forms untuk Pembayaran Safari -> gunakan validasi tabunganConfig.target_per_anggota > 0
     if (filterKey === 'TABUNGAN') {
       window.openModalSetorTabungan();
       return;
@@ -33144,7 +33380,7 @@
       modul: modulKey,
       id_anggota: idAng,
       nama_anggota: raw.nama_anggota || raw.nama_lengkap || findName(idAng),
-      nama_program: raw.nama_program || raw.keperluan || (isTab ? 'Tabungan Safari MQ12' : (isSetor ? 'Setoran Finance ke Keuangan' : 'Pembayaran Mulazammah')),
+      nama_program: raw.nama_program || raw.keperluan || (isTab ? 'Pembayaran Safari MQ12' : (isSetor ? 'Setoran Finance ke Keuangan' : 'Pembayaran Mulazammah')),
       tanggal: raw.tgl_kirim || raw.tanggal || raw.created_at || (typeof window.getTodayWibIso === 'function' ? window.getTodayWibIso() : new Date().toISOString().slice(0, 10)),
       nominal: Math.max(0, Number(raw.nominal) || 0),
       metode: raw.metode_pembayaran || raw._metode || meta.metode || 'Transfer',
@@ -34093,11 +34329,15 @@
             sessionStorage.setItem('org_user_data', JSON.stringify(curUser));
           } catch (e) {}
 
-          const nameEl = document.getElementById('topbar-user-name');
-          if (nameEl) nameEl.innerText = curUser.nama_lengkap || curUser.id_anggota || 'Pengguna';
-          const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
-          if (avatarWrap) {
-            avatarWrap.innerHTML = window.renderAvatarHtml(curUser.foto_url, curUser.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+          if (typeof window.syncTopbarUserInfo === 'function') {
+            window.syncTopbarUserInfo(curUser);
+          } else {
+            const nameEl = document.getElementById('topbar-user-name');
+            if (nameEl) nameEl.innerText = curUser.nama_lengkap || curUser.id_anggota || 'Pengguna';
+            const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
+            if (avatarWrap) {
+              avatarWrap.innerHTML = window.renderAvatarHtml(curUser.foto_url, curUser.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+            }
           }
         }
 
@@ -35322,7 +35562,7 @@
               ` : ''}
               ${(secs.pinjaman_internal !== false && data.pinjamanInternal > 0) ? `
                 <tr>
-                  <td class="py-2 pr-3 font-semibold text-slate-700">Pinjaman Internal (Tabungan Safari)</td>
+                  <td class="py-2 pr-3 font-semibold text-slate-700">Pinjaman Internal (Pembayaran Safari)</td>
                   <td class="py-2 text-right font-bold text-slate-900 whitespace-nowrap">${window.formatRupiah(data.pinjamanInternal)}</td>
                 </tr>
               ` : ''}
@@ -35869,13 +36109,13 @@
           </select>
         </div>
 
-        <!-- 2A. Kotak Sumber Dana Internal (Tabungan Safari) -->
+        <!-- 2A. Kotak Sumber Dana Internal (Pembayaran Safari) -->
         <div id="pinjam-internal-box" class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-3">
           <div>
             <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">Sumber Dana</span>
-            <div class="text-sm font-extrabold text-emerald-950 mt-0.5">Tabungan Safari</div>
+            <div class="text-sm font-extrabold text-emerald-950 mt-0.5">Pembayaran Safari</div>
             <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">
-              Saldo Tabungan Tersedia: <strong id="pinjam-saldo-tabungan-val">${window.formatRupiah(saldoTabungan)}</strong>
+              Saldo Pembayaran Safari Tersedia: <strong id="pinjam-saldo-tabungan-val">${window.formatRupiah(saldoTabungan)}</strong>
             </p>
           </div>
           <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
@@ -35909,7 +36149,7 @@
             <input type="text" inputmode="numeric" id="pinjam-nominal" oninput="window.onPinjamNominalInput(this)" required placeholder="Contoh: 1.000.000" autocomplete="off" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-extrabold text-blue-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
           </div>
           <p id="pinjam-nominal-warning" class="hidden mt-1.5 text-[11px] font-bold text-rose-600 flex items-center gap-1">
-            <i class="fas fa-exclamation-circle"></i> <span>Nominal melebihi Saldo Tabungan Tersedia.</span>
+            <i class="fas fa-exclamation-circle"></i> <span>Nominal melebihi Saldo Pembayaran Safari Tersedia.</span>
           </p>
         </div>
 
@@ -36004,7 +36244,7 @@
       : window.getSaldoTabunganTersedia();
     if (sumber === 'INTERNAL_TABUNGAN' && nom > saldoTabungan) {
       warnEl.classList.remove('hidden');
-      warnEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> <span>Nominal melebihi Saldo Tabungan Tersedia (' + window.formatRupiah(saldoTabungan) + ').</span>';
+      warnEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> <span>Nominal melebihi Saldo Pembayaran Safari Tersedia (' + window.formatRupiah(saldoTabungan) + ').</span>';
     } else {
       warnEl.classList.add('hidden');
     }
@@ -36094,7 +36334,7 @@
         : window.getSaldoTabunganTersedia();
       if (nominal > saldoTabungan) {
         if (nomInputEl) window.onPinjamNominalInput(nomInputEl);
-        window.showToast('Nominal pinjaman melebihi Saldo Tabungan Tersedia (' + window.formatRupiah(saldoTabungan) + ').', 'error');
+        window.showToast('Nominal pinjaman melebihi Saldo Pembayaran Safari Tersedia (' + window.formatRupiah(saldoTabungan) + ').', 'error');
         return;
       }
     } else if (!pemberiRaw) {
@@ -36124,9 +36364,9 @@
     if (typeof window.showTxStatusModal === 'function') {
       window.__txModalFlowActive = true;
       window.showTxStatusModal({
-        judul: isExt ? 'Pengajuan Pinjaman Eksternal' : 'Pengajuan Pinjaman Tabungan Safari',
+        judul: isExt ? 'Pengajuan Pinjaman Eksternal' : 'Pengajuan Pinjaman Pembayaran Safari',
         nominal: Number(nominal) || 0,
-        meta: [isExt ? pemberiRaw : 'Tabungan Safari', keteranganRaw].filter(Boolean).join(' • '),
+        meta: [isExt ? pemberiRaw : 'Pembayaran Safari', keteranganRaw].filter(Boolean).join(' • '),
         tanggal: tanggalMasehi
       });
     }
@@ -36164,7 +36404,7 @@
         sumber: isExt ? 'EKSTERNAL' : 'INTERNAL_TABUNGAN',
         nominal: Number(nominal),
         tanggal: tanggalMasehi,
-        pemberiPinjaman: isExt ? pemberiRaw : 'Tabungan Safari',
+        pemberiPinjaman: isExt ? pemberiRaw : 'Pembayaran Safari',
         jatuhTempo: isExt ? (jatuhTempoRaw || '-') : '-',
         bukti_url: buktiUrl,
         keterangan: keteranganFinal
@@ -36200,7 +36440,7 @@
       return;
     }
     const isExt = String(p.tipe_pengajuan || p.sumber || '').toUpperCase().indexOf('EKSTERNAL') !== -1;
-    const pemberi = p.pemberi_pinjaman || p.pemberiPinjaman || (isExt ? 'Pihak Eksternal' : 'Tabungan Safari');
+    const pemberi = p.pemberi_pinjaman || p.pemberiPinjaman || (isExt ? 'Pihak Eksternal' : 'Pembayaran Safari');
     const html = `
       <div class="space-y-3 text-xs">
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
@@ -36369,7 +36609,7 @@
   };
 
   /* --------------------------------------------------------------------------
-     6. FORM ACTION: MODAL FORM PEMBAYARAN TABUNGAN SAFARI (9 KOMPONEN WAJIB)
+     6. FORM ACTION: MODAL FORM PEMBAYARAN SAFARI (9 KOMPONEN WAJIB)
      -------------------------------------------------------------------------- */
   window.getTodayWibIso = function() {
     try {
@@ -36437,7 +36677,7 @@
     // Validasi target_per_anggota > 0 (TIDAK bergantung Custom_Forms)
     if (targetBiaya <= 0) {
       if (typeof window.showToast === 'function') {
-        window.showToast('Target Tabungan Safari belum ditetapkan oleh pengurus.', 'warning');
+        window.showToast('Target Pembayaran Safari belum ditetapkan oleh pengurus.', 'warning');
       }
       const warnHtml = `
         <div class="text-center py-3 space-y-4">
@@ -36446,7 +36686,7 @@
           </div>
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Target Tabungan Belum Ditetapkan</h4>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Target Tabungan Safari belum ditetapkan oleh pengurus. Silakan hubungi pengurus Tabungan Safari terlebih dahulu.</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Target Pembayaran Safari belum ditetapkan oleh pengurus. Silakan hubungi pengurus Pembayaran Safari terlebih dahulu.</p>
           </div>
           <div class="pt-2 flex justify-center">
             <button type="button" onclick="window.closeModal()" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-md transition-all cursor-pointer">
@@ -36574,12 +36814,12 @@
           </div>
           ${tabQrisAcc && tabQrisAcc.qris_url ? `
             <div id="tabungan-qris-box" class="hidden mt-2.5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 text-center space-y-2">
-              <div class="text-[11px] font-extrabold text-purple-900 uppercase">Scan QRIS Tabungan Safari</div>
-              <button type="button" onclick="window.openQrisFullscreenModal('${window.escapeHtml(tabQrisAcc.qris_url)}', '${window.escapeHtml(tabQrisAcc.atas_nama || 'Tabungan Safari MQ12')}', '${window.escapeHtml(tabQrisAcc.nmid || '')}')" class="inline-block p-2 bg-white rounded-2xl border border-purple-200 shadow-xs cursor-pointer">
-                <img src="${window.escapeHtml(window.resolveDriveImgUrl ? window.resolveDriveImgUrl(tabQrisAcc.qris_url, 600) : tabQrisAcc.qris_url)}" alt="QRIS Tabungan Safari" class="max-w-[180px] max-h-[180px] mx-auto rounded-xl object-contain" loading="lazy" decoding="async">
+              <div class="text-[11px] font-extrabold text-purple-900 uppercase">Scan QRIS Pembayaran Safari</div>
+              <button type="button" onclick="window.openQrisFullscreenModal('${window.escapeHtml(tabQrisAcc.qris_url)}', '${window.escapeHtml(tabQrisAcc.atas_nama || 'Pembayaran Safari MQ12')}', '${window.escapeHtml(tabQrisAcc.nmid || '')}')" class="inline-block p-2 bg-white rounded-2xl border border-purple-200 shadow-xs cursor-pointer">
+                <img src="${window.escapeHtml(window.resolveDriveImgUrl ? window.resolveDriveImgUrl(tabQrisAcc.qris_url, 600) : tabQrisAcc.qris_url)}" alt="QRIS Pembayaran Safari" class="max-w-[180px] max-h-[180px] mx-auto rounded-xl object-contain" loading="lazy" decoding="async">
               </button>
               <div class="flex flex-wrap justify-center gap-2">
-                <button type="button" onclick="window.openQrisFullscreenModal('${window.escapeHtml(tabQrisAcc.qris_url)}', '${window.escapeHtml(tabQrisAcc.atas_nama || 'Tabungan Safari MQ12')}', '${window.escapeHtml(tabQrisAcc.nmid || '')}')" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white text-[11px] font-bold cursor-pointer"><i class="fas fa-expand mr-1"></i>Perbesar</button>
+                <button type="button" onclick="window.openQrisFullscreenModal('${window.escapeHtml(tabQrisAcc.qris_url)}', '${window.escapeHtml(tabQrisAcc.atas_nama || 'Pembayaran Safari MQ12')}', '${window.escapeHtml(tabQrisAcc.nmid || '')}')" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white text-[11px] font-bold cursor-pointer"><i class="fas fa-expand mr-1"></i>Perbesar</button>
                 <button type="button" onclick="window.downloadQrisImage('${window.escapeHtml(tabQrisAcc.qris_url)}', '${window.escapeHtml(tabQrisAcc.atas_nama || 'QRIS-Tabungan-MQ12')}')" class="px-3 py-1.5 rounded-xl bg-white text-purple-800 border border-purple-200 text-[11px] font-bold cursor-pointer"><i class="fas fa-download mr-1"></i>Unduh QRIS</button>
               </div>
             </div>
@@ -36626,7 +36866,7 @@
         </div>
       </form>
     `;
-    window.openModal('Form Pembayaran Tabungan Safari', html);
+    window.openModal('Form Pembayaran Safari', html);
   };
 
   window.onTabunganNominalInput = function(el) {
@@ -36815,7 +37055,7 @@
       window.__txModalFlowActive = true;
       const tahunProgPreview = String(ctx.tahun_program || rawCfg.tahun_program || '').trim();
       window.showTxStatusModal({
-        judul: ('Tabungan Safari ' + tahunProgPreview).trim(),
+        judul: ('Pembayaran Safari ' + tahunProgPreview).trim(),
         nominal: Number(nominal) || 0,
         meta: [metode, namaLengkap].filter(Boolean).join(' • '),
         tanggal: tanggalMasehi
@@ -36850,7 +37090,7 @@
       // 3. Susun 12 kolom DB_SCHEMA.Pengajuan_Bayar secara presisi
       const idReq = 'REQ-' + Date.now().toString().slice(-6) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
       const tahunProg = String(ctx.tahun_program || rawCfg.tahun_program || '').trim();
-      const namaProgram = ('Tabungan Safari ' + tahunProg).trim();
+      const namaProgram = ('Pembayaran Safari ' + tahunProg).trim();
       const biayaSafari = Number(ctx.biaya_safari || rawCfg.target_per_anggota || 0);
       const terbayarSebelumnya = Number(ctx.terbayar !== undefined ? ctx.terbayar : window.getTotalTerbayarTabunganUser(idAnggota));
       const rekeningTujuan = metode === 'Transfer' ? (ctx.nama_rekening || rawCfg.nama_rekening || '') : '-';
@@ -36887,7 +37127,7 @@
 
       if (res && res.success) {
         window.closeModal();
-        window.showToast('Pembayaran Tabungan Safari berhasil dikirim, menunggu verifikasi pengurus.', 'success');
+        window.showToast('Pembayaran Safari berhasil dikirim, menunggu verifikasi pengurus.', 'success');
         if (typeof window.refreshLiveDashboard === 'function') {
           window.refreshLiveDashboard(false);
         }
@@ -36992,7 +37232,7 @@
   /* --------------------------------------------------------------------------
      7. FORM ACTION: FINANCE (MODUL 8)
      -------------------------------------------------------------------------- */
-  /* Kirim Notifikasi Tagihan Individual Tabungan Safari */
+  /* Kirim Notifikasi Tagihan Individual Pembayaran Safari */
   window.kirimTagihanTabunganSatuUser = async function(idAnggota) {
     const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : null;
     if (!billing) return;
@@ -37011,7 +37251,7 @@
     const activeForm = (billing.activeForms && billing.activeForms[0]) || {};
     const vars = {
       nama: item.nama_lengkap || '',
-      program: billing.programName || 'Tabungan Safari',
+      program: billing.programName || 'Pembayaran Safari',
       nominal: item.kurang,
       target: item.target,
       terkumpul: item.terbayar,
@@ -37031,7 +37271,7 @@
       badge: 'Tagihan',
       judul: judul,
       pesan: pesan,
-      link_aksi_json: JSON.stringify({ tab: 'pembayaran', modul: 'Tabungan Safari' }),
+      link_aksi_json: JSON.stringify({ tab: 'pembayaran', modul: 'Pembayaran Safari' }),
       kirimWA: true
     });
     if (res && res.success) {
@@ -37064,7 +37304,7 @@
   };
 
   window.kirimTagihanSemuaKurangTabungan = async function() {
-    const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { kurangList: [], programName: 'Tabungan Safari', activeForms: [] };
+    const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { kurangList: [], programName: 'Pembayaran Safari', activeForms: [] };
     const targets = (billing.kurangList || []).filter(item => !(window.isSuperAdminUser && window.isSuperAdminUser(item)));
     if (targets.length === 0) {
       window.showToast('Tidak ada anggota yang kurang bayar.', 'info');
@@ -37087,7 +37327,7 @@
     const batchItems = targets.map(function(item) {
       const vars = {
         nama: item.nama_lengkap || '',
-        program: billing.programName || 'Tabungan Safari',
+        program: billing.programName || 'Pembayaran Safari',
         nominal: item.kurang,
         target: item.target,
         terkumpul: item.terbayar,
@@ -37108,8 +37348,8 @@
         badge: 'Tagihan',
         judul: judul,
         pesan: pesan,
-        linkAksi: { tab: 'pembayaran', modul: 'Tabungan Safari' },
-        link_aksi_json: JSON.stringify({ tab: 'pembayaran', modul: 'Tabungan Safari' }),
+        linkAksi: { tab: 'pembayaran', modul: 'Pembayaran Safari' },
+        link_aksi_json: JSON.stringify({ tab: 'pembayaran', modul: 'Pembayaran Safari' }),
         kirimWA: true
       };
     });
@@ -39687,12 +39927,12 @@
     mulazamah_finance: {
       label: 'Mulazamah / Finance',
       summary: 'Menghapus seluruh Program/Tagihan Finance (Custom_Forms bermodul Finance), Pengajuan Pembayaran & Arus Kas Finance (Pengajuan_Bayar bermodul Finance), dan riwayat Setoran Finance ke Keuangan (Setoran_Finance).',
-      impact: 'Tagihan Finance, antrean verifikasi Finance, dan KPI Mulazamah akan direset ke nol tanpa mengganggu data Tabungan Safari.'
+      impact: 'Tagihan Finance, antrean verifikasi Finance, dan KPI Mulazamah akan direset ke nol tanpa mengganggu data Pembayaran Safari.'
     },
     tabungan_safari: {
-      label: 'Tabungan Safari CWMI',
-      summary: 'Menghapus seluruh catatan transaksi Tabungan Safari (Tabungan_Safari) serta pengajuan pembayaran bermodul Tabungan Safari.',
-      impact: 'Saldo terkumpul & rekap setoran Tabungan Safari seluruh anggota akan kembali ke Rp 0 (Pengaturan target di Master_Config tetap aman).'
+      label: 'Pembayaran Safari',
+      summary: 'Menghapus seluruh catatan transaksi Pembayaran Safari (Tabungan_Safari) serta pengajuan pembayaran bermodul Pembayaran Safari.',
+      impact: 'Saldo terkumpul & rekap setoran Pembayaran Safari seluruh anggota akan kembali ke Rp 0 (Pengaturan target di Master_Config tetap aman).'
     },
     arsip_dokumen: {
       label: 'Arsip & Dokumen Resmi (Sekretaris)',
@@ -39711,7 +39951,7 @@
     },
     all: {
       label: 'Keseluruhan Data (Semua Modul)',
-      summary: 'Menghapus seluruh data pada Keuangan Kas, Pinjaman, Mulazamah/Finance, Tabungan Safari, Arsip, Notifikasi, Approval Hapus, Log Aktivitas, dan seluruh anggota non-ADM-001.',
+      summary: 'Menghapus seluruh data pada Keuangan Kas, Pinjaman, Mulazamah/Finance, Pembayaran Safari, Arsip, Notifikasi, Approval Hapus, Log Aktivitas, dan seluruh anggota non-ADM-001.',
       impact: 'Seluruh transaksi dan database anggota dibersihkan total untuk periode baru. Header tabel, Master_Config, Master_Roles, dan akun ADM-001 tetap aman.'
     }
   };
@@ -40007,7 +40247,7 @@
             const qUrl = isQris && acc.qris_url ? (window.resolveDriveImgUrl ? window.resolveDriveImgUrl(acc.qris_url, 600) : acc.qris_url) : '';
             const modBadges = (acc.modules || []).filter(m => m === 'pembayaran_finance' || m === 'tabungan_safari').map(m =>
               m === 'tabungan_safari'
-                ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Tabungan Safari</span>'
+                ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Pembayaran Safari</span>'
                 : '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Finance</span>'
             ).join(' ');
 
@@ -40063,7 +40303,7 @@
       pembayaran_finance: 'Iuran & Keuangan Umum',
       iuran_keuangan_umum: 'Iuran & Keuangan Umum',
       setoran_kas: 'Setoran Kas Umum',
-      tabungan_safari: 'Tabungan Safari',
+      tabungan_safari: 'Pembayaran Safari',
       perpustakaan_digital: 'Perpustakaan Digital',
       bendahara_kas: 'Bendahara Kas'
     };
@@ -40082,7 +40322,7 @@
               <i class="fas fa-university text-amber-600"></i>
               <span>Pengaturan Rekening Bank, E-Wallet &amp; QRIS</span>
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Kelola akun pembayaran resmi yang otomatis tersinkron ke Pembayaran Saya, Finance, Setoran Kas, Tabungan Safari, dan Bendahara.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Kelola akun pembayaran resmi yang otomatis tersinkron ke Pembayaran Saya, Finance, Setoran Kas, Pembayaran Safari, dan Bendahara.</p>
           </div>
           <button type="button" id="btn-tambah-payment-account" onclick="window.openPaymentAccountModal('')" class="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-xs font-extrabold shadow-md inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
             <i class="fas fa-plus"></i> <span>+ Tambah Akun</span>
@@ -41697,7 +41937,7 @@
       target: 50000, terkumpul: 0, sisa: 50000, jatuh_tempo: '28 Bulan Ini', rekening: 'BSI 7123456789 a.n. MQ12'
     };
     const tabSample = {
-      nama: 'Ahmad Fauzi', program: 'Tabungan Safari 2026', nominal: 350000,
+      nama: 'Ahmad Fauzi', program: 'Pembayaran Safari 2026', nominal: 350000,
       target: 1000000, terkumpul: 650000, sisa: 350000, jatuh_tempo: '15 Rajab 1448 H', rekening: 'BSI 7123456789 a.n. Tabungan MQ12'
     };
 
@@ -41887,7 +42127,7 @@
     if (activeModul === 'TABUNGAN') {
       sampleTerimaDari = 'Ahmad Fauzi (MQ12-001)';
       sampleTerbilang = 'Seratus Ribu Rupiah';
-      sampleUntuk = 'Setoran Program Tabungan Safari Jamaah MQ12';
+      sampleUntuk = 'Setoran Program Pembayaran Safari Jamaah MQ12';
       sampleNominal = 'Rp 100.000,-';
     } else if (activeModul === 'FINANCE') {
       sampleTerimaDari = 'Divisi Finance MAQOOSHIDUL QUR-AAN 12';
@@ -43610,15 +43850,19 @@
           }
         }
 
-        // Update Topbar User Info
-        const nameEl = document.getElementById('topbar-user-name');
-        const roleEl = document.getElementById('topbar-user-role');
-        const avatarEl = document.getElementById('topbar-user-avatar');
-        if (nameEl) nameEl.innerText = res.user.nama_lengkap || res.user.id_anggota || 'Pengguna';
-        if (roleEl) roleEl.innerText = res.user.role || 'Anggota';
-        if (avatarEl) avatarEl.innerText = (res.user.nama_lengkap || 'MQ').slice(0, 2).toUpperCase();
-        const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
-        if (avatarWrap) avatarWrap.innerHTML = window.renderAvatarHtml(res.user.foto_url, res.user.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+        // Update Topbar User Info (Desktop Icon-Box + Mobile)
+        if (typeof window.syncTopbarUserInfo === 'function') {
+          window.syncTopbarUserInfo(res.user);
+        } else {
+          const nameEl = document.getElementById('topbar-user-name');
+          const roleEl = document.getElementById('topbar-user-role');
+          const avatarEl = document.getElementById('topbar-user-avatar');
+          if (nameEl) nameEl.innerText = res.user.nama_lengkap || res.user.id_anggota || 'Pengguna';
+          if (roleEl) roleEl.innerText = res.user.role || 'Anggota';
+          if (avatarEl) avatarEl.innerText = (res.user.nama_lengkap || 'MQ').slice(0, 2).toUpperCase();
+          const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
+          if (avatarWrap) avatarWrap.innerHTML = window.renderAvatarHtml(res.user.foto_url, res.user.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+        }
 
         if (typeof window.applyRbacNavigationVisibility === 'function') window.applyRbacNavigationVisibility();
         if (typeof window.applyMaintenanceUiState === 'function') window.applyMaintenanceUiState();
@@ -43830,14 +44074,18 @@
           }
         }
 
-        const nameEl = document.getElementById('topbar-user-name');
-        const roleEl = document.getElementById('topbar-user-role');
-        const avatarEl = document.getElementById('topbar-user-avatar');
-        if (nameEl) nameEl.innerText = u.nama_lengkap || u.id_anggota || 'Pengguna';
-        if (roleEl) roleEl.innerText = u.role || 'Anggota';
-        if (avatarEl) avatarEl.innerText = (u.nama_lengkap || 'MQ').slice(0, 2).toUpperCase();
-        const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
-        if (avatarWrap) avatarWrap.innerHTML = window.renderAvatarHtml(u.foto_url, u.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+        if (typeof window.syncTopbarUserInfo === 'function') {
+          window.syncTopbarUserInfo(u);
+        } else {
+          const nameEl = document.getElementById('topbar-user-name');
+          const roleEl = document.getElementById('topbar-user-role');
+          const avatarEl = document.getElementById('topbar-user-avatar');
+          if (nameEl) nameEl.innerText = u.nama_lengkap || u.id_anggota || 'Pengguna';
+          if (roleEl) roleEl.innerText = u.role || 'Anggota';
+          if (avatarEl) avatarEl.innerText = (u.nama_lengkap || 'MQ').slice(0, 2).toUpperCase();
+          const avatarWrap = document.getElementById('topbar-user-avatar-wrap') || document.getElementById('topbar-avatar-wrap');
+          if (avatarWrap) avatarWrap.innerHTML = window.renderAvatarHtml(u.foto_url, u.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs');
+        }
 
         if (typeof window.applyMenuLabelsToNav === 'function') window.applyMenuLabelsToNav();
         if (typeof window.applyMaintenanceUiState === 'function') window.applyMaintenanceUiState();
