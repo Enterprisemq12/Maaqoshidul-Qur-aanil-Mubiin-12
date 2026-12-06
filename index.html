@@ -2635,7 +2635,7 @@
   /* --------------------------------------------------------------------------
      SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
      -------------------------------------------------------------------------- */
-  window.MQ12_APP_VERSION = 'v2026.12.06.0025';
+  window.MQ12_APP_VERSION = 'v2026.12.06.1540';
   window.__mq12OtaState = {
     currentVersion: window.MQ12_APP_VERSION,
     latestVersion: window.MQ12_APP_VERSION,
@@ -16856,7 +16856,7 @@
     let txt = String(rawText || '').trim();
     // Hapus duplikasi kalimat doa emas bila tidak sengaja ditulis di teks selamat datang
     txt = txt.replace(/atas\s+berkat\s+roch?mat\s+all[oa]h\s+yang\s+maha\s+kuasa[\s.,:!\-–—]*/gi, '').trim();
-    return txt || 'Selamat Datang Peserta Kegiatan MQ12';
+    return txt || 'Selamat Datang Murid Murid Maqooshidul Qur-aan 12';
   };
 
   window.normalizeRfidCode = function(val) {
@@ -18407,7 +18407,7 @@
     const sumberKodeInit = isEdit && existing.sumber_kode_rfid ? String(existing.sumber_kode_rfid).trim() : 'Otomatis';
     const teksWelcomeInit = isEdit && existing.teks_selamat_datang
       ? window.sanitizeRfidWelcomeText(existing.teks_selamat_datang)
-      : 'Selamat Datang Peserta Kegiatan MQ12';
+      : 'Selamat Datang Murid Murid Maqooshidul Qur-aan 12';
     const pakaiBatasInit = isEdit
       ? (existing.pakai_batas_waktu === true || String(existing.pakai_batas_waktu || '').toUpperCase() === 'TRUE')
       : Boolean(selectedKatObj && selectedKatObj.pakai_batas_waktu);
@@ -21418,13 +21418,23 @@
       if (!m) continue;
       const kta = window.normalizeRfidCode(m.no_kta || m.no_kta_opshid || m.id_anggota);
       const ktm = window.normalizeRfidCode(m.no_ktm);
+      const cuktm = String(m.cuktm || m.CUKTM || '').trim().toUpperCase();
+      const cukta = String(m.cukta || m.CUKTA || '').trim().toUpperCase();
       if (kta) {
         if (!ktaMap.has(kta)) ktaMap.set(kta, m);
         if (!autoMap.has(kta)) autoMap.set(kta, m);
       }
+      if (cukta) {
+        if (!ktaMap.has(cukta)) ktaMap.set(cukta, m);
+        if (!autoMap.has(cukta)) autoMap.set(cukta, m);
+      }
       if (ktm) {
         if (!ktmMap.has(ktm)) ktmMap.set(ktm, m);
         if (!autoMap.has(ktm)) autoMap.set(ktm, m);
+      }
+      if (cuktm) {
+        if (!ktmMap.has(cuktm)) ktmMap.set(cuktm, m);
+        if (!autoMap.has(cuktm)) autoMap.set(cuktm, m);
       }
     }
     window.__rfidKioskState.memberCache = {
@@ -21533,10 +21543,11 @@
 
       const m = memberById.get(idKey) || memberByKta.get(window.normalizeRfidCode(idKey)) || null;
       const nama = String((m && m.nama_lengkap) || l.nama_anggota || idKey || '-').trim();
-      const noKta = String((m && (m.no_kta || m.no_kta_opshid)) || idKey || '-').trim();
-      const noKtm = String((m && m.no_ktm) || '-').trim() || '-';
-      const alamat = String((m && (m.alamat || m.domisili)) || '-').trim() || '-';
-      const gender = window.normalizeMemberGender(m ? m.jenis_kelamin : 'L');
+      const noKta = String((m && (m.no_kta || m.no_kta_opshid)) || l.no_kta || idKey || '-').trim();
+      const noKtm = String((m && m.no_ktm) || l.no_ktm || '-').trim() || '-';
+      const alamat = String((m && (m.alamat || m.domisili)) || l.alamat || '-').trim() || '-';
+      const rawJkVal = String(l.jenis_kelamin || (m && m.jenis_kelamin) || 'L').trim().toLowerCase();
+      const gender = (rawJkVal === 'p' || rawJkVal.indexOf('perempuan') !== -1 || rawJkVal.indexOf('wanita') !== -1 || rawJkVal.indexOf('putri') !== -1 || rawJkVal === 'female') ? 'P' : 'L';
       const statusLabel = window.formatPresensiLogStatusLabel(l);
       const isLate = statusLabel.indexOf('Terlambat') !== -1;
       const waktuRaw = String(l.waktu_absen || '').trim();
@@ -21644,12 +21655,12 @@
     const waktuDisplay = String(profileData.waktuDisplay || window.formatWibFullDayDateTime(new Date()));
 
     const photoHtml = fotoUrl
-      ? ('<img src="' + window.escapeHtml(fotoUrl) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-xl" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><div style="display:none;" class="w-full h-full rounded-xl flex items-center justify-center text-4xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>')
-      : ('<div class="w-full h-full rounded-xl flex items-center justify-center text-4xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>');
+      ? ('<img src="' + window.escapeHtml(fotoUrl) + '" alt="' + window.escapeHtml(nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><div style="display:none;" class="w-full h-full flex items-center justify-center text-3xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>')
+      : ('<div class="w-full h-full flex items-center justify-center text-3xl font-black text-slate-900">' + window.escapeHtml(initials) + '</div>');
 
     card.innerHTML = [
-      '<div id="rfid-kiosk-active-profile" class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 py-2 px-2">',
-      '  <div class="mq-rfid-photo-box w-32 h-32 sm:w-40 sm:h-40 rounded-2xl p-1.5 shrink-0 shadow-2xl border-2 border-[#FFD700] overflow-hidden flex items-center justify-center">',
+      '<div id="rfid-kiosk-active-profile" class="max-w-3xl mx-auto p-6 rounded-3xl flex flex-col sm:flex-row items-center gap-6">',
+      '  <div class="w-28 sm:w-32 aspect-[3/4] rounded-2xl bg-[#FACC15] shadow-lg ring-2 ring-yellow-300/60 shrink-0 overflow-hidden">',
       '    ' + photoHtml,
       '  </div>',
       '  <div class="flex-1 min-w-0 text-center sm:text-left space-y-2">',
@@ -21948,7 +21959,7 @@
         const job = st.syncQueue.shift();
         if (!job) continue;
         try {
-          const res = await window.callBackend('submitAbsensiRfidKiosk', {
+          const res = await window.callBackend('recordRfidAttendance', {
             id_sesi: job.id_sesi,
             kode_rfid: job.kode_rfid
           });
@@ -21993,6 +22004,29 @@
     }
   };
 
+  window.mergePresensiLogsUnique = function(serverLogs, localLogs) {
+    const map = new Map();
+    const keyOf = function(l) {
+      if (!l) return '';
+      const uid = String(l.id_anggota || '').trim().toUpperCase();
+      const sid = String(l.id_sesi || '').trim();
+      const tgl = String(l.tanggal_absen || String(l.waktu_absen || '').slice(0, 10)).trim().slice(0, 10);
+      return uid && sid ? (uid + '|' + sid + '|' + tgl) : String(l.id_log || Math.random());
+    };
+    (Array.isArray(localLogs) ? localLogs : []).forEach(function(l) {
+      if (l) map.set(keyOf(l), l);
+    });
+    (Array.isArray(serverLogs) ? serverLogs : []).forEach(function(l) {
+      if (!l) return;
+      const k = keyOf(l);
+      const prev = map.get(k);
+      map.set(k, prev ? Object.assign({}, prev, l) : l);
+    });
+    return Array.from(map.values()).sort(function(a, b) {
+      return String((b && b.waktu_absen) || '').localeCompare(String((a && a.waktu_absen) || ''));
+    });
+  };
+
   window.syncRfidKioskFromServer = async function(idSesi) {
     const sid = String(idSesi || window.__rfidKioskState.idSesi || '').trim();
     if (!sid || !window.__rfidKioskState.open || window.__rfidKioskState.idSesi !== sid) return null;
@@ -22003,7 +22037,7 @@
       if (res && res.success && res.data && typeof res.data === 'object') {
         const pd = res.data;
         if (Array.isArray(pd.sessions)) window.state.presensiSessions = pd.sessions;
-        if (Array.isArray(pd.logs)) window.state.presensiLogs = pd.logs;
+        if (Array.isArray(pd.logs)) window.state.presensiLogs = window.mergePresensiLogsUnique(pd.logs, window.state.presensiLogs);
         window.persistPresensiCacheLocal();
         const latestSesi = window.getRfidKioskSession(sid);
         if (latestSesi) {
@@ -22020,6 +22054,59 @@
       }
     } catch (e) {}
     return null;
+  };
+
+  window.dispatchServerFirstRfidScan = async function(rawUpper, idSesi, nowDate) {
+    const st = window.__rfidKioskState;
+    if (typeof window.callBackend !== 'function') return { success: false, notFound: true };
+    try {
+      const res = await window.callBackend('recordRfidAttendance', { id_sesi: idSesi, kode_rfid: rawUpper });
+      if (!st.open || st.idSesi !== idSesi) return res;
+      if (res && res.success && res.member) {
+        const m = res.member;
+        const logRow = Object.assign({}, res.log || {}, {
+          id_sesi: idSesi,
+          id_anggota: m.id_anggota,
+          nama_anggota: m.nama_lengkap,
+          no_kta: m.no_kta,
+          no_ktm: m.no_ktm,
+          jenis_kelamin: m.jenis_kelamin,
+          alamat: m.alamat
+        });
+        window.state.presensiLogs = window.mergePresensiLogsUnique([logRow], window.state.presensiLogs);
+        window.persistPresensiCacheLocal();
+        const statusLabel = String(res.statusLabel || 'Hadir Tepat Waktu');
+        st.activeProfile = {
+          member: m,
+          statusLabel: statusLabel,
+          isLate: statusLabel.indexOf('Terlambat') !== -1,
+          waktuDisplay: window.formatWibFullDayDateTime(nowDate || new Date())
+        };
+        window.playRfidKioskBeep('success');
+        window.renderRfidKioskProfileCard(st.activeProfile);
+        window.scheduleRfidKioskProfileReset();
+        window.renderRfidKioskStatsAndTables();
+        window.focusRfidKioskScannerSafe(false);
+        return res;
+      }
+      if (res && (res.duplicate || res.alreadyCheckedIn)) {
+        window.playRfidKioskBeep('warn');
+        window.showRfidKioskPopup('Sudah tercatat hadir sebelumnya', res.message || 'Anggota sudah tercatat hadir pada agenda ini.', 'warning');
+      } else if (res && res.closed) {
+        window.playRfidKioskBeep('error');
+        window.showRfidKioskPopup('Presensi Sudah Ditutup', res.message || 'Batas waktu presensi berakhir.', 'error');
+      } else {
+        window.playRfidKioskBeep('error');
+        window.showRfidKioskPopup('Peserta tidak terdaftar', (res && res.message) || 'Kode kartu tidak terdaftar di sistem.', 'error');
+      }
+      window.focusRfidKioskScannerSafe(false);
+      return res;
+    } catch (err) {
+      window.playRfidKioskBeep('error');
+      window.showRfidKioskPopup('Gagal memverifikasi kartu', 'Periksa koneksi jaringan Anda.', 'error');
+      window.focusRfidKioskScannerSafe(false);
+      return { success: false, error: true };
+    }
   };
 
   window.handleRfidKioskScanInput = function(rawOverride, opts) {
@@ -22063,11 +22150,16 @@
       return { success: false, closed: true, reason: 'closed' };
     }
 
-    // Pencocokan Data Anggota O(1) dari cache memori sesuai SUMBER KODE DETEKSI RFID (< 1 ms)
+    // Pencocokan Data Anggota lokal -> jika tidak ada (mis. operator non-SuperAdmin pindai kartu CUKTM/CUKTA), langsung Server-First Scan Dispatch!
+    const rawUpperCode = String(rawVal || '').trim().toUpperCase();
     const sumberKode = String(sesi.sumber_kode_rfid || 'Otomatis').trim();
-    const member = window.matchMemberByRfidCode(normCode, sumberKode);
+    const member = window.matchMemberByRfidCode(rawUpperCode, sumberKode) || window.matchMemberByRfidCode(normCode, sumberKode);
     if (!member) {
       st.cooldownMap[normCode] = nowMs;
+      if (typeof window.callBackend === 'function' && !options.localOnly) {
+        window.dispatchServerFirstRfidScan(rawUpperCode, st.idSesi, nowDate);
+        return { success: true, pendingServerLookup: true, kode_rfid: rawUpperCode };
+      }
       st.lastBlockedReason = 'unregistered';
       window.playRfidKioskBeep('error');
       window.showRfidKioskPopup('Peserta tidak terdaftar', 'Kode kartu tidak cocok pada sumber deteksi "' + sumberKode + '".', 'error');
@@ -22147,7 +22239,7 @@
     // Layer 3: Masukkan ke antrean latar belakang FIFO (sequential) ke Code.gs (LockService)
     window.enqueueRfidKioskSync({
       id_sesi: st.idSesi,
-      kode_rfid: normCode,
+      kode_rfid: rawUpperCode || normCode,
       tempLogId: tempLogId
     });
 
@@ -22284,11 +22376,17 @@
       '<!-- POPUP STATUS RFID (MERAH / KUNING, AUTO-CLOSE 4 DETIK) -->',
       '<div id="mq-rfid-kiosk-popup" class="hidden"></div>',
       '',
-      '<!-- BILAH ATAS KIOSK (SHRINK-0): INFO KIRI | JAM REAL-TIME TENGAH | KAPSUL TOTAL HADIR + 4 TOMBOL KANAN -->',
+      '<!-- BILAH ATAS KIOSK (SHRINK-0): DROPDOWN KEGIATAN + INFO KIRI | JAM REAL-TIME TENGAH | KAPSUL TOTAL HADIR + 4 TOMBOL KANAN -->',
       '<div class="shrink-0 w-full flex items-center justify-between gap-2 text-xs">',
       '  <div class="flex items-center gap-1.5 min-w-0">',
-      '    <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-bold text-indigo-100 whitespace-nowrap">Sumber RFID: ' + window.escapeHtml(sumberLabel) + '</span>',
-      '    <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-semibold text-indigo-100 whitespace-nowrap truncate">' + window.escapeHtml(waktuInfo) + '</span>',
+      '    <select id="rfid-kiosk-session-select" onchange="window.openPresensiRfidKiosk(this.value)" title="Pilih Kegiatan Presensi RFID" class="min-w-[190px] max-w-[260px] truncate px-2.5 py-1.5 rounded-xl bg-indigo-950/90 border border-[#FFD700]/50 text-[#FFD700] font-extrabold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFD700] cursor-pointer">' +
+             (Array.isArray(window.state.presensiSessions) ? window.state.presensiSessions : []).filter(function(x) { return x && String(x.metode_tools || '').toUpperCase() === 'RFID'; }).map(function(x) {
+               const xid = String(x.id_sesi || '').trim();
+               return '<option value="' + window.escapeHtml(xid) + '"' + (xid === sid ? ' selected' : '') + '>' + window.escapeHtml(x.judul || xid) + '</option>';
+             }).join('') +
+      '    </select>',
+      '    <span class="hidden xl:inline-block px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-bold text-indigo-100 whitespace-nowrap">Sumber: ' + window.escapeHtml(sumberLabel) + '</span>',
+      '    <span class="hidden 2xl:inline-block px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-semibold text-indigo-100 whitespace-nowrap truncate">' + window.escapeHtml(waktuInfo) + '</span>',
       '  </div>',
       '  <div class="shrink-0 text-center">',
       '    <span id="rfid-kiosk-live-clock" class="inline-block px-3 py-1 rounded-full bg-slate-950/35 border border-[#FFD700]/45 text-[#FFD700] font-mono font-extrabold text-[11px] sm:text-xs tracking-wide whitespace-nowrap">' + window.escapeHtml(liveClockNow) + '</span>',
@@ -35364,11 +35462,11 @@
     if (type === 'KEANGGOTAAN') {
       fileName = 'Template_Import_Keanggotaan.xlsx';
       if (isSuper) {
-        // 17 Kolom Lengkap SuperAdmin (Termasuk Kelompok, PJ_Kelompok, Jenis Kelamin, No. KTA OPSHID, & Kredensial Login)
-        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'Kelompok', 'PJ_Kelompok', 'no_hp', 'email_username', 'password', 'foto_url'];
-        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', 'Kelompok 1', 'Muhammad Muchtar Amin', '081234567890', 'ahmad@mq12.org', 'Pass123!', ''];
+        // 19 Kolom Lengkap SuperAdmin (Termasuk CUKTM & CUKTA dalam format teks '@')
+        headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'CUKTM', 'CUKTA', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'Kelompok', 'PJ_Kelompok', 'no_hp', 'email_username', 'password', 'foto_url'];
+        sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', '00091234', '0A1B2C3D', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', 'Kelompok 1', 'Muhammad Muchtar Amin', '081234567890', 'ahmad@mq12.org', 'Pass123!', ''];
       } else {
-        // 15 Kolom untuk Non-SuperAdmin (Termasuk Kelompok, PJ_Kelompok, Jenis Kelamin & No. KTA OPSHID, Tanpa Kredensial demi Privasi)
+        // 15 Kolom untuk Non-SuperAdmin (Tanpa CUKTM/CUKTA & Kredensial demi Privasi)
         headers = ['id_anggota', 'nama_lengkap', 'jenis_kelamin', 'no_ktm', 'no_kta_opshid', 'alamat', 'domisili', 'nama_ibu', 'nama_ayah', 'role', 'jabatan_divisi', 'Kelompok', 'PJ_Kelompok', 'no_hp', 'foto_url'];
         sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456', '', 'Jl. Masjid No. 1, Jakarta', 'Komplek MQ12 Blok A', 'Fatimah', 'Abdullah', 'Anggota', 'Divisi Dakwah', 'Kelompok 1', 'Muhammad Muchtar Amin', '081234567890', ''];
       }
@@ -35384,6 +35482,9 @@
     }
 
     const ws = XLSX.utils.aoa_to_sheet([headers, sampleRow]);
+    if (type === 'KEANGGOTAAN' && isSuper) {
+      ['F1', 'F2', 'G1', 'G2'].forEach(ref => { if (ws[ref]) { ws[ref].t = 's'; ws[ref].z = '@'; } });
+    }
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Template');
     XLSX.writeFile(wb, fileName);
@@ -35416,8 +35517,8 @@
       const workbook = XLSX.read(data, { type: 'array' });
       const firstSheetName = workbook.SheetNames[0];
       const worksheet = workbook.Sheets[firstSheetName];
-      // 7. Baca Sheet dengan { defval: '' } agar kolom kosong tetap string kosong
-      const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+      // 7. Baca Sheet dengan { defval: '', raw: false } agar leading zero CUKTM/CUKTA & KTA tetap utuh
+      const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: '', raw: false });
 
       if (!rawRows || rawRows.length === 0) {
         window.showToast('Berkas Excel kosong atau format tidak sesuai.', 'error');
@@ -35505,13 +35606,19 @@
             rowData.nama_orang_tua = `Ibu: ${rowData.nama_ibu} | Ayah: ${rowData.nama_ayah}`;
           }
 
-          // Privasi Kredensial: HANYA SuperAdmin yang boleh menyetel username & password via import
+          // Privasi Kredensial & RFID: HANYA SuperAdmin yang boleh menyetel username, password, CUKTM & CUKTA via import
           if (isSuper) {
             if (norm.email_username || norm.username || norm.email) {
               rowData.email_username = norm.email_username || norm.username || norm.email;
             }
             if (norm.password || norm.sandi || norm.kata_sandi) {
               rowData.password = norm.password || norm.sandi || norm.kata_sandi;
+            }
+            if (norm.cuktm !== undefined && norm.cuktm !== '') {
+              rowData.cuktm = String(norm.cuktm).trim().toUpperCase();
+            }
+            if (norm.cukta !== undefined && norm.cukta !== '') {
+              rowData.cukta = String(norm.cukta).trim().toUpperCase();
             }
           }
 
@@ -35592,6 +35699,8 @@
         'Jenis Kelamin': m.jenis_kelamin || '-',
         'No KTM': m.no_ktm || '',
         'No KTA OPSHID': getKtaOp(m),
+        'CUKTM': String(m.cuktm || m.CUKTM || '').trim().toUpperCase(),
+        'CUKTA': String(m.cukta || m.CUKTA || '').trim().toUpperCase(),
         'Alamat KTP': m.alamat || '',
         'Domisili': m.domisili || '',
         'Nama Ibu': m.nama_ibu || '',
@@ -35613,6 +35722,8 @@
         'Jenis Kelamin': m.jenis_kelamin || '-',
         'No KTM': m.no_ktm || '',
         'No KTA OPSHID': getKtaOp(m),
+        'CUKTM': String(m.cuktm || m.CUKTM || '').trim().toUpperCase(),
+        'CUKTA': String(m.cukta || m.CUKTA || '').trim().toUpperCase(),
         'Alamat KTP': m.alamat || '',
         'Domisili': m.domisili || '',
         'Nama Ibu': m.nama_ibu || '',
@@ -35627,6 +35738,11 @@
     }
 
     const ws = XLSX.utils.json_to_sheet(exportRows);
+    if (isSuper && exportRows.length > 0) {
+      for (let rIdx = 2; rIdx <= exportRows.length + 1; rIdx++) {
+        ['F' + rIdx, 'G' + rIdx].forEach(ref => { if (ws[ref]) { ws[ref].t = 's'; ws[ref].z = '@'; } });
+      }
+    }
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Keanggotaan');
     XLSX.writeFile(wb, 'Data_Keanggotaan_MQ12.xlsx');
@@ -36963,8 +37079,32 @@
             </div>
           </div>
 
-          <!-- Kredensial Login (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
+          <!-- Kredensial Login & Kode Chip RFID (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
           ${isSuper ? `
+            <div id="anggota-rfid-chip-box" class="p-4 bg-purple-50/70 rounded-2xl border border-purple-200/80 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 text-purple-950 font-extrabold text-xs uppercase tracking-wide">
+                  <i class="fas fa-id-card text-[#5B21B6]"></i> Kode Chip RFID Kartu (Khusus SuperAdmin)
+                </div>
+                <span id="anggota-rfid-status-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Chip RFID terbaca</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="anggota-cuktm" class="block font-bold text-slate-700 mb-1">CUKTM (UID RFID KTM)</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="anggota-cuktm" autocomplete="off" onkeydown="window.onAnggotaRfidKeydown(event, 'cuktm')" placeholder="Tempel kartu KTM..." class="flex-1 min-w-0 h-10 px-3 bg-white border border-purple-200 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    <button type="button" id="btn-scan-anggota-ktm" onclick="window.focusAnggotaRfidScan('anggota-cuktm')" class="shrink-0 h-10 px-3 rounded-xl mq-grad-purple-navy text-white text-[11px] font-extrabold cursor-pointer whitespace-nowrap">Scan KTM</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="anggota-cukta" class="block font-bold text-slate-700 mb-1">CUKTA (UID RFID KTA)</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="anggota-cukta" autocomplete="off" onkeydown="window.onAnggotaRfidKeydown(event, 'cukta')" placeholder="Tempel kartu KTA..." class="flex-1 min-w-0 h-10 px-3 bg-white border border-purple-200 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    <button type="button" id="btn-scan-anggota-kta" onclick="window.focusAnggotaRfidScan('anggota-cukta')" class="shrink-0 h-10 px-3 rounded-xl mq-grad-purple-navy text-white text-[11px] font-extrabold cursor-pointer whitespace-nowrap">Scan KTA</button>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="p-4 bg-amber-50/70 rounded-2xl border border-amber-200/80 space-y-3">
               <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs uppercase tracking-wide">
                 <i class="fas fa-shield-alt text-amber-600"></i> Kredensial Login Akun (Khusus SuperAdmin)
@@ -37150,8 +37290,32 @@
             </div>
           </div>
 
-          <!-- Kredensial Login (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
+          <!-- Kredensial Login & Kode Chip RFID (HANYA DI-RENDER DI DOM JIKA SUPERADMIN) -->
           ${isSuper ? `
+            <div id="anggota-rfid-chip-box" class="p-4 bg-purple-50/70 rounded-2xl border border-purple-200/80 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 text-purple-950 font-extrabold text-xs uppercase tracking-wide">
+                  <i class="fas fa-id-card text-[#5B21B6]"></i> Kode Chip RFID Kartu (Khusus SuperAdmin)
+                </div>
+                <span id="anggota-rfid-status-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Chip RFID terbaca</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="anggota-cuktm" class="block font-bold text-slate-700 mb-1">CUKTM (UID RFID KTM)</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="anggota-cuktm" autocomplete="off" value="${window.escapeHtml(item.cuktm || item.CUKTM || '')}" onkeydown="window.onAnggotaRfidKeydown(event, 'cuktm')" placeholder="Tempel kartu KTM..." class="flex-1 min-w-0 h-10 px-3 bg-white border border-purple-200 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    <button type="button" id="btn-scan-anggota-ktm" onclick="window.focusAnggotaRfidScan('anggota-cuktm')" class="shrink-0 h-10 px-3 rounded-xl mq-grad-purple-navy text-white text-[11px] font-extrabold cursor-pointer whitespace-nowrap">Scan KTM</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="anggota-cukta" class="block font-bold text-slate-700 mb-1">CUKTA (UID RFID KTA)</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="anggota-cukta" autocomplete="off" value="${window.escapeHtml(item.cukta || item.CUKTA || '')}" onkeydown="window.onAnggotaRfidKeydown(event, 'cukta')" placeholder="Tempel kartu KTA..." class="flex-1 min-w-0 h-10 px-3 bg-white border border-purple-200 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    <button type="button" id="btn-scan-anggota-kta" onclick="window.focusAnggotaRfidScan('anggota-cukta')" class="shrink-0 h-10 px-3 rounded-xl mq-grad-purple-navy text-white text-[11px] font-extrabold cursor-pointer whitespace-nowrap">Scan KTA</button>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="p-4 bg-amber-50/70 rounded-2xl border border-amber-200/80 space-y-3">
               <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs uppercase tracking-wide">
                 <i class="fas fa-shield-alt text-amber-600"></i> Kredensial Login Akun (Khusus SuperAdmin)
@@ -37182,6 +37346,52 @@
     window.openModal('Ubah Data Anggota', html);
     const pwEditInit = document.getElementById('anggota-password');
     if (pwEditInit) pwEditInit.value = '';
+  };
+
+  window.focusAnggotaRfidScan = function(inputId) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    el.value = '';
+    if (typeof el.focus === 'function') el.focus();
+    const badge = document.getElementById('anggota-rfid-status-badge');
+    if (badge) {
+      badge.textContent = 'Siap tempel kartu...';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200';
+    }
+  };
+
+  window.onAnggotaRfidKeydown = function(e, fieldType) {
+    if (!e || e.key !== 'Enter') return;
+    e.preventDefault();
+    const el = document.getElementById(fieldType === 'cuktm' ? 'anggota-cuktm' : 'anggota-cukta');
+    if (!el) return;
+    const code = String(el.value || '').trim().toUpperCase();
+    el.value = code;
+    const curId = String((document.getElementById('anggota-id') || {}).value || '').trim().toLowerCase();
+    const badge = document.getElementById('anggota-rfid-status-badge');
+    const members = Array.isArray(window.state && window.state.anggota) ? window.state.anggota : [];
+    const dupOwner = code ? members.find(m => {
+      if (!m || String(m.id_anggota || '').trim().toLowerCase() === curId) return false;
+      const mCtm = String(m.cuktm || m.CUKTM || '').trim().toUpperCase();
+      const mCta = String(m.cukta || m.CUKTA || '').trim().toUpperCase();
+      return (mCtm && mCtm === code) || (mCta && mCta === code);
+    }) : null;
+    if (dupOwner) {
+      if (badge) {
+        badge.textContent = 'Duplikat: sudah dipakai ' + (dupOwner.nama_lengkap || dupOwner.id_anggota);
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+      }
+      if (window.showToast) window.showToast('Kode RFID ' + code + ' sudah terdaftar pada ' + (dupOwner.nama_lengkap || dupOwner.id_anggota), 'error');
+      return;
+    }
+    if (badge) {
+      badge.textContent = 'Chip RFID terbaca (' + (fieldType === 'cuktm' ? 'CUKTM' : 'CUKTA') + ': ' + code + ')';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+    }
+    if (fieldType === 'cuktm') {
+      const nextEl = document.getElementById('anggota-cukta');
+      if (nextEl && typeof nextEl.focus === 'function') nextEl.focus();
+    }
   };
 
   window.submitSimpanAnggota = async function(e) {
@@ -37227,7 +37437,11 @@
       mode: mode
     };
 
-    // Kredensial HANYA dikirim jika field ada di DOM (SuperAdmin)
+    // Kredensial & RFID HANYA dikirim jika field ada di DOM (SuperAdmin)
+    const cuktmEl = document.getElementById('anggota-cuktm');
+    const cuktaEl = document.getElementById('anggota-cukta');
+    if (cuktmEl) payload.cuktm = String(cuktmEl.value || '').trim().toUpperCase();
+    if (cuktaEl) payload.cukta = String(cuktaEl.value || '').trim().toUpperCase();
     const emailEl = document.getElementById('anggota-email');
     if (emailEl && emailEl.value) {
       payload.email_username = emailEl.value.trim();
