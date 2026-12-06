@@ -1630,6 +1630,31 @@ body.printing-pusat-laporan .mq-lap-avoid-break {
 break-inside: avoid !important;
 page-break-inside: avoid !important;
 }
+body.printing-pusat-laporan table.mq-piutang-print-table {
+table-layout: fixed !important;
+width: 100% !important;
+font-size: 8.5pt !important;
+line-height: 1.25 !important;
+font-variant-numeric: tabular-nums !important;
+}
+body.printing-pusat-laporan table.mq-piutang-print-table th,
+body.printing-pusat-laporan table.mq-piutang-print-table td {
+padding: 3px 3.5px !important;
+white-space: normal !important;
+word-wrap: break-word !important;
+overflow-wrap: anywhere !important;
+vertical-align: top !important;
+}
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-no { width: 3.5% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-tgl { width: 13% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-kat { width: 7.5% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-pihak { width: 12% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-ket { width: 14% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-umur { width: 11% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-nom { width: 9.5% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-ang { width: 9.5% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-sisa { width: 9.5% !important; }
+body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10.5% !important; }
 }
 </style>
 </head>
@@ -2535,7 +2560,7 @@ return window.getFinanceProgramMeta(formObj).isWajib;
 /* --------------------------------------------------------------------------
 SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
 -------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.06.2139';
+window.MQ12_APP_VERSION = 'v2026.12.06.2206';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -31383,7 +31408,8 @@ const now = new Date();
 const defMonth = Number(prev.month) || (now.getMonth() + 1);
 const defYear = Number(prev.year) || now.getFullYear();
 const defBounds = window.__lapMonthDateBounds(defMonth, defYear);
-const periodMode = prev.periodMode || 'bulan';
+const periodMode = prev.periodMode || (def.key === 'piutang_organisasi' ? 'semua' : 'bulan');
+const piutangScope = String(prev.piutangScope || 'semua').trim().toLowerCase();
 const startVal = prev.startDate || window.__lapFormatDmy(defBounds.startIso);
 const endVal = prev.endDate || window.__lapFormatDmy(defBounds.endIso);
 const scopeMode = access.scope === 'group' ? 'kelompok' : (prev.scopeMode || 'semua');
@@ -31411,6 +31437,13 @@ kasReks.map(function(r) { const v = typeof r === 'object' ? (r.nama || r.label |
 extraHtml = '<div><label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Kegiatan / Agenda Presensi</label>' +
 '<select id="lap-param-agenda" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800"><option value="">Semua Agenda Presensi</option>' +
 agendas.map(function(a) { const id = String(a.id_sesi || a.id_agenda || '').trim(); const j = String(a.judul || id).trim(); return '<option value="' + window.escapeHtml(id) + '"' + (prev.agendaId === id ? ' selected' : '') + '>' + window.escapeHtml(j) + '</option>'; }).join('') +
+'</select></div>';
+} else if (def.key === 'piutang_organisasi') {
+extraHtml = '<div><label for="lap-param-piutang-scope" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">Cakupan Piutang Organisasi</label>' +
+'<select id="lap-param-piutang-scope" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">' +
+'<option value="semua"' + (piutangScope === 'semua' ? ' selected' : '') + '>Seluruh Piutang (Internal &amp; Eksternal)</option>' +
+'<option value="internal"' + (piutangScope === 'internal' ? ' selected' : '') + '>Internal (Antar-Kas / Anggota MQ12)</option>' +
+'<option value="eksternal"' + (piutangScope === 'eksternal' ? ' selected' : '') + '>Eksternal (Pihak Luar MQ12)</option>' +
 '</select></div>';
 } else if (programFilterKeys.indexOf(def.key) !== -1) {
 const hasSafariInForms = forms.some(function(x) { return String(x.nama_form || '').toLowerCase().indexOf('safari') !== -1; });
@@ -31528,6 +31561,7 @@ const programId = String((progEl || {}).value || '').trim();
 const programName = (progEl && progEl.options && progEl.selectedIndex >= 0 && progEl.options[progEl.selectedIndex])
 ? String(progEl.options[progEl.selectedIndex].text || '').trim()
 : 'Semua Program / Tagihan Aktif';
+const piutangScope = String((document.getElementById('lap-param-piutang-scope') || {}).value || 'semua').trim().toLowerCase();
 const memorize = Boolean((document.getElementById('lap-param-memorize') || {}).checked);
 const presetName = String((document.getElementById('lap-param-preset-name') || {}).value || '').trim();
 const presetId = String((document.getElementById('lap-param-preset-id') || {}).value || '').trim();
@@ -31549,7 +31583,8 @@ kasKategori: kasKategori,
 kasRekening: kasRekening,
 agendaId: agendaId,
 programId: programId,
-programName: programId ? programName : 'Semua Program / Tagihan Aktif'
+programName: programId ? programName : 'Semua Program / Tagihan Aktif',
+piutangScope: piutangScope || 'semua'
 }
 };
 };
@@ -32065,31 +32100,110 @@ aoaRows: aoaRows, htmlRows: htmlRows
 });
 }
 if (reportKey === 'piutang_organisasi') {
-const pinjList = (Array.isArray(window.state && window.state.pinjaman) ? window.state.pinjaman : []).filter(function(p) {
-return p && window.__lapMatchesPeriod(p.tgl_pengajuan || p.tanggal, f);
+const piutangData = window.computePiutangOrganisasiReportData(f);
+const rows = piutangData.rows || [];
+window.__lastPiutangReportMap = {};
+rows.forEach(function(it) { window.__lastPiutangReportMap[it.id_pinj] = it; });
+const scopePiutangLabel = piutangData.scopeLabel || 'Seluruh Piutang';
+const periodPiutangLabel = (f.periodMode === 'semua' || !f.periodMode) ? 'Semua Periode Aktif' : periodLabel;
+const headersEx = ['No', 'Tanggal (Masehi / Hijriyyah)', 'Kategori', 'Pihak Peminjam', 'Keterangan', 'Umur Piutang', 'Nominal (Rp)', 'Diangsur (Rp)', 'Sisa (Rp)', 'Progres & Status'];
+const aoaRows = [];
+const htmlRows = [];
+rows.forEach(function(item, idx) {
+const tglDual = item.tgl_pinjam_dual || '-';
+const agingExcel = item.is_lunas
+? ('Lunas dlm ' + item.umur_hari + ' Hari')
+: (item.umur_hari + ' Hari (' + item.aging_label + ')' + (item.lewat_hari > 0 ? (' • Lewat ' + item.lewat_hari + ' Hari') : ''));
+const statusExcel = item.persen_progres + '% • ' + item.status_piutang;
+aoaRows.push([
+idx + 1, tglDual, item.kategori_piutang, item.pihak_peminjam, item.keterangan || '-',
+agingExcel, item.nominal, item.sudah_diangsur, item.sisa_piutang, statusExcel
+]);
+const katCls = item.kategori_piutang === 'Internal'
+? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+: 'bg-indigo-50 text-indigo-800 border-indigo-200';
+const statCls = item.status_piutang === 'Lunas'
+? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+: (item.status_piutang === 'Cicilan' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+const agingCellHtml = item.is_lunas
+? ('<span class="inline-block px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold bg-emerald-50 text-emerald-700 border-emerald-200">Lunas dlm ' + item.umur_hari + ' Hari</span>')
+: ('<div class="font-extrabold text-slate-800 tabular-nums">' + item.umur_hari + ' Hari</div>' +
+'<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded-md border text-[9px] font-bold ' + item.aging_cls + '">' + window.escapeHtml(item.aging_label) + '</span>' +
+(item.lewat_hari > 0 ? '<div class="text-[9px] font-extrabold text-rose-600 mt-0.5">Lewat ' + item.lewat_hari + ' Hari</div>' : ''));
+const idEsc = window.escapeHtml(item.id_pinj).replace(/'/g, '&#39;');
+htmlRows.push(
+'<tr class="border-b border-slate-100 hover:bg-slate-50/70">' +
+'<td class="col-p-no py-1.5 px-1.5 text-center tabular-nums">' + (idx + 1) + '</td>' +
+'<td class="col-p-tgl py-1.5 px-1.5 leading-snug">' + window.escapeHtml(tglDual) + '<div class="text-[9px] font-mono text-slate-400">' + window.escapeHtml(item.id_pinj) + '</div></td>' +
+'<td class="col-p-kat py-1.5 px-1.5 text-center"><span class="inline-block px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold ' + katCls + '">' + window.escapeHtml(item.kategori_piutang) + '</span></td>' +
+'<td class="col-p-pihak py-1.5 px-1.5 font-bold text-slate-900">' + window.escapeHtml(item.pihak_peminjam) + '</td>' +
+'<td class="col-p-ket py-1.5 px-1.5 text-slate-600">' + window.escapeHtml(item.keterangan || '-') + '</td>' +
+'<td class="col-p-umur py-1.5 px-1.5">' + agingCellHtml + '</td>' +
+'<td class="col-p-nom py-1.5 px-1.5 text-right font-bold tabular-nums whitespace-nowrap">' + fmtRp(item.nominal) + '</td>' +
+'<td class="col-p-ang py-1.5 px-1.5 text-right text-emerald-700 font-bold tabular-nums whitespace-nowrap">' + fmtRp(item.sudah_diangsur) + '</td>' +
+'<td class="col-p-sisa py-1.5 px-1.5 text-right font-extrabold tabular-nums whitespace-nowrap ' + (item.sisa_piutang > 0 ? 'text-rose-600' : 'text-emerald-700') + '">' + fmtRp(item.sisa_piutang) + '</td>' +
+'<td class="col-p-stat py-1.5 px-1.5 text-center">' +
+'<div class="font-extrabold text-[10px] tabular-nums text-slate-800">' + item.persen_progres + '%</div>' +
+'<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded-md border text-[9px] font-bold ' + statCls + '">' + window.escapeHtml(item.status_piutang) + '</span>' +
+'</td>' +
+'<td class="no-print py-1.5 px-1.5 text-center whitespace-nowrap">' +
+'<button type="button" data-piutang-rincian-btn="' + window.escapeHtml(item.id_pinj) + '" onclick="window.openPiutangRincianModal(\'' + idEsc + '\')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10.5px] font-extrabold cursor-pointer"><i class="fas fa-list-ul mr-1"></i>Rincian</button>' +
+'</td>' +
+'</tr>'
+);
 });
-let totPinj = 0, totAngsur = 0, totSisa = 0;
-const aoaRows = [], htmlRows = [];
-pinjList.forEach(function(p, idx) {
-const nom = Number(p.nominal) || 0, ang = Number(p.sudah_diangsur) || 0, sisa = Number(p.sisa_pinjaman !== undefined ? p.sisa_pinjaman : Math.max(0, nom - ang)) || 0;
-totPinj += nom; totAngsur += ang; totSisa += sisa;
-aoaRows.push([idx + 1, p.tgl_pengajuan || '-', p.tipe_pengajuan || 'Pinjaman', p.diajukan_oleh || '-', p.keterangan || '-', nom, ang, sisa, p.status || '-']);
-htmlRows.push('<tr class="border-b border-slate-100"><td class="py-1.5 px-2 text-center">' + (idx + 1) + '</td><td class="py-1.5 px-2 font-mono whitespace-nowrap">' + window.escapeHtml(p.tgl_pengajuan || '-') + '</td><td class="py-1.5 px-2 font-bold">' + window.escapeHtml(p.tipe_pengajuan || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(p.diajukan_oleh || '-') + '</td><td class="py-1.5 px-2">' + window.escapeHtml(p.keterangan || '-') + '</td><td class="py-1.5 px-2 text-right font-bold">' + fmtRp(nom) + '</td><td class="py-1.5 px-2 text-right text-emerald-700 font-bold">' + fmtRp(ang) + '</td><td class="py-1.5 px-2 text-right text-rose-600 font-extrabold">' + fmtRp(sisa) + '</td><td class="py-1.5 px-2 text-center font-bold">' + window.escapeHtml(p.status || '-') + '</td></tr>');
-});
-return buildStdReport({
-title: 'LAPORAN PIUTANG ORGANISASI',
-orientation: 'portrait',
-sheetName: 'Piutang_Organisasi',
-fileName: 'Piutang_Organisasi_MQ12.xlsx',
-headers: ['No', 'Tanggal', 'Jenis', 'Pengaju', 'Keterangan', 'Nominal (Rp)', 'Diangsur (Rp)', 'Sisa (Rp)', 'Status'],
-aligns: ['center', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'center'],
-kpi: [
-{ label: 'Total Piutang', val: fmtRp(totPinj) },
-{ label: 'Sudah Diangsur', val: fmtRp(totAngsur), cls: 'bg-emerald-50 border-emerald-200', valCls: 'text-emerald-700' },
-{ label: 'Sisa Piutang', val: fmtRp(totSisa), cls: 'bg-rose-50 border-rose-200', valCls: 'text-rose-700' }
-],
-aoaRows: aoaRows, htmlRows: htmlRows
-});
+const kpiCardsHtml =
+'<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+'<div class="rounded-xl p-2.5 border bg-slate-50 border-slate-200"><div class="text-[10px] font-bold uppercase text-slate-500">Total Piutang</div><div class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">' + fmtRp(piutangData.totalPiutang) + '</div><div class="text-[10px] text-slate-500 font-semibold">' + rows.length + ' catatan</div></div>' +
+'<div class="rounded-xl p-2.5 border bg-emerald-50 border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Sudah Diangsur</div><div class="text-sm font-extrabold text-emerald-700 tabular-nums mt-0.5">' + fmtRp(piutangData.totalDiangsur) + '</div><div class="text-[10px] text-emerald-700 font-extrabold">' + piutangData.totalPersenTerbayar + '% terbayar</div></div>' +
+'<div class="rounded-xl p-2.5 border bg-rose-50 border-rose-200"><div class="text-[10px] font-bold uppercase text-rose-700">Sisa Piutang</div><div class="text-sm font-extrabold text-rose-700 tabular-nums mt-0.5">' + fmtRp(piutangData.totalSisa) + '</div><div class="text-[10px] text-rose-600 font-semibold">' + piutangData.countBelumLunas + ' aktif • ' + piutangData.countLunas + ' lunas</div></div>' +
+'<div class="rounded-xl p-2.5 border bg-amber-50 border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Jatuh Tempo</div><div class="text-sm font-extrabold text-amber-800 tabular-nums mt-0.5">' + piutangData.countJatuhTempo + ' Piutang</div><div class="text-[10px] text-amber-800 font-semibold tabular-nums">' + fmtRp(piutangData.totalNominalJatuhTempo) + '</div></div>' +
+'</div>';
+const bodyHtml = htmlRows.length > 0
+? htmlRows.join('')
+: '<tr><td colspan="11" class="py-6 text-center text-slate-400">Tidak ada data piutang organisasi pada cakupan &amp; periode terpilih.</td></tr>';
+const piutangHtml =
+'<div id="laporan-piutang-organisasi-wrap" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 text-xs text-slate-800 space-y-3">' +
+window.__lapBuildKopHtml('LAPORAN PIUTANG ORGANISASI', 'MAQOOSHIDUL QUR-AANIL MUBIIN 12 • A4 PORTRAIT') +
+'<div class="flex flex-wrap gap-1.5 text-[11px]">' +
+'<span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5B21B6] border border-purple-200 font-bold">Periode: ' + window.escapeHtml(periodPiutangLabel) + '</span>' +
+'<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">Cakupan Piutang: ' + window.escapeHtml(scopePiutangLabel) + '</span>' +
+'<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">Total Baris: ' + rows.length + '</span>' +
+'</div>' +
+kpiCardsHtml +
+'<div class="overflow-x-auto">' +
+'<table class="mq-piutang-print-table w-full text-[11px] border border-slate-200 tabular-nums">' +
+'<thead class="bg-[#000080] text-white">' +
+'<tr>' +
+'<th class="col-p-no py-1.5 px-1.5 text-center">No</th>' +
+'<th class="col-p-tgl py-1.5 px-1.5 text-left">Tanggal</th>' +
+'<th class="col-p-kat py-1.5 px-1.5 text-center">Kategori</th>' +
+'<th class="col-p-pihak py-1.5 px-1.5 text-left">Pihak Peminjam</th>' +
+'<th class="col-p-ket py-1.5 px-1.5 text-left">Keterangan</th>' +
+'<th class="col-p-umur py-1.5 px-1.5 text-left">Umur Piutang</th>' +
+'<th class="col-p-nom py-1.5 px-1.5 text-right">Nominal (Rp)</th>' +
+'<th class="col-p-ang py-1.5 px-1.5 text-right">Diangsur (Rp)</th>' +
+'<th class="col-p-sisa py-1.5 px-1.5 text-right">Sisa (Rp)</th>' +
+'<th class="col-p-stat py-1.5 px-1.5 text-center">Progres &amp; Status</th>' +
+'<th class="no-print py-1.5 px-1.5 text-center">Aksi</th>' +
+'</tr>' +
+'</thead>' +
+'<tbody>' + bodyHtml + '</tbody>' +
+'</table>' +
+'</div>' +
+'</div>';
+const aoaPiutang = [
+['LAPORAN PIUTANG ORGANISASI - MQ12'],
+['Periode', periodPiutangLabel, 'Cakupan Piutang', scopePiutangLabel, 'Jatuh Tempo', piutangData.countJatuhTempo + ' Piutang'],
+[],
+headersEx
+].concat(aoaRows);
+st.lastAoa = aoaPiutang;
+st.lastSheetName = 'Piutang_Organisasi';
+st.lastFileName = 'Piutang_Organisasi_MQ12.xlsx';
+st.lastOrientation = 'portrait';
+st.lastPrintHtml = piutangHtml;
+return piutangHtml;
 }
 if (reportKey === 'arus_kas_mulazammah') {
 const pbRows = (Array.isArray(window.state && window.state.pengajuanBayar) ? window.state.pengajuanBayar : []).filter(function(p) {
@@ -32630,6 +32744,276 @@ headers: ['No', 'No. KTA', 'No. KTM', 'Nama Lengkap', 'Kelompok', 'PJ Kelompok',
 aligns: ['center', 'left', 'left', 'left', 'left', 'left', 'left', 'left'],
 aoaRows: aoaDir, htmlRows: dirRows
 });
+};
+window.__piutangDiffDaysWib = function(startIso, endIso) {
+if (!startIso || !endIso) return 0;
+const s = String(startIso).split('-').map(Number);
+const e = String(endIso).split('-').map(Number);
+if (s.length < 3 || e.length < 3) return 0;
+const sUtc = Date.UTC(s[0], s[1] - 1, s[2]);
+const eUtc = Date.UTC(e[0], e[1] - 1, e[2]);
+return Math.max(0, Math.round((eUtc - sUtc) / 86400000));
+};
+window.computePiutangOrganisasiReportData = function(filterObj) {
+const f = filterObj || {};
+const scopeKey = String(f.piutangScope || 'semua').trim().toLowerCase();
+const scopeLabel = scopeKey === 'internal' ? 'Internal' : (scopeKey === 'eksternal' ? 'Eksternal' : 'Seluruh Piutang');
+const todayWib = typeof window.getTodayIsoWib === 'function' ? window.getTodayIsoWib() : new Date().toISOString().slice(0, 10);
+const normIso = typeof window.normalizeDateToIso === 'function' ? window.normalizeDateToIso : function(v) { return String(v || '').slice(0, 10); };
+const fmtDual = typeof window.formatDualDateWIB === 'function' ? function(v) { return window.formatDualDateWIB(v, false); } : function(v) { return String(v || '-'); };
+const activeMemberSet = new Set();
+(Array.isArray(window.state && window.state.anggota) ? window.state.anggota : []).forEach(function(u) {
+if (!u) return;
+const st = String(u.status_akun || u.status_anggota || 'Aktif').trim().toLowerCase();
+if (st === 'nonaktif') return;
+[u.id_anggota, u.no_kta, u.no_kta_opshid, u.nama_lengkap].forEach(function(v) {
+const k = String(v || '').trim().toLowerCase();
+if (k) activeMemberSet.add(k);
+});
+});
+// Kumpulkan riwayat angsuran dari mutasi Kas Bendahara (window.state.keuangan) sebagai sumber sinkron real-time
+const keuHistMap = {};
+(Array.isArray(window.state && window.state.keuangan) ? window.state.keuangan : []).forEach(function(k) {
+if (!k || String(k.status_hapus || '').trim().toLowerCase() === 'dihapus') return;
+const ket = String(k.keterangan || '').trim();
+const katLow = String(k.kategori || '').trim().toLowerCase();
+const mId = ket.match(/\[(PNJ-[^\]]+)\]/i);
+if (!mId) return;
+if (katLow.indexOf('pembayaran pinjaman') === -1 && ket.toLowerCase().indexOf('angsur') === -1 && ket.toLowerCase().indexOf('cicil') === -1 && ket.toLowerCase().indexOf('bayar') === -1) return;
+const pid = String(mId[1]).trim();
+const nom = Math.max(0, Number(k.nominal) || 0);
+if (nom <= 0) return;
+const tglIso = normIso(k.tanggal || '');
+const metM = ket.match(/\[Metode:\s*([^\]]+)\]/i);
+const met = metM && metM[1] ? String(metM[1]).trim() : String(k.sumber_trx || 'Cash').trim();
+if (!keuHistMap[pid]) keuHistMap[pid] = [];
+keuHistMap[pid].push({
+id_trx: String(k.id_trx || ''),
+tanggal: tglIso,
+tanggal_dual: tglIso ? fmtDual(tglIso) : '-',
+nominal: nom,
+metode: met,
+keterangan: ket.replace(/\[Metode:[^\]]+\]/ig, '').trim()
+});
+});
+const rawList = Array.isArray(window.state && window.state.pinjaman) ? window.state.pinjaman : [];
+const rows = [];
+rawList.forEach(function(p) {
+if (!p) return;
+const stRaw = String(p.status || '').trim().toLowerCase();
+if (stRaw === 'ditolak' || stRaw === 'dihapus' || stRaw === 'deleted') return;
+const tglIso = normIso(p.tgl_pengajuan || p.tanggal || '');
+if (f.periodMode && f.periodMode !== 'semua' && typeof window.__lapMatchesPeriod === 'function') {
+if (!window.__lapMatchesPeriod(tglIso || p.tgl_pengajuan || p.tanggal, f)) return;
+}
+const pid = String(p.id_pinj || p.id_pinjaman || p.id || '-').trim();
+const tipeLow = String(p.kategori_piutang || p.tipe_pengajuan || p.kategori || '').trim().toLowerCase();
+const pengaju = String(p.diajukan_oleh || p.peminjam || '').trim();
+const pemberi = String(p.pemberi_pinjaman || '').trim();
+const uidRef = String(p.user_id || p.id_anggota || p.no_kta || '').trim();
+let kategori = '';
+if (tipeLow.indexOf('eksternal') !== -1) kategori = 'Eksternal';
+else if (tipeLow.indexOf('internal') !== -1 || tipeLow.indexOf('tabungan') !== -1 || tipeLow.indexOf('antar') !== -1) kategori = 'Internal';
+else {
+const cands = [uidRef, pengaju, pemberi].map(function(x) { return String(x || '').trim().toLowerCase(); }).filter(Boolean);
+kategori = cands.some(function(c) { return activeMemberSet.has(c); }) ? 'Internal' : 'Eksternal';
+}
+if (scopeKey === 'internal' && kategori !== 'Internal') return;
+if (scopeKey === 'eksternal' && kategori !== 'Eksternal') return;
+// Gabungkan riwayat angsuran server & mutasi keuangan lokal tanpa duplikat
+const mergedHist = [];
+const seenH = new Set();
+const pushH = function(arr) {
+(Array.isArray(arr) ? arr : []).forEach(function(h) {
+if (!h) return;
+const nomH = Math.max(0, Number(h.nominal) || 0);
+if (nomH <= 0) return;
+const tH = normIso(h.tanggal || '');
+const dedup = (h.id_trx && String(h.id_trx).trim()) ? ('ID:' + String(h.id_trx).trim()) : (tH + '|' + nomH);
+if (seenH.has(dedup)) return;
+seenH.add(dedup);
+mergedHist.push({
+id_trx: String(h.id_trx || ''),
+tanggal: tH,
+tanggal_dual: h.tanggal_dual || (tH ? fmtDual(tH) : '-'),
+nominal: nomH,
+metode: String(h.metode || 'Cash').trim(),
+keterangan: String(h.keterangan || '-').trim()
+});
+});
+};
+pushH(p.riwayat_angsuran);
+pushH(keuHistMap[pid]);
+mergedHist.sort(function(a, b) { return String(a.tanggal || '').localeCompare(String(b.tanggal || '')); });
+const numberedHist = mergedHist.map(function(h, idx) { return Object.assign({}, h, { angsuran_ke: idx + 1 }); });
+const nominal = Math.max(0, Number(p.nominal) || 0);
+const histSum = numberedHist.reduce(function(acc, h) { return acc + h.nominal; }, 0);
+const rawSudah = Math.max(0, Number(p.sudah_diangsur) || 0);
+const sudahDiangsur = Math.max(histSum, rawSudah);
+const sisaPiutang = Math.max(0, nominal - sudahDiangsur);
+const persenProgres = nominal > 0 ? Math.min(100, Math.round((sudahDiangsur / nominal) * 100)) : (sisaPiutang <= 0 ? 100 : 0);
+const isLunas = sisaPiutang <= 0;
+const statusPiutang = isLunas ? 'Lunas' : (sudahDiangsur > 0 ? 'Cicilan' : 'Belum Bayar');
+const tempoIso = normIso(p.jatuh_tempo || '');
+let umurHari = 0;
+let isJatuhTempo = false;
+let lewatHari = 0;
+if (!isLunas) {
+umurHari = tglIso ? window.__piutangDiffDaysWib(tglIso, todayWib) : 0;
+if (tempoIso && todayWib > tempoIso) {
+isJatuhTempo = true;
+lewatHari = window.__piutangDiffDaysWib(tempoIso, todayWib);
+}
+} else {
+const lastPayIso = (numberedHist.length > 0 && numberedHist[numberedHist.length - 1].tanggal) ? numberedHist[numberedHist.length - 1].tanggal : tglIso;
+umurHari = (tglIso && lastPayIso) ? window.__piutangDiffDaysWib(tglIso, lastPayIso) : 0;
+}
+let agingLabel = '0–30 Hari';
+let agingCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+if (umurHari > 90) { agingLabel = '> 90 Hari'; agingCls = 'bg-rose-50 text-rose-700 border-rose-200'; }
+else if (umurHari > 60) { agingLabel = '61–90 Hari'; agingCls = 'bg-orange-50 text-orange-700 border-orange-200'; }
+else if (umurHari > 30) { agingLabel = '31–60 Hari'; agingCls = 'bg-amber-50 text-amber-800 border-amber-200'; }
+const pihakPeminjam = String(p.pihak_peminjam || (kategori === 'Eksternal' ? (pemberi || pengaju || 'Pihak Eksternal') : (pengaju || pemberi || 'Kas Internal MQ12'))).trim();
+rows.push({
+id_pinj: pid,
+tgl_pinjam_iso: tglIso,
+tgl_pinjam_dual: tglIso ? fmtDual(tglIso) : '-',
+jatuh_tempo_iso: tempoIso,
+jatuh_tempo_dual: tempoIso ? fmtDual(tempoIso) : '-',
+kategori_piutang: kategori,
+pihak_peminjam: pihakPeminjam,
+keterangan: String(p.keterangan || p.keperluan || '-').trim(),
+nominal: nominal,
+sudah_diangsur: sudahDiangsur,
+sisa_piutang: sisaPiutang,
+persen_progres: persenProgres,
+is_lunas: isLunas,
+status_piutang: statusPiutang,
+umur_hari: umurHari,
+aging_label: agingLabel,
+aging_cls: agingCls,
+is_jatuh_tempo: isJatuhTempo,
+lewat_hari: lewatHari,
+riwayat_angsuran: numberedHist
+});
+});
+// Pengurutan: Belum Lunas di atas (umur terlama -> terbaru), Lunas di bawah
+rows.sort(function(a, b) {
+if (a.is_lunas !== b.is_lunas) return a.is_lunas ? 1 : -1;
+if (!a.is_lunas) {
+if (b.umur_hari !== a.umur_hari) return b.umur_hari - a.umur_hari;
+return String(a.tgl_pinjam_iso || '').localeCompare(String(b.tgl_pinjam_iso || ''));
+}
+return String(b.tgl_pinjam_iso || '').localeCompare(String(a.tgl_pinjam_iso || ''));
+});
+const totalPiutang = rows.reduce(function(a, r) { return a + r.nominal; }, 0);
+const totalDiangsur = rows.reduce(function(a, r) { return a + r.sudah_diangsur; }, 0);
+const totalSisa = rows.reduce(function(a, r) { return a + r.sisa_piutang; }, 0);
+const totalPersenTerbayar = totalPiutang > 0 ? Math.min(100, Math.round((totalDiangsur / totalPiutang) * 100)) : 0;
+const overdueRows = rows.filter(function(r) { return r.is_jatuh_tempo; });
+return {
+scopeKey: scopeKey,
+scopeLabel: scopeLabel,
+todayWib: todayWib,
+rows: rows,
+totalPiutang: totalPiutang,
+totalDiangsur: totalDiangsur,
+totalPersenTerbayar: totalPersenTerbayar,
+totalSisa: totalSisa,
+countBelumLunas: rows.filter(function(r) { return !r.is_lunas; }).length,
+countLunas: rows.filter(function(r) { return r.is_lunas; }).length,
+countJatuhTempo: overdueRows.length,
+totalNominalJatuhTempo: overdueRows.reduce(function(a, r) { return a + r.sisa_piutang; }, 0)
+};
+};
+window.openPiutangRincianModal = function(piutangId) {
+const pid = String(piutangId || '').trim();
+let item = (window.__lastPiutangReportMap && window.__lastPiutangReportMap[pid]) || null;
+if (!item) {
+const all = window.computePiutangOrganisasiReportData({ periodMode: 'semua', piutangScope: 'semua' });
+item = (all.rows || []).find(function(r) { return r.id_pinj === pid; }) || null;
+}
+if (!item) {
+if (window.showToast) window.showToast('Data rincian piutang tidak ditemukan.', 'error');
+return;
+}
+const fmtRp = window.formatRupiah || function(n) { return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID'); };
+const hist = Array.isArray(item.riwayat_angsuran) ? item.riwayat_angsuran : [];
+const totalHist = hist.reduce(function(a, h) { return a + (Number(h.nominal) || 0); }, 0);
+const totalTampil = Math.max(totalHist, item.sudah_diangsur);
+const agingBadge = item.is_lunas
+? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Lunas dlm ' + item.umur_hari + ' Hari</span>'
+: '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ' + item.aging_cls + '">' + item.umur_hari + ' Hari (' + window.escapeHtml(item.aging_label) + ')</span>' + (item.lewat_hari > 0 ? ' <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">Lewat ' + item.lewat_hari + ' Hari</span>' : '');
+const histBodyHtml = hist.length === 0
+? '<tr><td colspan="6" class="py-8 px-4 text-center text-slate-400"><i class="fas fa-receipt text-xl text-slate-300 block mb-1.5"></i><div class="font-bold text-slate-600">Belum ada riwayat angsuran masuk</div><div class="text-[10.5px] mt-0.5">Pembayaran angsuran yang dicatat Bendahara akan tampil otomatis di tabel ini.</div></td></tr>'
+: hist.map(function(h, idx) {
+return '<tr class="border-b border-slate-100 hover:bg-slate-50/70">' +
+'<td class="py-2 px-2.5 text-center tabular-nums">' + (idx + 1) + '</td>' +
+'<td class="py-2 px-2.5 font-extrabold text-indigo-800 whitespace-nowrap">Angsuran Ke-' + (h.angsuran_ke || (idx + 1)) + '</td>' +
+'<td class="py-2 px-2.5 whitespace-nowrap">' + window.escapeHtml(h.tanggal_dual || h.tanggal || '-') + '</td>' +
+'<td class="py-2 px-2.5 text-right font-extrabold text-emerald-700 tabular-nums whitespace-nowrap">' + fmtRp(h.nominal) + '</td>' +
+'<td class="py-2 px-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[10px]">' + window.escapeHtml(h.metode || 'Cash') + '</span></td>' +
+'<td class="py-2 px-2.5 text-slate-600">' + window.escapeHtml(h.keterangan || '-') + '</td>' +
+'</tr>';
+}).join('');
+const html =
+'<div id="modal-piutang-rincian-body" class="space-y-4 text-xs">' +
+'<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">' +
+'<div class="flex flex-wrap items-start justify-between gap-2">' +
+'<div>' +
+'<div class="flex flex-wrap items-center gap-1.5">' +
+'<span class="font-extrabold text-slate-900 text-sm">' + window.escapeHtml(item.pihak_peminjam) + '</span>' +
+'<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + (item.kategori_piutang === 'Internal' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-800 border-indigo-200') + '">' + window.escapeHtml(item.kategori_piutang) + '</span>' +
+'<span class="font-mono text-[10px] text-slate-400">' + window.escapeHtml(item.id_pinj) + '</span>' +
+'</div>' +
+'<div class="text-[11px] text-slate-600 mt-1">' + window.escapeHtml(item.keterangan || '-') + '</div>' +
+'</div>' +
+'<div class="flex flex-wrap items-center gap-1">' + agingBadge + '</div>' +
+'</div>' +
+'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-2 border-t border-slate-200/80">' +
+'<div><span class="text-slate-500 font-semibold">Tanggal Pinjam:</span> <strong class="text-slate-800">' + window.escapeHtml(item.tgl_pinjam_dual) + '</strong></div>' +
+'<div><span class="text-slate-500 font-semibold">Jatuh Tempo:</span> <strong class="' + (item.is_jatuh_tempo ? 'text-rose-600' : 'text-slate-800') + '">' + window.escapeHtml(item.jatuh_tempo_dual) + '</strong></div>' +
+'</div>' +
+'<div class="grid grid-cols-3 gap-2 text-center">' +
+'<div class="p-2 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500 font-bold uppercase">Pokok Piutang</div><div class="font-extrabold text-slate-900 tabular-nums mt-0.5">' + fmtRp(item.nominal) + '</div></div>' +
+'<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] text-emerald-700 font-bold uppercase">Sudah Diangsur</div><div class="font-extrabold text-emerald-700 tabular-nums mt-0.5">' + fmtRp(item.sudah_diangsur) + '</div></div>' +
+'<div class="p-2 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[10px] text-rose-700 font-bold uppercase">Sisa Piutang</div><div class="font-extrabold text-rose-700 tabular-nums mt-0.5">' + fmtRp(item.sisa_piutang) + '</div></div>' +
+'</div>' +
+'<div>' +
+'<div class="flex items-center justify-between text-[10.5px] font-bold mb-1"><span class="text-slate-600">Progres Pelunasan (' + window.escapeHtml(item.status_piutang) + ')</span><span class="text-[#000080] tabular-nums">' + item.persen_progres + '%</span></div>' +
+'<div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full rounded-full ' + (item.is_lunas ? 'bg-emerald-500' : 'mq-grad-purple-navy') + '" style="width:' + item.persen_progres + '%"></div></div>' +
+'</div>' +
+'</div>' +
+'<div class="space-y-2">' +
+'<div class="font-extrabold text-slate-800 text-xs flex items-center gap-1.5"><i class="fas fa-history text-[#5B21B6]"></i> Tabel Riwayat Pembayaran / Angsuran</div>' +
+'<div class="overflow-x-auto border border-slate-200 rounded-2xl">' +
+'<table class="w-full text-left text-[11px]">' +
+'<thead class="bg-[#000080] text-white text-[10px] uppercase">' +
+'<tr>' +
+'<th class="py-2 px-2.5 text-center">No</th>' +
+'<th class="py-2 px-2.5">Angsuran Ke-</th>' +
+'<th class="py-2 px-2.5">Tanggal Bayar (Masehi / Hijriyyah)</th>' +
+'<th class="py-2 px-2.5 text-right">Nominal Bayar (Rp)</th>' +
+'<th class="py-2 px-2.5">Metode</th>' +
+'<th class="py-2 px-2.5">Keterangan</th>' +
+'</tr>' +
+'</thead>' +
+'<tbody>' + histBodyHtml + '</tbody>' +
+'<tfoot class="bg-slate-50 border-t-2 border-slate-200 font-extrabold">' +
+'<tr>' +
+'<td colspan="3" class="py-2.5 px-2.5 text-right uppercase text-slate-700">Total Terbayar</td>' +
+'<td class="py-2.5 px-2.5 text-right text-emerald-700 tabular-nums whitespace-nowrap">' + fmtRp(totalTampil) + '</td>' +
+'<td colspan="2" class="py-2.5 px-2.5 text-[10px] text-slate-500">' + hist.length + ' kali pembayaran</td>' +
+'</tr>' +
+'</tfoot>' +
+'</table>' +
+'</div>' +
+'</div>' +
+'<div class="flex justify-end pt-1"><button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Tutup</button></div>' +
+'</div>';
+if (typeof window.openModal === 'function') {
+window.openModal('Rincian Pembayaran Piutang — ' + item.id_pinj, html);
+}
 };
 window.exportActivePusatLaporanExcel = function() {
 const st = window.__pusatLaporanState;
