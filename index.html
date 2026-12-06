@@ -2535,7 +2535,7 @@ return window.getFinanceProgramMeta(formObj).isWajib;
 /* --------------------------------------------------------------------------
 SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
 -------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.06.2115';
+window.MQ12_APP_VERSION = 'v2026.12.06.2139';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -3215,7 +3215,20 @@ if (!d || isNaN(d.getTime())) return '';
 return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 };
 window.HIJRI_MONTHS_ID = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban", 'Ramadhan', 'Syawal', 'Zulkaidah', 'Zulhijah'];
+window.MASEHI_DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+window.MASEHI_MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 window.__serverTimeOffsetMs = 0;
+window.gregorianToHijriArithmetic = function(y, m, d) {
+let gy = Number(y), gm = Number(m), gd = Number(d);
+if (gm < 3) { gy -= 1; gm += 12; }
+const a = Math.floor(gy / 100), b = 2 - a + Math.floor(a / 4);
+const jd = Math.floor(365.25 * (gy + 4716)) + Math.floor(30.6001 * (gm + 1)) + gd + b - 1524;
+const z = jd - 1948440 + 10632, n = Math.floor((z - 1) / 10631), z2 = z - 10631 * n + 354;
+const j = Math.floor((10985 - z2) / 5316) * Math.floor((50 * z2) / 17719) + Math.floor(z2 / 5670) * Math.floor((43 * z2) / 15238);
+const z3 = z2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+const hm = Math.floor((24 * z3) / 709), hd = z3 - Math.floor((709 * hm) / 24), hy = 30 * n + j - 30;
+return { day: Math.max(1, Math.min(30, hd)), month: Math.max(1, Math.min(12, hm)), year: hy };
+};
 window.syncServerClock = function(serverNowMs) {
 const ms = Number(serverNowMs);
 if (!isNaN(ms) && ms > 1700000000000) {
@@ -3267,13 +3280,32 @@ if (pt.type === 'day') hd = parseInt(pt.value, 10);
 else if (pt.type === 'month') hm = parseInt(pt.value, 10);
 else if (pt.type === 'year') hy = parseInt(pt.value, 10);
 });
-if (hd >= 1 && hm >= 1 && hm <= 12 && hy > 1300) {
-return hd + ' ' + window.HIJRI_MONTHS_ID[hm - 1] + ' ' + hy + ' H';
+if (hd >= 1 && hd <= 30 && hm >= 1 && hm <= 12 && hy >= 1350 && hy <= 1600) {
+return String(hd).padStart(2, '0') + ' ' + window.HIJRI_MONTHS_ID[hm - 1] + ' ' + hy + ' H';
 }
 } catch (e) {}
-return '-';
+const ar = window.gregorianToHijriArithmetic(shifted.getUTCFullYear(), shifted.getUTCMonth() + 1, shifted.getUTCDate());
+return String(ar.day).padStart(2, '0') + ' ' + window.HIJRI_MONTHS_ID[(ar.month - 1 + 12) % 12] + ' ' + ar.year + ' H';
 };
 window.formatTanggalHijriyah = window.toHijriDateStr;
+window.formatDualDateWIB = function(dateInput, withTime, customAdj) {
+const d = dateInput ? window.parseDateSafe(dateInput) : window.getServerNowDate();
+if (!d) return '-';
+const wibMs = d.getTime() + 7 * 3600000;
+const wd = new Date(wibMs);
+const hari = window.MASEHI_DAYS_ID[wd.getUTCDay()] || 'Hari';
+const dd = String(wd.getUTCDate()).padStart(2, '0');
+const bln = window.MASEHI_MONTHS_ID[wd.getUTCMonth()] || 'Januari';
+const yyyy = wd.getUTCFullYear();
+const hijri = window.toHijriDateStr(d, customAdj);
+if (withTime === true) {
+const hh = String(wd.getUTCHours()).padStart(2, '0');
+const mi = String(wd.getUTCMinutes()).padStart(2, '0');
+const ss = String(wd.getUTCSeconds()).padStart(2, '0');
+return hari + ', ' + dd + ' ' + bln + ' ' + yyyy + ' M / ' + hijri + ' • ' + hh + ':' + mi + ':' + ss + ' WIB';
+}
+return dd + ' ' + bln + ' ' + yyyy + ' M / ' + hijri;
+};
 window.formatTanggalMasehi = function(dateInput) {
 const d = dateInput ? window.parseDateSafe(dateInput) : window.getServerNowDate();
 if (!d) return '-';
@@ -3343,21 +3375,10 @@ const hijri = window.toHijriDateStr(d);
 return '<div class="leading-tight"><span class="font-bold text-slate-800 text-xs block">' + masehi + '</span><span class="text-[10px] text-indigo-600 font-medium block mt-0.5">' + hijri + '</span></div>';
 };
 window.formatDualDateText = function(dateInput) {
-const d = window.parseDateSafe(dateInput);
-if (!d) return '-';
-const masehi = window.formatMasehi(d);
-const hijri = window.toHijriDateStr(d);
-return masehi + ' • ' + hijri;
+return window.formatDualDateWIB(dateInput, false);
 };
 window.getRealTimeDualDateWibStr = function(dateObj) {
-const d = dateObj instanceof Date ? dateObj : new Date();
-const masehi = window.formatMasehi(d);
-const hijri = window.toHijriDateStr(d);
-let jamWib = '';
-try {
-jamWib = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace('.', ':');
-} catch (e) {}
-return masehi + ' • ' + hijri + (jamWib ? ' (' + jamWib + ' WIB)' : '');
+return window.formatDualDateWIB(dateObj instanceof Date ? dateObj : window.getServerNowDate(), true);
 };
 window.parseWibDateTimeSafe = function(tsInput) {
 if (!tsInput) return null;
@@ -9860,19 +9881,19 @@ reader.readAsDataURL(source);
 window.removeSignatureBackground = function(file, opts) {
 return window.processTransparentAsset(file, Object.assign({ mode: 'ttd', maxWidth: 640, padding: 8 }, opts || {}));
 };
-/* Update Tanggal Topbar & Seluruh Layar Real-Time WIB (Otomatis Berganti 00:00:00 WIB + Kalibrasi Hijriyyah) */
+/* Update Tanggal Topbar & Seluruh Layar Real-Time WIB (Format Ganda Masehi / Hijriyyah Selalu Bersamaan) */
 window.updateTopbarDate = function() {
 const now = window.getServerNowDate ? window.getServerNowDate() : new Date();
-const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' };
-const dateMasehi = now.toLocaleDateString('id-ID', options);
+const dualFull = window.formatDualDateWIB(now, true);
+const dualShort = window.formatDualDateWIB(now, false);
+const mLong = window.formatTanggalMasehi(now) + ' M';
 const hijri = window.toHijriDateStr(now);
-const jamWib = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
 const el = document.getElementById('topbar-date-display');
-if (el) el.innerText = dateMasehi + ' • ' + hijri + ' • ' + jamWib + ' WIB';
+if (el) el.innerText = dualFull;
 const mobEl = document.getElementById('mobile-active-date-line');
-if (mobEl) mobEl.innerText = window.formatTanggalMasehi(now) + ' • ' + hijri;
+if (mobEl) mobEl.innerText = dualShort;
 if (typeof document !== 'undefined' && document.querySelectorAll) {
-const mLong = window.formatTanggalMasehi(now);
+document.querySelectorAll('[data-realtime-kop-dual]').forEach(n => { n.textContent = dualShort; });
 document.querySelectorAll('[data-realtime-kop-masehi]').forEach(n => { n.textContent = mLong; });
 document.querySelectorAll('[data-realtime-kop-hijri]').forEach(n => { n.textContent = hijri; });
 }
@@ -9882,8 +9903,7 @@ window.updateTopbarDate();
 if (typeof window.updateRfidKioskLiveClock === 'function') window.updateRfidKioskLiveClock();
 const prevEl = document.getElementById('sys-hijri-live-preview');
 if (prevEl) {
-const now = window.getServerNowDate();
-prevEl.textContent = window.formatTanggalMasehi(now) + ' • ' + window.toHijriDateStr(now);
+prevEl.textContent = window.formatDualDateWIB(window.getServerNowDate(), true);
 }
 };
 window.startRealtimeWibDateSync = function() {
@@ -13070,22 +13090,35 @@ if (bIdLow && !superAdminIdSet.has(bIdLow)) paidIds.add(bIdLow);
 });
 const jumlahMuridLunas = paidIds.size;
 const persenLunas = Math.min(100, Math.round((jumlahMuridLunas / Math.max(1, totalMuridAktif)) * 100));
+const canMigrateLegacy = Boolean(
+(window.isSA && window.isSA((window.state.currentUser || {}).role)) ||
+String((window.state.currentUser || {}).role || '').toLowerCase().indexOf('bendahara') !== -1 ||
+(window.canManageBillingSchedule && window.canManageBillingSchedule('finance'))
+);
+const fJudulEscAttr = window.escapeHtml(fJudul).replace(/'/g, '&#39;');
+const isBulananProg = String(f.siklus_tagihan || '').toLowerCase() === 'bulanan' || (window.isMatriksBulananForm && window.isMatriksBulananForm(f));
+const dueDayBul = Math.max(1, Math.min(28, parseInt(f.tanggal_jatuh_tempo_bulanan, 10) || 10));
 const actionBtnsHtml = `
-${(window.isMatriksBulananForm && window.isMatriksBulananForm(f)) ? `
+${isBulananProg ? `
 <button type="button" onclick="window.openMulazammahForProgram('${window.escapeHtml(fId)}')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Lihat Matriks Jan–Des">
 <i class="fas fa-table mr-1"></i>Matriks
+</button>
+` : ''}
+${canMigrateLegacy ? `
+<button type="button" onclick="window.openTautkanRiwayatLamaModal('${window.escapeHtml(fId)}', '${fJudulEscAttr}')" class="px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Tautkan Riwayat Transaksi Lama">
+<i class="fas fa-link mr-1"></i>Tautkan Riwayat Lama
 </button>
 ` : ''}
 ${(typeof window.checkRbacAccess === 'function' && window.checkRbacAccess('finance', '', 'ubah')) ? `
 <button type="button" onclick="window.kirimTagihanFinanceProgram('${window.escapeHtml(fId)}')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Kirim Tagihan">
 <i class="fas fa-paper-plane mr-1"></i>Tagih
 </button>
-<button type="button" onclick="window.openEditFormFinance('${window.escapeHtml(fId)}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Edit Judul">
+<button type="button" onclick="window.openEditFormFinance('${window.escapeHtml(fId)}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Edit Program &amp; Jadwal">
 <i class="fas fa-edit"></i>
 </button>
 ` : ''}
 ${(typeof window.checkRbacAccess === 'function' && window.checkRbacAccess('finance', '', 'hapus')) ? `
-<button type="button" onclick="window.hapusFormFinance('${window.escapeHtml(fId)}', '${window.escapeHtml(fJudul)}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Hapus Program">
+<button type="button" onclick="window.hapusFormFinance('${window.escapeHtml(fId)}', '${fJudulEscAttr}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold transition-all cursor-pointer" title="Hapus Program">
 <i class="fas fa-trash-alt"></i>
 </button>
 ` : ''}
@@ -13095,7 +13128,7 @@ progDesktopRows += `
 <td class="py-3.5 px-4">
 <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${window.escapeHtml(fJudul)}</div>
 <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${window.escapeHtml(f.deskripsi || 'Program penagihan resmi Finance MAQOOSHIDUL QUR-AAN 12.')}</div>
-${f.default_jatuh_tempo ? `<div class="flex flex-wrap items-center gap-1.5 mt-1"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200"><i class="fas fa-calendar-alt mr-1"></i>Tempo: ${window.escapeHtml(f.default_jatuh_tempo)}</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${f.auto_notif_jatuh_tempo ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">Auto 3x: ${f.auto_notif_jatuh_tempo ? 'ON' : 'OFF'}</span></div>` : ''}
+${(isBulananProg || f.default_jatuh_tempo) ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${isBulananProg ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200"><i class="fas fa-redo mr-1"></i>Rutin Bulanan • Tiap Tgl ${dueDayBul}</span>` : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200"><i class="fas fa-calendar-alt mr-1"></i>Tempo: ${window.escapeHtml(window.formatDualDateWIB ? window.formatDualDateWIB(f.default_jatuh_tempo, false) : f.default_jatuh_tempo)}</span>`}<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${f.auto_notif_jatuh_tempo ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">Auto 3x: ${f.auto_notif_jatuh_tempo ? 'ON' : 'OFF'}</span></div>` : ''}
 </td>
 <td class="py-3.5 px-4 whitespace-nowrap">
 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${pMeta.badgeCls}">${window.escapeHtml(fKat)}</span>
@@ -16032,6 +16065,7 @@ if (!isNaN(parsed.getTime())) d = parsed;
 }
 }
 if (!d || isNaN(d.getTime())) d = (typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date());
+if (typeof window.formatDualDateWIB === 'function') return window.formatDualDateWIB(d, true);
 const wibMs = d.getTime() + (7 * 60 * 60 * 1000);
 const wd = new Date(wibMs);
 const dayName = daysId[wd.getUTCDay()] || 'Hari';
@@ -16042,7 +16076,7 @@ const hhStr = String(wd.getUTCHours()).padStart(2, '0');
 const miStr = String(wd.getUTCMinutes()).padStart(2, '0');
 const ssStr = String(wd.getUTCSeconds()).padStart(2, '0');
 const hijriStr = typeof window.toHijriDateStr === 'function' ? window.toHijriDateStr(d) : '';
-return dayName + ', ' + ddStr + ' ' + monthName + ' ' + yyyyStr + (hijriStr && hijriStr !== '-' ? (' • ' + hijriStr) : '') + ' • ' + hhStr + ':' + miStr + ':' + ssStr + ' WIB';
+return dayName + ', ' + ddStr + ' ' + monthName + ' ' + yyyyStr + ' M / ' + hijriStr + ' • ' + hhStr + ':' + miStr + ':' + ssStr + ' WIB';
 };
 window.getLogTanggalIso = function(log) {
 if (!log) return '';
@@ -21515,20 +21549,20 @@ return String(raw).replace(/\s+A\.?H\.?\b/i, ' H').trim();
 };
 window.formatMq12TanggalDualParts = function(dateInput) {
 if (!dateInput) return { masehi: '-', hijriyyah: '-', combined: '-' };
-const masehi = typeof window.formatMasehi === 'function' ? window.formatMasehi(dateInput) : String(dateInput);
+const masehi = typeof window.formatTanggalMasehi === 'function' ? (window.formatTanggalMasehi(dateInput) + ' M') : String(dateInput);
 const hijriyyah = window.formatMq12HijriClean(dateInput);
-if (!masehi || masehi === '-') return { masehi: '-', hijriyyah: '-', combined: '-' };
+const combined = typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(dateInput, false) : (hijriyyah && hijriyyah !== '-' ? (masehi + ' / ' + hijriyyah) : masehi);
 return {
 masehi: masehi,
 hijriyyah: hijriyyah,
-combined: hijriyyah && hijriyyah !== '-' ? (masehi + ' • ' + hijriyyah) : masehi
+combined: combined
 };
 };
 window.getMq12TanggalCetakDual = function() {
-const now = new Date();
+const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
 const parts = window.formatMq12TanggalDualParts(now);
-const rtRaw = typeof window.getRealTimeDualDateWibStr === 'function'
-? window.getRealTimeDualDateWibStr(now)
+const rtRaw = typeof window.formatDualDateWIB === 'function'
+? window.formatDualDateWIB(now, true)
 : parts.combined;
 return {
 masehi: parts.masehi,
@@ -21684,11 +21718,12 @@ return Boolean(hit && hit.is_matriks_bulanan);
 };
 window.isMatriksBulananForm = function(formObj) {
 if (!formObj) return false;
+if (String(formObj.siklus_tagihan || '').trim().toLowerCase() === 'bulanan') return true;
 if (formObj.is_matriks_bulanan === true) return true;
 if (formObj.fields_json) {
 try {
 const fj = typeof formObj.fields_json === 'string' ? JSON.parse(formObj.fields_json) : formObj.fields_json;
-if (fj && fj.is_matriks_bulanan === true) return true;
+if (fj && (fj.siklus_tagihan === 'bulanan' || fj.is_matriks_bulanan === true)) return true;
 if (fj && fj.kategori && window.isMatriksBulananKategori(fj.kategori)) return true;
 } catch (e) {}
 }
@@ -22216,12 +22251,16 @@ if (!lastMetode) lastMetode = r.metode_pembayaran || r.metode || meta.metode_pem
 if (!lastProgram) lastProgram = r.nama_program || '';
 }
 });
-let cellStatus = 'belum';
+const joinIso = window.normalizeDateToIso ? window.normalizeDateToIso(m.tgl_daftar || m.tgl_gabung || '') : '';
+const joinYm = joinIso ? joinIso.slice(0, 7) : '';
+const isBeforeJoin = Boolean(joinYm && ym < joinYm && !hasVerified && !hasPending);
+let cellStatus = isBeforeJoin ? 'pra_gabung' : 'belum';
 let cellNominal = 0;
 if (hasVerified) {
-cellStatus = 'lunas';
+cellStatus = (monthlyTarget <= 0 || verifiedNom >= monthlyTarget) ? 'lunas' : 'pending';
 cellNominal = verifiedNom;
-lunasCount++;
+if (cellStatus === 'lunas') lunasCount++;
+else pendingCount++;
 totalBayar += verifiedNom;
 monthTotals[mIdx] += verifiedNom;
 } else if (hasPending) {
@@ -22248,9 +22287,10 @@ program: lastProgram,
 records: recs
 };
 });
-const targetTotal = monthlyTarget > 0 ? (months.length * monthlyTarget) : 0;
+const billableMonthsCount = cells.filter(function(c) { return c.status !== 'pra_gabung'; }).length;
+const targetTotal = monthlyTarget > 0 ? (billableMonthsCount * monthlyTarget) : 0;
 const tunggakan = targetTotal > 0 ? Math.max(0, targetTotal - totalBayar) : 0;
-const persen = months.length > 0 ? Math.round((lunasCount / months.length) * 100) : 0;
+const persen = billableMonthsCount > 0 ? Math.round((lunasCount / billableMonthsCount) * 100) : 100;
 return {
 id_anggota: idStr,
 no_kta: ktaStr || idStr,
@@ -31589,7 +31629,8 @@ window.renderPusatLaporan();
 };
 window.__lapBuildKopHtml = function(titleText, subtitleText) {
 const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
-const masehi = typeof window.formatTanggalMasehi === 'function' ? window.formatTanggalMasehi(now) : now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+const dualStr = typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '';
+const masehi = (typeof window.formatTanggalMasehi === 'function' ? window.formatTanggalMasehi(now) : now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })) + ' M';
 const hijri = typeof window.formatTanggalHijriyah === 'function' ? window.formatTanggalHijriyah(now) : '';
 return '<div class="pb-3 mb-3 border-b-2 border-[#000080] flex items-center justify-between gap-4">' +
 '<div class="flex items-center gap-3">' +
@@ -31603,8 +31644,7 @@ return '<div class="pb-3 mb-3 border-b-2 border-[#000080] flex items-center just
 '</div>' +
 '</div>' +
 '<div class="text-right text-[10px] text-slate-600 shrink-0 leading-snug">' +
-'<div data-realtime-kop-masehi class="font-bold text-slate-800">' + window.escapeHtml(masehi) + '</div>' +
-(hijri ? '<div data-realtime-kop-hijri class="text-[#5B21B6] font-semibold">' + window.escapeHtml(hijri) + '</div>' : '') +
+'<div data-realtime-kop-dual class="font-bold text-slate-800">' + window.escapeHtml(dualStr || (masehi + (hijri ? ' / ' + hijri : ''))) + '</div>' +
 '</div>' +
 '</div>';
 };
@@ -33534,12 +33574,20 @@ if (e.target) e.target.value = '';
 }
 return;
 }
-// Modul selain KEANGGOTAAN
+// Modul selain KEANGGOTAAN (normalisasi kolom periode_bulan untuk Import Excel Finance/Mulazammah)
+const normalizedRows = modul === 'FINANCE'
+? rawRows.map(r => {
+const copy = Object.assign({}, r);
+const rawPer = copy.periode_bulan || copy['Periode Bulan'] || copy['Untuk Periode Bulan'] || copy['periode_bulan'] || copy.Periode || copy.periode || '';
+if (rawPer) copy.periode_bulan = String(rawPer).trim();
+return copy;
+})
+: rawRows;
 const res = await window.callBackend('bulkImport', {
 modul: modul,
 type: modul,
-rows: rawRows,
-data: rawRows
+rows: normalizedRows,
+data: normalizedRows
 });
 if (res && res.success) {
 window.showToast('Berhasil mengimpor ' + rawRows.length + ' data ' + modul + '.', 'success');
@@ -33835,8 +33883,10 @@ const formObj = (window.state.customForms || []).find(f =>
 (namaProgram && String(f.nama_form || f.judul || f.nama_program || '').trim().toLowerCase() === String(namaProgram).trim().toLowerCase())
 ) || null;
 const isMatriksBulanan = (typeof window.isMatriksBulananForm === 'function' && window.isMatriksBulananForm(formObj)) ||
+(formObj && String(formObj.siklus_tagihan || '').toLowerCase() === 'bulanan') ||
 String(namaProgram || '').toLowerCase().indexOf('mulazammah bulanan') !== -1 ||
-String(namaProgram || '').toLowerCase().indexOf('mulazamah bulanan') !== -1;
+String(namaProgram || '').toLowerCase().indexOf('mulazamah bulanan') !== -1 ||
+!String(namaProgram || '').trim();
 const isProgramLocked = Boolean(String(namaProgram || '').trim());
 const tglIso = typeof window.getTodayWibIso === 'function' ? window.getTodayWibIso() : new Date().toISOString().split('T')[0];
 const tglDualRealtime = typeof window.getRealTimeDualDateWibStr === 'function'
@@ -33889,7 +33939,7 @@ ${isProgramLocked
 ${isMatriksBulanan ? `
 <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-2.5 min-w-0">
 <div class="text-[11px] font-extrabold text-indigo-950 uppercase flex items-center gap-1.5">
-<i class="fas fa-calendar-alt text-purple-700"></i> Periode Bulan Pembayaran (Mulazammah Bulanan)
+<i class="fas fa-calendar-alt text-purple-700"></i> Untuk Periode Bulan (YYYY-MM)
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div class="min-w-0">
@@ -34157,7 +34207,8 @@ tglHariIni,
 ];
 const res = await window.callBackend('saveRecord', {
 sheetName: 'Pengajuan_Bayar',
-rowArray: rowArray
+rowArray: rowArray,
+periode_bulan: periodeBulanYm
 });
 if (res && res.success) {
 window.showToast('Pembayaran (' + metodeRaw + ') berhasil diajukan, menunggu verifikasi Finance.', 'success');
@@ -38447,10 +38498,22 @@ ${katOptsHtml}
 <label for="form-penagihan-deskripsi" class="block font-bold text-slate-700 uppercase mb-1">Deskripsi &amp; Instruksi Pembayaran</label>
 <textarea id="form-penagihan-deskripsi" rows="2" placeholder="Petunjuk transfer atau ketentuan..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">${window.escapeHtml(draft.deskripsi || '')}</textarea>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 items-center">
+<div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-3">
 <div>
+<label for="form-penagihan-siklus" class="block font-bold text-slate-700 uppercase mb-1">Siklus Tagihan</label>
+<select id="form-penagihan-siklus" onchange="window.onFormPenagihanSiklusChange(this.value, 'create')" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600 cursor-pointer">
+<option value="insidental"${(draft.siklus_tagihan === 'insidental' || (!draft.siklus_tagihan && selKat.toLowerCase().indexOf('bulanan') === -1)) ? ' selected' : ''}>Sekali Bayar / Insidental</option>
+<option value="bulanan"${(draft.siklus_tagihan === 'bulanan' || (!draft.siklus_tagihan && selKat.toLowerCase().indexOf('bulanan') !== -1)) ? ' selected' : ''}>Rutin Bulanan (1 Program, Tercatat per Bulan)</option>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+<div id="create-due-date-wrap" class="${(draft.siklus_tagihan === 'bulanan' || (!draft.siklus_tagihan && selKat.toLowerCase().indexOf('bulanan') !== -1)) ? 'hidden' : ''}">
 <label for="form-penagihan-due-date" class="block font-bold text-slate-700 uppercase mb-1">Tanggal Jatuh Tempo Utama</label>
 <input type="date" id="form-penagihan-due-date" value="${window.escapeHtml(draft.default_jatuh_tempo || '')}" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+</div>
+<div id="create-due-day-wrap" class="${(draft.siklus_tagihan === 'bulanan' || (!draft.siklus_tagihan && selKat.toLowerCase().indexOf('bulanan') !== -1)) ? '' : 'hidden'}">
+<label for="form-penagihan-due-day" class="block font-bold text-slate-700 uppercase mb-1">Tanggal Jatuh Tempo Rutin Tiap Bulan (Tanggal 1–28)</label>
+<input type="number" min="1" max="28" id="form-penagihan-due-day" value="${Number(draft.tanggal_jatuh_tempo_bulanan || 10)}" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-extrabold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-purple-600">
 </div>
 <div class="flex items-center justify-between gap-2 pt-2 sm:pt-4">
 <div>
@@ -38461,6 +38524,7 @@ ${katOptsHtml}
 <input type="checkbox" id="form-penagihan-auto-notif" ${draft.auto_notif_jatuh_tempo ? 'checked' : ''} class="sr-only peer">
 <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:bg-purple-700"></div>
 </label>
+</div>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -38492,7 +38556,9 @@ const rawMode = String((document.getElementById('form-penagihan-mode-nominal') |
 const modeNominal = (rawMode === 'SUKARELA' || rawMode === 'BEBAS') ? 'SUKARELA' : 'TETAP';
 const rawNominal = window.parseNominalBersih ? window.parseNominalBersih((document.getElementById('form-penagihan-nominal') || {}).value) : (Number((document.getElementById('form-penagihan-nominal') || {}).value) || 0);
 const deskripsi = ((document.getElementById('form-penagihan-deskripsi') || {}).value || '').trim();
-const defaultDue = ((document.getElementById('form-penagihan-due-date') || {}).value || '').trim();
+const siklusTagihan = String((document.getElementById('form-penagihan-siklus') || {}).value || 'insidental').trim().toLowerCase() === 'bulanan' ? 'bulanan' : 'insidental';
+const dueDayBulanan = Math.max(1, Math.min(28, parseInt((document.getElementById('form-penagihan-due-day') || {}).value, 10) || 10));
+const defaultDue = siklusTagihan === 'bulanan' ? '' : ((document.getElementById('form-penagihan-due-date') || {}).value || '').trim();
 const autoNotif = Boolean((document.getElementById('form-penagihan-auto-notif') || {}).checked);
 const rekeningInfo = ((document.getElementById('form-penagihan-rekening') || {}).value || '').trim();
 const qrisUrl = ((document.getElementById('form-penagihan-qris') || {}).value || '').trim();
@@ -38503,7 +38569,7 @@ return;
 const finalNominal = modeNominal === 'TETAP' ? rawNominal : 0;
 if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
 const idForm = 'FORM-' + Date.now();
-const fieldsMetaStr = JSON.stringify({ kategori: kategori, is_matriks_bulanan: Boolean(isMatriksBulanan), default_jatuh_tempo: defaultDue, auto_notif_jatuh_tempo: autoNotif });
+const fieldsMetaStr = JSON.stringify({ kategori: kategori, is_matriks_bulanan: Boolean(isMatriksBulanan || siklusTagihan === 'bulanan'), siklus_tagihan: siklusTagihan, tanggal_jatuh_tempo_bulanan: dueDayBulanan, default_jatuh_tempo: defaultDue, auto_notif_jatuh_tempo: autoNotif });
 const rowArray = [
 idForm,
 modul,
@@ -38516,7 +38582,9 @@ qrisUrl || '',
 fieldsMetaStr,
 'Aktif',
 defaultDue,
-autoNotif ? 'TRUE' : 'FALSE'
+autoNotif ? 'TRUE' : 'FALSE',
+siklusTagihan,
+dueDayBulanan
 ];
 const res = await window.callBackend('saveRecord', {
 sheetName: 'Custom_Forms',
@@ -38533,7 +38601,9 @@ qris_url: qrisUrl || '',
 fields_json: fieldsMetaStr,
 status_aktif: 'Aktif',
 default_jatuh_tempo: defaultDue,
-auto_notif_jatuh_tempo: autoNotif
+auto_notif_jatuh_tempo: autoNotif,
+siklus_tagihan: siklusTagihan,
+tanggal_jatuh_tempo_bulanan: dueDayBulanan
 });
 if (res && res.success) {
 window.__buatFormPenagihanDraft = null;
@@ -38587,10 +38657,22 @@ const html = `
 <label class="block font-bold text-slate-700 uppercase mb-1">Deskripsi (Opsional)</label>
 <textarea id="edit-form-fin-deskripsi" rows="2" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">${window.escapeHtml(formObj.deskripsi || '')}</textarea>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 items-center">
+<div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-3">
 <div>
+<label for="edit-form-fin-siklus" class="block font-bold text-slate-700 uppercase mb-1">Siklus Tagihan</label>
+<select id="edit-form-fin-siklus" onchange="window.onFormPenagihanSiklusChange(this.value, 'edit')" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600 cursor-pointer">
+<option value="insidental"${String(formObj.siklus_tagihan || '').toLowerCase() !== 'bulanan' ? ' selected' : ''}>Sekali Bayar / Insidental</option>
+<option value="bulanan"${String(formObj.siklus_tagihan || '').toLowerCase() === 'bulanan' ? ' selected' : ''}>Rutin Bulanan (1 Program, Tercatat per Bulan)</option>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+<div id="edit-due-date-wrap" class="${String(formObj.siklus_tagihan || '').toLowerCase() === 'bulanan' ? 'hidden' : ''}">
 <label for="edit-form-fin-due-date" class="block font-bold text-slate-700 uppercase mb-1">Tanggal Jatuh Tempo Utama</label>
 <input type="date" id="edit-form-fin-due-date" value="${window.escapeHtml(formObj.default_jatuh_tempo || '')}" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-600">
+</div>
+<div id="edit-due-day-wrap" class="${String(formObj.siklus_tagihan || '').toLowerCase() === 'bulanan' ? '' : 'hidden'}">
+<label for="edit-form-fin-due-day" class="block font-bold text-slate-700 uppercase mb-1">Tanggal Jatuh Tempo Rutin Tiap Bulan (Tanggal 1–28)</label>
+<input type="number" min="1" max="28" id="edit-form-fin-due-day" value="${Number(formObj.tanggal_jatuh_tempo_bulanan || 10)}" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-extrabold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-purple-600">
 </div>
 <div class="flex items-center justify-between gap-2 pt-2 sm:pt-4">
 <div>
@@ -38603,6 +38685,7 @@ const html = `
 </label>
 </div>
 </div>
+</div>
 <div class="pt-2 flex justify-end gap-2">
 <button type="button" onclick="window.closeModal()" class="px-4 py-2.5 bg-slate-100 text-slate-700 rounded-xl font-bold cursor-pointer">Batal</button>
 <button type="submit" id="btn-submit-edit-fin-form" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold shadow-md cursor-pointer">Simpan Perubahan</button>
@@ -38611,12 +38694,21 @@ const html = `
 `;
 window.openModal('Edit Program & Jadwal Jatuh Tempo', html);
 };
+window.onFormPenagihanSiklusChange = function(val, prefix) {
+const isBul = String(val || '').trim().toLowerCase() === 'bulanan';
+const dWrap = document.getElementById(prefix + '-due-date-wrap');
+const dayWrap = document.getElementById(prefix + '-due-day-wrap');
+if (dWrap) dWrap.classList.toggle('hidden', isBul);
+if (dayWrap) dayWrap.classList.toggle('hidden', !isBul);
+};
 window.submitEditFormFinance = async function(e) {
 e.preventDefault();
 const idForm = (document.getElementById('edit-form-fin-id') || {}).value || '';
 const newJudul = ((document.getElementById('edit-form-fin-judul') || {}).value || '').trim();
 const newDesc = ((document.getElementById('edit-form-fin-deskripsi') || {}).value || '').trim();
-const newDue = ((document.getElementById('edit-form-fin-due-date') || {}).value || '').trim();
+const newSiklus = String((document.getElementById('edit-form-fin-siklus') || {}).value || 'insidental').trim().toLowerCase() === 'bulanan' ? 'bulanan' : 'insidental';
+const newDueDay = Math.max(1, Math.min(28, parseInt((document.getElementById('edit-form-fin-due-day') || {}).value, 10) || 10));
+const newDue = newSiklus === 'bulanan' ? '' : ((document.getElementById('edit-form-fin-due-date') || {}).value || '').trim();
 const newAuto = Boolean((document.getElementById('edit-form-fin-auto-notif') || {}).checked);
 const btn = document.getElementById('btn-submit-edit-fin-form');
 if (!newJudul) {
@@ -38631,6 +38723,8 @@ id_form: formObj.id_form,
 nama_form: newJudul,
 judul: newJudul,
 deskripsi: newDesc,
+siklus_tagihan: newSiklus,
+tanggal_jatuh_tempo_bulanan: newDueDay,
 default_jatuh_tempo: newDue,
 auto_notif_jatuh_tempo: newAuto
 });
@@ -44539,6 +44633,100 @@ if (res && res.success) {
 window.showToast(res.message || 'Pengingat tagihan terkirim.', 'success');
 } else {
 window.showToast((res && res.message) || 'Gagal mengirim pengingat.', 'error');
+}
+};
+/* --------------------------------------------------------------------------
+9f. MODAL MIGRASI & PENAUTAN RIWAYAT TRANSAKSI LAMA IDEMPOTEN
+-------------------------------------------------------------------------- */
+window.openTautkanRiwayatLamaModal = async function(idForm, namaForm) {
+const pid = String(idForm || '').trim();
+const pname = String(namaForm || pid).trim();
+if (!pid) return;
+window.openModal('Tautkan Riwayat Transaksi Lama — ' + pname, '<div class="py-10 text-center text-xs font-bold text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i>Memindai riwayat transaksi lama...</div>');
+const res = await window.callBackend('previewLegacyTransactionsMapping', { program_id: pid });
+if (!res || !res.success) {
+window.openModal('Tautkan Riwayat Transaksi Lama', '<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">' + window.escapeHtml((res && res.message) || 'Gagal memindai transaksi lama.') + '</div>');
+return;
+}
+const items = Array.isArray(res.items) ? res.items : [];
+window.__legacyMigrateItems = items;
+window.__legacyMigrateProgramId = pid;
+if (items.length === 0) {
+window.openModal('Tautkan Riwayat Transaksi Lama — ' + pname, '<div class="p-6 text-center space-y-2 text-xs"><i class="fas fa-check-circle text-emerald-500 text-2xl"></i><div class="font-extrabold text-slate-800">Tidak ada transaksi lama yang belum ditautkan.</div><p class="text-slate-500">Seluruh riwayat pembayaran sudah tertaut ke program induk atau sudah dimigrasi.</p></div>');
+return;
+}
+const rowsHtml = items.map((it, idx) => `
+<tr class="border-b border-slate-100 hover:bg-purple-50/30">
+<td class="px-2.5 py-2 text-center"><input type="checkbox" class="legacy-mig-cb rounded border-slate-300 text-purple-700" data-idx="${idx}" checked></td>
+<td class="px-2.5 py-2">
+<div class="font-bold text-slate-800">${window.escapeHtml(it.judul_lama)}</div>
+<div class="text-[10px] text-slate-500">${window.escapeHtml(it.nama_anggota)} • ${window.escapeHtml(it.source_sheet)} • ${window.escapeHtml(it.tanggal_dual || it.tanggal_transaksi)}</div>
+</td>
+<td class="px-2.5 py-2 font-extrabold text-blue-900 whitespace-nowrap">${window.formatRupiah(it.nominal)}</td>
+<td class="px-2.5 py-2 whitespace-nowrap">
+<input type="month" id="legacy-mig-ym-${idx}" value="${window.escapeHtml(it.suggested_periode_bulan || '')}" class="px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-indigo-900">
+<div class="text-[9px] text-slate-400 mt-0.5">${window.escapeHtml(it.detection_source || '')}</div>
+</td>
+</tr>
+`).join('');
+const html = `
+<form onsubmit="window.commitTautkanRiwayatLamaModal(event)" class="space-y-3 text-xs">
+<div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 text-[11px] text-purple-950">
+Ditemukan <strong>${items.length}</strong> transaksi lama yang belum tertaut. Periksa <strong>Target Periode Bulan</strong> di bawah lalu klik simpan (aman &amp; anti-duplikasi).
+</div>
+<div class="max-h-72 overflow-y-auto border border-slate-200 rounded-2xl">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50 text-[10px] font-extrabold uppercase text-slate-600 sticky top-0 border-b border-slate-200">
+<tr><th class="px-2.5 py-2 text-center w-8">Pilih</th><th class="px-2.5 py-2">Transaksi Lama</th><th class="px-2.5 py-2">Nominal</th><th class="px-2.5 py-2">Target Periode Bulan</th></tr>
+</thead>
+<tbody>${rowsHtml}</tbody>
+</table>
+</div>
+<div class="flex justify-end gap-2 pt-1">
+<button type="button" onclick="window.closeModal()" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-xl font-bold cursor-pointer">Batal</button>
+<button type="submit" id="btn-commit-legacy-mig" class="px-5 py-2 mq-grad-purple-navy text-white rounded-xl font-extrabold shadow-md cursor-pointer">Simpan Penautan Permanen</button>
+</div>
+</form>
+`;
+window.openModal('Tautkan Riwayat Transaksi Lama — ' + pname, html);
+};
+window.commitTautkanRiwayatLamaModal = async function(e) {
+if (e && e.preventDefault) e.preventDefault();
+const items = Array.isArray(window.__legacyMigrateItems) ? window.__legacyMigrateItems : [];
+const pid = String(window.__legacyMigrateProgramId || '').trim();
+const cbs = Array.from(document.querySelectorAll('.legacy-mig-cb:checked'));
+const mappings = cbs.map(cb => {
+const idx = Number(cb.dataset.idx);
+const it = items[idx];
+if (!it) return null;
+const ymEl = document.getElementById('legacy-mig-ym-' + idx);
+return {
+legacy_id: it.legacy_id,
+source_sheet: it.source_sheet,
+id_anggota: it.id_anggota,
+tanggal_transaksi: it.tanggal_transaksi,
+periode_bulan: (ymEl && ymEl.value) ? ymEl.value : it.suggested_periode_bulan
+};
+}).filter(Boolean);
+if (mappings.length === 0) {
+window.showToast('Pilih minimal 1 transaksi lama untuk ditautkan.', 'error');
+return;
+}
+const btn = document.getElementById('btn-commit-legacy-mig');
+if (btn) { btn.disabled = true; btn.innerText = 'Menautkan...'; }
+try {
+const res = await window.callBackend('commitLegacyTransactionsMapping', { program_id: pid, mappings: mappings });
+if (res && res.success) {
+window.showToast(res.message || 'Riwayat transaksi lama berhasil ditautkan.', 'success');
+window.closeModal();
+if (typeof window.refreshLiveDashboard === 'function') await window.refreshLiveDashboard(false);
+} else {
+window.showToast((res && res.message) || 'Gagal menautkan transaksi lama.', 'error');
+if (btn) { btn.disabled = false; btn.innerText = 'Simpan Penautan Permanen'; }
+}
+} catch (err) {
+window.showToast('Terjadi kesalahan saat menautkan transaksi lama.', 'error');
+if (btn) { btn.disabled = false; btn.innerText = 'Simpan Penautan Permanen'; }
 }
 };
 window.releaseUserActiveSession = async function(idAnggota, namaUser) {
