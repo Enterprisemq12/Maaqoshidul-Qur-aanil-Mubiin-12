@@ -46,7 +46,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.07.2136';
+const CACHE_VERSION = 'v2026.12.08.0011';
 const CACHE_NAME = 'mq12-onesignal-static-' + CACHE_VERSION;
 // Hanya cache aset ikon statis — DILARANG cache ./, ./index.html, atau respons API GAS agar UI & data selalu real-time
 const STATIC_ICON_ASSETS = [
@@ -59,6 +59,52 @@ const STATIC_ICON_ASSETS = [
   './icon-192x192.png',
   './icon-512x512.png'
 ];
+
+self.addEventListener('message', (event) => {
+  if (event && event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+  if (event && event.data && event.data.type === 'SHOW_MQ12_NOTIFICATION') {
+    event.waitUntil(
+      sendMq12Notification(event.data.title || 'MAQOOSHIDUL QUR-AAN 12', event.data.options || {})
+    );
+  }
+});
+
+self.addEventListener('notificationclick', (event) => {
+  if (!event || !event.notification) return;
+  const notifData = event.notification.data || {};
+  if (notifData && (notifData.onesignalId || (notifData.custom && notifData.custom.i))) return;
+  event.notification.close();
+  const baseUrl = (typeof self !== 'undefined' && self.location ? self.location.href : '').replace(/[^/]*$/, '');
+  const isOtaNotif = notifData.action === 'ota_update' || notifData.tab === 'akun' || event.notification.tag === 'mq12-ota-update';
+  const rawDest = notifData.url || (isOtaNotif ? './?tab=akun#akun' : './');
+  const targetUrl = new URL(rawDest, baseUrl).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if (client && client.url && client.url.indexOf(baseUrl) === 0 && 'focus' in client) {
+          try {
+            if (typeof client.postMessage === 'function') {
+              client.postMessage({ type: 'MQ12_DEEP_LINK', tab: isOtaNotif ? 'akun' : (notifData.tab || ''), action: notifData.action || '', url: targetUrl });
+            }
+          } catch (ePm) {}
+          const focusPromise = client.focus();
+          if (typeof client.navigate === 'function' && client.url !== targetUrl) {
+            return focusPromise.then(() => client.navigate(targetUrl).catch(() => client));
+          }
+          return focusPromise;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
+  );
+});
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
