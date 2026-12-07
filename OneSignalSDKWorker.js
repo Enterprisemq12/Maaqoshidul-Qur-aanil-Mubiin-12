@@ -46,22 +46,18 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.07.1819';
-const CACHE_NAME = 'mq12-onesignal-pwa-' + CACHE_VERSION;
-const ASSETS_TO_CACHE = [
-  './',
-  './index.html',
+const CACHE_VERSION = 'v2026.12.07.2136';
+const CACHE_NAME = 'mq12-onesignal-static-' + CACHE_VERSION;
+// Hanya cache aset ikon statis — DILARANG cache ./, ./index.html, atau respons API GAS agar UI & data selalu real-time
+const STATIC_ICON_ASSETS = [
   './manifest.json',
   './logo-mq12.png',
   './logo-notif.png',
   './badge-notif.png',
   './apple-touch-icon.png',
-  './apple-touch-icon-152x152.png',
-  './apple-touch-icon-167x167.png',
   './favicon-32x32.png',
   './icon-192x192.png',
-  './icon-512x512.png',
-  './og-mq12.png'
+  './icon-512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -69,7 +65,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.all(
-        ASSETS_TO_CACHE.map((asset) => cache.add(asset).catch(() => {}))
+        STATIC_ICON_ASSETS.map((asset) => cache.add(asset).catch(() => {}))
       );
     })
   );
@@ -80,7 +76,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && key.startsWith('mq12-onesignal-pwa-')) return caches.delete(key);
+          if (key !== CACHE_NAME && (key.startsWith('mq12-onesignal-') || key.startsWith('mq12-pwa-'))) return caches.delete(key);
           return Promise.resolve();
         })
       );
@@ -90,29 +86,32 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
   const url = event.request.url || '';
-  if (url.includes('script.google.com') || url.includes('onesignal.com')) {
+  // Bypass mutlak untuk API GAS, OneSignal, navigasi HTML, dan index.html
+  if (
+    url.includes('script.google.com') ||
+    url.includes('googleusercontent.com') ||
+    url.includes('onesignal.com') ||
+    event.request.mode === 'navigate' ||
+    url.endsWith('/') ||
+    url.includes('index.html') ||
+    url.includes('version.json')
+  ) {
     return;
   }
+  const isStaticIcon = /\.(png|ico|svg|webp)(\?.*)?$/i.test(url);
+  if (!isStaticIcon) return;
 
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
-      })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
-            return caches.match('./index.html');
-          }
-          return undefined;
-        });
-      })
+      });
+    })
   );
 });
