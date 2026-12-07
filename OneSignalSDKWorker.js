@@ -46,7 +46,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.07.1324';
+const CACHE_VERSION = 'v2026.12.07.1418';
 const CACHE_NAME = 'mq12-onesignal-pwa-' + CACHE_VERSION;
 const ASSETS_TO_CACHE = [
   './',

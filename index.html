@@ -1686,6 +1686,21 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10
 .mq-org-branch-collect:first-child > .mq-org-collect-bar { left: 50%; width: 50%; }
 .mq-org-branch-collect:last-child > .mq-org-collect-bar { left: 0; width: 50%; }
 .mq-org-branch-collect:only-child > .mq-org-collect-bar { display: none; }
+/* Mode Tulang Punggung Samping (Side-Spine Left / Right) */
+.mq-org-spine-list { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; position: relative; }
+.mq-org-spine-right { align-items: flex-end; padding-right: 16px; }
+.mq-org-spine-left { align-items: flex-start; padding-left: 16px; }
+.mq-org-spine-item { position: relative; display: flex; align-items: center; }
+.mq-org-spine-right > .mq-org-spine-item::before { content: ''; position: absolute; right: -16px; top: -10px; bottom: -8px; width: 0; border-right: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
+.mq-org-spine-right > .mq-org-spine-item:last-child::before { bottom: 50%; }
+.mq-org-spine-right > .mq-org-spine-item::after { content: ''; position: absolute; right: -16px; top: 50%; width: 16px; height: 0; border-top: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
+.mq-org-spine-left > .mq-org-spine-item::before { content: ''; position: absolute; left: -16px; top: -10px; bottom: -8px; width: 0; border-left: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
+.mq-org-spine-left > .mq-org-spine-item:last-child::before { bottom: 50%; }
+.mq-org-spine-left > .mq-org-spine-item::after { content: ''; position: absolute; left: -16px; top: 50%; width: 16px; height: 0; border-top: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
+.mq-org-spine-dashed > .mq-org-spine-item::before, .mq-org-spine-dashed > .mq-org-spine-item::after { border-style: dashed !important; }
+/* Lapisan SVG Garis Koordinasi Kustom Anti-Geser (offset-relative) */
+.mq-org-custom-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 25; }
+.mq-org-custom-hit { pointer-events: stroke; cursor: pointer; }
 .org-node-card { position: relative; overflow: visible !important; height: auto !important; }
 .mq-org-card-menu { z-index: 60; }
 #org-chart-print-portal { display: none; }
@@ -1713,6 +1728,7 @@ print-color-adjust: exact !important;
 body.printing-org-chart .no-print,
 body.printing-org-chart .mq-org-action-btn,
 body.printing-org-chart .mq-org-kop-edit-btn,
+body.printing-org-chart .mq-org-legend-edit-btn,
 body.printing-org-chart .mq-org-card-menu { display: none !important; }
 }
 </style>
@@ -2622,7 +2638,7 @@ return window.getFinanceProgramMeta(formObj).isWajib;
 /* --------------------------------------------------------------------------
 SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
 -------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.07.1324';
+window.MQ12_APP_VERSION = 'v2026.12.07.1418';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -33369,6 +33385,19 @@ if (typeof window.renderArsip === 'function') window.renderArsip();
 };
 window.getOrgMetaClient = function() {
 const m = (window.state && window.state.orgStructureMeta) || {};
+const defLegend = [
+{ id: 'leg-1', color: '#000080', style: 'solid', label: 'Garis Komando / Instruksi Langsung' },
+{ id: 'leg-2', color: '#7E22CE', style: 'dashed', label: 'Garis Koordinasi / Pembinaan' },
+{ id: 'leg-3', color: '#0F766E', style: 'solid', label: 'Garis Bidang / Operasional' }
+];
+let legendItems = Array.isArray(m.legend_items) ? m.legend_items : null;
+if (!legendItems && typeof m.legend_items_json === 'string' && m.legend_items_json.trim()) {
+try { const p = JSON.parse(m.legend_items_json); if (Array.isArray(p)) legendItems = p; } catch (e) {}
+}
+let customLines = Array.isArray(m.custom_lines) ? m.custom_lines : null;
+if (!customLines && typeof m.custom_lines_json === 'string' && m.custom_lines_json.trim()) {
+try { const p = JSON.parse(m.custom_lines_json); if (Array.isArray(p)) customLines = p; } catch (e) {}
+}
 return {
 kop_motto: String(m.kop_motto || 'ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA').trim(),
 kop_judul: String(m.kop_judul || 'STRUKTUR KEPENGURUSAN OPPP MQ - 12').trim(),
@@ -33378,7 +33407,9 @@ tanggal_bentuk: String(m.tanggal_bentuk || '').trim(),
 label_pengesah: String(m.label_pengesah || m.signer_title || 'Mengetahui, Pembina Maqooshidul Qur-aan').trim(),
 nama_pengesah: String(m.nama_pengesah || m.signer_name || '').trim(),
 line_thickness: String(m.line_thickness || '2px').trim(),
-line_color: String(m.line_color || '#000080').trim()
+line_color: String(m.line_color || '#000080').trim(),
+legend_items: legendItems !== null ? legendItems : defLegend,
+custom_lines: customLines || []
 };
 };
 window.closeAllOrgCardMenus = function() {
@@ -33586,15 +33617,29 @@ editBtn +
 '</div>' +
 '</div>';
 };
-window.renderOrgChartSignerHtml = function(meta, isPrintMode) {
+window.renderOrgChartSignerHtml = function(meta, isPrintMode, isEditMode) {
 const m = meta || window.getOrgMetaClient();
 const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
 const tglDual = m.tanggal_bentuk || (typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '-');
-const lineC = window.escapeHtml(m.line_color || '#000080');
-return '<div class="' + (isPrintMode ? 'mt-2 pt-1' : 'mt-6 pt-3 border-t border-slate-200') + ' flex items-end justify-between gap-6 w-full">' +
-'<div class="text-[9.5px] text-slate-500 text-left">' +
-'<div><span class="inline-block w-4 align-middle mr-1" style="border-top:2px solid ' + lineC + ';"></span> Garis Komando &nbsp;&bull;&nbsp; <span class="inline-block w-4 align-middle mr-1" style="border-top:2px dashed ' + lineC + ';"></span> Garis Koordinasi</div>' +
-'<div class="mt-0.5 font-semibold text-slate-600">Ditetapkan: ' + window.escapeHtml(tglDual) + '</div>' +
+const legends = Array.isArray(m.legend_items) ? m.legend_items : [];
+const canEditLeg = !isPrintMode && isEditMode && window.canManageOrgStructure('edit');
+const legendRowsHtml = legends.length
+? legends.map(function(it) {
+const st = it.style === 'dashed' ? 'dashed' : 'solid';
+return '<div class="flex items-center gap-2 text-[9.5px] text-slate-700 leading-tight">' +
+'<span class="inline-block w-6 shrink-0" style="border-top:2.5px ' + st + ' ' + window.escapeHtml(it.color || '#000080') + ';"></span>' +
+'<span class="font-semibold">' + window.escapeHtml(it.label) + '</span>' +
+'</div>';
+}).join('')
+: '<div class="text-[9px] text-slate-400 italic">Belum ada keterangan garis.</div>';
+return '<div class="' + (isPrintMode ? 'mt-2 pt-1.5' : 'mt-6 pt-3 border-t border-slate-200') + ' flex items-end justify-between gap-6 w-full">' +
+'<div id="org-legend-box" class="text-left rounded-xl border border-indigo-200/80 bg-slate-50/70 px-3 py-2 min-w-[235px] max-w-[380px]">' +
+'<div class="flex items-center justify-between gap-2 mb-1">' +
+'<span class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#312E81]">Keterangan Warna Garis</span>' +
+(canEditLeg ? '<button type="button" id="btn-edit-org-legend" onclick="window.openOrgLegendModal()" class="mq-org-legend-edit-btn no-print px-1.5 py-0.5 rounded-md bg-purple-100 hover:bg-purple-200 text-[#581C87] text-[9px] font-extrabold cursor-pointer">Edit Keterangan Garis</button>' : '') +
+'</div>' +
+'<div class="space-y-1">' + legendRowsHtml + '</div>' +
+'<div class="mt-1.5 pt-1 border-t border-slate-200/70 text-[9px] font-semibold text-slate-500">Ditetapkan: ' + window.escapeHtml(tglDual) + '</div>' +
 '</div>' +
 '<div class="text-center min-w-[225px]">' +
 '<div class="' + (isPrintMode ? 'text-[9.5px]' : 'text-[11px]') + ' font-extrabold text-[#312E81]">' + window.escapeHtml(m.label_pengesah) + '</div>' +
@@ -33616,16 +33661,26 @@ return '<div id="org-active-members-summary-card" class="w-[230px] rounded-xl sh
 '</div>' +
 '</div>';
 };
+window.__getOrgNodeLineMeta = function(node) {
+const meta = window.getOrgMetaClient();
+const rawCol = String((node && node.line_color) || '').trim();
+const color = /^#[0-9a-fA-F]{3,8}$/.test(rawCol) ? rawCol : (meta.line_color || '#000080');
+const rawSty = String((node && node.line_style) || '').trim().toLowerCase();
+const isDashed = rawSty === 'dashed' || (!rawSty && String((node && node.tipe_hubungan) || '').trim().toLowerCase() === 'koordinasi');
+const rawBr = String((node && node.branch_style) || 'center').trim().toLowerCase();
+const branchStyle = (rawBr === 'side_spine_left' || rawBr === 'side_spine_right') ? rawBr : 'center';
+return { color: color, isDashed: isDashed, style: isDashed ? 'dashed' : 'solid', branchStyle: branchStyle };
+};
 window.__renderOrgNodeCardHtml = function(node, isTopLeader, isEditMode, isPrintMode, rowCount) {
 const members = window.getOrgNodeResolvedMembers(node);
-const isKoord = String(node.tipe_hubungan || '').trim().toLowerCase() === 'koordinasi';
+const lMeta = window.__getOrgNodeLineMeta(node);
+const isKoord = lMeta.isDashed;
 const curPos = String(node.posisi_relasi || 'bawah').trim().toLowerCase();
 const canEdit = !isPrintMode && isEditMode && window.canManageOrgStructure('edit');
 const nidRaw = String(node.node_id || '').trim();
 const nidEsc = window.escapeHtml(nidRaw).replace(/'/g, '&#39;');
 const jabEsc = window.escapeHtml(node.nama_jabatan).replace(/'/g, '&#39;');
 const sibCount = Math.max(1, parseInt(rowCount, 10) || 1);
-// Lebar kartu adaptif kompak: 2 kartu (mis. 2 Dewan Pembina) = w-52, 4-5 kartu = w-40, 6+ kartu (mis. 6 Pendamping Pembina) = w-36
 const explicitSz = String(node.card_size || '').trim().toLowerCase();
 const globalSz = (window.__orgChartUiState && window.__orgChartUiState.cardSize) || 'md';
 const effSize = explicitSz || globalSz;
@@ -33652,7 +33707,7 @@ const initials = m.nama.split(/\s+/).slice(0, 2).map(function(w) { return w ? w[
 const photoHtml = m.foto
 ? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-9 h-12 object-cover object-top rounded-md border border-amber-400/70 shrink-0">'
 : '<div class="w-9 h-12 rounded-md border border-amber-400/70 bg-amber-50 text-[#581C87] flex items-center justify-center font-black text-[10px] shrink-0">' + window.escapeHtml(initials || 'MQ') + '</div>';
-const layoutCls = isDenseCard ? 'p-2 flex flex-col items-center text-center gap-1 rounded-b-xl' : 'p-2 flex items-center justify-center gap-2 text-center rounded-b-xl';
+const layoutCls = isDenseCard ? 'p-2 flex flex-col items-center justify-center text-center gap-1 rounded-b-xl' : 'p-2 flex items-center justify-center gap-2 text-center rounded-b-xl';
 bodyHtml = '<div class="' + layoutCls + '">' +
 photoHtml +
 '<div class="min-w-0 ' + (isDenseCard ? 'w-full' : 'flex-1') + ' text-center">' +
@@ -33662,19 +33717,20 @@ photoHtml +
 '</div>' +
 '</div>';
 } else {
-bodyHtml = '<div class="p-1.5 space-y-1.5 text-center rounded-b-xl">' +
+// Multi-Anggota (> 1 orang): RATA KIRI PRESISI agar nomor & foto mini 3:4 sejajar lurus vertikal
+bodyHtml = '<div class="py-1 divide-y divide-slate-100 rounded-b-xl text-left">' +
 members.map(function(m, idx) {
 const photoHtml = m.foto
-? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-6 h-8 object-cover object-top rounded border border-indigo-200 shrink-0">'
-: '<div class="w-6 h-8 rounded border border-amber-400/60 bg-amber-50 text-[#581C87] flex items-center justify-center text-[8px] font-black shrink-0">' + (idx + 1) + '</div>';
-return '<div class="flex flex-col items-center text-center ' + (idx > 0 ? 'pt-1 border-t border-slate-100' : '') + '">' +
-'<div class="inline-flex items-center justify-center gap-1.5">' +
-'<span class="text-[9px] font-black text-[#581C87]">' + (idx + 1) + '.</span>' +
+? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-6 h-8 shrink-0 object-cover object-top rounded border border-indigo-200">'
+: '<div class="w-6 h-8 shrink-0 rounded border border-amber-400/60 bg-amber-50 text-[#581C87] flex items-center justify-center text-[8px] font-black">' + (idx + 1) + '</div>';
+return '<div class="flex items-center justify-start gap-2 text-left w-full px-2.5 py-1">' +
+'<span class="w-5 text-right shrink-0 font-semibold text-[10px] text-[#581C87]">' + (idx + 1) + '.</span>' +
 photoHtml +
-'<span class="text-[10px] font-bold text-slate-900 leading-snug whitespace-normal break-words text-center">' + window.escapeHtml(m.nama) + '</span>' +
-'</div>' +
+'<div class="min-w-0 flex-1 text-left">' +
+'<div class="text-[10px] font-bold text-slate-900 leading-snug whitespace-normal break-words">' + window.escapeHtml(m.nama) + '</div>' +
 (m.gelar ? '<div class="text-[8px] text-slate-500 whitespace-normal break-words">' + window.escapeHtml(m.gelar) + '</div>' : '') +
-(!m.active ? '<span class="mt-0.5 px-1 rounded bg-amber-100 border border-amber-400 text-amber-900 text-[7.5px] font-extrabold">Non-Aktif</span>' : '') +
+(!m.active ? '<span class="inline-block mt-0.5 px-1 rounded bg-amber-100 border border-amber-400 text-amber-900 text-[7.5px] font-extrabold">Non-Aktif</span>' : '') +
+'</div>' +
 '</div>';
 }).join('') +
 '</div>';
@@ -33683,24 +33739,34 @@ const isMenuOpen = window.__orgChartUiState && window.__orgChartUiState.openMenu
 const menuTriggerHtml = canEdit
 ? '<span class="mq-org-action-btn no-print relative inline-flex items-center shrink-0" onclick="event.stopPropagation()">' +
 '<button type="button" id="org-card-menu-btn-' + window.escapeHtml(nidRaw) + '" title="Menu Aksi Bagan" onclick="window.toggleOrgCardMenu(event,\'' + nidEsc + '\')" class="w-5 h-5 rounded-md bg-white/15 hover:bg-white/30 text-[#FFD700] inline-flex items-center justify-center text-[10px] shrink-0 cursor-pointer"><i class="fas fa-ellipsis-v"></i></button>' +
-'<div id="org-card-menu-' + window.escapeHtml(nidRaw) + '" class="mq-org-card-menu ' + (isMenuOpen ? '' : 'hidden') + ' absolute right-0 top-full mt-1 w-56 bg-white rounded-xl shadow-2xl border border-indigo-200 py-1.5 text-left z-50 text-slate-800">' +
+'<div id="org-card-menu-' + window.escapeHtml(nidRaw) + '" class="mq-org-card-menu ' + (isMenuOpen ? '' : 'hidden') + ' absolute right-0 top-full mt-1 w-60 bg-white rounded-xl shadow-2xl border border-indigo-200 py-1.5 text-left z-50 text-slate-800">' +
 '<button type="button" onclick="window.closeAllOrgCardMenus();window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-purple-50 hover:text-[#581C87] flex items-center gap-2 cursor-pointer"><i class="fas fa-user-cog text-[#581C87] w-3.5"></i> Edit &amp; Kelola Anggota</button>' +
 '<button type="button" onclick="window.closeAllOrgCardMenus();window.openOrgNodeFormModal(\'\',\'' + nidEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-indigo-50 hover:text-[#000080] flex items-center gap-2 cursor-pointer"><i class="fas fa-sitemap text-[#000080] w-3.5"></i> Tambah Sub-Bagan / Divisi</button>' +
 '<div class="px-3 py-1.5 border-t border-slate-100 mt-1 space-y-1.5">' +
-'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Tipe Garis</div><div class="grid grid-cols-2 gap-1">' +
-'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{tipe_hubungan:\'Komando\'})" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (!isKoord ? 'bg-[#000080] text-white' : 'bg-slate-100 text-slate-700') + '">Tegas</button>' +
-'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{tipe_hubungan:\'Koordinasi\'})" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (isKoord ? 'bg-[#581C87] text-white' : 'bg-slate-100 text-slate-700') + '">Putus-Putus</button>' +
+'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Warna Garis Bagan</div><div class="flex items-center gap-1.5">' +
+['#000080', '#7E22CE', '#0F766E', '#D97706'].map(function(hex) {
+return '<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{line_color:\'' + hex + '\'})" class="w-5 h-5 rounded-full border-2 cursor-pointer ' + (lMeta.color.toLowerCase() === hex.toLowerCase() ? 'border-slate-900 scale-110' : 'border-white shadow-xs') + '" style="background:' + hex + ';"></button>';
+}).join('') +
 '</div></div>' +
-'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Arah Posisi</div><div class="grid grid-cols-3 gap-1">' +
+'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Gaya Garis</div><div class="grid grid-cols-2 gap-1">' +
+'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{line_style:\'solid\',tipe_hubungan:\'Komando\'})" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (!isKoord ? 'bg-[#000080] text-white' : 'bg-slate-100 text-slate-700') + '">Tegas</button>' +
+'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{line_style:\'dashed\',tipe_hubungan:\'Koordinasi\'})" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (isKoord ? 'bg-[#581C87] text-white' : 'bg-slate-100 text-slate-700') + '">Putus-Putus</button>' +
+'</div></div>' +
+'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Cabang Anak Kolom</div><div class="grid grid-cols-3 gap-1">' +
+'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{branch_style:\'center\'})" class="py-1 rounded-lg text-[8.5px] font-extrabold cursor-pointer ' + (lMeta.branchStyle === 'center' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Tengah</button>' +
+'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{branch_style:\'side_spine_right\'})" class="py-1 rounded-lg text-[8.5px] font-extrabold cursor-pointer ' + (lMeta.branchStyle === 'side_spine_right' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Tepi Kanan</button>' +
+'<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{branch_style:\'side_spine_left\'})" class="py-1 rounded-lg text-[8.5px] font-extrabold cursor-pointer ' + (lMeta.branchStyle === 'side_spine_left' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Tepi Kiri</button>' +
+'</div></div>' +
+'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Arah Posisi &amp; Ukuran</div><div class="grid grid-cols-3 gap-1">' +
 '<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{posisi_relasi:\'samping_kiri\'})" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (curPos === 'samping_kiri' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Kiri</button>' +
 '<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{posisi_relasi:\'bawah\'})" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (curPos === 'bawah' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Bawah</button>' +
 '<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidEsc + '\',{posisi_relasi:\'samping_kanan\'})" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (curPos === 'samping_kanan' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Kanan</button>' +
 '</div></div>' +
-'<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Ukuran Kartu</div><div class="grid grid-cols-3 gap-1">' +
-'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'sm\')" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (effSize === 'sm' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Kecil</button>' +
-'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'md\')" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (effSize === 'md' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Sedang</button>' +
-'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'lg\')" class="py-1 rounded-lg text-[9.5px] font-extrabold cursor-pointer ' + (effSize === 'lg' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Besar</button>' +
-'</div></div>' +
+'<div class="grid grid-cols-3 gap-1">' +
+'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'sm\')" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (effSize === 'sm' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Kecil</button>' +
+'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'md\')" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (effSize === 'md' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Sedang</button>' +
+'<button type="button" onclick="window.setOrgNodeCardSize(\'' + nidEsc + '\',\'lg\')" class="py-1 rounded-lg text-[9px] font-extrabold cursor-pointer ' + (effSize === 'lg' ? 'bg-[#312E81] text-white' : 'bg-slate-100 text-slate-700') + '">Besar</button>' +
+'</div>' +
 '</div>' +
 '<div class="border-t border-slate-100 mt-1 pt-1">' +
 '<button type="button" onclick="window.closeAllOrgCardMenus();window.confirmDeleteOrgNode(\'' + nidEsc + '\',\'' + jabEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer"><i class="fas fa-trash-alt w-3.5"></i> Hapus Bagan</button>' +
@@ -33708,7 +33774,7 @@ const menuTriggerHtml = canEdit
 '</div>' +
 '</span>'
 : '';
-return '<div class="org-node-card overflow-visible relative ' + widthCls + ' rounded-xl bg-white shadow-sm transition-all text-center ' + borderCls + (isPrintMode ? '' : ' hover:shadow-md cursor-pointer') + '" data-node-id="' + window.escapeHtml(nidRaw) + '" data-urutan="' + (parseInt(node.urutan, 10) || 1) + '" data-posisi="' + window.escapeHtml(curPos) + '" data-row-count="' + sibCount + '"' +
+return '<div class="org-node-card overflow-visible relative ' + widthCls + ' rounded-xl bg-white shadow-sm transition-all ' + (members.length > 1 ? 'text-left' : 'text-center') + ' ' + borderCls + (isPrintMode ? '' : ' hover:shadow-md cursor-pointer') + '" data-node-id="' + window.escapeHtml(nidRaw) + '" data-urutan="' + (parseInt(node.urutan, 10) || 1) + '" data-posisi="' + window.escapeHtml(curPos) + '" data-row-count="' + sibCount + '" data-line-color="' + window.escapeHtml(lMeta.color) + '" data-branch-style="' + window.escapeHtml(lMeta.branchStyle) + '"' +
 (isPrintMode ? '' : ' onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')"') + '>' +
 '<div class="rounded-t-xl px-2 py-1.5 text-white text-center" style="' + headerStyle + '">' +
 '<div class="flex items-center justify-center gap-1.5 w-full">' +
@@ -33727,11 +33793,12 @@ const rowCount = spread.length;
 const hasNextTier = tierIdx < tiers.length - 1;
 const prevTier = tierIdx > 0 ? tiers[tierIdx - 1] : null;
 const prevSpread = prevTier ? (prevTier.spreadItems || prevTier.items || []) : [];
-const prevAllKoord = prevSpread.length > 0 && prevSpread.every(function(n) { return String(n.tipe_hubungan || '').toLowerCase() === 'koordinasi'; });
-const allKoord = rowCount > 0 && spread.every(function(n) { return String(n.tipe_hubungan || '').toLowerCase() === 'koordinasi'; });
+const prevAllKoord = prevSpread.length > 0 && prevSpread.every(function(n) { return window.__getOrgNodeLineMeta(n).isDashed; });
+const allKoord = rowCount > 0 && spread.every(function(n) { return window.__getOrgNodeLineMeta(n).isDashed; });
 const stemIsDashed = allKoord || (tierIdx > 0 && prevAllKoord);
+const firstCol = spread[0] ? window.__getOrgNodeLineMeta(spread[0]).color : '#000080';
 const topStem = (!isRootGroup || tierIdx > 0)
-? ('<div class="' + (stemIsDashed ? 'mq-org-vline-dashed' : 'mq-org-vline') + '" data-tier-stem="' + (stemIsDashed ? 'dashed' : 'solid') + '"></div>')
+? ('<div class="' + (stemIsDashed ? 'mq-org-vline-dashed' : 'mq-org-vline') + '" style="--org-line-c:' + window.escapeHtml(firstCol) + ';" data-tier-stem="' + (stemIsDashed ? 'dashed' : 'solid') + '"></div>')
 : '';
 if (rowCount === 1) {
 return '<div class="mq-org-tier-row flex flex-col items-center" data-tier-urutan="' + tier.urutan + '">' +
@@ -33743,10 +33810,12 @@ return '<div class="mq-org-tier-row flex flex-col items-center" data-tier-urutan
 topStem +
 '<ul class="mq-org-children ' + (hasNextTier ? 'mq-org-children-collect' : '') + '">' +
 spread.map(function(item) {
-const isKoord = String(item.tipe_hubungan || '').toLowerCase() === 'koordinasi';
+const lm = window.__getOrgNodeLineMeta(item);
+const isKoord = lm.isDashed;
+const colVar = '--org-line-c:' + window.escapeHtml(lm.color) + ';';
 const collectV = hasNextTier ? ('<div class="' + (isKoord || allKoord ? 'mq-org-collect-v-dashed' : 'mq-org-collect-v') + '"></div>') : '';
 const collectBar = hasNextTier ? ('<div class="mq-org-collect-bar ' + (allKoord ? 'mq-org-collect-bar-dashed' : '') + '"></div>') : '';
-return '<li class="mq-org-branch ' + (isKoord ? 'mq-org-branch-dashed' : '') + (hasNextTier ? ' mq-org-branch-collect' : '') + '">' +
+return '<li class="mq-org-branch ' + (isKoord ? 'mq-org-branch-dashed' : '') + (hasNextTier ? ' mq-org-branch-collect' : '') + '" style="' + colVar + '">' +
 window.__renderOrgSubtreeTieredHtml(item, depth, isEditMode, isPrintMode, rowCount) +
 collectV +
 collectBar +
@@ -33758,6 +33827,7 @@ collectBar +
 };
 window.__renderOrgSubtreeTieredHtml = function(node, depth, isEditMode, isPrintMode, rowCount) {
 const nid = String(node.node_id || '');
+const lm = window.__getOrgNodeLineMeta(node);
 const isTop = depth === 0 || nid === 'NODE_KETUA_UMUM' || nid === 'NODE_KABID_MISSI' || nid === 'NODE_KABID_PENUNJANG' || nid === 'NODE_KETUA_YAYASAN' || nid.indexOf('NODE_DEWAN_PEMBINA') === 0;
 const allKids = Array.isArray(node.children) ? node.children : [];
 const leftSide = allKids.filter(function(c) { return String(c.posisi_relasi || '').toLowerCase() === 'samping_kiri'; });
@@ -33772,8 +33842,8 @@ const renderSideCol = function(sideList, dir) {
 if (!sideList.length) return '';
 return '<div class="mq-org-side-group flex items-start gap-2" data-side-dir="' + dir + '">' +
 sideList.map(function(sn) {
-const isDashed = String(sn.tipe_hubungan || '').toLowerCase() === 'koordinasi';
-const arm = '<div class="mq-org-side-arm ' + (isDashed ? 'mq-org-side-arm-dashed' : '') + '"></div>';
+const slm = window.__getOrgNodeLineMeta(sn);
+const arm = '<div class="mq-org-side-arm ' + (slm.isDashed ? 'mq-org-side-arm-dashed' : '') + '" style="--org-line-c:' + window.escapeHtml(slm.color) + ';"></div>';
 const colTree = '<div class="flex flex-col items-center">' + window.__renderOrgSubtreeTieredHtml(sn, depth + 1, isEditMode, isPrintMode, 2) + '</div>';
 return '<div class="flex items-start">' + (dir === 'left' ? (colTree + arm) : (arm + colTree)) + '</div>';
 }).join('') +
@@ -33783,16 +33853,32 @@ const centerCard = window.__renderOrgNodeCardHtml(node, isTop, isEditMode, isPri
 const topBand = (leftSide.length || rightSide.length)
 ? '<div class="flex items-start justify-center">' + renderSideCol(leftSide, 'left') + centerCard + renderSideCol(rightSide, 'right') + '</div>'
 : centerCard;
+let belowHtml = '';
+if (belowKids.length > 0 && (lm.branchStyle === 'side_spine_left' || lm.branchStyle === 'side_spine_right')) {
+const spineDirCls = lm.branchStyle === 'side_spine_right' ? 'mq-org-spine-right' : 'mq-org-spine-left';
+const sortedFlat = belowKids.slice().sort(function(a, b) {
+return (Math.max(1, parseInt(a.urutan, 10) || 1) - Math.max(1, parseInt(b.urutan, 10) || 1)) || ((a._rowSeq || 0) - (b._rowSeq || 0));
+});
+belowHtml = '<div class="mq-org-spine-list ' + spineDirCls + (lm.isDashed ? ' mq-org-spine-dashed' : '') + '" data-spine-mode="' + lm.branchStyle + '" style="--org-line-c:' + window.escapeHtml(lm.color) + ';">' +
+sortedFlat.map(function(ch) {
+const clm = window.__getOrgNodeLineMeta(ch);
+return '<div class="mq-org-spine-item" style="--org-line-c:' + window.escapeHtml(clm.color || lm.color) + ';">' +
+window.__renderOrgSubtreeTieredHtml(ch, depth + 1, isEditMode, isPrintMode, Math.max(4, rowCount || 4)) +
+'</div>';
+}).join('') +
+'</div>';
+} else {
+belowHtml = window.__renderOrgTierGroupHtml(childTiers, depth + 1, isEditMode, isPrintMode, false);
+}
 return '<div class="flex flex-col items-center">' +
 topBand +
-window.__renderOrgTierGroupHtml(childTiers, depth + 1, isEditMode, isPrintMode, false) +
+belowHtml +
 (showMemberSummary ? ('<div class="mq-org-vline-sm"></div>' + window.renderOrgActiveMembersSummaryCardHtml(isPrintMode)) : '') +
 '</div>';
 };
 window.__getOrgCanvasStyleVars = function(meta) {
 const m = meta || window.getOrgMetaClient();
 const sp = (window.__orgChartUiState && window.__orgChartUiState.spacing) || 'normal';
-// Padding per-sisi pada .mq-org-branch: normal 6px => jarak antar kartu tepat 12px (gap-x-3) tanpa celah putus garis!
 const gapX = sp === 'tight' ? '4px' : (sp === 'relaxed' ? '10px' : '6px');
 const gapY = sp === 'tight' ? '12px' : (sp === 'relaxed' ? '22px' : '16px');
 return '--org-line-w:' + (m.line_thickness || '2px') + ';--org-line-c:' + (m.line_color || '#000080') + ';--org-gap-x:' + gapX + ';--org-gap-y:' + gapY + ';';
@@ -33800,8 +33886,11 @@ return '--org-line-w:' + (m.line_thickness || '2px') + ';--org-line-c:' + (m.lin
 window.renderOrgStructureTreeCanvasHtml = function(nodes, isEditMode, isPrintMode) {
 const model = window.buildOrgChartTreeModel(nodes);
 if (!model.rootTiers.length) return '';
-return '<div id="org-tiered-tree" class="mx-auto flex flex-col items-center justify-center min-w-full w-max py-4 px-6">' +
+const treeId = isPrintMode ? 'org-tiered-tree-print' : 'org-tiered-tree';
+const svgId = isPrintMode ? 'org-custom-lines-svg-print' : 'org-custom-lines-svg';
+return '<div id="' + treeId + '" class="relative mx-auto flex flex-col items-center justify-center min-w-full w-max py-4 px-6">' +
 window.__renderOrgTierGroupHtml(model.rootTiers, 0, isEditMode, isPrintMode, true) +
+'<svg id="' + svgId + '" class="mq-org-custom-svg" data-org-custom-svg="1"></svg>' +
 '</div>';
 };
 window.renderOrgStructureListHtml = function(nodes, isEditMode) {
@@ -33904,7 +33993,7 @@ const emptyHtml =
 '</div>'
 : '<p class="text-[11px] text-slate-400 italic">Hubungi Sekretaris atau SuperAdmin untuk menyusun bagan kepengurusan.</p>') +
 '</div>';
-return '<div id="modul-struktur-organisasi" class="space-y-4">' +
+const htmlOut = '<div id="modul-struktur-organisasi" class="space-y-4">' +
 '<div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-indigo-200/80 shadow-xs">' +
 '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">' +
 '<div class="flex flex-wrap items-center gap-2">' +
@@ -33914,6 +34003,7 @@ modeSwitcherHtml +
 '</div>' +
 '<div class="flex flex-wrap items-center gap-1.5">' +
 (isEditMode ? '<button type="button" id="btn-edit-kop-pengesahan" onclick="window.openOrgMetaModal()" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#581C87] border border-purple-200 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-stamp"></i> Edit KOP &amp; Pengesahan</button>' : '') +
+(isEditMode && nodes.length > 1 ? '<button type="button" id="btn-manage-custom-lines" onclick="window.openOrgCustomLinesModal()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-project-diagram"></i> Kelola Garis Koordinasi' + (meta.custom_lines.length ? (' (' + meta.custom_lines.length + ')') : '') + '</button>' : '') +
 (isEditMode ? '<button type="button" onclick="window.openOrgNodeFormModal(\'\',\'\')" class="px-3 py-1.5 rounded-xl text-white text-xs font-extrabold shadow-sm cursor-pointer inline-flex items-center gap-1.5" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-plus"></i> Bagan</button>' : '') +
 (isEditMode ? '<button type="button" onclick="window.toggleOrgChartViewMode()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer"><i class="fas ' + (ui.viewMode === 'list' ? 'fa-sitemap' : 'fa-list-ul') + ' text-[#581C87]"></i></button>' : '') +
 (isEditMode && nodes.length > 0 ? '<button type="button" id="btn-reset-org-structure" onclick="window.seedDefaultOrgStructureAction(true)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold cursor-pointer inline-flex items-center gap-1"><i class="fas fa-redo"></i> Kerangka 5 Pilar</button>' : '') +
@@ -33925,15 +34015,17 @@ mode1ControlsHtml +
 (nodes.length === 0
 ? emptyHtml
 : (isEditMode && ui.viewMode === 'list'
-? '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">' + window.renderOrgChartKopHtml(meta, true, false) + window.renderOrgStructureListHtml(nodes, true) + window.renderOrgChartSignerHtml(meta, false) + '</div>'
+? '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">' + window.renderOrgChartKopHtml(meta, true, false) + window.renderOrgStructureListHtml(nodes, true) + window.renderOrgChartSignerHtml(meta, false, true) + '</div>'
 : '<div id="org-chart-scroll-container" class="rounded-2xl ' + (!isEditMode ? 'bg-slate-100/90 p-4 border-2 border-[#000080]/30' : 'bg-white border border-slate-200') + ' shadow-xs overflow-x-auto">' +
 '<div id="org-chart-zoom-canvas" class="mq-org-canvas-root bg-white ' + (!isEditMode ? 'shadow-xl border border-slate-300 rounded-xl ' : '') + 'mx-auto flex flex-col items-center justify-center min-w-full w-max py-6 px-8 transition-transform duration-150" style="' + styleVars + 'transform:scale(' + (ui.zoom / 100) + ');transform-origin:top center;">' +
 window.renderOrgChartKopHtml(meta, isEditMode, false) +
 window.renderOrgStructureTreeCanvasHtml(nodes, isEditMode, false) +
-window.renderOrgChartSignerHtml(meta, false) +
+window.renderOrgChartSignerHtml(meta, false, isEditMode) +
 '</div>' +
 '</div>')) +
 '</div>';
+setTimeout(function() { if (typeof window.drawAllOrgCustomLines === 'function') window.drawAllOrgCustomLines('org-tiered-tree', 'org-custom-lines-svg', isEditMode); }, 30);
+return htmlOut;
 };
 window.openOrgNodeDetailModal = function(nodeId) {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
@@ -34134,6 +34226,9 @@ return '<option value="' + window.escapeHtml(n.node_id) + '"' + sel + '>' + wind
 const curTip = (cur && cur.tipe_hubungan) || 'Komando';
 const curPos = (cur && cur.posisi_relasi) || 'bawah';
 const curSize = (cur && cur.card_size) || '';
+const curLineCol = (cur && cur.line_color) || '#000080';
+const curLineSty = (cur && cur.line_style) || (curTip === 'Koordinasi' ? 'dashed' : 'solid');
+const curBranchSty = (cur && cur.branch_style) || 'center';
 const html =
 '<form onsubmit="window.submitOrgNodeForm(event)" class="space-y-3 text-xs">' +
 '<input type="hidden" id="org-node-id" value="' + window.escapeHtml(cur ? cur.node_id : '') + '">' +
@@ -34151,19 +34246,34 @@ const html =
 '</select></div>' +
 '</div>' +
 '<div class="grid grid-cols-3 gap-2">' +
-'<div><label for="org-node-tipe" class="block font-bold text-slate-700 uppercase mb-1">Tipe Garis</label>' +
-'<select id="org-node-tipe" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' +
-'<option value="Komando"' + (curTip === 'Komando' ? ' selected' : '') + '>Komando (Tegas)</option>' +
-'<option value="Koordinasi"' + (curTip === 'Koordinasi' ? ' selected' : '') + '>Koordinasi (Putus-Putus)</option>' +
+'<div><label for="org-node-line-style" class="block font-bold text-slate-700 uppercase mb-1">Gaya Garis</label>' +
+'<select id="org-node-line-style" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' +
+'<option value="solid"' + (curLineSty !== 'dashed' ? ' selected' : '') + '>Tegas (Komando)</option>' +
+'<option value="dashed"' + (curLineSty === 'dashed' ? ' selected' : '') + '>Putus-Putus (Koordinasi)</option>' +
 '</select></div>' +
 '<div><label for="org-node-urutan" class="block font-bold text-slate-700 uppercase mb-1">Urutan Tingkat</label>' +
 '<input type="number" id="org-node-urutan" min="1" max="99" value="' + (cur ? (parseInt(cur.urutan, 10) || 1) : 1) + '" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900"></div>' +
 '<div><label for="org-node-size" class="block font-bold text-slate-700 uppercase mb-1">Ukuran Kartu</label>' +
 '<select id="org-node-size" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' +
-'<option value=""' + (!curSize ? ' selected' : '') + '>Global</option>' +
+'<option value=""' + (!curSize ? ' selected' : '') + '>Otomatis</option>' +
 '<option value="sm"' + (curSize === 'sm' ? ' selected' : '') + '>Kecil</option>' +
 '<option value="md"' + (curSize === 'md' ? ' selected' : '') + '>Sedang</option>' +
 '<option value="lg"' + (curSize === 'lg' ? ' selected' : '') + '>Besar</option>' +
+'</select></div>' +
+'</div>' +
+'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2.5 rounded-xl bg-purple-50/50 border border-purple-200">' +
+'<div><label class="block font-bold text-[#581C87] uppercase mb-1">Warna Garis Bagan</label>' +
+'<div class="flex items-center gap-1.5 flex-wrap">' +
+[['#000080','Navy'],['#7E22CE','Ungu'],['#0F766E','Teal'],['#D97706','Emas']].map(function(pr) {
+return '<button type="button" onclick="window.pickOrgNodeLineColor(\'' + pr[0] + '\')" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white cursor-pointer" style="background:' + pr[0] + ';">' + pr[1] + '</button>';
+}).join('') +
+'<input type="color" id="org-node-line-color" value="' + window.escapeHtml(curLineCol) + '" class="w-8 h-7 rounded cursor-pointer border border-slate-300">' +
+'</div></div>' +
+'<div><label for="org-node-branch-style" class="block font-bold text-[#581C87] uppercase mb-1">Gaya Cabang Anak Kolom</label>' +
+'<select id="org-node-branch-style" class="w-full px-2.5 py-1.5 bg-white border border-purple-200 rounded-xl text-xs font-bold text-slate-800">' +
+'<option value="center"' + (curBranchSty === 'center' ? ' selected' : '') + '>Vertikal Tengah (Standar)</option>' +
+'<option value="side_spine_right"' + (curBranchSty === 'side_spine_right' ? ' selected' : '') + '>Tulang Punggung Samping Kanan (Pilar Kiri)</option>' +
+'<option value="side_spine_left"' + (curBranchSty === 'side_spine_left' ? ' selected' : '') + '>Tulang Punggung Samping Kiri (Pilar Kanan)</option>' +
 '</select></div>' +
 '</div>' +
 '<div class="p-3 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2">' +
@@ -34197,6 +34307,10 @@ const html =
 if (typeof window.openModal === 'function') window.openModal(cur ? 'Edit & Kelola Anggota' : 'Tambah Bagan / Divisi', html);
 window.filterOrgMemberSearchList('');
 };
+window.pickOrgNodeLineColor = function(hex) {
+const el = document.getElementById('org-node-line-color');
+if (el) el.value = hex;
+};
 window.submitOrgNodeForm = async function(e) {
 if (e && e.preventDefault) e.preventDefault();
 const membersPayload = (Array.isArray(window.__orgFormMembers) ? window.__orgFormMembers : []).slice();
@@ -34205,12 +34319,16 @@ const draftGelar = ((document.getElementById('org-manual-gelar') || {}).value ||
 if (draftNama) membersPayload.push({ mode: 'manual', nama: draftNama, gelar: draftGelar, foto_data: window.__orgManualPhotoDraft || '' });
 const dbIds = membersPayload.filter(function(m) { return m.mode === 'db' && m.user_id; }).map(function(m) { return m.user_id; });
 const manualList = membersPayload.filter(function(m) { return m.mode === 'manual' && m.nama; });
+const lineStyleVal = ((document.getElementById('org-node-line-style') || {}).value || 'solid').trim();
 const payload = {
 node_id: ((document.getElementById('org-node-id') || {}).value || '').trim(),
 parent_id: ((document.getElementById('org-node-parent') || {}).value || '').trim(),
 posisi_relasi: ((document.getElementById('org-node-posisi') || {}).value || 'bawah').trim(),
 nama_jabatan: ((document.getElementById('org-node-jabatan') || {}).value || '').trim(),
-tipe_hubungan: ((document.getElementById('org-node-tipe') || {}).value || 'Komando').trim(),
+tipe_hubungan: lineStyleVal === 'dashed' ? 'Koordinasi' : 'Komando',
+line_style: lineStyleVal,
+line_color: ((document.getElementById('org-node-line-color') || {}).value || '#000080').trim(),
+branch_style: ((document.getElementById('org-node-branch-style') || {}).value || 'center').trim(),
 user_id: dbIds[0] || '', user_ids: dbIds.join(','),
 manual_name: manualList.length ? manualList[0].nama : '',
 manual_photo: (manualList.find(function(m) { return m.foto_data; }) || {}).foto_data || '',
@@ -34339,6 +34457,268 @@ if (typeof window.renderArsip === 'function') window.renderArsip();
 if (btn) { btn.disabled = false; btn.textContent = 'Simpan KOP & Pengesahan'; }
 }
 };
+/* === MODAL EDIT KETERANGAN WARNA GARIS (LEGENDA BAWAH) === */
+window.__orgLegendDraft = window.__orgLegendDraft || [];
+window.openOrgLegendModal = function() {
+if (!window.canManageOrgStructure('edit')) return;
+const m = window.getOrgMetaClient();
+window.__orgLegendDraft = (Array.isArray(m.legend_items) ? m.legend_items : []).map(function(x) { return Object.assign({}, x); });
+const renderBody = function() {
+const rows = window.__orgLegendDraft.map(function(it, idx) {
+return '<div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">' +
+'<input type="color" value="' + window.escapeHtml(it.color || '#000080') + '" onchange="window.updateOrgLegendDraftItem(' + idx + ',\'color\',this.value)" class="w-8 h-7 rounded cursor-pointer border border-slate-300 shrink-0">' +
+'<select onchange="window.updateOrgLegendDraftItem(' + idx + ',\'style\',this.value)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold shrink-0">' +
+'<option value="solid"' + (it.style !== 'dashed' ? ' selected' : '') + '>Tegas</option>' +
+'<option value="dashed"' + (it.style === 'dashed' ? ' selected' : '') + '>Putus-Putus</option>' +
+'</select>' +
+'<input type="text" value="' + window.escapeHtml(it.label || '') + '" oninput="window.updateOrgLegendDraftItem(' + idx + ',\'label\',this.value)" placeholder="Keterangan garis..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold">' +
+'<button type="button" onclick="window.removeOrgLegendDraftItem(' + idx + ')" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 font-black cursor-pointer shrink-0">&times;</button>' +
+'</div>';
+}).join('');
+return '<div class="space-y-3 text-xs">' +
+'<div id="org-legend-draft-rows" class="space-y-2">' + (rows || '<div class="text-center text-slate-400 italic py-3">Belum ada item keterangan.</div>') + '</div>' +
+'<button type="button" onclick="window.addOrgLegendDraftItem()" class="w-full py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#581C87] border border-purple-200 font-extrabold cursor-pointer">+ Tambah Keterangan Garis</button>' +
+'<div class="flex justify-end gap-2 pt-1">' +
+'<button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Batal</button>' +
+'<button type="button" id="btn-save-org-legend" onclick="window.saveOrgLegendDraft()" class="px-5 py-2 rounded-xl text-white font-extrabold shadow-md cursor-pointer" style="background:' + ORG_GRAD_MAIN + ';">Simpan Legenda</button>' +
+'</div>' +
+'</div>';
+};
+if (typeof window.openModal === 'function') window.openModal('Edit Keterangan Warna Garis', renderBody());
+};
+window.updateOrgLegendDraftItem = function(idx, key, val) {
+if (window.__orgLegendDraft && window.__orgLegendDraft[idx]) window.__orgLegendDraft[idx][key] = val;
+};
+window.addOrgLegendDraftItem = function() {
+window.__orgLegendDraft.push({ id: 'leg-' + Date.now(), color: '#000080', style: 'solid', label: 'Keterangan Baru' });
+window.openOrgLegendModal();
+};
+window.removeOrgLegendDraftItem = function(idx) {
+window.__orgLegendDraft.splice(idx, 1);
+const metaCur = window.getOrgMetaClient();
+window.state.orgStructureMeta = Object.assign({}, metaCur, { legend_items: window.__orgLegendDraft.slice() });
+window.openOrgLegendModal();
+};
+window.saveOrgLegendDraft = async function() {
+const clean = (window.__orgLegendDraft || []).filter(function(x) { return String(x.label || '').trim(); });
+const btn = document.getElementById('btn-save-org-legend');
+if (btn) btn.disabled = true;
+try {
+const res = await window.callBackend('saveOrgMeta', { legend_items: clean, legend_items_json: JSON.stringify(clean) });
+if (res && res.success) {
+if (res.meta) window.state.orgStructureMeta = res.meta;
+if (window.showToast) window.showToast('Keterangan warna garis disimpan.', 'success');
+if (window.closeModal) window.closeModal();
+if (typeof window.renderArsip === 'function') window.renderArsip();
+}
+} finally {
+if (btn) btn.disabled = false;
+}
+};
+/* === FITUR KELOLA GARIS KOORDINASI FLEKSIBEL ANTI-GESER (OFFSET-RELATIVE SVG) === */
+window.getOrgNodeRelativeRect = function(el, containerEl) {
+if (!el || !containerEl) return null;
+let x = 0, y = 0, cur = el;
+while (cur && cur !== containerEl) {
+x += cur.offsetLeft || 0;
+y += cur.offsetTop || 0;
+cur = cur.offsetParent;
+}
+return { left: x, top: y, width: el.offsetWidth || 160, height: el.offsetHeight || 64 };
+};
+window.getOrgSideAnchor = function(rect, side) {
+const s = String(side || 'kanan').toLowerCase();
+if (s === 'kiri') return { x: rect.left, y: rect.top + rect.height / 2, dx: -1, dy: 0 };
+if (s === 'atas') return { x: rect.left + rect.width / 2, y: rect.top, dx: 0, dy: -1 };
+if (s === 'bawah') return { x: rect.left + rect.width / 2, y: rect.top + rect.height, dx: 0, dy: 1 };
+return { x: rect.left + rect.width, y: rect.top + rect.height / 2, dx: 1, dy: 0 };
+};
+window.buildOrgCustomLinePath = function(rFrom, rTo, fromSide, toSide, offsetPx) {
+const p1 = window.getOrgSideAnchor(rFrom, fromSide);
+const p2 = window.getOrgSideAnchor(rTo, toSide);
+const off = Number(offsetPx) || 0;
+const stub = 22;
+const pts = [[p1.x, p1.y]];
+const e1x = p1.x + p1.dx * stub, e1y = p1.y + p1.dy * stub;
+const e2x = p2.x + p2.dx * stub, e2y = p2.y + p2.dy * stub;
+pts.push([e1x, e1y]);
+if (p1.dx !== 0 && p2.dx !== 0) {
+const midX = (e1x + e2x) / 2 + off;
+pts.push([midX, e1y], [midX, e2y]);
+} else if (p1.dy !== 0 && p2.dy !== 0) {
+const midY = (e1y + e2y) / 2 + off;
+pts.push([e1x, midY], [e2x, midY]);
+} else if (p1.dx !== 0) {
+pts.push([e2x + off, e1y], [e2x + off, e2y]);
+} else {
+pts.push([e1x, e2y + off], [e2x, e2y + off]);
+}
+pts.push([e2x, e2y], [p2.x, p2.y]);
+const midIdx = Math.floor(pts.length / 2);
+const lx = (pts[midIdx - 1][0] + pts[midIdx][0]) / 2;
+const ly = (pts[midIdx - 1][1] + pts[midIdx][1]) / 2;
+return {
+d: pts.map(function(pt, i) { return (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' '),
+labelX: lx,
+labelY: ly
+};
+};
+window.drawAllOrgCustomLines = function(treeId, svgId, isEditMode) {
+const treeEl = document.getElementById(treeId || 'org-tiered-tree');
+const svgEl = document.getElementById(svgId || 'org-custom-lines-svg');
+if (!treeEl || !svgEl) return 0;
+const meta = window.getOrgMetaClient();
+const lines = Array.isArray(meta.custom_lines) ? meta.custom_lines : [];
+const w = treeEl.scrollWidth || treeEl.offsetWidth || 1000;
+const h = treeEl.scrollHeight || treeEl.offsetHeight || 600;
+svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+svgEl.setAttribute('width', String(w));
+svgEl.setAttribute('height', String(h));
+if (lines.length === 0) { svgEl.innerHTML = ''; return 0; }
+let defs = '';
+let body = '';
+let drawn = 0;
+const strokeW = parseFloat(meta.line_thickness) || 2;
+lines.forEach(function(ln, idx) {
+const elA = treeEl.querySelector ? treeEl.querySelector('[data-node-id="' + ln.from_node_id + '"]') : null;
+const elB = treeEl.querySelector ? treeEl.querySelector('[data-node-id="' + ln.to_node_id + '"]') : null;
+const rA = window.getOrgNodeRelativeRect(elA, treeEl);
+const rB = window.getOrgNodeRelativeRect(elB, treeEl);
+if (!rA || !rB) return;
+drawn++;
+const col = window.escapeHtml(ln.color || '#7E22CE');
+const mid = 'mq-arr-' + (svgId || 's') + '-' + idx;
+defs += '<marker id="' + mid + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + col + '"/></marker>';
+const geom = window.buildOrgCustomLinePath(rA, rB, ln.from_side, ln.to_side, ln.offset);
+const dashAttr = ln.style === 'solid' ? '' : ' stroke-dasharray="6,4"';
+const arrEnd = (ln.arrow === 'one' || ln.arrow === 'both') ? (' marker-end="url(#' + mid + ')"') : '';
+const arrStart = ln.arrow === 'both' ? (' marker-start="url(#' + mid + ')"') : '';
+const lnIdEsc = window.escapeHtml(ln.id).replace(/'/g, '&#39;');
+body += '<path d="' + geom.d + '" fill="none" stroke="' + col + '" stroke-width="' + strokeW + '"' + dashAttr + arrStart + arrEnd + '/>';
+if (isEditMode) {
+body += '<path d="' + geom.d + '" fill="none" stroke="transparent" stroke-width="14" class="mq-org-custom-hit" onclick="window.openOrgCustomLinesModal(\'' + lnIdEsc + '\')"/>';
+}
+if (ln.label) {
+const lblW = Math.max(44, ln.label.length * 6.2 + 12);
+body += '<g><rect x="' + (geom.labelX - lblW / 2).toFixed(1) + '" y="' + (geom.labelY - 10).toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="18" rx="6" fill="#ffffff" stroke="' + col + '" stroke-width="1.2"/>' +
+'<text x="' + geom.labelX.toFixed(1) + '" y="' + (geom.labelY + 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + col + '">' + window.escapeHtml(ln.label) + '</text></g>';
+}
+});
+svgEl.innerHTML = '<defs>' + defs + '</defs>' + body;
+return drawn;
+};
+window.openOrgCustomLinesModal = function(editLineId) {
+if (!window.canManageOrgStructure('edit')) return;
+const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
+const meta = window.getOrgMetaClient();
+const lines = Array.isArray(meta.custom_lines) ? meta.custom_lines : [];
+const cur = editLineId ? lines.find(function(l) { return String(l.id) === String(editLineId); }) : null;
+const nodeNameOf = function(nid) {
+const f = nodes.find(function(n) { return String(n.node_id) === String(nid); });
+return f ? f.nama_jabatan : nid;
+};
+const nodeOpts = function(selId) {
+return nodes.map(function(n) {
+return '<option value="' + window.escapeHtml(n.node_id) + '"' + (String(selId) === String(n.node_id) ? ' selected' : '') + '>' + window.escapeHtml(n.nama_jabatan) + '</option>';
+}).join('');
+};
+const sideOpts = function(sel) {
+return [['kiri','Kiri'],['kanan','Kanan'],['atas','Atas'],['bawah','Bawah']].map(function(s) {
+return '<option value="' + s[0] + '"' + (sel === s[0] ? ' selected' : '') + '>' + s[1] + '</option>';
+}).join('');
+};
+const listHtml = lines.length === 0
+? '<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] text-slate-400 italic">Belum ada garis koordinasi lintas-bagan.</div>'
+: '<div class="space-y-1.5 max-h-36 overflow-y-auto">' + lines.map(function(l) {
+const lidEsc = window.escapeHtml(l.id).replace(/'/g, '&#39;');
+return '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">' +
+'<div class="min-w-0 flex items-center gap-2"><span class="inline-block w-5 shrink-0" style="border-top:2.5px ' + (l.style === 'solid' ? 'solid' : 'dashed') + ' ' + window.escapeHtml(l.color) + ';"></span>' +
+'<div class="min-w-0"><div class="text-[11px] font-bold text-slate-800 truncate">' + window.escapeHtml(nodeNameOf(l.from_node_id)) + ' &rarr; ' + window.escapeHtml(nodeNameOf(l.to_node_id)) + '</div>' +
+'<div class="text-[9.5px] text-slate-500">' + window.escapeHtml(l.from_side + ' ke ' + l.to_side + (l.label ? (' • ' + l.label) : '') + ' • Geser ' + l.offset + 'px') + '</div></div></div>' +
+'<div class="flex items-center gap-1 shrink-0">' +
+'<button type="button" onclick="window.openOrgCustomLinesModal(\'' + lidEsc + '\')" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#312E81] text-[10px] font-bold cursor-pointer">Edit</button>' +
+'<button type="button" onclick="window.deleteOrgCustomLine(\'' + lidEsc + '\')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold cursor-pointer">Hapus</button>' +
+'</div>' +
+'</div>';
+}).join('') + '</div>';
+const curOff = cur ? (parseInt(cur.offset, 10) || 0) : 0;
+const html =
+'<div class="space-y-3 text-xs">' +
+'<div><div class="font-extrabold text-slate-600 uppercase text-[10px] mb-1">Garis Koordinasi Aktif (' + lines.length + ')</div>' + listHtml + '</div>' +
+'<form onsubmit="window.submitOrgCustomLineForm(event)" class="p-3 rounded-2xl bg-indigo-50/40 border border-indigo-200 space-y-2.5">' +
+'<input type="hidden" id="org-cline-id" value="' + window.escapeHtml(cur ? cur.id : '') + '">' +
+'<div class="font-extrabold text-[#312E81] uppercase text-[10.5px]">' + (cur ? 'Edit Garis Koordinasi' : '+ Tambah Garis Koordinasi Baru') + '</div>' +
+'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Dari Bagan A</label><select id="org-cline-from" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(cur ? cur.from_node_id : (nodes[0] && nodes[0].node_id)) + '</select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Sisi Sambung A</label><select id="org-cline-fside" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + sideOpts(cur ? cur.from_side : 'kanan') + '</select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Ke Bagan B</label><select id="org-cline-to" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(cur ? cur.to_node_id : (nodes[1] && nodes[1].node_id)) + '</select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Sisi Sambung B</label><select id="org-cline-tside" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + sideOpts(cur ? cur.to_side : 'kiri') + '</select></div>' +
+'</div>' +
+'<div><div class="flex items-center justify-between"><label for="org-cline-offset" class="font-bold text-slate-700">Geser Jalur Belokan (Anti-Tabrak Kartu)</label><span id="org-cline-offset-lbl" class="font-extrabold text-[#581C87]">' + curOff + ' px</span></div>' +
+'<input type="range" id="org-cline-offset" min="-240" max="240" step="8" value="' + curOff + '" oninput="window.updateOrgCustomLineOffsetLabel(this.value)" class="w-full accent-[#581C87]"></div>' +
+'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Label Garis (Opsional)</label><input type="text" id="org-cline-label" value="' + window.escapeHtml(cur ? cur.label : '') + '" placeholder="Misal: Koordinasi Rutin" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs"></div>' +
+'<div class="grid grid-cols-3 gap-1.5">' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Warna</label><input type="color" id="org-cline-color" value="' + window.escapeHtml(cur ? cur.color : '#7E22CE') + '" class="w-full h-8 rounded-lg border border-slate-300 cursor-pointer"></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Gaya</label><select id="org-cline-style" class="w-full px-1.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[10.5px] font-bold"><option value="dashed"' + (!cur || cur.style !== 'solid' ? ' selected' : '') + '>Putus</option><option value="solid"' + (cur && cur.style === 'solid' ? ' selected' : '') + '>Tegas</option></select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Panah</label><select id="org-cline-arrow" class="w-full px-1.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[10.5px] font-bold"><option value="none"' + (cur && cur.arrow === 'none' ? ' selected' : '') + '>Tanpa</option><option value="one"' + (!cur || cur.arrow === 'one' ? ' selected' : '') + '>1 Arah</option><option value="both"' + (cur && cur.arrow === 'both' ? ' selected' : '') + '>2 Arah</option></select></div>' +
+'</div>' +
+'</div>' +
+'<div class="flex justify-end gap-2 pt-1">' +
+'<button type="button" onclick="window.closeModal()" class="px-4 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold cursor-pointer">Tutup</button>' +
+'<button type="submit" id="btn-save-org-cline" class="px-4 py-1.5 rounded-xl text-white font-extrabold shadow-sm cursor-pointer" style="background:' + ORG_GRAD_MAIN + ';">' + (cur ? 'Perbarui Garis' : 'Simpan Garis') + '</button>' +
+'</div>' +
+'</form>' +
+'</div>';
+if (typeof window.openModal === 'function') window.openModal('Kelola Garis Koordinasi Lintas-Bagan', html);
+};
+window.updateOrgCustomLineOffsetLabel = function(val) {
+const el = document.getElementById('org-cline-offset-lbl');
+if (el) el.textContent = val + ' px';
+};
+window.submitOrgCustomLineForm = async function(e) {
+if (e && e.preventDefault) e.preventDefault();
+const fromId = ((document.getElementById('org-cline-from') || {}).value || '').trim();
+const toId = ((document.getElementById('org-cline-to') || {}).value || '').trim();
+if (!fromId || !toId || fromId === toId) {
+if (window.showToast) window.showToast('Pilih dua bagan yang berbeda.', 'warning');
+return;
+}
+const meta = window.getOrgMetaClient();
+const lines = (Array.isArray(meta.custom_lines) ? meta.custom_lines : []).slice();
+const editId = ((document.getElementById('org-cline-id') || {}).value || '').trim();
+const item = {
+id: editId || ('cline-' + Date.now()),
+from_node_id: fromId,
+to_node_id: toId,
+from_side: ((document.getElementById('org-cline-fside') || {}).value || 'kanan').trim(),
+to_side: ((document.getElementById('org-cline-tside') || {}).value || 'kiri').trim(),
+offset: parseInt(((document.getElementById('org-cline-offset') || {}).value || '0'), 10) || 0,
+label: ((document.getElementById('org-cline-label') || {}).value || '').trim(),
+color: ((document.getElementById('org-cline-color') || {}).value || '#7E22CE').trim(),
+style: ((document.getElementById('org-cline-style') || {}).value || 'dashed').trim(),
+arrow: ((document.getElementById('org-cline-arrow') || {}).value || 'one').trim()
+};
+const idx = lines.findIndex(function(x) { return String(x.id) === item.id; });
+if (idx >= 0) lines[idx] = item; else lines.push(item);
+const res = await window.callBackend('saveOrgMeta', { custom_lines: lines, custom_lines_json: JSON.stringify(lines) });
+if (res && res.success) {
+if (res.meta) window.state.orgStructureMeta = res.meta;
+if (window.showToast) window.showToast('Garis koordinasi disimpan.', 'success');
+if (window.closeModal) window.closeModal();
+if (typeof window.renderArsip === 'function') window.renderArsip();
+}
+};
+window.deleteOrgCustomLine = async function(lineId) {
+const meta = window.getOrgMetaClient();
+const next = (Array.isArray(meta.custom_lines) ? meta.custom_lines : []).filter(function(l) { return String(l.id) !== String(lineId); });
+const res = await window.callBackend('saveOrgMeta', { custom_lines: next, custom_lines_json: JSON.stringify(next) });
+if (res && res.success) {
+if (res.meta) window.state.orgStructureMeta = res.meta;
+if (typeof window.renderArsip === 'function') window.renderArsip();
+window.openOrgCustomLinesModal();
+}
+};
 window.buildOrgStructurePrintHtml = function() {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
 const meta = window.getOrgMetaClient();
@@ -34346,7 +34726,7 @@ const styleVars = window.__getOrgCanvasStyleVars(meta);
 return '<div id="org-chart-print-sheet" class="mq-org-canvas-root bg-white text-slate-900 px-3 py-1 mx-auto flex flex-col items-center" style="' + styleVars + 'min-width:1040px;width:max-content;transform-origin:top left;">' +
 window.renderOrgChartKopHtml(meta, false, true) +
 '<div class="py-0.5 flex flex-col items-center">' + window.renderOrgStructureTreeCanvasHtml(nodes, false, true) + '</div>' +
-window.renderOrgChartSignerHtml(meta, true) +
+window.renderOrgChartSignerHtml(meta, true, false) +
 '</div>';
 };
 window.computeOrgPrintFitScale = function(contentW, contentH) {
@@ -34365,6 +34745,10 @@ document.body.appendChild(portal);
 }
 if (portal) portal.innerHTML = window.buildOrgStructurePrintHtml();
 if (document.body && document.body.classList) document.body.classList.add('printing-org-chart');
+// Gambar garis koordinasi kustom berbasis offsetLeft/offsetTop sebelum di-scale untuk A4 Landscape (anti-geser 100%)
+if (typeof window.drawAllOrgCustomLines === 'function') {
+window.drawAllOrgCustomLines('org-tiered-tree-print', 'org-custom-lines-svg-print', false);
+}
 const sheet = document.getElementById('org-chart-print-sheet');
 if (sheet && sheet.style) {
 const cw = sheet.scrollWidth || 1050;
