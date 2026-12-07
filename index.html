@@ -1729,7 +1729,11 @@ body.printing-org-chart .no-print,
 body.printing-org-chart .mq-org-action-btn,
 body.printing-org-chart .mq-org-kop-edit-btn,
 body.printing-org-chart .mq-org-legend-edit-btn,
-body.printing-org-chart .mq-org-card-menu { display: none !important; }
+body.printing-org-chart .mq-org-card-menu,
+body.printing-org-chart #org-mobile-compact-view,
+body.printing-org-chart #org-mobile-mode-switcher,
+body.printing-org-chart #org-mobile-tree-capsule { display: none !important; }
+body.printing-org-chart #org-chart-print-portal .mq-org-footer-responsive { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
 }
 </style>
 </head>
@@ -2638,7 +2642,7 @@ return window.getFinanceProgramMeta(formObj).isWajib;
 /* --------------------------------------------------------------------------
 SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
 -------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.07.1418';
+window.MQ12_APP_VERSION = 'v2026.12.07.1502';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -4294,6 +4298,7 @@ beranda: 'Beranda',
 pembayaran: 'Pembayaran Saya',
 absensi: 'Absensi Saya',
 riwayat: 'Riwayat',
+struktur_organisasi: 'Struktur Organisasi',
 keanggotaan: 'Keanggotaan',
 keuangan: 'Bendahara',
 tabungan: 'Pembayaran Safari',
@@ -4318,7 +4323,7 @@ grp_laporan: 'Pusat Laporan',
 grp_lainnya: 'Lainnya'
 };
 window.DEFAULT_MENU_GROUPS = [
-{ id: 'aktivitas', label: 'Aktivitas', icon: 'user-check', status: 'aktif', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'akun'] },
+{ id: 'aktivitas', label: 'Aktivitas', icon: 'user-check', status: 'aktif', core: true, items: ['pembayaran', 'absensi', 'riwayat', 'struktur_organisasi', 'akun'] },
 { id: 'keuangan', label: 'Keuangan', icon: 'wallet', status: 'aktif', core: false, items: ['keuangan', 'tabungan', 'finance'] },
 { id: 'sekertariatan', label: 'Sekretariatan', icon: 'folder', status: 'aktif', core: false, items: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'] },
 { id: 'laporan', label: 'Pusat Laporan', icon: 'bar-chart', status: 'aktif', core: false, items: ['laporan'] },
@@ -4412,7 +4417,8 @@ window.LEGACY_FA_TO_SVG_MAP = {
 'fa-store': 'shopping-bag',
 'fa-mosque': 'sparkles',
 'fa-book-open': 'book-open',
-'fa-pen-nib': 'pen-tool'
+'fa-pen-nib': 'pen-tool',
+'fa-sitemap': 'layers'
 };
 window.resolveMenuIconKey = function(rawIcon) {
 const clean = String(rawIcon || '').trim().toLowerCase();
@@ -4445,7 +4451,7 @@ if (legacyObj.isDev === true || legacyObj.devOnly === true) return 'dev';
 }
 return 'aktif';
 };
-window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'navigator_geolocation', 'laporan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
+window.ALL_GROUPABLE_MENU_KEYS = ['pembayaran', 'absensi', 'riwayat', 'struktur_organisasi', 'akun', 'keuangan', 'tabungan', 'finance', 'presensi', 'keanggotaan', 'arsip', 'navigator_geolocation', 'laporan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
 window.DEV_SERVICES_CATALOG = [
 {
 key: 'sosial', label: 'Sosial Persaudaraan', desc: 'Program santunan & ukhuwah jamaah', icon: 'fa-hands-helping', iconCls: 'bg-pink-50 text-pink-600',
@@ -4604,7 +4610,7 @@ return '<div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 s
 '</div>';
 };
 window.NAV_DROPDOWN_GROUPS = {
-aktivitas: ['pembayaran', 'absensi', 'riwayat', 'akun'],
+aktivitas: ['pembayaran', 'absensi', 'riwayat', 'struktur_organisasi', 'akun'],
 keuangan: ['keuangan', 'tabungan', 'finance'],
 sekertariatan: ['presensi', 'keanggotaan', 'arsip', 'navigator_geolocation'],
 lainnya: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis']
@@ -4646,6 +4652,8 @@ missing.forEach(mk => {
 let targetGrp = null;
 if (mk === 'navigator_geolocation') {
 targetGrp = result.find(g => g.id === 'sekertariatan');
+} else if (mk === 'struktur_organisasi') {
+targetGrp = result.find(g => g.id === 'aktivitas');
 } else if (mk === 'laporan') {
 targetGrp = result.find(g => g.id === 'laporan');
 if (!targetGrp) {
@@ -4701,6 +4709,7 @@ beranda: 'fa-home',
 pembayaran: 'fa-credit-card',
 absensi: 'fa-fingerprint',
 riwayat: 'fa-receipt',
+struktur_organisasi: 'fa-sitemap',
 keanggotaan: 'fa-users',
 keuangan: 'fa-wallet',
 tabungan: 'fa-coins',
@@ -4796,6 +4805,13 @@ items: [
 { key: 'daftar_unduh_arsip', label: 'Daftar & Unduh Arsip', icon: 'fa-folder-open' },
 { key: 'unggah_broadcast_arsip', label: 'Unggah & Kelola Arsip', icon: 'fa-file-upload' },
 { key: 'broadcast', label: 'Kirim Pengumuman / Broadcast Arsip', icon: 'fa-bullhorn' }
+]
+},
+{
+key: 'struktur_organisasi', label: 'Struktur Organisasi', icon: 'fa-sitemap',
+items: [
+{ key: 'struktur_organisasi_view', label: 'Lihat Struktur Organisasi', icon: 'fa-eye' },
+{ key: 'struktur_organisasi_edit', label: 'Kelola & Edit Struktur Organisasi', icon: 'fa-edit' }
 ]
 },
 {
@@ -5412,6 +5428,24 @@ return false;
 if (isManageMenusQuery) {
 return window.resolveManageMenusPermission(perms) === true;
 }
+if (rawMod === 'struktur_organisasi' || rawMod === 'struktur_organisasi_view' || rawMod === 'struktur_organisasi_edit') {
+const orgMod = (perms.struktur_organisasi && typeof perms.struktur_organisasi === 'object') ? perms.struktur_organisasi : null;
+const orgItems = (orgMod && orgMod.items && typeof orgMod.items === 'object') ? orgMod.items : orgMod;
+const rawV = (orgItems && orgItems.struktur_organisasi_view !== undefined) ? orgItems.struktur_organisasi_view : perms.struktur_organisasi_view;
+const rawE = (orgItems && orgItems.struktur_organisasi_edit !== undefined) ? orgItems.struktur_organisasi_edit : perms.struktur_organisasi_edit;
+const evalEdit = function(v) { return typeof v === 'boolean' ? v : Boolean(v && (v.active || v.aktif || v.edit || v.ubah || v.create || v.buat || v.delete || v.hapus)); };
+const evalView = function(v) { return typeof v === 'boolean' ? v : Boolean(v && (v.active || v.aktif || v.view || v.lihat)); };
+const askEdit = rawMod === 'struktur_organisasi_edit' || rawItem === 'struktur_organisasi_edit' || (!rawItem && (normAct === 'edit' || normAct === 'create' || normAct === 'delete'));
+if (askEdit) {
+if (rawE !== undefined) return evalEdit(rawE);
+if (orgMod && (orgMod.edit !== undefined || orgMod.create !== undefined)) return evalEdit(orgMod);
+return userRoleLower.indexOf('sekretaris') !== -1;
+}
+if (rawE !== undefined && evalEdit(rawE)) return true;
+if (rawV !== undefined) return evalView(rawV);
+if (orgMod && (orgMod.active !== undefined || orgMod.view !== undefined)) return window.readRbacActionFlag(orgMod, normAct);
+return true; // Default aman: seluruh role aktif dapat melihat Struktur Organisasi bila key RBAC belum tersimpan
+}
 const modPerm = perms[rawMod];
 if (!modPerm) return false;
 if (Array.isArray(modPerm)) {
@@ -5433,13 +5467,21 @@ return Object.values(modPerm.items).some(it => window.readRbacActionFlag(it, nor
 }
 return Object.values(modPerm).some(val => val && typeof val === 'object' && !Array.isArray(val) && window.readRbacActionFlag(val, normAct));
 }
-// Jika Master_Roles sudah dimuat namun role user tidak terdaftar: strict fail-closed
+// Jika Master_Roles sudah dimuat namun role user tidak terdaftar: strict fail-closed (kecuali default aman baca Struktur Organisasi)
 if (roles.length > 0) {
+if (rawMod === 'struktur_organisasi' || rawMod === 'struktur_organisasi_view' || rawMod === 'struktur_organisasi_edit') {
+const askEditFb = rawMod === 'struktur_organisasi_edit' || rawItem === 'struktur_organisasi_edit' || (!rawItem && (normAct === 'edit' || normAct === 'create' || normAct === 'delete'));
+return askEditFb ? userRoleLower.indexOf('sekretaris') !== -1 : true;
+}
 if (isManageMenusQuery) return false;
 return false;
 }
 // Sebelum Master_Roles sempat dimuat dari server: blokir menu sensitif/pengaturan, izinkan dasar saja
 if (isManageMenusQuery || rawMod === 'pengaturan' || rawMod === 'navigator_geolocation' || rawMod === 'navigator_geo') return false;
+if (rawMod === 'struktur_organisasi' || rawMod === 'struktur_organisasi_view' || rawMod === 'struktur_organisasi_edit') {
+const askEditPre = rawMod === 'struktur_organisasi_edit' || rawItem === 'struktur_organisasi_edit' || (!rawItem && (normAct === 'edit' || normAct === 'create' || normAct === 'delete'));
+return askEditPre ? userRoleLower.indexOf('sekretaris') !== -1 : true;
+}
 return ['beranda', 'akun', 'pembayaran', 'absensi', 'riwayat'].includes(rawMod);
 };
 /* Helper Terpusat RBAC Ketat Global (window.checkRbacAccess):
@@ -5543,6 +5585,9 @@ if (!user) return false;
 if (window.isSA(user.role)) return true;
 const mod = String(modulKey || '').trim().toLowerCase();
 if (mod === 'beranda' || mod === 'absensi') return true; // Beranda & Absensi Saya selalu terbuka bagi seluruh anggota aktif
+if (mod === 'struktur_organisasi') {
+return window.canAccess('struktur_organisasi', 'struktur_organisasi_view', 'view');
+}
 if (mod === 'presensi') {
 if (typeof window.hasPresensiPerm === 'function') return window.hasPresensiPerm('any');
 return window.canAccess('presensi', null, 'view') || window.canAccess('presensi', null, 'active');
@@ -5575,7 +5620,7 @@ window.applyRbacNavigationVisibility = function() {
 const user = window.state.currentUser;
 if (!user) return;
 const isSuper = window.isSA(user.role);
-const desktopTabs = ['beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan', 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geolocation', 'laporan', 'pengaturan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
+const desktopTabs = ['beranda', 'pembayaran', 'absensi', 'riwayat', 'struktur_organisasi', 'keanggotaan', 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geolocation', 'laporan', 'pengaturan', 'sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'];
 const visibleMap = {};
 desktopTabs.forEach(key => {
 const mkSt = (key === 'beranda' || key === 'pengaturan')
@@ -6214,6 +6259,7 @@ window.MQ12_MODULES = [
 { key: 'pembayaran', id: 'pembayaran', label: 'Pembayaran Saya', group: 'Aktivitas Saya', icon: 'fa-credit-card', defaultStatus: 'AKTIF' },
 { key: 'absensi', id: 'absensi', label: 'Absensi Saya', group: 'Aktivitas Saya', icon: 'fa-fingerprint', defaultStatus: 'AKTIF' },
 { key: 'riwayat', id: 'riwayat', label: 'Riwayat', group: 'Aktivitas Saya', icon: 'fa-receipt', defaultStatus: 'AKTIF' },
+{ key: 'struktur_organisasi', id: 'struktur_organisasi', label: 'Struktur Organisasi', group: 'Aktivitas Saya', icon: 'fa-sitemap', defaultStatus: 'AKTIF' },
 { key: 'akun', id: 'akun', label: 'Akun', group: 'Aktivitas Saya', icon: 'fa-user-circle', defaultStatus: 'AKTIF' },
 { key: 'keuangan', id: 'keuangan', label: 'Bendahara', group: 'Keuangan', icon: 'fa-wallet', defaultStatus: 'AKTIF' },
 { key: 'tabungan', id: 'tabungan', label: 'Pembayaran Safari', group: 'Keuangan', icon: 'fa-coins', defaultStatus: 'AKTIF' },
@@ -7528,7 +7574,7 @@ return false;
 };
 window.MQ12_LAST_ROUTE_KEY = 'mq12_last_active_route';
 window.VALID_ROUTE_TABS = [
-'beranda', 'pembayaran', 'absensi', 'riwayat', 'keanggotaan',
+'beranda', 'pembayaran', 'absensi', 'riwayat', 'struktur_organisasi', 'keanggotaan',
 'keuangan', 'tabungan', 'finance', 'arsip', 'presensi', 'akun', 'navigator_geolocation', 'laporan', 'pengaturan',
 'perpustakaan', 'spiritual', 'dokumentasi_tulis', 'sosial', 'jamaah', 'usaha'
 ];
@@ -8533,6 +8579,9 @@ window.state.orgStructure = d.orgStructure;
 if (d.orgStructureMeta && typeof d.orgStructureMeta === 'object') {
 window.state.orgStructureMeta = d.orgStructureMeta;
 }
+if (d.orgMemberStats && typeof d.orgMemberStats === 'object') {
+window.state.orgMemberStats = d.orgMemberStats;
+}
 if (Array.isArray(d.laporanPresets)) {
 window.state.laporanPresets = d.laporanPresets;
 if (typeof window.saveAppCache === 'function') window.saveAppCache('laporanPresets', d.laporanPresets);
@@ -9418,6 +9467,7 @@ case 'keuangan': window.renderKeuangan(); break;
 case 'tabungan': window.renderTabungan(); break;
 case 'finance': window.renderFinance(); break;
 case 'arsip': window.renderArsip(); break;
+case 'struktur_organisasi': if (typeof window.renderStrukturOrganisasiPage === 'function') window.renderStrukturOrganisasiPage(); break;
 case 'presensi': if (typeof window.renderPresensi === 'function') window.renderPresensi(); break;
 case 'akun': window.renderAkun(); break;
 case 'navigator_geolocation': if (typeof window.renderNavigatorGeolocation === 'function') window.renderNavigatorGeolocation(); break;
@@ -33263,20 +33313,14 @@ window.buildPusatLaporanCardsHtml() +
 '</div>' +
 '</div>';
 };
-/* ==========================================================================
-MODUL 9B: FLOWCHART STRUKTUR ORGANISASI MQ12 (MODE 1 EDIT BEBAS & MODE 2 CETAK A4)
-- KOP, Pengesahan & Gaya Garis Terisolasi di baris META
-- Sub-Pohon Samping Mandiri (bawah | samping_kiri | samping_kanan)
-- Sinkronisasi Jumlah Anggota Aktif (Putra & Putri) Real-Time dari DB
-- Teks Rata Tengah Bebas Terpotong + Titik Tiga (⋮) Sejajar Samping Nama
-- Mode 2 Pratinjau Bersih & Cetak Auto-Fit 1 Halaman A4 Landscape
-========================================================================== */
+/* MODUL 9B: FLOWCHART STRUKTUR ORGANISASI MQ12 */
 window.__orgChartUiState = window.__orgChartUiState || {
-editorMode: 'edit', // 'edit' (Mode 1) | 'preview' (Mode 2)
+editorMode: 'edit',
 zoom: 100,
-spacing: 'normal',  // 'tight' | 'normal' | 'relaxed'
-cardSize: 'md',     // 'sm' | 'md' | 'lg'
+spacing: 'normal',
+cardSize: 'md',
 viewMode: 'tree',
+mobileView: 'auto',
 openMenuNodeId: '',
 loading: false
 };
@@ -33284,15 +33328,78 @@ window.__orgFormMembers = window.__orgFormMembers || [];
 window.__orgManualPhotoDraft = '';
 const ORG_GRAD_MAIN = 'linear-gradient(135deg,#581C87 0%,#312E81 55%,#000080 100%)';
 const ORG_GRAD_SUB = 'linear-gradient(135deg,#6B21A8 0%,#3730A3 60%,#1E3A8A 100%)';
-window.canManageOrgStructure = function(aksi) {
-const u = (window.state && window.state.currentUser) || {};
+window.canViewOrgStructure = function() {
+const u = (window.state && window.state.currentUser) || null;
+if (!u) return false;
 if (window.isSA && window.isSA(u.role)) return true;
-const rLow = String(u.role || '').trim().toLowerCase();
-if (rLow.indexOf('sekretaris') !== -1) return true;
-if (typeof window.hasArsipPerm === 'function') {
-return window.hasArsipPerm(aksi || 'create') || window.hasArsipPerm('edit');
+if (typeof window.canAccess === 'function') {
+return window.canAccess('struktur_organisasi', 'struktur_organisasi_view', 'view');
 }
-return false;
+return true;
+};
+window.canManageOrgStructure = function(aksi) {
+const u = (window.state && window.state.currentUser) || null;
+if (!u) return false;
+if (window.isSA && window.isSA(u.role)) return true;
+if (typeof window.canAccess === 'function') {
+return window.canAccess('struktur_organisasi', 'struktur_organisasi_edit', aksi || 'edit');
+}
+return String(u.role || '').trim().toLowerCase().indexOf('sekretaris') !== -1;
+};
+window.__rerenderOrgStructureView = function() {
+if (!window.state) return;
+if (window.state.activeTab === 'struktur_organisasi' && typeof window.renderStrukturOrganisasiPage === 'function') {
+window.renderStrukturOrganisasiPage();
+} else if (window.state.activeTab === 'arsip' && window.state.arsipSubTab === 'struktur' && typeof window.renderArsip === 'function') {
+window.renderArsip();
+}
+};
+window.getEffectiveOrgMobileView = function() {
+const ui = window.__orgChartUiState || {};
+const isMob = typeof window !== 'undefined' && Number(window.innerWidth || 1024) < 768;
+if (!isMob) return 'tree';
+if (ui.mobileView === 'tree' || ui.mobileView === 'compact') return ui.mobileView;
+return 'compact';
+};
+window.setOrgMobileView = function(mode) {
+window.closeAllOrgCardMenus();
+window.__orgChartUiState.mobileView = mode === 'tree' ? 'tree' : 'compact';
+window.__rerenderOrgStructureView();
+if (window.__orgChartUiState.mobileView === 'tree') {
+setTimeout(function() {
+window.centerOrgChartOnRootCard();
+if (typeof window.scheduleOrgCustomLinesRedraw === 'function') window.scheduleOrgCustomLinesRedraw();
+}, 30);
+}
+};
+window.centerOrgChartOnRootCard = function() {
+const scroller = document.getElementById('org-chart-scroll-container');
+if (!scroller) return;
+const rootCard = scroller.querySelector ? scroller.querySelector('.org-node-card[data-node-id]') : null;
+if (rootCard && typeof rootCard.offsetLeft === 'number') {
+const targetCenter = rootCard.offsetLeft + (rootCard.offsetWidth || 200) / 2;
+const desired = Math.max(0, Math.round(targetCenter - (scroller.clientWidth || 360) / 2));
+if (scroller.scrollWidth > scroller.clientWidth) {
+scroller.scrollLeft = Math.min(scroller.scrollWidth - scroller.clientWidth, desired);
+return;
+}
+}
+if (scroller.scrollWidth > scroller.clientWidth) {
+scroller.scrollLeft = Math.max(0, Math.round((scroller.scrollWidth - scroller.clientWidth) / 2));
+}
+};
+window.renderStrukturOrganisasiPage = function() {
+const mainEl = document.getElementById('app-main');
+if (!mainEl) return;
+if (!window.canViewOrgStructure()) {
+mainEl.innerHTML = '<div class="p-8 rounded-2xl bg-white border border-rose-200 text-center space-y-2"><div class="text-rose-600 text-2xl"><i class="fas fa-lock"></i></div><h3 class="text-sm font-extrabold text-slate-900">Akses Struktur Organisasi Dibatasi</h3><p class="text-xs text-slate-500">Hubungi SuperAdmin jika role Anda memerlukan izin Lihat Struktur Organisasi.</p></div>';
+return;
+}
+if ((!Array.isArray(window.state.orgStructure) || window.state.orgStructure.length === 0) && !window.__orgChartUiState.loading && !window.__orgInitialFetched) {
+window.__orgInitialFetched = true;
+window.fetchOrgStructureData(true);
+}
+mainEl.innerHTML = window.renderStrukturOrganisasiHtml();
 };
 window.switchArsipSubTab = function(subTab) {
 if (!window.state) window.state = {};
@@ -33317,15 +33424,14 @@ if (!silent && window.showToast) window.showToast('Struktur organisasi disinkron
 if (!silent && window.showToast) window.showToast('Gagal memuat struktur organisasi.', 'error');
 } finally {
 window.__orgChartUiState.loading = false;
-if (window.state && window.state.activeTab === 'arsip' && window.state.arsipSubTab === 'struktur' && typeof window.renderArsip === 'function') {
-window.renderArsip();
-}
+window.__rerenderOrgStructureView();
 }
 };
 window.setOrgEditorMode = function(mode) {
 window.closeAllOrgCardMenus();
 window.__orgChartUiState.editorMode = mode === 'preview' ? 'preview' : 'edit';
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
+if (typeof window.scheduleOrgCustomLinesRedraw === 'function') window.scheduleOrgCustomLinesRedraw();
 };
 window.setOrgChartZoom = function(nextZoom) {
 const z = Math.max(45, Math.min(100, Math.round(Number(nextZoom) || 100)));
@@ -33339,6 +33445,7 @@ canvas.style.transformOrigin = 'top center';
 }
 if (lbl) lbl.textContent = z + '%';
 if (slider) slider.value = String(z);
+if (typeof window.scheduleOrgCustomLinesRedraw === 'function') window.scheduleOrgCustomLinesRedraw();
 };
 window.stepOrgChartZoom = function(delta) {
 window.setOrgChartZoom((window.__orgChartUiState.zoom || 100) + Number(delta || 0));
@@ -33357,16 +33464,16 @@ return pct;
 };
 window.setOrgSpacingMode = function(sp) {
 window.__orgChartUiState.spacing = (sp === 'tight' || sp === 'relaxed') ? sp : 'normal';
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 };
 window.setGlobalOrgCardSize = function(sz) {
 window.__orgChartUiState.cardSize = (sz === 'sm' || sz === 'lg') ? sz : 'md';
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 };
 window.toggleOrgChartViewMode = function(mode) {
 const cur = window.__orgChartUiState.viewMode || 'tree';
 window.__orgChartUiState.viewMode = mode ? (mode === 'list' ? 'list' : 'tree') : (cur === 'tree' ? 'list' : 'tree');
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 };
 window.updateOrgLineStyle = async function(patch) {
 if (!window.canManageOrgStructure('edit')) return;
@@ -33374,12 +33481,12 @@ if (!window.state) window.state = {};
 const curMeta = Object.assign({}, window.getOrgMetaClient());
 const nextMeta = Object.assign({}, curMeta, patch || {});
 window.state.orgStructureMeta = nextMeta;
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 if (typeof window.callBackend === 'function') {
 const res = await window.callBackend('saveOrgMeta', nextMeta);
 if (res && res.success && res.meta) {
 window.state.orgStructureMeta = res.meta;
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 }
 }
 };
@@ -33440,13 +33547,13 @@ window.closeAllOrgCardMenus();
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
 const target = nodes.find(function(n) { return String(n.node_id) === String(nodeId); });
 if (target && patch) Object.assign(target, patch);
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 if (typeof window.callBackend === 'function') {
 const payload = Object.assign({ node_id: nodeId, onlyRelationStyle: true }, patch || {});
 const res = await window.callBackend('saveOrgNode', payload);
 if (res && res.success && Array.isArray(res.nodes)) {
 window.state.orgStructure = res.nodes;
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 }
 }
 };
@@ -33595,23 +33702,25 @@ const m = meta || window.getOrgMetaClient();
 const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
 const tglDual = m.tanggal_bentuk || (typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '-');
 const editBtn = (!isPrintMode && isEditMode && window.canManageOrgStructure('edit'))
-? '<button type="button" id="btn-kop-inline-edit" title="Edit KOP & Pengesahan" onclick="window.openOrgMetaModal()" class="mq-org-kop-edit-btn no-print ml-1 px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-[#581C87] border border-purple-200 text-[10px] font-extrabold cursor-pointer inline-flex items-center gap-1"><i class="fas fa-pen"></i> Edit KOP</button>'
+? '<button type="button" id="btn-kop-inline-edit" title="Edit KOP & Pengesahan" onclick="window.openOrgMetaModal()" class="mq-org-kop-edit-btn no-print px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-[#581C87] border border-purple-200 text-[10px] font-extrabold cursor-pointer inline-flex items-center gap-1 shrink-0"><i class="fas fa-pen"></i> Edit KOP</button>'
 : '';
-return '<div class="' + (isPrintMode ? 'pb-2 mb-2' : 'pb-3 mb-4') + ' text-center w-full" style="border-bottom:3px double ' + window.escapeHtml(m.line_color || '#312E81') + ';">' +
-'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[10.5px] sm:text-xs') + ' font-extrabold uppercase tracking-[0.18em] text-[#581C87] mb-1">' + window.escapeHtml(m.kop_motto) + '</div>' +
-'<div class="inline-flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap">' +
+return '<div class="' + (isPrintMode ? 'pb-2 mb-2' : 'pb-3 mb-4') + ' text-center w-full min-w-0" style="border-bottom:3px double ' + window.escapeHtml(m.line_color || '#312E81') + ';">' +
+'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[10px] sm:text-xs') + ' font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#581C87] mb-1 break-words leading-snug">' + window.escapeHtml(m.kop_motto) + '</div>' +
+'<div class="flex flex-col sm:flex-row items-center justify-center text-center gap-2 sm:gap-3 w-full min-w-0">' +
 '<div class="' + (isPrintMode ? 'w-10 h-10 p-1' : 'w-11 h-11 sm:w-12 sm:h-12 p-1') + ' rounded-xl border-2 border-[#FFD700] flex items-center justify-center shrink-0 shadow-sm" style="background:' + ORG_GRAD_MAIN + ';">' +
 '<img src="./logo-mq12.png" alt="Logo Emas MQ12" class="w-full h-full object-contain">' +
 '</div>' +
-'<div class="text-center">' +
-'<div class="inline-flex items-center justify-center gap-1.5 flex-wrap">' +
-'<span class="' + (isPrintMode ? 'text-base' : 'text-base sm:text-xl') + ' font-black tracking-tight leading-tight" style="color:#000080;">' + window.escapeHtml(m.kop_judul) + '</span>' +
+'<div class="text-center min-w-0">' +
+'<div class="flex flex-wrap items-center justify-center gap-1.5 min-w-0">' +
+'<span class="' + (isPrintMode ? 'text-base' : 'text-[15px] sm:text-xl') + ' font-black tracking-tight leading-snug min-w-0 break-words" style="color:#000080;">' + window.escapeHtml(m.kop_judul) + '</span>' +
 editBtn +
 '</div>' +
-'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[11px]') + ' font-bold text-slate-600 mt-0.5">' +
-'Periode Bhakti: <span class="text-[#581C87]">' + window.escapeHtml(m.periode_bhakti) + '</span>' +
-' &bull; Nomor SK: <span class="text-[#000080]">' + window.escapeHtml(m.nomor_sk) + '</span>' +
-' &bull; <span class="text-slate-700">' + window.escapeHtml(tglDual) + '</span>' +
+'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[10.5px] sm:text-[11px]') + ' font-bold text-slate-600 mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 leading-snug">' +
+'<span>Periode Bhakti: <span class="text-[#581C87]">' + window.escapeHtml(m.periode_bhakti) + '</span></span>' +
+'<span class="hidden sm:inline text-slate-300">&bull;</span>' +
+'<span>Nomor SK: <span class="text-[#000080] break-words">' + window.escapeHtml(m.nomor_sk) + '</span></span>' +
+'<span class="hidden sm:inline text-slate-300">&bull;</span>' +
+'<span class="text-slate-700 break-words">' + window.escapeHtml(tglDual) + '</span>' +
 '</div>' +
 '</div>' +
 '</div>' +
@@ -33626,25 +33735,28 @@ const canEditLeg = !isPrintMode && isEditMode && window.canManageOrgStructure('e
 const legendRowsHtml = legends.length
 ? legends.map(function(it) {
 const st = it.style === 'dashed' ? 'dashed' : 'solid';
-return '<div class="flex items-center gap-2 text-[9.5px] text-slate-700 leading-tight">' +
+return '<div class="flex items-center gap-2 text-[9.5px] text-slate-700 leading-snug min-w-0">' +
 '<span class="inline-block w-6 shrink-0" style="border-top:2.5px ' + st + ' ' + window.escapeHtml(it.color || '#000080') + ';"></span>' +
-'<span class="font-semibold">' + window.escapeHtml(it.label) + '</span>' +
+'<span class="font-semibold min-w-0 break-words">' + window.escapeHtml(it.label) + '</span>' +
 '</div>';
 }).join('')
 : '<div class="text-[9px] text-slate-400 italic">Belum ada keterangan garis.</div>';
-return '<div class="' + (isPrintMode ? 'mt-2 pt-1.5' : 'mt-6 pt-3 border-t border-slate-200') + ' flex items-end justify-between gap-6 w-full">' +
-'<div id="org-legend-box" class="text-left rounded-xl border border-indigo-200/80 bg-slate-50/70 px-3 py-2 min-w-[235px] max-w-[380px]">' +
-'<div class="flex items-center justify-between gap-2 mb-1">' +
+const wrapCls = isPrintMode
+? 'mq-org-footer-responsive mt-2 pt-1.5 flex flex-row items-end justify-between gap-6 w-full'
+: 'mq-org-footer-responsive mt-5 pt-3 border-t border-slate-200 flex flex-col md:flex-row items-stretch md:items-end justify-between gap-4 w-full';
+return '<div class="' + wrapCls + '">' +
+'<div id="org-legend-box" class="text-left rounded-xl border border-indigo-200/80 bg-slate-50/70 px-3 py-2 w-full md:w-auto md:min-w-[235px] md:max-w-[380px] min-w-0">' +
+'<div class="flex flex-wrap items-center justify-between gap-2 mb-1">' +
 '<span class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#312E81]">Keterangan Warna Garis</span>' +
-(canEditLeg ? '<button type="button" id="btn-edit-org-legend" onclick="window.openOrgLegendModal()" class="mq-org-legend-edit-btn no-print px-1.5 py-0.5 rounded-md bg-purple-100 hover:bg-purple-200 text-[#581C87] text-[9px] font-extrabold cursor-pointer">Edit Keterangan Garis</button>' : '') +
+(canEditLeg ? '<button type="button" id="btn-edit-org-legend" onclick="window.openOrgLegendModal()" class="mq-org-legend-edit-btn no-print px-1.5 py-0.5 rounded-md bg-purple-100 hover:bg-purple-200 text-[#581C87] text-[9px] font-extrabold cursor-pointer shrink-0">Edit Keterangan Garis</button>' : '') +
 '</div>' +
 '<div class="space-y-1">' + legendRowsHtml + '</div>' +
-'<div class="mt-1.5 pt-1 border-t border-slate-200/70 text-[9px] font-semibold text-slate-500">Ditetapkan: ' + window.escapeHtml(tglDual) + '</div>' +
+'<div class="mt-1.5 pt-1 border-t border-slate-200/70 text-[9px] font-semibold text-slate-500 break-words">Ditetapkan: ' + window.escapeHtml(tglDual) + '</div>' +
 '</div>' +
-'<div class="text-center min-w-[225px]">' +
-'<div class="' + (isPrintMode ? 'text-[9.5px]' : 'text-[11px]') + ' font-extrabold text-[#312E81]">' + window.escapeHtml(m.label_pengesah) + '</div>' +
-'<div class="' + (isPrintMode ? 'h-9' : 'h-12') + '"></div>' +
-'<div class="' + (isPrintMode ? 'text-[10px]' : 'text-xs') + ' font-black text-slate-900 underline decoration-[#312E81]">' + window.escapeHtml(m.nama_pengesah || '__________________________') + '</div>' +
+'<div class="text-center w-full md:w-auto md:min-w-[225px] min-w-0">' +
+'<div class="' + (isPrintMode ? 'text-[9.5px]' : 'text-[11px]') + ' font-extrabold text-[#312E81] break-words leading-snug">' + window.escapeHtml(m.label_pengesah) + '</div>' +
+'<div class="' + (isPrintMode ? 'h-9' : 'h-11') + '"></div>' +
+'<div class="' + (isPrintMode ? 'text-[10px]' : 'text-xs') + ' font-black text-slate-900 underline decoration-[#312E81] break-words">' + window.escapeHtml(m.nama_pengesah || '__________________________') + '</div>' +
 '</div>' +
 '</div>';
 };
@@ -33742,6 +33854,7 @@ const menuTriggerHtml = canEdit
 '<div id="org-card-menu-' + window.escapeHtml(nidRaw) + '" class="mq-org-card-menu ' + (isMenuOpen ? '' : 'hidden') + ' absolute right-0 top-full mt-1 w-60 bg-white rounded-xl shadow-2xl border border-indigo-200 py-1.5 text-left z-50 text-slate-800">' +
 '<button type="button" onclick="window.closeAllOrgCardMenus();window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-purple-50 hover:text-[#581C87] flex items-center gap-2 cursor-pointer"><i class="fas fa-user-cog text-[#581C87] w-3.5"></i> Edit &amp; Kelola Anggota</button>' +
 '<button type="button" onclick="window.closeAllOrgCardMenus();window.openOrgNodeFormModal(\'\',\'' + nidEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-indigo-50 hover:text-[#000080] flex items-center gap-2 cursor-pointer"><i class="fas fa-sitemap text-[#000080] w-3.5"></i> Tambah Sub-Bagan / Divisi</button>' +
+'<button type="button" onclick="window.closeAllOrgCardMenus();window.openOrgCustomLinesModal(\'\',\'' + nidEsc + '\')" class="w-full px-3 py-1.5 text-[11px] font-bold text-teal-800 hover:bg-teal-50 flex items-center gap-2 cursor-pointer"><i class="fas fa-project-diagram text-teal-700 w-3.5"></i> + Tambah Garis Koordinasi</button>' +
 '<div class="px-3 py-1.5 border-t border-slate-100 mt-1 space-y-1.5">' +
 '<div><div class="text-[9px] font-extrabold uppercase text-slate-400 mb-1">Warna Garis Bagan</div><div class="flex items-center gap-1.5">' +
 ['#000080', '#7E22CE', '#0F766E', '#D97706'].map(function(hex) {
@@ -33777,8 +33890,8 @@ return '<button type="button" onclick="window.quickUpdateOrgNodeStyle(\'' + nidE
 return '<div class="org-node-card overflow-visible relative ' + widthCls + ' rounded-xl bg-white shadow-sm transition-all ' + (members.length > 1 ? 'text-left' : 'text-center') + ' ' + borderCls + (isPrintMode ? '' : ' hover:shadow-md cursor-pointer') + '" data-node-id="' + window.escapeHtml(nidRaw) + '" data-urutan="' + (parseInt(node.urutan, 10) || 1) + '" data-posisi="' + window.escapeHtml(curPos) + '" data-row-count="' + sibCount + '" data-line-color="' + window.escapeHtml(lMeta.color) + '" data-branch-style="' + window.escapeHtml(lMeta.branchStyle) + '"' +
 (isPrintMode ? '' : ' onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')"') + '>' +
 '<div class="rounded-t-xl px-2 py-1.5 text-white text-center" style="' + headerStyle + '">' +
-'<div class="flex items-center justify-center gap-1.5 w-full">' +
-'<span class="' + titleSzCls + ' font-extrabold leading-snug text-center ' + (isTopLeader ? 'text-[#FFD700]' : 'text-white') + ' whitespace-normal break-words">' + window.escapeHtml(node.nama_jabatan) + '</span>' +
+'<div class="flex items-center justify-center gap-1.5 w-full min-w-0">' +
+'<span class="' + titleSzCls + ' font-extrabold leading-snug text-center min-w-0 ' + (isTopLeader ? 'text-[#FFD700]' : 'text-white') + ' whitespace-normal break-words">' + window.escapeHtml(node.nama_jabatan) + '</span>' +
 menuTriggerHtml +
 '</div>' +
 '</div>' +
@@ -33926,23 +34039,119 @@ window.groupOrgNodesByUrutan(node.children || []).forEach(function(t) { t.items.
 model.rootTiers.forEach(function(t) { t.items.forEach(function(r) { walk(r, 0); }); });
 return '<div class="space-y-2">' + rows.join('') + '</div>';
 };
+window.renderOrgMobileCompactViewHtml = function(nodes, meta, isEditMode) {
+const built = window.buildOrgChartTreeModel(nodes);
+const levels = [];
+const visited = {};
+const queue = (built.roots || []).map(function(r) { return { node: r, lvl: 1 }; });
+while (queue.length > 0) {
+const cur = queue.shift();
+if (!cur || !cur.node || visited[cur.node.node_id]) continue;
+visited[cur.node.node_id] = true;
+if (!levels[cur.lvl - 1]) levels[cur.lvl - 1] = [];
+levels[cur.lvl - 1].push(cur.node);
+const kids = Array.isArray(cur.node.children) ? cur.node.children.slice().sort(function(a, b) {
+return (parseInt(a.urutan, 10) || 1) - (parseInt(b.urutan, 10) || 1);
+}) : [];
+kids.forEach(function(ch) { queue.push({ node: ch, lvl: cur.lvl + 1 }); });
+}
+(built.sorted || []).forEach(function(n) {
+if (!visited[n.node_id]) {
+if (!levels[0]) levels[0] = [];
+levels[0].push(n);
+}
+});
+const canEdit = isEditMode && window.canManageOrgStructure('edit');
+const st = window.getActiveMembersStatsOrg();
+const sectionsHtml = levels.map(function(grp, idx) {
+const lvlNum = idx + 1;
+const cardsHtml = grp.map(function(n) {
+const members = window.getOrgNodeResolvedMembers(n);
+const lMeta = window.__getOrgNodeLineMeta(n);
+const parentNode = n.parent_id ? built.byId[n.parent_id] : null;
+const nidEsc = window.escapeHtml(n.node_id).replace(/'/g, '&#39;');
+const memHtml = members.length === 0
+? '<div class="px-3 py-2 text-[11px] italic text-slate-400">Posisi Kosong</div>'
+: '<div class="divide-y divide-slate-100">' + members.map(function(m, mi) {
+const ph = m.foto
+? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-8 h-[42px] shrink-0 object-cover object-top rounded-md border border-indigo-200">'
+: '<div class="w-8 h-[42px] shrink-0 rounded-md border border-amber-400/70 bg-amber-50 text-[#581C87] flex items-center justify-center text-[10px] font-black">' + (mi + 1) + '</div>';
+return '<div class="flex items-center justify-start gap-2.5 px-3 py-2 text-left w-full min-w-0">' +
+'<span class="w-5 text-right shrink-0 text-[11px] font-extrabold text-[#581C87]">' + (mi + 1) + '.</span>' +
+ph +
+'<div class="min-w-0 flex-1">' +
+'<div class="text-xs font-extrabold text-slate-900 min-w-0 break-words leading-snug">' + window.escapeHtml(m.nama) + '</div>' +
+'<div class="text-[10px] font-semibold text-indigo-700 min-w-0 break-words leading-snug">' + window.escapeHtml(m.mode === 'manual' ? (m.gelar || 'Pengurus') : ('KTA: ' + m.no_kta)) + '</div>' +
+'</div>' +
+'</div>';
+}).join('') + '</div>';
+return '<div class="w-full rounded-xl bg-white shadow-xs overflow-hidden ' + (lMeta.isDashed ? 'border-2 border-dashed border-[#581C87]/70' : 'border border-indigo-200') + '" onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')">' +
+'<div class="px-3 py-2 text-white flex items-center justify-between gap-2 min-w-0" style="background:' + (lvlNum === 1 ? ORG_GRAD_MAIN : ORG_GRAD_SUB) + ';">' +
+'<div class="min-w-0 flex-1">' +
+'<div class="text-xs font-extrabold min-w-0 break-words leading-snug ' + (lvlNum === 1 ? 'text-[#FFD700]' : 'text-white') + '">' + window.escapeHtml(n.nama_jabatan) + '</div>' +
+'<div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[9.5px] text-indigo-100">' +
+'<span class="px-1.5 py-0.5 rounded bg-white/15 font-bold shrink-0">Tingkat ' + lvlNum + '</span>' +
+'<span class="px-1.5 py-0.5 rounded bg-white/15 font-bold shrink-0">' + window.escapeHtml(lMeta.isDashed ? 'Koordinasi' : 'Komando') + '</span>' +
+(parentNode ? '<span class="min-w-0 break-words opacity-90">&bull; ' + window.escapeHtml(parentNode.nama_jabatan) + '</span>' : '') +
+'</div>' +
+'</div>' +
+(canEdit ? '<button type="button" onclick="event.stopPropagation();window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="w-7 h-7 rounded-lg bg-white/15 text-[#FFD700] inline-flex items-center justify-center text-xs shrink-0 cursor-pointer"><i class="fas fa-ellipsis-v"></i></button>' : '') +
+'</div>' +
+memHtml +
+'</div>';
+}).join('');
+return '<div class="space-y-2 w-full min-w-0">' +
+'<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold text-white" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-layer-group text-[#FFD700]"></i> Tingkat ' + lvlNum + ' (' + grp.length + ' Bagan)</div>' +
+'<div class="space-y-2.5 w-full min-w-0">' + cardsHtml + '</div>' +
+'</div>';
+}).join('');
+const summaryCardHtml = '<div id="org-mobile-active-summary" class="w-full rounded-xl shadow-sm border-2 border-[#FFD700] p-3 text-center text-white space-y-1" style="background:' + ORG_GRAD_MAIN + ';">' +
+'<div class="text-[10px] font-extrabold uppercase tracking-wide text-[#FFD700] leading-snug break-words">ANGGOTA ORGANISASI PERSAUDARAAN PUTRA-PUTRI MAQOOSHIDUL QUR-AAN 12</div>' +
+'<div class="text-base font-black">' + st.total + ' <span class="text-xs font-bold text-indigo-100">Anggota Aktif</span></div>' +
+'<div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">' +
+'<span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10.5px] font-extrabold text-sky-200">Putra: ' + st.putra + '</span>' +
+'<span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10.5px] font-extrabold text-pink-200">Putri: ' + st.putri + '</span>' +
+'</div>' +
+'</div>';
+return '<div id="org-mobile-compact-view" class="w-full overflow-x-hidden bg-white rounded-2xl border border-indigo-200/80 shadow-xs p-3 space-y-4">' +
+window.renderOrgChartKopHtml(meta, isEditMode, false) +
+'<div class="space-y-4 w-full min-w-0">' + sectionsHtml + '</div>' +
+summaryCardHtml +
+window.renderOrgChartSignerHtml(meta, false, isEditMode) +
+'</div>';
+};
 window.renderStrukturOrganisasiHtml = function() {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
 const meta = window.getOrgMetaClient();
-const ui = window.__orgChartUiState || { editorMode: 'edit', zoom: 100, spacing: 'normal', cardSize: 'md', viewMode: 'tree' };
+const ui = window.__orgChartUiState || { editorMode: 'edit', zoom: 100, spacing: 'normal', cardSize: 'md', viewMode: 'tree', mobileView: 'auto' };
 const canEditRole = window.canManageOrgStructure('edit');
 const isEditMode = canEditRole && ui.editorMode !== 'preview';
+const effMobView = window.getEffectiveOrgMobileView();
 const stats = window.getActiveMembersStatsOrg();
 const filledCount = nodes.filter(function(n) { return window.getOrgNodeResolvedMembers(n).length > 0; }).length;
 const gSz = ui.cardSize || 'md';
 const gSp = ui.spacing || 'normal';
 const styleVars = window.__getOrgCanvasStyleVars(meta);
+const mobileSwitcherHtml = nodes.length > 0
+? '<div id="org-mobile-mode-switcher" class="md:hidden no-print grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-indigo-50/90 border border-indigo-200 w-full">' +
+'<button type="button" id="btn-org-mobile-compact" onclick="window.setOrgMobileView(\'compact\')" class="py-2 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer inline-flex items-center justify-center gap-1.5 ' + (effMobView === 'compact' ? 'text-white shadow-xs' : 'text-slate-600 bg-white/70') + '"' + (effMobView === 'compact' ? (' style="background:' + ORG_GRAD_MAIN + ';"') : '') + '><i class="fas fa-mobile-alt"></i> Tampilan Ringkas HP</button>' +
+'<button type="button" id="btn-org-mobile-tree" onclick="window.setOrgMobileView(\'tree\')" class="py-2 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer inline-flex items-center justify-center gap-1.5 ' + (effMobView === 'tree' ? 'text-white shadow-xs' : 'text-slate-600 bg-white/70') + '"' + (effMobView === 'tree' ? (' style="background:' + ORG_GRAD_MAIN + ';"') : '') + '><i class="fas fa-sitemap"></i> Tampilan Bagan Pohon</button>' +
+'</div>'
+: '';
+const mobileTreeCapsuleHtml = (nodes.length > 0 && effMobView === 'tree')
+? '<div id="org-mobile-tree-capsule" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 md:hidden no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full shadow-xl border border-indigo-200/80 text-white text-[11px] font-extrabold" style="background:' + ORG_GRAD_MAIN + ';">' +
+'<button type="button" onclick="window.stepOrgChartZoom(-10)" class="px-2 py-1 rounded-full bg-white/15 active:scale-95 cursor-pointer">Zoom -</button>' +
+'<button type="button" onclick="window.autoFitOrgCanvasToA4()" class="px-2 py-1 rounded-full bg-[#FFD700] text-[#000080] active:scale-95 cursor-pointer">Fit</button>' +
+'<button type="button" onclick="window.stepOrgChartZoom(10)" class="px-2 py-1 rounded-full bg-white/15 active:scale-95 cursor-pointer">Zoom +</button>' +
+'<button type="button" onclick="window.centerOrgChartOnRootCard()" class="px-2 py-1 rounded-full bg-white/15 active:scale-95 cursor-pointer">Tengah</button>' +
+'</div>'
+: '';
 const modeSwitcherHtml = canEditRole
-? '<div id="org-mode-switcher" class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200">' +
+? '<div id="org-mode-switcher" class="inline-flex flex-wrap items-center p-1 rounded-xl bg-slate-100 border border-slate-200">' +
 '<button type="button" id="btn-org-mode-edit" onclick="window.setOrgEditorMode(\'edit\')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ' + (isEditMode ? 'text-white shadow-xs' : 'text-slate-600 hover:bg-white') + '"' + (isEditMode ? (' style="background:' + ORG_GRAD_MAIN + ';"') : '') + '><i class="fas fa-sliders-h mr-1"></i> Mode 1: Edit Bebas</button>' +
 '<button type="button" id="btn-org-mode-preview" onclick="window.setOrgEditorMode(\'preview\')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ' + (!isEditMode ? 'bg-[#000080] text-[#FFD700] shadow-xs' : 'text-slate-600 hover:bg-white') + '"><i class="fas fa-print mr-1"></i> Mode 2: Pratinjau &amp; Cetak A4</button>' +
 '</div>'
-: '';
+: '<span id="org-readonly-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-50 text-[#000080] border border-indigo-200"><i class="fas fa-eye mr-1"></i> Mode Baca Bersih</span>';
 const mode1ControlsHtml = isEditMode
 ? '<div id="org-mode1-toolbar" class="pt-2.5 mt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
 '<div class="flex flex-wrap items-center gap-2">' +
@@ -33993,10 +34202,24 @@ const emptyHtml =
 '</div>'
 : '<p class="text-[11px] text-slate-400 italic">Hubungi Sekretaris atau SuperAdmin untuk menyusun bagan kepengurusan.</p>') +
 '</div>';
-const htmlOut = '<div id="modul-struktur-organisasi" class="space-y-4">' +
-'<div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-indigo-200/80 shadow-xs">' +
+const contentHtml = nodes.length === 0
+? emptyHtml
+: (effMobView === 'compact'
+? window.renderOrgMobileCompactViewHtml(nodes, meta, isEditMode)
+: (isEditMode && ui.viewMode === 'list'
+? '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">' + window.renderOrgChartKopHtml(meta, true, false) + window.renderOrgStructureListHtml(nodes, true) + window.renderOrgChartSignerHtml(meta, false, true) + '</div>'
+: '<div id="org-chart-scroll-container" class="rounded-2xl ' + (!isEditMode ? 'bg-slate-100/90 p-2 sm:p-4 border-2 border-[#000080]/30' : 'bg-white border border-slate-200') + ' shadow-xs overflow-x-auto">' +
+'<div id="org-chart-zoom-canvas" class="mq-org-canvas-root bg-white ' + (!isEditMode ? 'shadow-xl border border-slate-300 rounded-xl ' : '') + 'mx-auto flex flex-col items-center justify-center min-w-full w-max py-5 px-6 sm:py-6 sm:px-8 transition-transform duration-150" style="' + styleVars + 'transform:scale(' + (ui.zoom / 100) + ');transform-origin:top center;">' +
+window.renderOrgChartKopHtml(meta, isEditMode, false) +
+window.renderOrgStructureTreeCanvasHtml(nodes, isEditMode, false) +
+window.renderOrgChartSignerHtml(meta, false, isEditMode) +
+'</div>' +
+'</div>'));
+const htmlOut = '<div id="modul-struktur-organisasi" class="space-y-3 sm:space-y-4 w-full min-w-0">' +
+mobileSwitcherHtml +
+'<div class="p-3 sm:p-4 rounded-2xl bg-white border border-indigo-200/80 shadow-xs">' +
 '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">' +
-'<div class="flex flex-wrap items-center gap-2">' +
+'<div class="flex flex-wrap items-center gap-1.5 sm:gap-2">' +
 modeSwitcherHtml +
 '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white" style="background:' + ORG_GRAD_MAIN + ';">' + nodes.length + ' Bagan (' + filledCount + ' Terisi)</span>' +
 '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-50 text-[#581C87] border border-purple-200">' + stats.total + ' Aktif (Putra ' + stats.putra + ' • Putri ' + stats.putri + ')</span>' +
@@ -34012,19 +34235,18 @@ modeSwitcherHtml +
 '</div>' +
 mode1ControlsHtml +
 '</div>' +
-(nodes.length === 0
-? emptyHtml
-: (isEditMode && ui.viewMode === 'list'
-? '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">' + window.renderOrgChartKopHtml(meta, true, false) + window.renderOrgStructureListHtml(nodes, true) + window.renderOrgChartSignerHtml(meta, false, true) + '</div>'
-: '<div id="org-chart-scroll-container" class="rounded-2xl ' + (!isEditMode ? 'bg-slate-100/90 p-4 border-2 border-[#000080]/30' : 'bg-white border border-slate-200') + ' shadow-xs overflow-x-auto">' +
-'<div id="org-chart-zoom-canvas" class="mq-org-canvas-root bg-white ' + (!isEditMode ? 'shadow-xl border border-slate-300 rounded-xl ' : '') + 'mx-auto flex flex-col items-center justify-center min-w-full w-max py-6 px-8 transition-transform duration-150" style="' + styleVars + 'transform:scale(' + (ui.zoom / 100) + ');transform-origin:top center;">' +
-window.renderOrgChartKopHtml(meta, isEditMode, false) +
-window.renderOrgStructureTreeCanvasHtml(nodes, isEditMode, false) +
-window.renderOrgChartSignerHtml(meta, false, isEditMode) +
-'</div>' +
-'</div>')) +
+contentHtml +
+mobileTreeCapsuleHtml +
 '</div>';
-setTimeout(function() { if (typeof window.drawAllOrgCustomLines === 'function') window.drawAllOrgCustomLines('org-tiered-tree', 'org-custom-lines-svg', isEditMode); }, 30);
+setTimeout(function() {
+if (effMobView === 'tree') {
+if (typeof window.attachOrgCustomLinesObserver === 'function') window.attachOrgCustomLinesObserver(isEditMode);
+else if (typeof window.drawAllOrgCustomLines === 'function') window.drawAllOrgCustomLines('org-tiered-tree', 'org-custom-lines-svg', isEditMode);
+if (typeof window !== 'undefined' && Number(window.innerWidth || 1024) < 768) window.centerOrgChartOnRootCard();
+} else if (typeof window.bindOrgMobilePrintGuards === 'function') {
+window.bindOrgMobilePrintGuards();
+}
+}, 20);
 return htmlOut;
 };
 window.openOrgNodeDetailModal = function(nodeId) {
@@ -34349,7 +34571,7 @@ if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (res.meta) window.state.orgStructureMeta = res.meta;
 if (window.showToast) window.showToast(res.message || 'Bagan disimpan.', 'success');
 if (window.closeModal) window.closeModal();
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 } else if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan bagan.', 'error');
 } finally {
 if (btn) { btn.disabled = false; btn.textContent = 'Simpan Bagan'; }
@@ -34362,7 +34584,7 @@ const res = await window.callBackend('deleteOrgNode', { node_id: nodeId });
 if (res && res.success) {
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (window.showToast) window.showToast(res.message || 'Bagan dihapus.', 'success');
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 } else if (window.showToast) window.showToast((res && res.message) || 'Gagal menghapus bagan.', 'error');
 };
 window.seedDefaultOrgStructureAction = async function(isResetExisting) {
@@ -34376,7 +34598,7 @@ if (res && res.success) {
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (res.meta) window.state.orgStructureMeta = res.meta;
 if (window.showToast) window.showToast(res.message || 'Kerangka 5 Pilar dibuat.', 'success');
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 } else if (window.showToast) window.showToast((res && res.message) || 'Gagal membuat kerangka.', 'warning');
 };
 window.fillTodayDualDateOrgMeta = function() {
@@ -34451,7 +34673,7 @@ if (res.meta) window.state.orgStructureMeta = res.meta;
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (window.showToast) window.showToast(res.message || 'KOP & Pengesahan disimpan.', 'success');
 if (window.closeModal) window.closeModal();
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 } else if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan KOP.', 'error');
 } finally {
 if (btn) { btn.disabled = false; btn.textContent = 'Simpan KOP & Pengesahan'; }
@@ -34509,13 +34731,13 @@ if (res && res.success) {
 if (res.meta) window.state.orgStructureMeta = res.meta;
 if (window.showToast) window.showToast('Keterangan warna garis disimpan.', 'success');
 if (window.closeModal) window.closeModal();
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 }
 } finally {
 if (btn) btn.disabled = false;
 }
 };
-/* === FITUR KELOLA GARIS KOORDINASI FLEKSIBEL ANTI-GESER (OFFSET-RELATIVE SVG) === */
+/* === FITUR KELOLA GARIS KOORDINASI ANTI-TABRAK, ANTI-TUMPUK & RESIZE OBSERVER (TANPA PANAH) === */
 window.getOrgNodeRelativeRect = function(el, containerEl) {
 if (!el || !containerEl) return null;
 let x = 0, y = 0, cur = el;
@@ -34524,41 +34746,189 @@ x += cur.offsetLeft || 0;
 y += cur.offsetTop || 0;
 cur = cur.offsetParent;
 }
-return { left: x, top: y, width: el.offsetWidth || 160, height: el.offsetHeight || 64 };
+const w = el.offsetWidth || 160;
+const h = el.offsetHeight || 64;
+return { left: x, top: y, right: x + w, bottom: y + h, width: w, height: h };
 };
-window.getOrgSideAnchor = function(rect, side) {
+window.getOrgSideAnchor = function(rect, side, edgeShift) {
 const s = String(side || 'kanan').toLowerCase();
-if (s === 'kiri') return { x: rect.left, y: rect.top + rect.height / 2, dx: -1, dy: 0 };
-if (s === 'atas') return { x: rect.left + rect.width / 2, y: rect.top, dx: 0, dy: -1 };
-if (s === 'bawah') return { x: rect.left + rect.width / 2, y: rect.top + rect.height, dx: 0, dy: 1 };
-return { x: rect.left + rect.width, y: rect.top + rect.height / 2, dx: 1, dy: 0 };
+const sh = Number(edgeShift) || 0;
+const clampY = function(v) { return Math.max(rect.top + 8, Math.min(rect.bottom - 8, v)); };
+const clampX = function(v) { return Math.max(rect.left + 8, Math.min(rect.right - 8, v)); };
+if (s === 'kiri') return { x: rect.left, y: clampY(rect.top + rect.height / 2 + sh), dx: -1, dy: 0 };
+if (s === 'atas') return { x: clampX(rect.left + rect.width / 2 + sh), y: rect.top, dx: 0, dy: -1 };
+if (s === 'bawah') return { x: clampX(rect.left + rect.width / 2 + sh), y: rect.bottom, dx: 0, dy: 1 };
+return { x: rect.right, y: clampY(rect.top + rect.height / 2 + sh), dx: 1, dy: 0 };
 };
-window.buildOrgCustomLinePath = function(rFrom, rTo, fromSide, toSide, offsetPx) {
-const p1 = window.getOrgSideAnchor(rFrom, fromSide);
-const p2 = window.getOrgSideAnchor(rTo, toSide);
-const off = Number(offsetPx) || 0;
-const stub = 22;
-const pts = [[p1.x, p1.y]];
-const e1x = p1.x + p1.dx * stub, e1y = p1.y + p1.dy * stub;
-const e2x = p2.x + p2.dx * stub, e2y = p2.y + p2.dy * stub;
-pts.push([e1x, e1y]);
-if (p1.dx !== 0 && p2.dx !== 0) {
-const midX = (e1x + e2x) / 2 + off;
-pts.push([midX, e1y], [midX, e2y]);
-} else if (p1.dy !== 0 && p2.dy !== 0) {
-const midY = (e1y + e2y) / 2 + off;
-pts.push([e1x, midY], [e2x, midY]);
-} else if (p1.dx !== 0) {
-pts.push([e2x + off, e1y], [e2x + off, e2y]);
-} else {
-pts.push([e1x, e2y + off], [e2x, e2y + off]);
+window.__orgSegHitsRects = function(x1, y1, x2, y2, rects) {
+const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+for (let i = 0; i < rects.length; i++) {
+const b = rects[i];
+if (Math.abs(y1 - y2) < 0.5) {
+if (y1 > b.top && y1 < b.bottom && maxX > b.left && minX < b.right) return true;
+} else if (Math.abs(x1 - x2) < 0.5) {
+if (x1 > b.left && x1 < b.right && maxY > b.top && minY < b.bottom) return true;
 }
-pts.push([e2x, e2y], [p2.x, p2.y]);
-const midIdx = Math.floor(pts.length / 2);
-const lx = (pts[midIdx - 1][0] + pts[midIdx][0]) / 2;
-const ly = (pts[midIdx - 1][1] + pts[midIdx][1]) / 2;
+}
+return false;
+};
+window.__orgComputeGapSafeExit = function(anchor, side, allRects, ownId, trackOffset) {
+const baseStub = 18 + Math.abs(trackOffset);
+const s = String(side || 'kanan').toLowerCase();
+let bestStub = baseStub;
+(allRects || []).forEach(function(r) {
+if (r.id === ownId) return;
+if (s === 'kanan' && r.left > anchor.x && anchor.y >= r.top - 8 && anchor.y <= r.bottom + 8) {
+const gap = r.left - anchor.x;
+if (gap < baseStub * 1.4) bestStub = Math.max(6, gap / 2 + Math.max(-gap / 4, Math.min(gap / 4, trackOffset * 0.4)));
+} else if (s === 'kiri' && r.right < anchor.x && anchor.y >= r.top - 8 && anchor.y <= r.bottom + 8) {
+const gap = anchor.x - r.right;
+if (gap < baseStub * 1.4) bestStub = Math.max(6, gap / 2 + Math.max(-gap / 4, Math.min(gap / 4, trackOffset * 0.4)));
+} else if (s === 'bawah' && r.top > anchor.y && anchor.x >= r.left - 8 && anchor.x <= r.right + 8) {
+const gap = r.top - anchor.y;
+if (gap < baseStub * 1.4) bestStub = Math.max(6, gap / 2);
+} else if (s === 'atas' && r.bottom < anchor.y && anchor.x >= r.left - 8 && anchor.x <= r.right + 8) {
+const gap = anchor.y - r.bottom;
+if (gap < baseStub * 1.4) bestStub = Math.max(6, gap / 2);
+}
+});
+return { x: anchor.x + anchor.dx * bestStub, y: anchor.y + anchor.dy * bestStub };
+};
+window.buildOrgCustomLinePath = function(rFrom, rTo, fromSide, toSide, offsetPx, allRects, trackIndex, anchorShiftFrom, anchorShiftTo) {
+const fSide = String(fromSide || 'kanan').toLowerCase();
+const tSide = String(toSide || 'kiri').toLowerCase();
+const off = Number(offsetPx) || 0;
+const tIdx = Math.max(0, parseInt(trackIndex, 10) || 0);
+const trackStep = tIdx * 6;
+const cards = Array.isArray(allRects) ? allRects : [];
+const margin = 10;
+const obstacles = cards.filter(function(c) { return c.id !== rFrom.id && c.id !== rTo.id; }).map(function(c) {
+return { id: c.id, left: c.left - margin, top: c.top - margin, right: c.right + margin, bottom: c.bottom + margin };
+});
+const p1 = window.getOrgSideAnchor(rFrom, fSide, anchorShiftFrom || 0);
+const p2 = window.getOrgSideAnchor(rTo, tSide, anchorShiftTo || 0);
+const e1 = window.__orgComputeGapSafeExit(p1, fSide, cards, rFrom.id, trackStep);
+const e2 = window.__orgComputeGapSafeExit(p2, tSide, cards, rTo.id, trackStep);
+const scorePath = function(pts) {
+let hits = 0, len = 0;
+for (let i = 1; i < pts.length; i++) {
+const a = pts[i - 1], b = pts[i];
+len += Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
+if (i > 1 && i < pts.length - 1 && window.__orgSegHitsRects(a[0], a[1], b[0], b[1], obstacles)) hits++;
+}
+return { pts: pts, hits: hits, len: len };
+};
+let chosenPts = null;
+// 1. Penanganan Sisi Searah (kanan->kanan, kiri->kiri, atas->atas, bawah->bawah) melewati batas terluar semua kartu + 14px + trackStep
+if (fSide === tSide) {
+const yMin = Math.min(rFrom.top, rTo.top) - 10, yMax = Math.max(rFrom.bottom, rTo.bottom) + 10;
+const xMin = Math.min(rFrom.left, rTo.left) - 10, xMax = Math.max(rFrom.right, rTo.right) + 10;
+const spanCards = cards.length ? cards : [rFrom, rTo];
+if (fSide === 'kanan') {
+let maxR = Math.max(rFrom.right, rTo.right);
+spanCards.forEach(function(c) { if (c.bottom >= yMin && c.top <= yMax && c.right > maxR) maxR = c.right; });
+const outX = maxR + 14 + trackStep + off;
+if (Math.abs(p1.y - p2.y) < 12 || window.__orgSegHitsRects(p1.x, p1.y, outX, p1.y, obstacles) || window.__orgSegHitsRects(outX, p2.y, p2.x, p2.y, obstacles)) {
+let minT = Math.min(rFrom.top, rTo.top);
+spanCards.forEach(function(c) { if (c.bottom >= yMin && c.top <= yMax && c.top < minT) minT = c.top; });
+const overY = minT - 14 - trackStep;
+chosenPts = [[p1.x, p1.y], [e1.x, p1.y], [e1.x, overY], [outX, overY], [outX, p2.y], [p2.x, p2.y]];
+} else {
+chosenPts = [[p1.x, p1.y], [outX, p1.y], [outX, p2.y], [p2.x, p2.y]];
+}
+} else if (fSide === 'kiri') {
+let minL = Math.min(rFrom.left, rTo.left);
+spanCards.forEach(function(c) { if (c.bottom >= yMin && c.top <= yMax && c.left < minL) minL = c.left; });
+const outX = minL - 14 - trackStep + off;
+if (Math.abs(p1.y - p2.y) < 12 || window.__orgSegHitsRects(p1.x, p1.y, outX, p1.y, obstacles) || window.__orgSegHitsRects(outX, p2.y, p2.x, p2.y, obstacles)) {
+let minT = Math.min(rFrom.top, rTo.top);
+spanCards.forEach(function(c) { if (c.bottom >= yMin && c.top <= yMax && c.top < minT) minT = c.top; });
+const overY = minT - 14 - trackStep;
+chosenPts = [[p1.x, p1.y], [e1.x, p1.y], [e1.x, overY], [outX, overY], [outX, p2.y], [p2.x, p2.y]];
+} else {
+chosenPts = [[p1.x, p1.y], [outX, p1.y], [outX, p2.y], [p2.x, p2.y]];
+}
+} else if (fSide === 'bawah') {
+let maxB = Math.max(rFrom.bottom, rTo.bottom);
+spanCards.forEach(function(c) { if (c.right >= xMin && c.left <= xMax && c.bottom > maxB) maxB = c.bottom; });
+const outY = maxB + 14 + trackStep + off;
+chosenPts = [[p1.x, p1.y], [p1.x, outY], [p2.x, outY], [p2.x, p2.y]];
+} else {
+let minT = Math.min(rFrom.top, rTo.top);
+spanCards.forEach(function(c) { if (c.right >= xMin && c.left <= xMax && c.top < minT) minT = c.top; });
+const outY = minT - 14 - trackStep + off;
+chosenPts = [[p1.x, p1.y], [p1.x, outY], [p2.x, outY], [p2.x, p2.y]];
+}
+} else {
+// 2. Bangun kandidat rute ortogonal + rute lorong atas/bawah melewati celah antar-kolom tanpa menabrak kartu
+const candidates = [];
+const xSpanMin = Math.min(e1.x, e2.x), xSpanMax = Math.max(e1.x, e2.x);
+const ySpanMin = Math.min(e1.y, e2.y), ySpanMax = Math.max(e1.y, e2.y);
+if (p1.dx !== 0 && p2.dx !== 0) {
+const midX = (e1.x + e2.x) / 2 + trackStep + off;
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [midX, e1.y], [midX, e2.y], [e2.x, e2.y], [p2.x, p2.y]]);
+} else if (p1.dy !== 0 && p2.dy !== 0) {
+const midY = (e1.y + e2.y) / 2 + trackStep + off;
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [e1.x, midY], [e2.x, midY], [e2.x, e2.y], [p2.x, p2.y]]);
+} else if (p1.dx !== 0) {
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [e2.x + off, e1.y], [e2.x + off, e2.y], [e2.x, e2.y], [p2.x, p2.y]]);
+} else {
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [e1.x, e2.y + off], [e2.x, e2.y + off], [e2.x, e2.y], [p2.x, p2.y]]);
+}
+// Cari batas atas & bawah semua kartu penghalang pada rentang horizontal [xSpanMin..xSpanMax]
+let blockTop = Math.min(rFrom.top, rTo.top);
+let blockBot = Math.max(rFrom.bottom, rTo.bottom);
+let blockLeft = Math.min(rFrom.left, rTo.left);
+let blockRight = Math.max(rFrom.right, rTo.right);
+cards.forEach(function(c) {
+if (c.right > xSpanMin - 8 && c.left < xSpanMax + 8 && c.bottom > ySpanMin - 40 && c.top < ySpanMax + 40) {
+if (c.top < blockTop) blockTop = c.top;
+if (c.bottom > blockBot) blockBot = c.bottom;
+}
+if (c.bottom > ySpanMin - 8 && c.top < ySpanMax + 8 && c.right > xSpanMin - 40 && c.left < xSpanMax + 40) {
+if (c.left < blockLeft) blockLeft = c.left;
+if (c.right > blockRight) blockRight = c.right;
+}
+});
+const topY = blockTop - 14 - trackStep + off;
+const botY = blockBot + 14 + trackStep + off;
+const leftX = blockLeft - 14 - trackStep + off;
+const rightX = blockRight + 14 + trackStep + off;
+// Kandidat Lorong Horizontal Atas & Bawah
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [e1.x, topY], [e2.x, topY], [e2.x, e2.y], [p2.x, p2.y]]);
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [e1.x, botY], [e2.x, botY], [e2.x, e2.y], [p2.x, p2.y]]);
+// Kandidat Lorong Vertikal Kiri & Kanan Luar
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [leftX, e1.y], [leftX, e2.y], [e2.x, e2.y], [p2.x, p2.y]]);
+candidates.push([[p1.x, p1.y], [e1.x, e1.y], [rightX, e1.y], [rightX, e2.y], [e2.x, e2.y], [p2.x, p2.y]]);
+const scored = candidates.map(scorePath).sort(function(a, b) { return (a.hits - b.hits) || (a.len - b.len); });
+chosenPts = scored[0].pts;
+}
+// Sederhanakan titik kolinear berurutan agar SVG rapi & siku-siku bersih
+const cleanPts = [];
+chosenPts.forEach(function(pt) {
+const n = cleanPts.length;
+if (n > 0 && Math.abs(cleanPts[n - 1][0] - pt[0]) < 0.5 && Math.abs(cleanPts[n - 1][1] - pt[1]) < 0.5) return;
+if (n >= 2) {
+const a = cleanPts[n - 2], b = cleanPts[n - 1];
+if ((Math.abs(a[0] - b[0]) < 0.5 && Math.abs(b[0] - pt[0]) < 0.5) || (Math.abs(a[1] - b[1]) < 0.5 && Math.abs(b[1] - pt[1]) < 0.5)) {
+cleanPts[n - 1] = pt;
+return;
+}
+}
+cleanPts.push(pt);
+});
+// Pilih segmen terpanjang untuk posisi label garis agar selalu terbaca lega
+let bestSegIdx = 1, bestSegLen = -1;
+for (let i = 1; i < cleanPts.length; i++) {
+const segL = Math.abs(cleanPts[i][0] - cleanPts[i - 1][0]) + Math.abs(cleanPts[i][1] - cleanPts[i - 1][1]);
+if (segL > bestSegLen) { bestSegLen = segL; bestSegIdx = i; }
+}
+const lx = (cleanPts[bestSegIdx - 1][0] + cleanPts[bestSegIdx][0]) / 2;
+const ly = (cleanPts[bestSegIdx - 1][1] + cleanPts[bestSegIdx][1]) / 2;
 return {
-d: pts.map(function(pt, i) { return (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' '),
+pts: cleanPts,
+d: cleanPts.map(function(pt, i) { return (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' '),
 labelX: lx,
 labelY: ly
 };
@@ -34575,28 +34945,59 @@ svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
 svgEl.setAttribute('width', String(w));
 svgEl.setAttribute('height', String(h));
 if (lines.length === 0) { svgEl.innerHTML = ''; return 0; }
-let defs = '';
+// Kumpulkan seluruh kotak bagan sebagai zona terlarang anti-tabrak
+const cardEls = treeEl.querySelectorAll ? Array.from(treeEl.querySelectorAll('[data-node-id]')) : [];
+const rectMap = {};
+const allRects = [];
+cardEls.forEach(function(el) {
+const nid = el.getAttribute ? el.getAttribute('data-node-id') : '';
+if (!nid) return;
+const r = window.getOrgNodeRelativeRect(el, treeEl);
+if (r) { r.id = nid; rectMap[nid] = r; allRects.push(r); }
+});
+// Hitung jumlah garis yang menempel di sisi kartu yang sama untuk pemisahan titik tempel (anti-tumpuk)
+const sideGroups = {};
+lines.forEach(function(ln) {
+const k1 = ln.from_node_id + '|' + ln.from_side;
+const k2 = ln.to_node_id + '|' + ln.to_side;
+if (!sideGroups[k1]) sideGroups[k1] = [];
+if (!sideGroups[k2]) sideGroups[k2] = [];
+sideGroups[k1].push(ln.id);
+sideGroups[k2].push(ln.id);
+});
+const getAnchorShift = function(nid, side, lineId) {
+const arr = sideGroups[nid + '|' + side] || [];
+if (arr.length <= 1) return 0;
+const pos = arr.indexOf(lineId);
+return (pos - (arr.length - 1) / 2) * 8;
+};
 let body = '';
 let drawn = 0;
 const strokeW = parseFloat(meta.line_thickness) || 2;
 lines.forEach(function(ln, idx) {
-const elA = treeEl.querySelector ? treeEl.querySelector('[data-node-id="' + ln.from_node_id + '"]') : null;
-const elB = treeEl.querySelector ? treeEl.querySelector('[data-node-id="' + ln.to_node_id + '"]') : null;
-const rA = window.getOrgNodeRelativeRect(elA, treeEl);
-const rB = window.getOrgNodeRelativeRect(elB, treeEl);
+let rA = rectMap[ln.from_node_id];
+let rB = rectMap[ln.to_node_id];
+if (!rA && treeEl.querySelector) {
+const elA = treeEl.querySelector('[data-node-id="' + ln.from_node_id + '"]');
+rA = window.getOrgNodeRelativeRect(elA, treeEl);
+if (rA) { rA.id = ln.from_node_id; allRects.push(rA); }
+}
+if (!rB && treeEl.querySelector) {
+const elB = treeEl.querySelector('[data-node-id="' + ln.to_node_id + '"]');
+rB = window.getOrgNodeRelativeRect(elB, treeEl);
+if (rB) { rB.id = ln.to_node_id; allRects.push(rB); }
+}
 if (!rA || !rB) return;
 drawn++;
 const col = window.escapeHtml(ln.color || '#7E22CE');
-const mid = 'mq-arr-' + (svgId || 's') + '-' + idx;
-defs += '<marker id="' + mid + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + col + '"/></marker>';
-const geom = window.buildOrgCustomLinePath(rA, rB, ln.from_side, ln.to_side, ln.offset);
+const shA = getAnchorShift(ln.from_node_id, ln.from_side, ln.id);
+const shB = getAnchorShift(ln.to_node_id, ln.to_side, ln.id);
+const geom = window.buildOrgCustomLinePath(rA, rB, ln.from_side, ln.to_side, ln.offset, allRects, idx, shA, shB);
 const dashAttr = ln.style === 'solid' ? '' : ' stroke-dasharray="6,4"';
-const arrEnd = (ln.arrow === 'one' || ln.arrow === 'both') ? (' marker-end="url(#' + mid + ')"') : '';
-const arrStart = ln.arrow === 'both' ? (' marker-start="url(#' + mid + ')"') : '';
 const lnIdEsc = window.escapeHtml(ln.id).replace(/'/g, '&#39;');
-body += '<path d="' + geom.d + '" fill="none" stroke="' + col + '" stroke-width="' + strokeW + '"' + dashAttr + arrStart + arrEnd + '/>';
+body += '<path data-custom-line-id="' + window.escapeHtml(ln.id) + '" d="' + geom.d + '" fill="none" stroke="' + col + '" stroke-width="' + strokeW + '" stroke-linejoin="round" stroke-linecap="round"' + dashAttr + '/>';
 if (isEditMode) {
-body += '<path d="' + geom.d + '" fill="none" stroke="transparent" stroke-width="14" class="mq-org-custom-hit" onclick="window.openOrgCustomLinesModal(\'' + lnIdEsc + '\')"/>';
+body += '<path d="' + geom.d + '" fill="none" stroke="transparent" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" class="mq-org-custom-hit" onclick="window.openOrgCustomLinesModal(\'' + lnIdEsc + '\')"/>';
 }
 if (ln.label) {
 const lblW = Math.max(44, ln.label.length * 6.2 + 12);
@@ -34604,15 +35005,95 @@ body += '<g><rect x="' + (geom.labelX - lblW / 2).toFixed(1) + '" y="' + (geom.l
 '<text x="' + geom.labelX.toFixed(1) + '" y="' + (geom.labelY + 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + col + '">' + window.escapeHtml(ln.label) + '</text></g>';
 }
 });
-svgEl.innerHTML = '<defs>' + defs + '</defs>' + body;
+svgEl.innerHTML = body;
 return drawn;
 };
-window.openOrgCustomLinesModal = function(editLineId) {
+window.scheduleOrgCustomLinesRedraw = function() {
+const canEdit = window.canManageOrgStructure('edit');
+const isEdit = canEdit && (!window.__orgChartUiState || window.__orgChartUiState.editorMode !== 'preview');
+const run = function() {
+if (typeof window.drawAllOrgCustomLines === 'function') window.drawAllOrgCustomLines('org-tiered-tree', 'org-custom-lines-svg', isEdit);
+};
+if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+else setTimeout(run, 16);
+};
+window.prepareOrgPrintPortal = function() {
+window.closeAllOrgCardMenus();
+const alreadyPrinting = !!(document.body && document.body.classList && document.body.classList.contains('printing-org-chart'));
+if (window.__orgChartUiState && !alreadyPrinting) {
+window.__orgPrevMobileViewBeforePrint = window.__orgChartUiState.mobileView || 'auto';
+}
+let portal = document.getElementById('org-chart-print-portal');
+if (!portal && document.body) {
+portal = document.createElement('div');
+portal.id = 'org-chart-print-portal';
+document.body.appendChild(portal);
+}
+if (portal) portal.innerHTML = window.buildOrgStructurePrintHtml();
+if (document.body && document.body.classList) document.body.classList.add('printing-org-chart');
+if (typeof window.drawAllOrgCustomLines === 'function') {
+window.drawAllOrgCustomLines('org-tiered-tree-print', 'org-custom-lines-svg-print', false);
+}
+const sheet = document.getElementById('org-chart-print-sheet');
+if (sheet && sheet.style) {
+const cw = sheet.scrollWidth || 1050;
+const ch = sheet.scrollHeight || 680;
+const scale = window.computeOrgPrintFitScale(cw, ch);
+sheet.style.transform = 'scale(' + scale + ')';
+sheet.style.transformOrigin = 'top left';
+sheet.style.width = cw + 'px';
+}
+return portal;
+};
+window.cleanupOrgPrintPortal = function() {
+if (document.body && document.body.classList) document.body.classList.remove('printing-org-chart');
+const portal = document.getElementById('org-chart-print-portal');
+if (portal) portal.innerHTML = '';
+if (window.__orgChartUiState && window.__orgPrevMobileViewBeforePrint !== undefined) {
+window.__orgChartUiState.mobileView = window.__orgPrevMobileViewBeforePrint;
+window.__orgPrevMobileViewBeforePrint = undefined;
+}
+};
+window.bindOrgMobilePrintGuards = function() {
+if (window.__orgBeforePrintBound || typeof window.addEventListener !== 'function') return;
+window.__orgBeforePrintBound = true;
+window.addEventListener('beforeprint', function() {
+const isOrgActive = window.state && (window.state.activeTab === 'struktur_organisasi' || (window.state.activeTab === 'arsip' && window.state.arsipSubTab === 'struktur'));
+if (isOrgActive && !document.getElementById('org-tiered-tree-print')) {
+window.prepareOrgPrintPortal();
+} else if (document.getElementById('org-tiered-tree-print')) {
+window.drawAllOrgCustomLines('org-tiered-tree-print', 'org-custom-lines-svg-print', false);
+}
+});
+window.addEventListener('afterprint', function() {
+if (document.body && document.body.classList && document.body.classList.contains('printing-org-chart')) {
+window.cleanupOrgPrintPortal();
+}
+});
+};
+window.attachOrgCustomLinesObserver = function(isEditMode) {
+if (window.__orgTreeResizeObserver && typeof window.__orgTreeResizeObserver.disconnect === 'function') {
+window.__orgTreeResizeObserver.disconnect();
+window.__orgTreeResizeObserver = null;
+}
+const treeEl = document.getElementById('org-tiered-tree');
+if (treeEl && typeof ResizeObserver === 'function') {
+window.__orgTreeResizeObserver = new ResizeObserver(function() {
+window.scheduleOrgCustomLinesRedraw();
+});
+window.__orgTreeResizeObserver.observe(treeEl);
+}
+window.bindOrgMobilePrintGuards();
+window.drawAllOrgCustomLines('org-tiered-tree', 'org-custom-lines-svg', isEditMode);
+};
+window.openOrgCustomLinesModal = function(editLineId, defaultFromNodeId) {
 if (!window.canManageOrgStructure('edit')) return;
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
 const meta = window.getOrgMetaClient();
 const lines = Array.isArray(meta.custom_lines) ? meta.custom_lines : [];
 const cur = editLineId ? lines.find(function(l) { return String(l.id) === String(editLineId); }) : null;
+const defaultFrom = cur ? cur.from_node_id : (defaultFromNodeId || (nodes[0] && nodes[0].node_id) || '');
+const defaultTo = cur ? cur.to_node_id : ((nodes.find(function(n) { return String(n.node_id) !== String(defaultFrom); }) || nodes[0] || {}).node_id || '');
 const nodeNameOf = function(nid) {
 const f = nodes.find(function(n) { return String(n.node_id) === String(nid); });
 return f ? f.nama_jabatan : nid;
@@ -34633,8 +35114,8 @@ const listHtml = lines.length === 0
 const lidEsc = window.escapeHtml(l.id).replace(/'/g, '&#39;');
 return '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">' +
 '<div class="min-w-0 flex items-center gap-2"><span class="inline-block w-5 shrink-0" style="border-top:2.5px ' + (l.style === 'solid' ? 'solid' : 'dashed') + ' ' + window.escapeHtml(l.color) + ';"></span>' +
-'<div class="min-w-0"><div class="text-[11px] font-bold text-slate-800 truncate">' + window.escapeHtml(nodeNameOf(l.from_node_id)) + ' &rarr; ' + window.escapeHtml(nodeNameOf(l.to_node_id)) + '</div>' +
-'<div class="text-[9.5px] text-slate-500">' + window.escapeHtml(l.from_side + ' ke ' + l.to_side + (l.label ? (' • ' + l.label) : '') + ' • Geser ' + l.offset + 'px') + '</div></div></div>' +
+'<div class="min-w-0"><div class="text-[11px] font-bold text-slate-800 truncate">' + window.escapeHtml(nodeNameOf(l.from_node_id)) + ' &harr; ' + window.escapeHtml(nodeNameOf(l.to_node_id)) + '</div>' +
+'<div class="text-[9.5px] text-slate-500">' + window.escapeHtml(l.from_side + ' ke ' + l.to_side + (l.label ? (' • ' + l.label) : '') + ' • Offset ' + l.offset + 'px') + '</div></div></div>' +
 '<div class="flex items-center gap-1 shrink-0">' +
 '<button type="button" onclick="window.openOrgCustomLinesModal(\'' + lidEsc + '\')" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#312E81] text-[10px] font-bold cursor-pointer">Edit</button>' +
 '<button type="button" onclick="window.deleteOrgCustomLine(\'' + lidEsc + '\')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold cursor-pointer">Hapus</button>' +
@@ -34647,21 +35128,20 @@ const html =
 '<div><div class="font-extrabold text-slate-600 uppercase text-[10px] mb-1">Garis Koordinasi Aktif (' + lines.length + ')</div>' + listHtml + '</div>' +
 '<form onsubmit="window.submitOrgCustomLineForm(event)" class="p-3 rounded-2xl bg-indigo-50/40 border border-indigo-200 space-y-2.5">' +
 '<input type="hidden" id="org-cline-id" value="' + window.escapeHtml(cur ? cur.id : '') + '">' +
-'<div class="font-extrabold text-[#312E81] uppercase text-[10.5px]">' + (cur ? 'Edit Garis Koordinasi' : '+ Tambah Garis Koordinasi Baru') + '</div>' +
+'<div class="font-extrabold text-[#312E81] uppercase text-[10.5px]">' + (cur ? 'Edit Garis Koordinasi (In-Place)' : '+ Tambah Garis Koordinasi Baru') + '</div>' +
 '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
-'<div><label class="block font-bold text-slate-700 mb-0.5">Dari Bagan A</label><select id="org-cline-from" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(cur ? cur.from_node_id : (nodes[0] && nodes[0].node_id)) + '</select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Dari Bagan A</label><select id="org-cline-from" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(defaultFrom) + '</select></div>' +
 '<div><label class="block font-bold text-slate-700 mb-0.5">Sisi Sambung A</label><select id="org-cline-fside" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + sideOpts(cur ? cur.from_side : 'kanan') + '</select></div>' +
-'<div><label class="block font-bold text-slate-700 mb-0.5">Ke Bagan B</label><select id="org-cline-to" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(cur ? cur.to_node_id : (nodes[1] && nodes[1].node_id)) + '</select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Ke Bagan B</label><select id="org-cline-to" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + nodeOpts(defaultTo) + '</select></div>' +
 '<div><label class="block font-bold text-slate-700 mb-0.5">Sisi Sambung B</label><select id="org-cline-tside" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold">' + sideOpts(cur ? cur.to_side : 'kiri') + '</select></div>' +
 '</div>' +
-'<div><div class="flex items-center justify-between"><label for="org-cline-offset" class="font-bold text-slate-700">Geser Jalur Belokan (Anti-Tabrak Kartu)</label><span id="org-cline-offset-lbl" class="font-extrabold text-[#581C87]">' + curOff + ' px</span></div>' +
-'<input type="range" id="org-cline-offset" min="-240" max="240" step="8" value="' + curOff + '" oninput="window.updateOrgCustomLineOffsetLabel(this.value)" class="w-full accent-[#581C87]"></div>' +
+'<div><div class="flex items-center justify-between"><label for="org-cline-offset" class="font-bold text-slate-700">Geser Jalur Lorong (Offset px)</label><span id="org-cline-offset-lbl" class="font-extrabold text-[#581C87]">' + curOff + ' px</span></div>' +
+'<input type="range" id="org-cline-offset" min="-240" max="240" step="6" value="' + curOff + '" oninput="window.updateOrgCustomLineOffsetLabel(this.value)" class="w-full accent-[#581C87]"></div>' +
 '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
 '<div><label class="block font-bold text-slate-700 mb-0.5">Label Garis (Opsional)</label><input type="text" id="org-cline-label" value="' + window.escapeHtml(cur ? cur.label : '') + '" placeholder="Misal: Koordinasi Rutin" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs"></div>' +
-'<div class="grid grid-cols-3 gap-1.5">' +
+'<div class="grid grid-cols-2 gap-1.5">' +
 '<div><label class="block font-bold text-slate-700 mb-0.5">Warna</label><input type="color" id="org-cline-color" value="' + window.escapeHtml(cur ? cur.color : '#7E22CE') + '" class="w-full h-8 rounded-lg border border-slate-300 cursor-pointer"></div>' +
-'<div><label class="block font-bold text-slate-700 mb-0.5">Gaya</label><select id="org-cline-style" class="w-full px-1.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[10.5px] font-bold"><option value="dashed"' + (!cur || cur.style !== 'solid' ? ' selected' : '') + '>Putus</option><option value="solid"' + (cur && cur.style === 'solid' ? ' selected' : '') + '>Tegas</option></select></div>' +
-'<div><label class="block font-bold text-slate-700 mb-0.5">Panah</label><select id="org-cline-arrow" class="w-full px-1.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[10.5px] font-bold"><option value="none"' + (cur && cur.arrow === 'none' ? ' selected' : '') + '>Tanpa</option><option value="one"' + (!cur || cur.arrow === 'one' ? ' selected' : '') + '>1 Arah</option><option value="both"' + (cur && cur.arrow === 'both' ? ' selected' : '') + '>2 Arah</option></select></div>' +
+'<div><label class="block font-bold text-slate-700 mb-0.5">Gaya Garis</label><select id="org-cline-style" class="w-full px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-[10.5px] font-bold"><option value="dashed"' + (!cur || cur.style !== 'solid' ? ' selected' : '') + '>Putus-Putus</option><option value="solid"' + (cur && cur.style === 'solid' ? ' selected' : '') + '>Tegas</option></select></div>' +
 '</div>' +
 '</div>' +
 '<div class="flex justify-end gap-2 pt-1">' +
@@ -34688,7 +35168,7 @@ const meta = window.getOrgMetaClient();
 const lines = (Array.isArray(meta.custom_lines) ? meta.custom_lines : []).slice();
 const editId = ((document.getElementById('org-cline-id') || {}).value || '').trim();
 const item = {
-id: editId || ('cline-' + Date.now()),
+id: editId || ('cline-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
 from_node_id: fromId,
 to_node_id: toId,
 from_side: ((document.getElementById('org-cline-fside') || {}).value || 'kanan').trim(),
@@ -34696,8 +35176,7 @@ to_side: ((document.getElementById('org-cline-tside') || {}).value || 'kiri').tr
 offset: parseInt(((document.getElementById('org-cline-offset') || {}).value || '0'), 10) || 0,
 label: ((document.getElementById('org-cline-label') || {}).value || '').trim(),
 color: ((document.getElementById('org-cline-color') || {}).value || '#7E22CE').trim(),
-style: ((document.getElementById('org-cline-style') || {}).value || 'dashed').trim(),
-arrow: ((document.getElementById('org-cline-arrow') || {}).value || 'one').trim()
+style: ((document.getElementById('org-cline-style') || {}).value || 'dashed').trim()
 };
 const idx = lines.findIndex(function(x) { return String(x.id) === item.id; });
 if (idx >= 0) lines[idx] = item; else lines.push(item);
@@ -34706,7 +35185,7 @@ if (res && res.success) {
 if (res.meta) window.state.orgStructureMeta = res.meta;
 if (window.showToast) window.showToast('Garis koordinasi disimpan.', 'success');
 if (window.closeModal) window.closeModal();
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 }
 };
 window.deleteOrgCustomLine = async function(lineId) {
@@ -34715,7 +35194,7 @@ const next = (Array.isArray(meta.custom_lines) ? meta.custom_lines : []).filter(
 const res = await window.callBackend('saveOrgMeta', { custom_lines: next, custom_lines_json: JSON.stringify(next) });
 if (res && res.success) {
 if (res.meta) window.state.orgStructureMeta = res.meta;
-if (typeof window.renderArsip === 'function') window.renderArsip();
+window.__rerenderOrgStructureView();
 window.openOrgCustomLinesModal();
 }
 };
@@ -34736,36 +35215,11 @@ const sh = contentH > 0 ? (maxH / contentH) : 1;
 return Math.max(0.35, Math.min(1, Number(Math.min(sw, sh).toFixed(3))));
 };
 window.printOrgStructureLandscape = function() {
-window.closeAllOrgCardMenus();
-let portal = document.getElementById('org-chart-print-portal');
-if (!portal && document.body) {
-portal = document.createElement('div');
-portal.id = 'org-chart-print-portal';
-document.body.appendChild(portal);
-}
-if (portal) portal.innerHTML = window.buildOrgStructurePrintHtml();
-if (document.body && document.body.classList) document.body.classList.add('printing-org-chart');
-// Gambar garis koordinasi kustom berbasis offsetLeft/offsetTop sebelum di-scale untuk A4 Landscape (anti-geser 100%)
-if (typeof window.drawAllOrgCustomLines === 'function') {
-window.drawAllOrgCustomLines('org-tiered-tree-print', 'org-custom-lines-svg-print', false);
-}
-const sheet = document.getElementById('org-chart-print-sheet');
-if (sheet && sheet.style) {
-const cw = sheet.scrollWidth || 1050;
-const ch = sheet.scrollHeight || 680;
-const scale = window.computeOrgPrintFitScale(cw, ch);
-sheet.style.transform = 'scale(' + scale + ')';
-sheet.style.transformOrigin = 'top left';
-sheet.style.width = cw + 'px';
-}
-const cleanup = function() {
-if (document.body && document.body.classList) document.body.classList.remove('printing-org-chart');
-if (portal) portal.innerHTML = '';
-};
-if (typeof window.addEventListener === 'function') window.addEventListener('afterprint', cleanup, { once: true });
+window.bindOrgMobilePrintGuards();
+window.prepareOrgPrintPortal();
 setTimeout(function() {
 try { if (typeof window.print === 'function') window.print(); } catch (e) {}
-setTimeout(cleanup, 1200);
+setTimeout(window.cleanupOrgPrintPortal, 1200);
 }, 140);
 return true;
 };
@@ -43629,22 +44083,26 @@ const topManage = (it.key === 'manage_menus') ? window.resolveManageMenusPermiss
 const hasStored = Object.keys(stored).length > 0;
 const isKeilmuanRoleDraft = String(roleName || '').toLowerCase().indexOf('keilmuan') !== -1 || String(roleName || '').toLowerCase().indexOf('pustaka') !== -1;
 const isPjKelompokRoleDraft = String(roleName || '').toLowerCase().indexOf('pj kelompok') !== -1 || String(roleName || '').toLowerCase().indexOf('pj_kelompok') !== -1;
+const isSekretarisRoleDraft = String(roleName || '').toLowerCase().indexOf('sekretaris') !== -1 || String(roleName || '').toLowerCase().indexOf('superadmin') !== -1;
 const defaultKasShodaqoh = (mod.key === 'perpustakaan' && it.key === 'kas_shodaqoh') ? isKeilmuanRoleDraft : null;
 const defaultPjGeo = (mod.key === 'navigator_geolocation' && isPjKelompokRoleDraft && !hasStored) ? true : null;
+const defaultOrgView = (mod.key === 'struktur_organisasi' && it.key === 'struktur_organisasi_view' && !iStored && mStored.active === undefined && mStored.view === undefined) ? true : null;
+const defaultOrgEdit = (mod.key === 'struktur_organisasi' && it.key === 'struktur_organisasi_edit' && !iStored && mStored.edit === undefined && mStored.create === undefined) ? isSekretarisRoleDraft : null;
 itemsObj[it.key] = {
-active: iStored ? !!(iStored.active || iStored.aktif) : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.active !== undefined ? !!(mStored.active || mStored.aktif) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key)))))),
-create: iStored ? !!(iStored.create || iStored.buat) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.create || mStored.buat))),
-edit: iStored ? !!(iStored.edit || iStored.ubah) : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.edit || mStored.ubah))),
-delete: iStored ? !!(iStored.delete || iStored.hapus) : (defaultKasShodaqoh !== null ? false : !!(mStored.delete || mStored.hapus)),
-view: iStored ? !!(iStored.view || iStored.lihat) : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.view !== undefined ? !!(mStored.view || mStored.lihat) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key))))))
+active: iStored ? !!(iStored.active || iStored.aktif) : (defaultOrgView !== null ? defaultOrgView : (defaultOrgEdit !== null ? defaultOrgEdit : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.active !== undefined ? !!(mStored.active || mStored.aktif) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key)))))))),
+create: iStored ? !!(iStored.create || iStored.buat) : (defaultOrgView !== null ? false : (defaultOrgEdit !== null ? defaultOrgEdit : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.create || mStored.buat))))),
+edit: iStored ? !!(iStored.edit || iStored.ubah) : (defaultOrgView !== null ? false : (defaultOrgEdit !== null ? defaultOrgEdit : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : !!(mStored.edit || mStored.ubah))))),
+delete: iStored ? !!(iStored.delete || iStored.hapus) : (defaultOrgView !== null ? false : (defaultOrgEdit !== null ? defaultOrgEdit : (defaultKasShodaqoh !== null ? false : !!(mStored.delete || mStored.hapus)))),
+view: iStored ? !!(iStored.view || iStored.lihat) : (defaultOrgView !== null ? defaultOrgView : (defaultOrgEdit !== null ? defaultOrgEdit : (defaultPjGeo !== null ? defaultPjGeo : (defaultKasShodaqoh !== null ? defaultKasShodaqoh : (topManage !== null ? topManage : (mStored.view !== undefined ? !!(mStored.view || mStored.lihat) : (!hasStored && ['beranda', 'pembayaran', 'riwayat', 'akun'].includes(mod.key))))))))
 };
 });
+const orgAutoView = mod.key === 'struktur_organisasi' && mStored.active === undefined && mStored.view === undefined;
 normalized[mod.key] = {
-active: !!mStored.active,
+active: orgAutoView ? true : !!mStored.active,
 create: !!mStored.create,
 edit: !!mStored.edit,
 delete: !!mStored.delete,
-view: !!mStored.view,
+view: orgAutoView ? true : !!mStored.view,
 items: itemsObj
 };
 if (mod.key === 'navigator_geolocation') {
@@ -46994,6 +47452,7 @@ case 'keuangan': if (window.renderKeuangan) window.renderKeuangan(); break;
 case 'tabungan': if (window.renderTabungan) window.renderTabungan(); break;
 case 'finance': if (window.renderFinance) window.renderFinance(); break;
 case 'arsip': if (window.renderArsip) window.renderArsip(); break;
+case 'struktur_organisasi': if (window.renderStrukturOrganisasiPage) window.renderStrukturOrganisasiPage(); break;
 case 'presensi': if (window.renderPresensi) window.renderPresensi(); break;
 case 'akun': if (window.renderAkun) window.renderAkun(); break;
 case 'pengaturan': if (window.renderPengaturan) window.renderPengaturan(); break;
