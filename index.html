@@ -1656,39 +1656,47 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-ang { width: 9.5
 body.printing-pusat-laporan table.mq-piutang-print-table .col-p-sisa { width: 9.5% !important; }
 body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10.5% !important; }
 }
-/* Flowchart Struktur Organisasi MQ12 (Pure CSS Tree Connectors + Isolated A4 Landscape Print) */
-.mq-org-vline { width: 2px; height: 22px; background: #000080; margin: 0 auto; }
-.mq-org-children { display: flex; justify-content: center; align-items: flex-start; list-style: none; margin: 0; padding: 18px 0 0 0; position: relative; gap: 14px; }
-.mq-org-branch { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 4px; }
-.mq-org-branch::before, .mq-org-branch::after { content: ''; position: absolute; top: -18px; width: 50%; height: 18px; border-top: 2px solid #000080; }
+/* Flowchart Struktur Organisasi MQ12 (5 Pilar Ungu-Navy + Pure CSS Connectors + Isolated 1-Page A4 Landscape Print) */
+.mq-org-vline { width: 2px; height: 20px; background: #312E81; margin: 0 auto; }
+.mq-org-vline-sm { width: 2px; height: 12px; background: #312E81; margin: 0 auto; }
+.mq-org-vline-dashed { width: 0; height: 14px; border-left: 2px dashed #581C87; margin: 0 auto; }
+.mq-org-children { display: flex; justify-content: center; align-items: flex-start; list-style: none; margin: 0; padding: 16px 0 0 0; position: relative; gap: 12px; }
+.mq-org-branch { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 3px; }
+.mq-org-branch::before, .mq-org-branch::after { content: ''; position: absolute; top: -16px; width: 50%; height: 16px; border-top: 2px solid #312E81; }
 .mq-org-branch::before { right: 50%; }
-.mq-org-branch::after { left: 50%; border-left: 2px solid #000080; }
+.mq-org-branch::after { left: 50%; border-left: 2px solid #312E81; }
 .mq-org-branch:only-child::before, .mq-org-branch:only-child::after { display: none; }
 .mq-org-branch:only-child { padding-top: 0; }
 .mq-org-branch:first-child::before { border: 0 none; }
 .mq-org-branch:last-child::after { border: 0 none; }
-.mq-org-branch:last-child::before { border-right: 2px solid #000080; border-radius: 0 6px 0 0; }
+.mq-org-branch:last-child::before { border-right: 2px solid #312E81; border-radius: 0 6px 0 0; }
 .mq-org-branch:first-child::after { border-radius: 6px 0 0 0; }
+.mq-org-5p-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; width: 100%; }
+.mq-org-pilar-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; position: relative; }
 #org-chart-print-portal { display: none; }
 @page orgChartLandscape {
 size: A4 landscape;
-margin: 8mm 9mm;
+margin: 5mm 6mm;
 }
 @media print {
 body.printing-org-chart > *:not(#org-chart-print-portal) { display: none !important; }
-body.printing-org-chart, body.printing-org-chart html { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; height: auto !important; }
+body.printing-org-chart, body.printing-org-chart html { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; width: 100% !important; height: auto !important; }
 body.printing-org-chart #org-chart-print-portal {
 display: block !important;
 page: orgChartLandscape;
 position: static !important;
 width: 100% !important;
+max-height: 198mm !important;
 background: #ffffff !important;
 color: #0f172a !important;
-overflow: visible !important;
+overflow: hidden !important;
+break-inside: avoid !important;
+page-break-inside: avoid !important;
 -webkit-print-color-adjust: exact !important;
 print-color-adjust: exact !important;
 }
-body.printing-org-chart .no-print { display: none !important; }
+body.printing-org-chart .no-print,
+body.printing-org-chart .mq-org-action-btn { display: none !important; }
 }
 </style>
 </head>
@@ -2597,7 +2605,7 @@ return window.getFinanceProgramMeta(formObj).isWajib;
 /* --------------------------------------------------------------------------
 SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
 -------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.07.1049';
+window.MQ12_APP_VERSION = 'v2026.12.07.1124';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -13689,7 +13697,7 @@ const subNavHtml = `
 <i class="fas fa-folder-open"></i> <span>Dokumen &amp; Surat SK</span>
 <span class="px-1.5 py-0.5 rounded-full text-[10px] ${arsipSubTab !== 'struktur' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${list.length}</span>
 </button>
-<button type="button" id="arsip-subtab-struktur" onclick="window.switchArsipSubTab('struktur')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 ${arsipSubTab === 'struktur' ? 'bg-gradient-to-r from-[#800000] to-[#000080] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+<button type="button" id="arsip-subtab-struktur" onclick="window.switchArsipSubTab('struktur')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 ${arsipSubTab === 'struktur' ? 'bg-gradient-to-r from-[#581C87] via-[#312E81] to-[#000080] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
 <i class="fas fa-sitemap"></i> <span>Struktur Organisasi</span>
 <span class="px-1.5 py-0.5 rounded-full text-[10px] ${arsipSubTab === 'struktur' ? 'bg-white/20 text-[#FFD700]' : 'bg-slate-100 text-slate-600'}">${orgCount}</span>
 </button>
@@ -33223,17 +33231,17 @@ window.buildPusatLaporanCardsHtml() +
 '</div>';
 };
 /* ==========================================================================
-MODUL 9B: FLOWCHART STRUKTUR ORGANISASI INTERAKTIF (ARSIP / SEKRETARIS MQ12)
-- Pure CSS/SVG Connectors (Komando Solid vs Koordinasi Dashed)
-- Identitas MQ12 (Maroon #800000, Navy #000080, Emas #FFD700)
-- Pas-Foto 3:4 Anggota + Peringatan Kuning Non-Aktif + Modal Tupoksi & WA
-- Cetak Resmi A4 Landscape Terisolasi (@page orgChartLandscape)
+MODUL 9B: FLOWCHART STRUKTUR KEPENGURUSAN OPPP MQ - 12 (5 PILAR)
+- Kop Resmi: ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA + Logo Emas MQ12 + Judul
+- Tema Ungu Gradasi Biru Navy (#581C87 -> #312E81 -> #000080) + Aksen Emas #FFD700
+- Kerangka 5 Pilar Kosong Idempoten + Multi-Pengurus DB/Manual + Kompresi Foto 3:4 (<25KB)
+- Cetak Auto-Fit 1 Halaman A4 Landscape Terisolasi (@page orgChartLandscape)
 ========================================================================== */
-window.__orgChartUiState = window.__orgChartUiState || {
-zoom: 100,
-viewMode: 'tree', // 'tree' | 'list'
-loading: false
-};
+window.__orgChartUiState = window.__orgChartUiState || { zoom: 100, viewMode: 'tree', loading: false };
+window.__orgFormMembers = window.__orgFormMembers || [];
+window.__orgManualPhotoDraft = '';
+const ORG_GRAD_MAIN = 'linear-gradient(135deg,#581C87 0%,#312E81 55%,#000080 100%)';
+const ORG_GRAD_SUB = 'linear-gradient(135deg,#6B21A8 0%,#3730A3 60%,#1E3A8A 100%)';
 window.canManageOrgStructure = function(aksi) {
 const u = (window.state && window.state.currentUser) || {};
 if (window.isSA && window.isSA(u.role)) return true;
@@ -33290,9 +33298,17 @@ const cur = window.__orgChartUiState.viewMode || 'tree';
 window.__orgChartUiState.viewMode = mode ? (mode === 'list' ? 'list' : 'tree') : (cur === 'tree' ? 'list' : 'tree');
 if (typeof window.renderArsip === 'function') window.renderArsip();
 };
+window.getActiveMembersCountOrg = function() {
+const list = Array.isArray(window.state && window.state.anggota) ? window.state.anggota : [];
+return list.filter(function(m) {
+if (!m) return false;
+const st = String(m.status_akun || m.status_anggota || 'Aktif').trim().toLowerCase();
+return st !== 'nonaktif' && st !== 'inactive' && st !== 'disabled';
+}).length;
+};
 window.resolveOrgMemberInfo = function(userId) {
 const uid = String(userId || '').trim();
-if (!uid) return { assigned: false, active: true, nama: 'Posisi Kosong', no_kta: '-', no_hp: '', foto: '', member: null };
+if (!uid) return { assigned: false, active: true, nama: 'Posisi Kosong', gelar: '', no_kta: '-', no_hp: '', foto: '', mode: 'db', member: null };
 const list = Array.isArray(window.state && window.state.anggota) ? window.state.anggota : [];
 const uidLow = uid.toLowerCase();
 const m = list.find(function(u) {
@@ -33302,7 +33318,7 @@ String(u.no_kta || '').trim().toLowerCase() === uidLow ||
 String(u.no_kta_opshid || '').trim().toLowerCase() === uidLow;
 }) || null;
 if (!m) {
-return { assigned: true, active: false, missing: true, nama: uid, no_kta: uid, no_hp: '', foto: '', member: null };
+return { assigned: true, active: false, missing: true, nama: uid, gelar: '', no_kta: uid, no_hp: '', foto: '', mode: 'db', member: null };
 }
 const st = String(m.status_akun || m.status_anggota || 'Aktif').trim().toLowerCase();
 const isActive = st !== 'nonaktif' && st !== 'inactive' && st !== 'disabled';
@@ -33311,11 +33327,47 @@ return {
 assigned: true,
 active: isActive,
 nama: String(m.nama_lengkap || uid).trim(),
+gelar: '',
 no_kta: String(m.no_kta_opshid || m.no_kta || m.id_anggota || '-').trim(),
 no_hp: String(m.no_hp || '').trim(),
 foto: foto,
+mode: 'db',
+user_id: String(m.id_anggota || uid).trim(),
 member: m
 };
+};
+window.getOrgNodeResolvedMembers = function(node) {
+if (!node) return [];
+let arr = [];
+if (Array.isArray(node.members) && node.members.length > 0) {
+arr = node.members;
+} else if (typeof node.members_json === 'string' && node.members_json.trim()) {
+try {
+const parsed = JSON.parse(node.members_json);
+if (Array.isArray(parsed)) arr = parsed;
+} catch (e) {}
+}
+if (arr.length === 0 && node.user_id) {
+arr = [{ mode: 'db', user_id: String(node.user_id).trim() }];
+}
+return arr.map(function(entry) {
+if (!entry || typeof entry !== 'object') return null;
+if (String(entry.mode || '').toLowerCase() === 'manual') {
+const nm = String(entry.nama || '').trim();
+if (!nm) return null;
+return {
+assigned: true,
+active: true,
+mode: 'manual',
+nama: nm,
+gelar: String(entry.gelar || '').trim(),
+no_kta: String(entry.gelar || 'Manual').trim(),
+no_hp: '',
+foto: String(entry.foto_data || '').trim()
+};
+}
+return window.resolveOrgMemberInfo(entry.user_id);
+}).filter(Boolean);
 };
 window.getOrgDescendantIds = function(nodes, rootId) {
 const set = new Set();
@@ -33362,239 +33414,572 @@ roots.push(node);
 });
 return { roots: roots, byId: byId, sorted: list };
 };
-window.__renderOrgNodeCardHtml = function(node, isRoot, isPrintMode) {
-const mem = window.resolveOrgMemberInfo(node.user_id);
+window.renderOrgChartKopHtml = function(meta, isPrintMode) {
+const m = meta || { periode_bhakti: '2025 – 2028', nomor_sk: '-' };
+const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
+const tglDual = typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '-';
+return '<div class="' + (isPrintMode ? 'pb-2 mb-2' : 'pb-3 mb-4') + ' text-center" style="border-bottom:3px double #312E81;">' +
+'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[10.5px] sm:text-xs') + ' font-extrabold uppercase tracking-[0.18em] text-[#581C87] mb-1">ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA</div>' +
+'<div class="inline-flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap">' +
+'<div class="' + (isPrintMode ? 'w-10 h-10 p-1' : 'w-11 h-11 sm:w-12 sm:h-12 p-1') + ' rounded-xl border-2 border-[#FFD700] flex items-center justify-center shrink-0 shadow-sm" style="background:' + ORG_GRAD_MAIN + ';">' +
+'<img src="./logo-mq12.png" alt="Logo Emas MQ12" class="w-full h-full object-contain">' +
+'</div>' +
+'<div class="text-left">' +
+'<div class="' + (isPrintMode ? 'text-base' : 'text-base sm:text-xl') + ' font-black tracking-tight leading-tight" style="color:#000080;">STRUKTUR KEPENGURUSAN OPPP MQ - 12</div>' +
+'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[11px]') + ' font-bold text-slate-600 mt-0.5">' +
+'Periode Bhakti: <span class="text-[#581C87]">' + window.escapeHtml(m.periode_bhakti || '2025 – 2028') + '</span>' +
+' &bull; Nomor SK: <span class="text-[#000080]">' + window.escapeHtml(m.nomor_sk || '-') + '</span>' +
+' &bull; <span class="text-slate-700">' + window.escapeHtml(tglDual) + '</span>' +
+'</div>' +
+'</div>' +
+'</div>' +
+'</div>';
+};
+window.renderOrgChartSignerHtml = function(meta, isPrintMode) {
+const m = meta || {};
+const title = String(m.signer_title || 'Mengetahui, Pembina Maqooshidul Qur-aan').trim();
+const name = String(m.signer_name || '').trim();
+const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
+const tglDual = typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '-';
+return '<div class="' + (isPrintMode ? 'mt-2 pt-1' : 'mt-4 pt-3 border-t border-slate-200') + ' flex items-end justify-between gap-4">' +
+'<div class="text-[9.5px] text-slate-500 text-left">' +
+'<div><span class="inline-block w-4 border-t-2 border-[#312E81] align-middle mr-1"></span> Garis Komando &nbsp;&bull;&nbsp; <span class="inline-block w-4 border-t-2 border-dashed border-[#581C87] align-middle mr-1"></span> Garis Koordinasi</div>' +
+'<div class="mt-0.5 font-semibold text-slate-600">Dicetak / Ditetapkan: ' + window.escapeHtml(tglDual) + '</div>' +
+'</div>' +
+'<div class="text-center min-w-[205px]">' +
+'<div class="' + (isPrintMode ? 'text-[9.5px]' : 'text-[11px]') + ' font-extrabold text-[#312E81]">' + window.escapeHtml(title) + '</div>' +
+'<div class="' + (isPrintMode ? 'h-9' : 'h-12') + '"></div>' +
+'<div class="' + (isPrintMode ? 'text-[10px]' : 'text-xs') + ' font-black text-slate-900 underline decoration-[#312E81]">' + window.escapeHtml(name || '__________________________') + '</div>' +
+'</div>' +
+'</div>';
+};
+window.__renderOrgNodeCardHtml = function(node, isTopLeader, isPrintMode, compactMode) {
+const members = window.getOrgNodeResolvedMembers(node);
 const isKoord = String(node.tipe_hubungan || '').trim().toLowerCase() === 'koordinasi';
 const canEdit = !isPrintMode && window.canManageOrgStructure('edit');
 const nidEsc = window.escapeHtml(node.node_id).replace(/'/g, '&#39;');
 const jabEsc = window.escapeHtml(node.nama_jabatan).replace(/'/g, '&#39;');
-const initials = mem.assigned
-? mem.nama.split(/\s+/).slice(0, 2).map(function(w) { return w ? w[0].toUpperCase() : ''; }).join('')
-: '?';
-const photoBoxHtml = mem.foto
-? ('<img src="' + window.escapeHtml(mem.foto) + '" alt="' + window.escapeHtml(mem.nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><div style="display:none;" class="w-full h-full flex items-center justify-center text-xs font-black text-[#000080] bg-amber-100">' + window.escapeHtml(initials) + '</div>')
-: ('<div class="w-full h-full flex items-center justify-center text-xs font-black ' + (mem.assigned ? 'text-[#000080] bg-amber-100' : 'text-slate-400 bg-slate-100') + '">' + (mem.assigned ? window.escapeHtml(initials) : '<i class="fas fa-user"></i>') + '</div>');
-const headerBg = isRoot
-? 'background:linear-gradient(135deg,#800000 0%,#000080 100%);color:#ffffff;border-bottom:2px solid #FFD700;'
-: (isKoord
-? 'background:linear-gradient(135deg,#800000 0%,#581c87 100%);color:#ffffff;border-bottom:2px dashed #FFD700;'
-: 'background:#000080;color:#ffffff;border-bottom:2px solid #FFD700;');
-const cardBorder = isKoord
-? 'border:2px dashed #800000;'
-: (isRoot ? 'border:2px solid #FFD700;' : 'border:1.5px solid #000080;');
-const warnBadge = (mem.assigned && !mem.active)
-? '<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold"><i class="fas fa-exclamation-triangle text-amber-600"></i> Non-Aktif</div>'
+const headerStyle = isTopLeader ? ('background:' + ORG_GRAD_MAIN + ';') : ('background:' + ORG_GRAD_SUB + ';');
+const borderCls = isTopLeader
+? 'border-2 border-[#FFD700] ring-1 ring-[#581C87]/25'
+: (isKoord ? 'border-2 border-dashed border-[#581C87]/70' : 'border border-indigo-200');
+const widthCls = compactMode ? 'w-full' : (isTopLeader ? 'w-[225px]' : 'w-[196px]');
+let bodyHtml = '';
+if (members.length === 0) {
+bodyHtml = '<div class="' + (isPrintMode ? 'py-1 px-1.5 text-[8.5px]' : 'py-2 px-2.5 text-[10.5px]') + ' text-center italic text-slate-400 font-semibold">Posisi Kosong</div>';
+} else if (members.length === 1) {
+const m = members[0];
+const initials = m.nama.split(/\s+/).slice(0, 2).map(function(w) { return w ? w[0].toUpperCase() : ''; }).join('');
+const photoSz = isPrintMode ? 'w-7' : (compactMode ? 'w-8' : 'w-10');
+const photoHtml = m.foto
+? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top">'
+: '<div class="w-full h-full flex items-center justify-center font-black ' + (isPrintMode ? 'text-[8px]' : 'text-[10px]') + ' text-[#312E81] bg-purple-50">' + window.escapeHtml(initials || 'MQ') + '</div>';
+bodyHtml = '<div class="' + (isPrintMode ? 'p-1.5 gap-1.5' : 'p-2 gap-2') + ' flex items-center">' +
+'<div class="' + photoSz + ' aspect-[3/4] rounded-md overflow-hidden shrink-0 border ' + (isTopLeader ? 'border-[#FFD700]' : 'border-indigo-200') + ' bg-slate-100">' + photoHtml + '</div>' +
+'<div class="min-w-0 flex-1 text-left">' +
+'<div class="' + (isPrintMode ? 'text-[9px]' : 'text-[11px]') + ' font-extrabold text-slate-900 leading-tight break-words">' + window.escapeHtml(m.nama) + '</div>' +
+'<div class="' + (isPrintMode ? 'text-[7.5px]' : 'text-[9.5px]') + ' font-semibold text-indigo-800 truncate">' + window.escapeHtml(m.gelar || m.no_kta || '') + '</div>' +
+(!m.active ? '<span class="inline-flex items-center gap-0.5 mt-0.5 px-1 py-0.2 rounded bg-amber-100 border border-amber-400 text-amber-900 text-[8px] font-extrabold"><i class="fas fa-exclamation-triangle text-[7px]"></i> Non-Aktif</span>' : '') +
+'</div>' +
+'</div>';
+} else {
+bodyHtml = '<div class="' + (isPrintMode ? 'p-1 space-y-0.5' : 'p-1.5 space-y-1') + '">' +
+members.map(function(m, idx) {
+const photoSz = isPrintMode ? 'w-5' : 'w-6';
+const photoHtml = m.foto
+? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top">'
+: '<div class="w-full h-full flex items-center justify-center text-[7px] font-black text-[#312E81] bg-purple-50">' + (idx + 1) + '</div>';
+return '<div class="flex items-center gap-1.5 ' + (idx > 0 ? 'pt-0.5 border-t border-slate-100' : '') + '">' +
+'<span class="' + (isPrintMode ? 'text-[8px]' : 'text-[9.5px]') + ' font-black text-[#581C87] w-3.5 shrink-0 text-right">' + (idx + 1) + '.</span>' +
+'<div class="' + photoSz + ' aspect-[3/4] rounded overflow-hidden shrink-0 border border-indigo-200 bg-slate-100">' + photoHtml + '</div>' +
+'<div class="min-w-0 flex-1 text-left">' +
+'<div class="' + (isPrintMode ? 'text-[8.5px]' : 'text-[10.5px]') + ' font-bold text-slate-900 leading-tight truncate">' + window.escapeHtml(m.nama) + '</div>' +
+(m.gelar ? '<div class="text-[7.5px] text-slate-500 truncate">' + window.escapeHtml(m.gelar) + '</div>' : '') +
+'</div>' +
+(!m.active ? '<span class="px-1 rounded bg-amber-100 border border-amber-400 text-amber-900 text-[7.5px] font-extrabold shrink-0">Non-Aktif</span>' : '') +
+'</div>';
+}).join('') +
+'</div>';
+}
+const actionBtns = canEdit
+? '<div class="mq-org-action-btn no-print flex items-center gap-0.5 shrink-0" onclick="event.stopPropagation()">' +
+'<button type="button" title="Edit / Isi Jabatan" onclick="window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="w-5 h-5 rounded bg-white/15 hover:bg-white/30 text-[#FFD700] flex items-center justify-center text-[9px] cursor-pointer"><i class="fas fa-pen"></i></button>' +
+'<button type="button" title="Tambah Sub-Jabatan" onclick="window.openOrgNodeFormModal(\'\',\'' + nidEsc + '\')" class="w-5 h-5 rounded bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-[9px] cursor-pointer"><i class="fas fa-plus"></i></button>' +
+'<button type="button" title="Hapus Jabatan" onclick="window.confirmDeleteOrgNode(\'' + nidEsc + '\',\'' + jabEsc + '\')" class="w-5 h-5 rounded bg-white/15 hover:bg-rose-500 text-white flex items-center justify-center text-[9px] cursor-pointer"><i class="fas fa-trash-alt"></i></button>' +
+'</div>'
 : '';
-const adminBtns = canEdit
-? ('<div class="no-print flex items-center justify-end gap-1 pt-1.5 mt-1.5 border-t border-slate-100" onclick="event.stopPropagation()">' +
-'<button type="button" onclick="window.openOrgNodeFormModal(\'' + nidEsc + '\', \'\')" title="Edit Jabatan" class="px-1.5 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold cursor-pointer"><i class="fas fa-edit"></i></button>' +
-'<button type="button" onclick="window.openOrgNodeFormModal(\'\', \'' + nidEsc + '\')" title="Tambah Sub-Jabatan" class="px-1.5 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-bold cursor-pointer"><i class="fas fa-plus"></i></button>' +
-'<button type="button" onclick="window.confirmDeleteOrgNode(\'' + nidEsc + '\', \'' + jabEsc + '\')" title="Hapus Jabatan" class="px-1.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold cursor-pointer"><i class="fas fa-trash-alt"></i></button>' +
-'</div>')
+return '<div class="org-node-card ' + widthCls + ' rounded-xl bg-white shadow-sm overflow-hidden transition-all ' + borderCls + (isPrintMode ? '' : ' hover:shadow-md cursor-pointer') + '"' +
+(isPrintMode ? '' : ' onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')"') + '>' +
+'<div class="' + (isPrintMode ? 'px-2 py-1' : 'px-2.5 py-1.5') + ' text-white flex items-center justify-between gap-1.5" style="' + headerStyle + '">' +
+'<div class="' + (isPrintMode ? 'text-[8.5px]' : 'text-[10.5px]') + ' font-extrabold leading-tight text-left ' + (isTopLeader ? 'text-[#FFD700]' : 'text-white') + ' break-words">' + window.escapeHtml(node.nama_jabatan) + '</div>' +
+actionBtns +
+'</div>' +
+bodyHtml +
+'</div>';
+};
+window.__isFivePillarOrgData = function(nodes) {
+if (!Array.isArray(nodes) || nodes.length === 0) return false;
+return nodes.some(function(n) {
+const nid = String(n.node_id || '');
+const z = String(n.layout_zone || '');
+return nid === 'NODE_GURU_BESAR' || nid === 'NODE_KETUA_UMUM' || z.indexOf('pilar_') === 0 || z.indexOf('puncak_') === 0;
+});
+};
+window.renderOrgActiveMembersSummaryCardHtml = function(isPrintMode) {
+const activeCount = window.getActiveMembersCountOrg();
+return '<div id="org-active-members-summary-card" class="rounded-xl overflow-hidden shadow-sm border-2 border-[#FFD700] text-center" style="background:' + ORG_GRAD_MAIN + ';">' +
+'<div class="' + (isPrintMode ? 'px-2 py-1.5' : 'px-3 py-2.5') + ' text-white">' +
+'<div class="' + (isPrintMode ? 'text-[7.5px]' : 'text-[9.5px]') + ' font-extrabold uppercase tracking-wide text-[#FFD700] leading-tight">Anggota Organisasi Persaudaraan Putra-Putri Maqooshidul Qur-aan 12</div>' +
+'<div class="' + (isPrintMode ? 'text-xs mt-0.5' : 'text-sm mt-1') + ' font-black text-white">' + activeCount + ' <span class="' + (isPrintMode ? 'text-[8px]' : 'text-[10px]') + ' font-bold text-indigo-100">Anggota Aktif</span></div>' +
+'</div>' +
+'</div>';
+};
+window.renderOrgStructureFivePillarHtml = function(nodes, isPrintMode) {
+const byId = {};
+const byZone = { pilar_1: [], pilar_2: [], pilar_3: [], pilar_4: [], pilar_5: [], extra: [] };
+const sorted = (nodes || []).slice().sort(function(a, b) {
+return (Math.max(1, parseInt(a.urutan, 10) || 1) - Math.max(1, parseInt(b.urutan, 10) || 1)) || String(a.node_id || '').localeCompare(String(b.node_id || ''));
+});
+sorted.forEach(function(n) { byId[n.node_id] = n; });
+const guruBesar = byId['NODE_GURU_BESAR'] || sorted.find(function(n) { return n.layout_zone === 'puncak_root'; }) || null;
+const ketuaYayasan = byId['NODE_KETUA_YAYASAN'] || sorted.find(function(n) { return n.layout_zone === 'puncak_left'; }) || null;
+const dewanPembina = byId['NODE_DEWAN_PEMBINA'] || sorted.find(function(n) { return n.layout_zone === 'puncak_right'; }) || null;
+const pendampingPembina = byId['NODE_PENDAMPING_PEMBINA'] || sorted.find(function(n) { return n.layout_zone === 'puncak_right_sub'; }) || null;
+const ketuaUmum = byId['NODE_KETUA_UMUM'] || sorted.find(function(n) { return n.layout_zone === 'level1_center'; }) || null;
+const kabidMissi = byId['NODE_KABID_MISSI'] || sorted.find(function(n) { return n.layout_zone === 'level1_left'; }) || null;
+const kabidPenunjang = byId['NODE_KABID_PENUNJANG'] || sorted.find(function(n) { return n.layout_zone === 'level1_right'; }) || null;
+const placedIds = new Set([guruBesar, ketuaYayasan, dewanPembina, pendampingPembina, ketuaUmum, kabidMissi, kabidPenunjang].filter(Boolean).map(function(n) { return n.node_id; }));
+sorted.forEach(function(n) {
+if (placedIds.has(n.node_id)) return;
+const z = String(n.layout_zone || '').trim();
+if (byZone[z]) {
+byZone[z].push(n);
+} else if (kabidMissi && n.parent_id === kabidMissi.node_id) {
+byZone.pilar_1.push(n);
+} else if (kabidPenunjang && n.parent_id === kabidPenunjang.node_id) {
+byZone.pilar_5.push(n);
+} else if (ketuaUmum && n.parent_id === ketuaUmum.node_id) {
+byZone.pilar_3.push(n);
+} else {
+byZone.extra.push(n);
+}
+});
+const renderPilarCol = function(list, accentLabel, appendMemberSummary) {
+return '<div class="mq-org-pilar-col">' +
+'<div class="text-center"><div class="mq-org-vline-sm"></div>' +
+'<div class="inline-block px-2 py-0.5 rounded-full text-[8px] font-extrabold uppercase tracking-wider bg-indigo-50 text-[#312E81] border border-indigo-200 mb-1">' + accentLabel + '</div>' +
+'</div>' +
+list.map(function(n) { return window.__renderOrgNodeCardHtml(n, false, isPrintMode, true); }).join('') +
+(appendMemberSummary ? ('<div class="mq-org-vline-sm"></div>' + window.renderOrgActiveMembersSummaryCardHtml(isPrintMode)) : '') +
+'</div>';
+};
+const topTierHtml =
+'<div class="grid grid-cols-3 items-start gap-3 w-full">' +
+'<div class="flex items-center justify-end gap-0 pt-2">' +
+(ketuaYayasan ? window.__renderOrgNodeCardHtml(ketuaYayasan, true, isPrintMode, false) : '<div></div>') +
+(ketuaYayasan ? '<svg width="34" height="14" class="shrink-0"><line x1="0" y1="7" x2="34" y2="7" stroke="#581C87" stroke-width="2" stroke-dasharray="4,3"/></svg>' : '') +
+'</div>' +
+'<div class="flex flex-col items-center">' +
+(guruBesar ? window.__renderOrgNodeCardHtml(guruBesar, true, isPrintMode, false) : '') +
+'<div class="mq-org-vline"></div>' +
+'</div>' +
+'<div class="flex items-start justify-start gap-0 pt-2">' +
+(dewanPembina ? '<svg width="34" height="14" class="shrink-0 mt-5"><line x1="0" y1="7" x2="34" y2="7" stroke="#581C87" stroke-width="2" stroke-dasharray="4,3"/></svg>' : '') +
+'<div class="flex flex-col items-center">' +
+(dewanPembina ? window.__renderOrgNodeCardHtml(dewanPembina, true, isPrintMode, false) : '') +
+(pendampingPembina ? ('<div class="mq-org-vline-dashed"></div>' + window.__renderOrgNodeCardHtml(pendampingPembina, false, isPrintMode, false)) : '') +
+'</div>' +
+'</div>' +
+'</div>';
+const level1Html =
+'<div class="grid grid-cols-3 items-center gap-3 w-full relative">' +
+'<div class="flex flex-col items-center">' +
+(kabidMissi ? window.__renderOrgNodeCardHtml(kabidMissi, true, isPrintMode, false) : '') +
+'</div>' +
+'<div class="flex flex-col items-center relative">' +
+(ketuaUmum ? window.__renderOrgNodeCardHtml(ketuaUmum, true, isPrintMode, false) : '') +
+'</div>' +
+'<div class="flex flex-col items-center">' +
+(kabidPenunjang ? window.__renderOrgNodeCardHtml(kabidPenunjang, true, isPrintMode, false) : '') +
+'</div>' +
+'</div>';
+// Bus penghubung Level 1 -> 5 Pilar Bawah
+const busHtml =
+'<div class="w-full relative" style="height:22px;">' +
+'<svg viewBox="0 0 1000 22" preserveAspectRatio="none" class="w-full h-full block">' +
+'<line x1="166" y1="0" x2="166" y2="11" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="100" y1="11" x2="166" y2="11" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="100" y1="11" x2="100" y2="22" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="500" y1="0" x2="500" y2="22" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="300" y1="11" x2="700" y2="11" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="300" y1="11" x2="300" y2="22" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="700" y1="11" x2="700" y2="22" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="834" y1="0" x2="834" y2="11" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="834" y1="11" x2="900" y2="11" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="900" y1="11" x2="900" y2="22" stroke="#312E81" stroke-width="2.5"/>' +
+'<line x1="166" y1="0" x2="834" y2="0" stroke="#581C87" stroke-width="1.5" stroke-dasharray="5,4"/>' +
+'</svg>' +
+'</div>';
+const fivePillarGrid =
+'<div class="mq-org-5p-grid">' +
+renderPilarCol(byZone.pilar_1, "Missi Da'wah", false) +
+renderPilarCol(byZone.pilar_2, 'Kesekretariatan', false) +
+renderPilarCol(byZone.pilar_3, 'Humas & Anggota', true) +
+renderPilarCol(byZone.pilar_4, 'Keuangan & Sarana', false) +
+renderPilarCol(byZone.pilar_5, "Penunjang Da'wah", false) +
+'</div>';
+const extraHtml = byZone.extra.length > 0
+? '<div class="mt-3 pt-2 border-t border-dashed border-indigo-200"><div class="text-[9px] font-extrabold uppercase text-indigo-800 mb-1.5 text-center">Unit / Jabatan Tambahan</div><div class="flex flex-wrap justify-center gap-2">' +
+byZone.extra.map(function(n) { return window.__renderOrgNodeCardHtml(n, false, isPrintMode, false); }).join('') +
+'</div></div>'
 : '';
-return '<div data-org-node-id="' + window.escapeHtml(node.node_id) + '" data-org-rel="' + window.escapeHtml(node.tipe_hubungan) + '" ' +
-(isPrintMode ? '' : ('onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')" ')) +
-'class="mq-org-card bg-white rounded-2xl shadow-sm overflow-hidden text-left transition-all ' + (isPrintMode ? 'w-[175px]' : 'w-[196px] hover:shadow-md hover:-translate-y-0.5 cursor-pointer') + '" style="' + cardBorder + '">' +
-'<div class="px-2.5 py-1.5 text-center" style="' + headerBg + '">' +
-'<div class="text-[10.5px] font-extrabold leading-tight tracking-tight">' + window.escapeHtml(node.nama_jabatan) + '</div>' +
-(isKoord ? '<div class="text-[8.5px] font-bold text-[#FFD700] uppercase tracking-wider mt-0.5">Garis Koordinasi</div>' : '') +
-'</div>' +
-'<div class="p-2.5">' +
-'<div class="flex items-start gap-2">' +
-'<div class="w-10 aspect-[3/4] rounded-lg overflow-hidden shrink-0 border-2 border-[#FFD700] bg-slate-100">' + photoBoxHtml + '</div>' +
-'<div class="min-w-0 flex-1">' +
-'<div class="text-[11px] font-extrabold ' + (mem.assigned ? 'text-slate-900' : 'text-slate-400 italic') + ' leading-snug break-words">' + window.escapeHtml(mem.nama) + '</div>' +
-'<div class="text-[9.5px] font-mono font-bold text-indigo-800 mt-0.5 truncate">KTA: ' + window.escapeHtml(mem.no_kta) + '</div>' +
-warnBadge +
-'</div>' +
-'</div>' +
-adminBtns +
-'</div>' +
+return '<div id="org-five-pillar-tree" class="w-[1040px] mx-auto">' +
+topTierHtml +
+level1Html +
+busHtml +
+fivePillarGrid +
+extraHtml +
 '</div>';
 };
 window.__renderOrgSubtreeHtml = function(node, depth, isPrintMode) {
 const isRoot = depth === 0;
-const koordList = node.koordinasiChildren || [];
-const komandoList = node.komandoChildren || [];
-const koordWingHtml = koordList.length > 0
-? ('<div class="mq-org-koord-wing flex items-center gap-2">' +
-'<svg width="40" height="24" class="shrink-0 overflow-visible" aria-hidden="true"><line x1="0" y1="12" x2="40" y2="12" stroke="#800000" stroke-width="2.2" stroke-dasharray="5 4" /></svg>' +
-'<div class="flex flex-col sm:flex-row items-center gap-2.5 p-2 rounded-2xl border-2 border-dashed border-[#800000]/40 bg-rose-50/35">' +
-koordList.map(function(kn) {
-return window.__renderOrgSubtreeHtml(kn, depth + 1, isPrintMode);
-}).join('') +
+const koord = node.koordinasiChildren || [];
+const komando = node.komandoChildren || [];
+let rowHtml = '<div class="flex items-center justify-center gap-0">';
+rowHtml += window.__renderOrgNodeCardHtml(node, isRoot, isPrintMode, false);
+if (koord.length > 0) {
+rowHtml += '<div class="flex items-center">' +
+'<svg width="36" height="16" class="shrink-0"><line x1="0" y1="8" x2="36" y2="8" stroke="#581C87" stroke-width="2" stroke-dasharray="5,4"/></svg>' +
+'<div class="flex flex-col gap-2">' +
+koord.map(function(k) { return window.__renderOrgNodeCardHtml(k, false, isPrintMode, false); }).join('') +
 '</div>' +
-'</div>')
-: '';
-const nodeHeadHtml = koordWingHtml
-? ('<div class="flex flex-wrap items-center justify-center gap-0">' +
-window.__renderOrgNodeCardHtml(node, isRoot, isPrintMode) +
-koordWingHtml +
-'</div>')
-: window.__renderOrgNodeCardHtml(node, isRoot, isPrintMode);
+'</div>';
+}
+rowHtml += '</div>';
 let childrenHtml = '';
-if (komandoList.length > 0) {
-childrenHtml =
-'<div class="mq-org-vline"></div>' +
-'<ul class="mq-org-children">' +
-komandoList.map(function(ch) {
+if (komando.length > 0) {
+childrenHtml = '<div class="mq-org-vline"></div><ul class="mq-org-children">' +
+komando.map(function(ch) {
 return '<li class="mq-org-branch">' + window.__renderOrgSubtreeHtml(ch, depth + 1, isPrintMode) + '</li>';
 }).join('') +
 '</ul>';
 }
-return '<div class="mq-org-node-wrap flex flex-col items-center">' + nodeHeadHtml + childrenHtml + '</div>';
+return '<div class="flex flex-col items-center">' + rowHtml + childrenHtml + '</div>';
 };
 window.renderOrgStructureTreeCanvasHtml = function(nodes, isPrintMode) {
+if (window.__isFivePillarOrgData(nodes)) {
+return window.renderOrgStructureFivePillarHtml(nodes, isPrintMode);
+}
 const model = window.buildOrgChartTreeModel(nodes);
-if (!model.roots || model.roots.length === 0) return '';
-return '<div class="mq-org-tree flex flex-col items-center gap-6 py-2">' +
-model.roots.map(function(root) {
-return window.__renderOrgSubtreeHtml(root, 0, isPrintMode);
-}).join('') +
+if (!model.roots.length) return '';
+return '<div class="inline-flex flex-col items-center gap-6 px-4 py-2">' +
+model.roots.map(function(r) { return window.__renderOrgSubtreeHtml(r, 0, isPrintMode); }).join('') +
 '</div>';
 };
 window.renderOrgStructureListHtml = function(nodes) {
 const model = window.buildOrgChartTreeModel(nodes);
 const canEdit = window.canManageOrgStructure('edit');
-const byId = model.byId;
-return '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">' +
-'<div class="overflow-x-auto">' +
-'<table class="w-full text-left text-xs">' +
-'<thead class="bg-[#000080] text-white uppercase text-[10px] tracking-wider">' +
-'<tr><th class="py-2.5 px-3">Urutan</th><th class="py-2.5 px-3">Jabatan</th><th class="py-2.5 px-3">Atasan (Parent)</th><th class="py-2.5 px-3">Hubungan</th><th class="py-2.5 px-3">Pejabat &amp; No. KTA</th><th class="py-2.5 px-3 text-right">Aksi</th></tr>' +
-'</thead>' +
-'<tbody class="divide-y divide-slate-100">' +
-model.sorted.map(function(n) {
-const mem = window.resolveOrgMemberInfo(n.user_id);
-const par = n.parent_id && byId[n.parent_id] ? byId[n.parent_id].nama_jabatan : 'Puncak (Root)';
-const isK = String(n.tipe_hubungan || '').toLowerCase() === 'koordinasi';
-const nidEsc = window.escapeHtml(n.node_id).replace(/'/g, '&#39;');
-const jabEsc = window.escapeHtml(n.nama_jabatan).replace(/'/g, '&#39;');
-return '<tr class="hover:bg-slate-50/70">' +
-'<td class="py-2.5 px-3 font-mono font-bold text-slate-600">' + n.urutan + '</td>' +
-'<td class="py-2.5 px-3 font-extrabold text-slate-900">' + window.escapeHtml(n.nama_jabatan) + '</td>' +
-'<td class="py-2.5 px-3 text-slate-600">' + window.escapeHtml(par) + '</td>' +
-'<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + (isK ? 'bg-rose-50 text-[#800000] border-[#800000]/40 border-dashed' : 'bg-indigo-50 text-[#000080] border-[#000080]/30') + '">' + window.escapeHtml(n.tipe_hubungan) + '</span></td>' +
-'<td class="py-2.5 px-3">' +
-'<div class="font-bold ' + (mem.assigned ? 'text-slate-900' : 'text-slate-400 italic') + '">' + window.escapeHtml(mem.nama) + '</div>' +
-'<div class="text-[10px] font-mono text-indigo-700">' + window.escapeHtml(mem.no_kta) + (mem.assigned && !mem.active ? ' <span class="text-amber-700 font-sans font-extrabold">• Non-Aktif</span>' : '') + '</div>' +
-'</td>' +
-'<td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">' +
-'<button type="button" onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer">Detail</button>' +
-(canEdit ? '<button type="button" onclick="window.openOrgNodeFormModal(\'' + nidEsc + '\', \'\')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] cursor-pointer">Edit</button>' : '') +
-(canEdit ? '<button type="button" onclick="window.confirmDeleteOrgNode(\'' + nidEsc + '\', \'' + jabEsc + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer">Hapus</button>' : '') +
-'</td>' +
-'</tr>';
-}).join('') +
-'</tbody>' +
-'</table>' +
+const rows = [];
+const walk = function(node, depth) {
+const members = window.getOrgNodeResolvedMembers(node);
+const nidEsc = window.escapeHtml(node.node_id).replace(/'/g, '&#39;');
+const jabEsc = window.escapeHtml(node.nama_jabatan).replace(/'/g, '&#39;');
+const isKoord = String(node.tipe_hubungan || '').toLowerCase() === 'koordinasi';
+const memNames = members.length
+? members.map(function(m, i) { return (i + 1) + '. ' + m.nama + (m.gelar ? ' (' + m.gelar + ')' : ''); }).join(' • ')
+: 'Posisi Kosong';
+rows.push(
+'<div class="p-3 rounded-xl bg-white border ' + (isKoord ? 'border-dashed border-purple-300' : 'border-slate-200') + ' flex items-center justify-between gap-3 hover:border-indigo-300 cursor-pointer" style="margin-left:' + Math.min(depth * 14, 42) + 'px;" onclick="window.openOrgNodeDetailModal(\'' + nidEsc + '\')">' +
+'<div class="min-w-0 flex-1">' +
+'<div class="flex items-center gap-1.5 flex-wrap">' +
+'<span class="text-xs font-extrabold text-slate-900">' + window.escapeHtml(node.nama_jabatan) + '</span>' +
+'<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ' + (isKoord ? 'bg-purple-50 text-[#581C87] border border-purple-200' : 'bg-indigo-50 text-[#000080] border border-indigo-200') + '">' + (isKoord ? 'Garis Koordinasi' : 'Garis Komando') + '</span>' +
 '</div>' +
-'</div>';
+'<div class="text-[11px] font-semibold text-slate-600 mt-0.5">' + window.escapeHtml(memNames) + '</div>' +
+'</div>' +
+(canEdit ? '<div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">' +
+'<button type="button" onclick="window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#312E81] text-[10px] font-bold cursor-pointer"><i class="fas fa-pen"></i></button>' +
+'<button type="button" onclick="window.confirmDeleteOrgNode(\'' + nidEsc + '\',\'' + jabEsc + '\')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold cursor-pointer"><i class="fas fa-trash-alt"></i></button>' +
+'</div>' : '') +
+'</div>'
+);
+(node.koordinasiChildren || []).forEach(function(k) { walk(k, depth + 1); });
+(node.komandoChildren || []).forEach(function(c) { walk(c, depth + 1); });
+};
+model.roots.forEach(function(r) { walk(r, 0); });
+return '<div class="space-y-2">' + rows.join('') + '</div>';
 };
 window.renderStrukturOrganisasiHtml = function() {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
-const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-' };
-const canManage = window.canManageOrgStructure('create');
+const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-', signer_title: 'Mengetahui, Pembina Maqooshidul Qur-aan', signer_name: '' };
 const ui = window.__orgChartUiState || { zoom: 100, viewMode: 'tree' };
+const canEdit = window.canManageOrgStructure('edit');
+const filledCount = nodes.filter(function(n) { return window.getOrgNodeResolvedMembers(n).length > 0; }).length;
 const emptyHtml =
-'<div class="bg-white rounded-3xl p-8 sm:p-10 text-center border border-slate-200 shadow-sm space-y-3">' +
-'<div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-2xl text-[#FFD700] shadow-md" style="background:linear-gradient(135deg,#800000,#000080);"><i class="fas fa-sitemap"></i></div>' +
-'<h3 class="text-base font-extrabold text-slate-900">Bagan Struktur Organisasi Belum Tersedia</h3>' +
-'<p class="text-xs text-slate-500 max-w-md mx-auto">Sekretaris atau SuperAdmin dapat membuat kerangka standar MQ12 secara instan atau menambahkan jabatan satu per satu.</p>' +
-(canManage
-? '<div class="flex flex-wrap items-center justify-center gap-2 pt-2">' +
-'<button type="button" id="btn-seed-org-structure" onclick="window.seedDefaultOrgStructureAction()" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-md cursor-pointer inline-flex items-center gap-1.5" style="background:linear-gradient(135deg,#800000,#000080);"><i class="fas fa-magic text-[#FFD700]"></i> Buat Kerangka Standar MQ12</button>' +
-'<button type="button" onclick="window.openOrgNodeFormModal(\'\', \'\')" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-plus"></i> Tambah Jabatan Manual</button>' +
+'<div class="p-8 rounded-2xl bg-white border-2 border-dashed border-purple-200 text-center space-y-3">' +
+'<div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-[#FFD700] text-2xl shadow-md" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-sitemap"></i></div>' +
+'<h3 class="text-base font-extrabold text-slate-900">Kerangka Struktur Kepengurusan Belum Dibuat</h3>' +
+'<p class="text-xs text-slate-500 max-w-md mx-auto">Bangun kerangka kosong 5 Pilar OPPP MQ - 12 (25 jabatan berstatus Posisi Kosong) siap diisi mandiri oleh Sekretaris atau SuperAdmin.</p>' +
+(canEdit
+? '<div class="flex flex-wrap items-center justify-center gap-2 pt-1">' +
+'<button type="button" id="btn-seed-org-structure" onclick="window.seedDefaultOrgStructureAction(false)" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-md cursor-pointer inline-flex items-center gap-1.5" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-magic text-[#FFD700]"></i> Buat Kerangka 5 Pilar Kosong</button>' +
+'<button type="button" onclick="window.openOrgNodeFormModal(\'\',\'\')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-plus"></i> Tambah Jabatan Manual</button>' +
 '</div>'
-: '') +
+: '<p class="text-[11px] text-slate-400 italic">Hubungi Sekretaris atau SuperAdmin untuk menyusun bagan kepengurusan.</p>') +
 '</div>';
-return '<div id="arsip-struktur-organisasi-root" class="space-y-4">' +
-'<!-- HEADER META PENGESAHAN & TOOLBAR KONTROL -->' +
-'<div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3">' +
-'<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">' +
-'<div>' +
+return '<div id="modul-struktur-organisasi" class="space-y-4">' +
+'<div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-indigo-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">' +
 '<div class="flex flex-wrap items-center gap-2">' +
-'<span class="w-8 h-8 rounded-xl inline-flex items-center justify-center text-[#FFD700] shadow-xs" style="background:linear-gradient(135deg,#800000,#000080);"><i class="fas fa-sitemap text-xs"></i></span>' +
-'<h3 class="text-base font-extrabold text-slate-900">Struktur Organisasi MQ12</h3>' +
-'<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-purple-50 text-[#5B21B6] border border-purple-200">Periode: ' + window.escapeHtml(meta.periode_bhakti || '2025 – 2028') + '</span>' +
-'<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-50 text-amber-900 border border-amber-200">SK: ' + window.escapeHtml(meta.nomor_sk || '-') + '</span>' +
-'</div>' +
-'<div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 mt-2">' +
-'<span class="inline-flex items-center gap-1.5 font-semibold"><span class="inline-block w-6 border-t-2 border-[#000080]"></span> Garis Komando (Tegas)</span>' +
-'<span class="inline-flex items-center gap-1.5 font-semibold"><span class="inline-block w-6 border-t-2 border-dashed border-[#800000]"></span> Garis Koordinasi (Putus-Putus)</span>' +
-'<span class="text-slate-400">• Klik kartu jabatan untuk melihat Tupoksi &amp; kontak WhatsApp</span>' +
-'</div>' +
+'<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white shadow-xs" style="background:' + ORG_GRAD_MAIN + ';">' + nodes.length + ' Jabatan (' + filledCount + ' Terisi)</span>' +
+'<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-50 text-[#581C87] border border-purple-200">' + window.getActiveMembersCountOrg() + ' Anggota Aktif</span>' +
 '</div>' +
 '<div class="flex flex-wrap items-center gap-1.5">' +
-(nodes.length > 0 && ui.viewMode === 'tree'
-? '<div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5">' +
-'<button type="button" onclick="window.stepOrgChartZoom(-10)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-white rounded-lg cursor-pointer" title="Perkecil">Zoom -</button>' +
-'<button type="button" id="org-chart-zoom-label" onclick="window.setOrgChartZoom(100)" class="px-2 py-1.5 text-xs font-mono font-extrabold text-[#000080] hover:bg-white rounded-lg cursor-pointer" title="Reset 100%">' + ui.zoom + '%</button>' +
-'<button type="button" onclick="window.stepOrgChartZoom(10)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-white rounded-lg cursor-pointer" title="Perbesar">Zoom +</button>' +
-'</div>'
-: '') +
-(nodes.length > 0
-? '<button type="button" id="btn-org-toggle-view" onclick="window.toggleOrgChartViewMode()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"><i class="fas ' + (ui.viewMode === 'tree' ? 'fa-list' : 'fa-project-diagram') + ' mr-1"></i>' + (ui.viewMode === 'tree' ? 'Tampilan Daftar' : 'Tampilan Pohon') + '</button>'
-: '') +
-(nodes.length > 0
-? '<button type="button" id="btn-print-org-chart" onclick="window.printOrgStructureLandscape()" class="px-3.5 py-2 rounded-xl text-white text-xs font-extrabold shadow-sm cursor-pointer" style="background:linear-gradient(135deg,#800000,#000080);"><i class="fas fa-print mr-1 text-[#FFD700]"></i>Cetak Bagan (A4 Landscape)</button>'
-: '') +
-(canManage
-? '<button type="button" onclick="window.openOrgMetaModal()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer"><i class="fas fa-stamp mr-1"></i>Periode &amp; SK</button>' +
-'<button type="button" onclick="window.openOrgNodeFormModal(\'\', \'\')" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow-xs cursor-pointer"><i class="fas fa-plus mr-1"></i>Tambah Jabatan</button>'
-: '') +
+'<div class="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5">' +
+'<button type="button" onclick="window.stepOrgChartZoom(-10)" title="Perkecil" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-white rounded-lg cursor-pointer"><i class="fas fa-search-minus"></i></button>' +
+'<span id="org-chart-zoom-label" class="px-2 text-[11px] font-extrabold text-slate-800 tabular-nums">' + ui.zoom + '%</span>' +
+'<button type="button" onclick="window.stepOrgChartZoom(10)" title="Perbesar" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-white rounded-lg cursor-pointer"><i class="fas fa-search-plus"></i></button>' +
+'<button type="button" onclick="window.setOrgChartZoom(100)" title="Reset 100%" class="px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-white rounded-lg cursor-pointer">Reset</button>' +
 '</div>' +
+'<button type="button" onclick="window.toggleOrgChartViewMode()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">' +
+'<i class="fas ' + (ui.viewMode === 'list' ? 'fa-sitemap' : 'fa-list-ul') + ' text-[#581C87]"></i> ' + (ui.viewMode === 'list' ? 'Tampilan Bagan' : 'Tampilan Daftar') +
+'</button>' +
+(canEdit ? '<button type="button" onclick="window.openOrgNodeFormModal(\'\',\'\')" class="px-3 py-1.5 rounded-xl text-white text-xs font-extrabold shadow-sm cursor-pointer inline-flex items-center gap-1.5" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-plus"></i> Jabatan</button>' : '') +
+(canEdit ? '<button type="button" onclick="window.openOrgMetaModal()" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#581C87] border border-purple-200 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-stamp"></i> Pengesahan &amp; SK</button>' : '') +
+(canEdit && nodes.length > 0 ? '<button type="button" id="btn-reset-org-structure" onclick="window.seedDefaultOrgStructureAction(true)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold cursor-pointer inline-flex items-center gap-1" title="Reset ke kerangka 5 pilar kosong"><i class="fas fa-redo"></i> Kerangka 5 Pilar</button>' : '') +
+(nodes.length > 0 ? '<button type="button" onclick="window.printOrgStructureLandscape()" class="px-3.5 py-1.5 rounded-xl bg-[#000080] hover:bg-indigo-950 text-[#FFD700] text-xs font-extrabold shadow-sm cursor-pointer inline-flex items-center gap-1.5"><i class="fas fa-print"></i> Cetak 1 Hal. A4 Landscape</button>' : '') +
 '</div>' +
 '</div>' +
 (nodes.length === 0
 ? emptyHtml
 : (ui.viewMode === 'list'
-? window.renderOrgStructureListHtml(nodes)
-: ('<div class="bg-slate-50/80 rounded-3xl border border-slate-200 p-4 sm:p-6 overflow-x-auto">' +
-'<div id="org-chart-zoom-canvas" class="min-w-max mx-auto transition-transform duration-150" style="transform:scale(' + (ui.zoom / 100) + ');transform-origin:top center;">' +
+? '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">' + window.renderOrgChartKopHtml(meta, false) + window.renderOrgStructureListHtml(nodes) + window.renderOrgChartSignerHtml(meta, false) + '</div>'
+: '<div class="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 overflow-x-auto">' +
+'<div id="org-chart-zoom-canvas" class="min-w-[1040px] mx-auto transition-transform duration-150" style="transform:scale(' + (ui.zoom / 100) + ');transform-origin:top center;">' +
+window.renderOrgChartKopHtml(meta, false) +
 window.renderOrgStructureTreeCanvasHtml(nodes, false) +
+window.renderOrgChartSignerHtml(meta, false) +
 '</div>' +
-'</div>'))) +
+'</div>')) +
 '</div>';
 };
 window.openOrgNodeDetailModal = function(nodeId) {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
 const node = nodes.find(function(n) { return String(n.node_id) === String(nodeId); });
 if (!node) return;
-const mem = window.resolveOrgMemberInfo(node.user_id);
+const members = window.getOrgNodeResolvedMembers(node);
 const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '-', nomor_sk: '-' };
-const cleanWa = String(mem.no_hp || '').replace(/[^\d]/g, '').replace(/^0/, '62');
-const waLink = cleanWa ? ('https://wa.me/' + cleanWa) : '';
-const photoHtml = mem.foto
-? '<img src="' + window.escapeHtml(mem.foto) + '" alt="' + window.escapeHtml(mem.nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top">'
-: '<div class="w-full h-full flex items-center justify-center text-xl font-black text-[#000080] bg-amber-100"><i class="fas fa-user"></i></div>';
+const canEdit = window.canManageOrgStructure('edit');
+const nidEsc = window.escapeHtml(node.node_id).replace(/'/g, '&#39;');
+const membersListHtml = members.length === 0
+? '<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-400 italic">Posisi Kosong — belum ada pengurus yang ditetapkan.</div>'
+: '<div class="space-y-2">' + members.map(function(m, idx) {
+const cleanWa = String(m.no_hp || '').replace(/[^\d]/g, '').replace(/^0/, '62');
+const waBtn = cleanWa
+? '<a href="https://wa.me/' + window.escapeHtml(cleanWa) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0"><i class="fab fa-whatsapp"></i> WA</a>'
+: '';
+const photoHtml = m.foto
+? '<img src="' + window.escapeHtml(m.foto) + '" alt="' + window.escapeHtml(m.nama) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top">'
+: '<div class="w-full h-full flex items-center justify-center text-sm font-black text-[#312E81] bg-purple-100">' + (idx + 1) + '</div>';
+return '<div class="p-2.5 rounded-xl bg-white border border-indigo-100 flex items-center gap-3">' +
+'<span class="text-xs font-black text-[#581C87] w-4 text-right shrink-0">' + (idx + 1) + '.</span>' +
+'<div class="w-10 aspect-[3/4] rounded-lg overflow-hidden border border-indigo-200 bg-slate-100 shrink-0">' + photoHtml + '</div>' +
+'<div class="min-w-0 flex-1">' +
+'<div class="text-xs font-extrabold text-slate-900">' + window.escapeHtml(m.nama) + '</div>' +
+'<div class="text-[10.5px] font-semibold text-indigo-700">' + window.escapeHtml(m.mode === 'manual' ? (m.gelar || 'Input Manual') : ('KTA: ' + m.no_kta)) + '</div>' +
+(!m.active ? '<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-100 border border-amber-400 text-amber-900 text-[9px] font-extrabold">Status Anggota Non-Aktif</span>' : '') +
+'</div>' +
+waBtn +
+'</div>';
+}).join('') + '</div>';
 const html =
-'<div id="modal-org-node-detail" class="space-y-4 text-xs">' +
-'<div class="p-4 rounded-2xl text-white flex items-center gap-4" style="background:linear-gradient(135deg,#800000 0%,#000080 100%);">' +
-'<div class="w-16 aspect-[3/4] rounded-xl overflow-hidden shrink-0 border-2 border-[#FFD700] bg-white">' + photoHtml + '</div>' +
-'<div class="min-w-0 flex-1 space-y-1">' +
+'<div id="modal-org-node-detail" class="space-y-3.5 text-xs">' +
+'<div class="p-4 rounded-2xl text-white" style="background:' + ORG_GRAD_MAIN + ';">' +
 '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/15 text-[#FFD700] border border-[#FFD700]/40">' + window.escapeHtml(node.tipe_hubungan) + '</span>' +
-'<div class="text-base font-black leading-tight">' + window.escapeHtml(node.nama_jabatan) + '</div>' +
-'<div class="text-xs font-bold text-indigo-100">' + window.escapeHtml(mem.nama) + ' <span class="font-mono text-[#FFD700]">(' + window.escapeHtml(mem.no_kta) + ')</span></div>' +
-(mem.assigned && !mem.active ? '<div class="inline-block px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold"><i class="fas fa-exclamation-triangle mr-1"></i>Status Anggota Non-Aktif</div>' : '') +
+'<div class="text-base font-black leading-tight mt-1 text-[#FFD700]">' + window.escapeHtml(node.nama_jabatan) + '</div>' +
+'<div class="text-[11px] text-indigo-100 mt-0.5">Periode ' + window.escapeHtml(node.periode_bhakti || meta.periode_bhakti || '-') + ' &bull; SK: ' + window.escapeHtml(node.nomor_sk || meta.nomor_sk || '-') + '</div>' +
 '</div>' +
-'</div>' +
-'<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">' +
-'<div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">Tugas Pokok &amp; Fungsi (Tupoksi)</div>' +
+'<div><div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Daftar Pengurus (' + members.length + ')</div>' + membersListHtml + '</div>' +
+'<div class="p-3 rounded-xl bg-slate-50 border border-slate-200">' +
+'<div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Tugas Pokok &amp; Fungsi (Tupoksi)</div>' +
 '<p class="text-xs text-slate-800 leading-relaxed whitespace-pre-line">' + window.escapeHtml(node.tupoksi || 'Belum ada rincian tupoksi yang dicatat.') + '</p>' +
 '</div>' +
-'<div class="grid grid-cols-2 gap-2 text-[11px] bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3">' +
-'<div><span class="text-slate-500 block text-[10px] font-bold uppercase">Periode Bhakti</span><strong class="text-indigo-950">' + window.escapeHtml(node.periode_bhakti || meta.periode_bhakti || '-') + '</strong></div>' +
-'<div><span class="text-slate-500 block text-[10px] font-bold uppercase">Nomor SK</span><strong class="text-indigo-950">' + window.escapeHtml(node.nomor_sk || meta.nomor_sk || '-') + '</strong></div>' +
-'</div>' +
-'<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
-(waLink
-? '<a href="' + window.escapeHtml(waLink) + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1.5"><i class="fab fa-whatsapp text-sm"></i> Hubungi WhatsApp</a>'
-: '<span class="text-[11px] text-slate-400 italic">Nomor WhatsApp belum tersedia</span>') +
+'<div class="flex items-center justify-end gap-2 pt-1">' +
+(canEdit ? '<button type="button" onclick="window.openOrgNodeFormModal(\'' + nidEsc + '\')" class="px-4 py-2 rounded-xl text-white font-extrabold cursor-pointer" style="background:' + ORG_GRAD_MAIN + ';"><i class="fas fa-pen mr-1"></i> Edit / Isi Jabatan</button>' : '') +
 '<button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Tutup</button>' +
 '</div>' +
 '</div>';
 if (typeof window.openModal === 'function') window.openModal('Detail Jabatan & Tupoksi', html);
+};
+window.compressOrgPhotoTo3x4 = function(file) {
+return new Promise(function(resolve, reject) {
+if (!file) return reject(new Error('Berkas foto tidak ditemukan.'));
+const reader = new FileReader();
+reader.onerror = function() { reject(new Error('Gagal membaca berkas foto.')); };
+reader.onload = function(ev) {
+const img = new Image();
+img.onerror = function() { reject(new Error('Format gambar tidak didukung.')); };
+img.onload = function() {
+const tryRender = function(tw, th, qual) {
+const canvas = document.createElement('canvas');
+canvas.width = tw;
+canvas.height = th;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, tw, th);
+const targetRatio = 3 / 4;
+const srcRatio = img.width / Math.max(1, img.height);
+let sx = 0, sy = 0, sw = img.width, sh = img.height;
+if (srcRatio > targetRatio) {
+sw = img.height * targetRatio;
+sx = (img.width - sw) / 2;
+} else {
+sh = img.width / targetRatio;
+sy = Math.max(0, (img.height - sh) * 0.2);
+}
+ctx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
+return canvas.toDataURL('image/jpeg', qual);
+};
+const dims = [[180, 240], [150, 200], [120, 160]];
+const quals = [0.78, 0.65, 0.52, 0.40, 0.30];
+let best = '';
+for (let di = 0; di < dims.length; di++) {
+for (let qi = 0; qi < quals.length; qi++) {
+const dataUrl = tryRender(dims[di][0], dims[di][1], quals[qi]);
+const b64 = dataUrl.split(',')[1] || '';
+const approxBytes = Math.ceil((b64.length * 3) / 4);
+best = dataUrl;
+if (approxBytes < 25 * 1024) {
+return resolve({ dataUrl: dataUrl, bytes: approxBytes, width: dims[di][0], height: dims[di][1] });
+}
+}
+}
+const b64Final = best.split(',')[1] || '';
+resolve({ dataUrl: best, bytes: Math.ceil((b64Final.length * 3) / 4), width: 120, height: 160 });
+};
+img.src = ev.target.result;
+};
+reader.readAsDataURL(file);
+});
+};
+window.handleOrgManualPhotoUpload = async function(inputEl) {
+const file = inputEl && inputEl.files && inputEl.files[0];
+const preview = document.getElementById('org-manual-photo-preview');
+const info = document.getElementById('org-manual-photo-info');
+if (!file) return;
+if (info) info.textContent = 'Mengompresi foto 3:4...';
+try {
+const res = await window.compressOrgPhotoTo3x4(file);
+window.__orgManualPhotoDraft = res.dataUrl;
+if (preview) preview.innerHTML = '<img src="' + res.dataUrl + '" class="w-full h-full object-cover">';
+if (info) info.textContent = (res.bytes / 1024).toFixed(1) + ' KB • 3:4 Aman';
+} catch (err) {
+window.__orgManualPhotoDraft = '';
+if (info) info.textContent = 'Gagal memproses foto.';
+}
+};
+window.__renderOrgFormAssignedListHtml = function() {
+const list = Array.isArray(window.__orgFormMembers) ? window.__orgFormMembers : [];
+if (list.length === 0) {
+return '<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] text-slate-400 italic">Belum ada pengurus dipilih (status kartu: Posisi Kosong).</div>';
+}
+return '<div class="space-y-1.5">' + list.map(function(item, idx) {
+const info = item.mode === 'manual'
+? { nama: item.nama, sub: item.gelar || 'Manual', foto: item.foto_data || '', active: true }
+: (function() { const r = window.resolveOrgMemberInfo(item.user_id); return { nama: r.nama, sub: 'KTA: ' + r.no_kta, foto: r.foto, active: r.active }; })();
+const photoHtml = info.foto
+? '<img src="' + window.escapeHtml(info.foto) + '" class="w-full h-full object-cover object-top">'
+: '<div class="w-full h-full flex items-center justify-center text-[9px] font-black text-[#312E81] bg-purple-100">' + (idx + 1) + '</div>';
+return '<div class="p-2 rounded-xl bg-white border border-indigo-200 flex items-center gap-2">' +
+'<span class="text-xs font-black text-[#581C87] w-4 text-right shrink-0">' + (idx + 1) + '.</span>' +
+'<div class="w-7 aspect-[3/4] rounded overflow-hidden border border-indigo-200 bg-slate-100 shrink-0">' + photoHtml + '</div>' +
+'<div class="min-w-0 flex-1">' +
+'<div class="text-xs font-bold text-slate-900 truncate">' + window.escapeHtml(info.nama) + '</div>' +
+'<div class="text-[10px] text-slate-500 truncate">' + window.escapeHtml(info.sub) + (item.mode === 'manual' ? ' • Manual' : '') + '</div>' +
+'</div>' +
+'<div class="flex items-center gap-1 shrink-0">' +
+'<button type="button" onclick="window.moveOrgFormMember(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + ' title="Naikkan urutan" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-indigo-100 disabled:opacity-30 text-slate-700 text-[10px] font-bold cursor-pointer">&#9650;</button>' +
+'<button type="button" onclick="window.moveOrgFormMember(' + idx + ',1)" ' + (idx === list.length - 1 ? 'disabled' : '') + ' title="Turunkan urutan" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-indigo-100 disabled:opacity-30 text-slate-700 text-[10px] font-bold cursor-pointer">&#9660;</button>' +
+'<button type="button" onclick="window.removeOrgFormMember(' + idx + ')" title="Hapus dari jabatan" class="w-6 h-6 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-black cursor-pointer">&times;</button>' +
+'</div>' +
+'</div>';
+}).join('') + '</div>';
+};
+window.__refreshOrgFormAssignedDom = function() {
+const el = document.getElementById('org-form-assigned-list');
+if (el) el.innerHTML = window.__renderOrgFormAssignedListHtml();
+};
+window.filterOrgMemberSearchList = function(query) {
+const box = document.getElementById('org-db-member-results');
+if (!box) return;
+const q = String(query || '').trim().toLowerCase();
+const members = (Array.isArray(window.state && window.state.anggota) ? window.state.anggota : []).filter(function(m) {
+if (!m) return false;
+const st = String(m.status_akun || m.status_anggota || 'Aktif').trim().toLowerCase();
+if (st === 'nonaktif' || st === 'inactive' || st === 'disabled') return false;
+if (!q) return true;
+return String(m.nama_lengkap || '').toLowerCase().indexOf(q) !== -1 ||
+String(m.no_kta_opshid || m.no_kta || m.id_anggota || '').toLowerCase().indexOf(q) !== -1;
+}).slice(0, 12);
+if (members.length === 0) {
+box.innerHTML = '<div class="p-2 text-center text-[11px] text-slate-400">Tidak ada anggota aktif cocok.</div>';
+return;
+}
+box.innerHTML = members.map(function(m) {
+const uid = String(m.id_anggota || '').trim();
+const uidEsc = window.escapeHtml(uid).replace(/'/g, '&#39;');
+const kta = String(m.no_kta_opshid || m.no_kta || uid).trim();
+return '<div class="px-2.5 py-1.5 flex items-center justify-between gap-2 hover:bg-purple-50 rounded-lg">' +
+'<div class="min-w-0"><div class="text-xs font-bold text-slate-800 truncate">' + window.escapeHtml(m.nama_lengkap || uid) + '</div><div class="text-[10px] text-slate-500 font-mono">' + window.escapeHtml(kta) + '</div></div>' +
+'<button type="button" onclick="window.addOrgDbMemberToForm(\'' + uidEsc + '\')" class="px-2.5 py-1 rounded-lg bg-[#312E81] hover:bg-[#581C87] text-white text-[10px] font-bold shrink-0 cursor-pointer">+ Tambah</button>' +
+'</div>';
+}).join('');
+};
+window.addOrgDbMemberToForm = function(userId) {
+const uid = String(userId || '').trim();
+if (!uid) return;
+if (!Array.isArray(window.__orgFormMembers)) window.__orgFormMembers = [];
+if (window.__orgFormMembers.some(function(x) { return x.mode === 'db' && String(x.user_id).toLowerCase() === uid.toLowerCase(); })) {
+if (window.showToast) window.showToast('Anggota tersebut sudah masuk daftar jabatan ini.', 'warning');
+return;
+}
+window.__orgFormMembers.push({ mode: 'db', user_id: uid });
+window.__refreshOrgFormAssignedDom();
+};
+window.addOrgManualMemberToForm = function() {
+const namaEl = document.getElementById('org-manual-nama');
+const gelarEl = document.getElementById('org-manual-gelar');
+const fileEl = document.getElementById('org-manual-photo-file');
+const prevEl = document.getElementById('org-manual-photo-preview');
+const infoEl = document.getElementById('org-manual-photo-info');
+const nama = (namaEl && namaEl.value || '').trim();
+const gelar = (gelarEl && gelarEl.value || '').trim();
+if (!nama) {
+if (window.showToast) window.showToast('Nama lengkap manual wajib diisi.', 'warning');
+return;
+}
+if (!Array.isArray(window.__orgFormMembers)) window.__orgFormMembers = [];
+window.__orgFormMembers.push({ mode: 'manual', nama: nama, gelar: gelar, foto_data: window.__orgManualPhotoDraft || '' });
+if (namaEl) namaEl.value = '';
+if (gelarEl) gelarEl.value = '';
+if (fileEl) fileEl.value = '';
+window.__orgManualPhotoDraft = '';
+if (prevEl) prevEl.innerHTML = '<i class="fas fa-user text-slate-400"></i>';
+if (infoEl) infoEl.textContent = 'Opsional (auto kompresi 3:4 < 25 KB)';
+window.__refreshOrgFormAssignedDom();
+};
+window.moveOrgFormMember = function(idx, delta) {
+const arr = window.__orgFormMembers || [];
+const target = idx + delta;
+if (target < 0 || target >= arr.length) return;
+const tmp = arr[idx];
+arr[idx] = arr[target];
+arr[target] = tmp;
+window.__refreshOrgFormAssignedDom();
+};
+window.removeOrgFormMember = function(idx) {
+if (!Array.isArray(window.__orgFormMembers)) return;
+window.__orgFormMembers.splice(idx, 1);
+window.__refreshOrgFormAssignedDom();
 };
 window.openOrgNodeFormModal = function(editNodeId, defaultParentId) {
 if (!window.canManageOrgStructure(editNodeId ? 'edit' : 'create')) {
@@ -33605,90 +33990,105 @@ const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.
 const cur = editNodeId ? nodes.find(function(n) { return String(n.node_id) === String(editNodeId); }) : null;
 const forbiddenParents = cur ? window.getOrgDescendantIds(nodes, cur.node_id) : new Set();
 if (cur) forbiddenParents.add(String(cur.node_id));
+// Inisialisasi daftar pengurus dari node yang diedit
+window.__orgManualPhotoDraft = '';
+if (cur) {
+let existingArr = Array.isArray(cur.members) ? cur.members.slice() : [];
+if (existingArr.length === 0 && typeof cur.members_json === 'string' && cur.members_json.trim()) {
+try { existingArr = JSON.parse(cur.members_json); } catch (e) { existingArr = []; }
+}
+if (existingArr.length === 0 && cur.user_id) existingArr = [{ mode: 'db', user_id: cur.user_id }];
+window.__orgFormMembers = existingArr.map(function(x) { return Object.assign({}, x); });
+} else {
+window.__orgFormMembers = [];
+}
 const parentOpts = ['<option value="">-- Puncak / Root Jabatan --</option>'].concat(
 nodes.filter(function(n) { return !forbiddenParents.has(String(n.node_id)); }).map(function(n) {
 const sel = String(cur ? cur.parent_id : (defaultParentId || '')) === String(n.node_id) ? ' selected' : '';
-return '<option value="' + window.escapeHtml(n.node_id) + '"' + sel + '>' + window.escapeHtml(n.nama_jabatan + ' (' + n.node_id + ')') + '</option>';
-})
-).join('');
-const members = Array.isArray(window.state && window.state.anggota) ? window.state.anggota : [];
-const memberOpts = ['<option value="">-- Posisi Kosong (Belum Ditunjuk) --</option>'].concat(
-members.map(function(m) {
-const uid = String(m.id_anggota || '').trim();
-const kta = String(m.no_kta_opshid || m.no_kta || uid).trim();
-const st = String(m.status_akun || m.status_anggota || 'Aktif').trim();
-const sel = String((cur && cur.user_id) || '') === uid ? ' selected' : '';
-return '<option value="' + window.escapeHtml(uid) + '"' + sel + '>' + window.escapeHtml((m.nama_lengkap || uid) + ' — ' + kta + ' [' + st + ']') + '</option>';
+return '<option value="' + window.escapeHtml(n.node_id) + '"' + sel + '>' + window.escapeHtml(n.nama_jabatan) + '</option>';
 })
 ).join('');
 const curTip = (cur && cur.tipe_hubungan) || 'Komando';
+const curZone = (cur && cur.layout_zone) || '';
 const html =
-'<form onsubmit="window.submitOrgNodeForm(event)" class="space-y-3.5 text-xs">' +
+'<form onsubmit="window.submitOrgNodeForm(event)" class="space-y-3 text-xs">' +
 '<input type="hidden" id="org-node-id" value="' + window.escapeHtml(cur ? cur.node_id : '') + '">' +
+'<input type="hidden" id="org-node-zone" value="' + window.escapeHtml(curZone) + '">' +
 '<div>' +
 '<label for="org-node-jabatan" class="block font-bold text-slate-700 uppercase mb-1">Nama Jabatan <span class="text-rose-500">*</span></label>' +
-'<input type="text" id="org-node-jabatan" required value="' + window.escapeHtml(cur ? cur.nama_jabatan : '') + '" placeholder="Contoh: Ketua Umum / Sekretaris Umum / Dewan Pembina" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' +
+'<input type="text" id="org-node-jabatan" required value="' + window.escapeHtml(cur ? cur.nama_jabatan : '') + '" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900">' +
 '</div>' +
-'<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+'<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+'<div class="sm:col-span-1"><label for="org-node-parent" class="block font-bold text-slate-700 uppercase mb-1">Atasan</label>' +
+'<select id="org-node-parent" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' + parentOpts + '</select></div>' +
+'<div><label for="org-node-tipe" class="block font-bold text-slate-700 uppercase mb-1">Garis</label>' +
+'<select id="org-node-tipe" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' +
+'<option value="Komando"' + (curTip === 'Komando' ? ' selected' : '') + '>Komando (Tegas)</option>' +
+'<option value="Koordinasi"' + (curTip === 'Koordinasi' ? ' selected' : '') + '>Koordinasi (Putus)</option>' +
+'</select></div>' +
+'<div><label for="org-node-urutan" class="block font-bold text-slate-700 uppercase mb-1">Urutan</label>' +
+'<input type="number" id="org-node-urutan" min="1" max="99" value="' + (cur ? (parseInt(cur.urutan, 10) || 1) : (nodes.length + 1)) + '" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900"></div>' +
+'</div>' +
+'<div class="p-3 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2">' +
+'<div class="font-extrabold text-[#312E81] uppercase text-[10.5px]">Pengurus Terpilih (Urutan 1, 2, 3...)</div>' +
+'<div id="org-form-assigned-list">' + window.__renderOrgFormAssignedListHtml() + '</div>' +
+'</div>' +
+'<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+'<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-2">' +
+'<div class="font-extrabold text-[#581C87] text-[10.5px] uppercase"><i class="fas fa-users mr-1"></i> Mode 1: Pilih Anggota Aktif MQ12</div>' +
+'<input type="text" id="org-member-search" oninput="window.filterOrgMemberSearchList(this.value)" placeholder="Cari nama atau No. KTA..." class="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs">' +
+'<div id="org-db-member-results" class="max-h-36 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl bg-slate-50/50"></div>' +
+'</div>' +
+'<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-2">' +
+'<div class="font-extrabold text-[#000080] text-[10.5px] uppercase"><i class="fas fa-user-edit mr-1"></i> Mode 2: Input Nama Manual / Gelar</div>' +
+'<input type="text" id="org-manual-nama" placeholder="Nama lengkap / tokoh (di luar DB)..." class="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold">' +
+'<input type="text" id="org-manual-gelar" placeholder="Gelar / keterangan khusus (opsional)..." class="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs">' +
+'<div class="flex items-center gap-2">' +
+'<div id="org-manual-photo-preview" class="w-9 aspect-[3/4] rounded-lg border border-indigo-200 bg-slate-100 overflow-hidden flex items-center justify-center shrink-0"><i class="fas fa-user text-slate-400"></i></div>' +
+'<div class="min-w-0 flex-1">' +
+'<input type="file" id="org-manual-photo-file" accept="image/*" onchange="window.handleOrgManualPhotoUpload(this)" class="block w-full text-[10px] text-slate-600">' +
+'<div id="org-manual-photo-info" class="text-[9.5px] text-slate-500 mt-0.5">Opsional (auto kompresi 3:4 &lt; 25 KB)</div>' +
+'</div>' +
+'</div>' +
+'<button type="button" onclick="window.addOrgManualMemberToForm()" class="w-full py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-[#581C87] font-extrabold text-[11px] cursor-pointer">+ Tambah Pengurus Manual</button>' +
+'</div>' +
+'</div>' +
 '<div>' +
-'<label for="org-node-parent" class="block font-bold text-slate-700 uppercase mb-1">Atasan / Induk Jabatan</label>' +
-'<select id="org-node-parent" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' + parentOpts + '</select>' +
+'<label for="org-node-tupoksi" class="block font-bold text-slate-700 uppercase mb-1">Uraian Tupoksi</label>' +
+'<textarea id="org-node-tupoksi" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-800">' + window.escapeHtml(cur ? (cur.tupoksi || '') : '') + '</textarea>' +
 '</div>' +
-'<div>' +
-'<label for="org-node-tipe" class="block font-bold text-slate-700 uppercase mb-1">Tipe Garis Hubungan</label>' +
-'<select id="org-node-tipe" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' +
-'<option value="Komando"' + (curTip !== 'Koordinasi' ? ' selected' : '') + '>Komando (Garis Tegas ke Bawah)</option>' +
-'<option value="Koordinasi"' + (curTip === 'Koordinasi' ? ' selected' : '') + '>Koordinasi (Garis Putus-Putus Samping)</option>' +
-'</select>' +
-'</div>' +
-'</div>' +
-'<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
-'<div class="sm:col-span-2">' +
-'<label for="org-node-user" class="block font-bold text-slate-700 uppercase mb-1">Pejabat (Anggota MQ12)</label>' +
-'<select id="org-node-user" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800">' + memberOpts + '</select>' +
-'</div>' +
-'<div>' +
-'<label for="org-node-urutan" class="block font-bold text-slate-700 uppercase mb-1">Urutan (Kiri→Kanan)</label>' +
-'<input type="number" id="org-node-urutan" min="1" max="99" value="' + Number((cur && cur.urutan) || 1) + '" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-extrabold text-[#000080]">' +
-'</div>' +
-'</div>' +
-'<div>' +
-'<label for="org-node-tupoksi" class="block font-bold text-slate-700 uppercase mb-1">Tugas Pokok &amp; Fungsi (Tupoksi)</label>' +
-'<textarea id="org-node-tupoksi" rows="3" placeholder="Uraikan tanggung jawab utama jabatan..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600">' + window.escapeHtml(cur ? cur.tupoksi : '') + '</textarea>' +
-'</div>' +
-'<div class="flex justify-end gap-2 pt-1">' +
+'<div class="flex items-center justify-end gap-2 pt-1">' +
 '<button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Batal</button>' +
-'<button type="submit" id="btn-save-org-node" class="px-5 py-2 rounded-xl text-white font-extrabold shadow-md cursor-pointer" style="background:linear-gradient(135deg,#800000,#000080);">Simpan Jabatan</button>' +
+'<button type="submit" id="btn-save-org-node" class="px-5 py-2 rounded-xl text-white font-extrabold shadow-md cursor-pointer" style="background:' + ORG_GRAD_MAIN + ';">Simpan Jabatan</button>' +
 '</div>' +
 '</form>';
-if (typeof window.openModal === 'function') window.openModal(cur ? 'Edit Jabatan Struktur Organisasi' : 'Tambah Jabatan Struktur Organisasi', html);
+if (typeof window.openModal === 'function') window.openModal(cur ? 'Edit / Isi Jabatan' : 'Tambah Jabatan Struktur', html);
+window.filterOrgMemberSearchList('');
 };
 window.submitOrgNodeForm = async function(e) {
 if (e && e.preventDefault) e.preventDefault();
-const nodeId = ((document.getElementById('org-node-id') || {}).value || '').trim();
-const namaJabatan = ((document.getElementById('org-node-jabatan') || {}).value || '').trim();
-const parentId = ((document.getElementById('org-node-parent') || {}).value || '').trim();
-const tipeHub = ((document.getElementById('org-node-tipe') || {}).value || 'Komando').trim();
-const userId = ((document.getElementById('org-node-user') || {}).value || '').trim();
-const urutan = Math.max(1, parseInt((document.getElementById('org-node-urutan') || {}).value, 10) || 1);
-const tupoksi = ((document.getElementById('org-node-tupoksi') || {}).value || '').trim();
-if (!namaJabatan) return;
+const membersPayload = (Array.isArray(window.__orgFormMembers) ? window.__orgFormMembers : []).slice();
+const firstDb = membersPayload.find(function(m) { return m.mode === 'db' && m.user_id; });
+const payload = {
+node_id: ((document.getElementById('org-node-id') || {}).value || '').trim(),
+parent_id: ((document.getElementById('org-node-parent') || {}).value || '').trim(),
+nama_jabatan: ((document.getElementById('org-node-jabatan') || {}).value || '').trim(),
+tipe_hubungan: ((document.getElementById('org-node-tipe') || {}).value || 'Komando').trim(),
+user_id: firstDb ? firstDb.user_id : '',
+members: membersPayload,
+layout_zone: ((document.getElementById('org-node-zone') || {}).value || '').trim(),
+urutan: parseInt(((document.getElementById('org-node-urutan') || {}).value || '1'), 10) || 1,
+tupoksi: ((document.getElementById('org-node-tupoksi') || {}).value || '').trim()
+};
+if (!payload.nama_jabatan) return;
 const btn = document.getElementById('btn-save-org-node');
 if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
 try {
-const res = await window.callBackend('saveOrgNode', {
-node_id: nodeId,
-parent_id: parentId,
-nama_jabatan: namaJabatan,
-tipe_hubungan: tipeHub,
-user_id: userId,
-urutan: urutan,
-tupoksi: tupoksi
-});
+const res = await window.callBackend('saveOrgNode', payload);
 if (res && res.success) {
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (res.meta) window.state.orgStructureMeta = res.meta;
-if (window.showToast) window.showToast(res.message || 'Jabatan disimpan.', 'success');
+if (window.showToast) window.showToast(res.message || 'Jabatan berhasil disimpan.', 'success');
 if (window.closeModal) window.closeModal();
 if (typeof window.renderArsip === 'function') window.renderArsip();
 } else {
@@ -33710,48 +34110,67 @@ if (typeof window.renderArsip === 'function') window.renderArsip();
 if (window.showToast) window.showToast((res && res.message) || 'Gagal menghapus jabatan.', 'error');
 }
 };
-window.seedDefaultOrgStructureAction = async function() {
-const btn = document.getElementById('btn-seed-org-structure');
-if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat Kerangka...'; }
+window.seedDefaultOrgStructureAction = async function(isResetExisting) {
+const payload = {};
+if (isResetExisting) {
+if (typeof window.confirm === 'function' && !window.confirm('PERINGATAN: Struktur organisasi saat ini sudah terisi. Reset ke Kerangka 5 Pilar Kosong (25 kotak berstatus Posisi Kosong) akan menghapus susunan yang ada sekarang. Lanjutkan?')) {
+return;
+}
+payload.force = true;
+payload.confirmOverwrite = true;
+}
+const btn = document.getElementById(isResetExisting ? 'btn-reset-org-structure' : 'btn-seed-org-structure');
+if (btn) btn.disabled = true;
 try {
-const res = await window.callBackend('seedDefaultOrgStructure', {});
+const res = await window.callBackend('seedDefaultOrgStructure', payload);
 if (res && res.success) {
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
 if (res.meta) window.state.orgStructureMeta = res.meta;
-if (window.showToast) window.showToast(res.message || 'Kerangka standar dibuat.', 'success');
+if (window.showToast) window.showToast(res.message || 'Kerangka 5 Pilar berhasil dibuat.', 'success');
 if (typeof window.renderArsip === 'function') window.renderArsip();
 } else {
-if (window.showToast) window.showToast((res && res.message) || 'Gagal membuat kerangka standar.', 'error');
+if (window.showToast) window.showToast((res && res.message) || 'Gagal membuat kerangka standar.', 'warning');
 }
 } finally {
-if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-magic text-[#FFD700]"></i> Buat Kerangka Standar MQ12'; }
+if (btn) btn.disabled = false;
 }
 };
 window.openOrgMetaModal = function() {
 if (!window.canManageOrgStructure('edit')) return;
-const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-' };
+const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-', signer_title: 'Mengetahui, Pembina Maqooshidul Qur-aan', signer_name: '' };
 const html =
-'<form onsubmit="window.submitOrgMetaForm(event)" class="space-y-3.5 text-xs">' +
+'<form onsubmit="window.submitOrgMetaForm(event)" class="space-y-3 text-xs">' +
 '<div><label for="org-meta-periode" class="block font-bold text-slate-700 uppercase mb-1">Periode Bhakti <span class="text-rose-500">*</span></label>' +
-'<input type="text" id="org-meta-periode" required value="' + window.escapeHtml(meta.periode_bhakti || '') + '" placeholder="Contoh: 2025 – 2028" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900"></div>' +
+'<input type="text" id="org-meta-periode" required value="' + window.escapeHtml(meta.periode_bhakti || '') + '" placeholder="Contoh: 2025 – 2028" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900"></div>' +
 '<div><label for="org-meta-sk" class="block font-bold text-slate-700 uppercase mb-1">Nomor SK Pengesahan</label>' +
-'<input type="text" id="org-meta-sk" value="' + window.escapeHtml(meta.nomor_sk || '') + '" placeholder="Contoh: SK/MQ12/001/2025" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900"></div>' +
+'<input type="text" id="org-meta-sk" value="' + window.escapeHtml(meta.nomor_sk || '') + '" placeholder="Contoh: SK/MQ12/001/2025" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900"></div>' +
+'<div><label for="org-meta-signer-title" class="block font-bold text-slate-700 uppercase mb-1">Jabatan Penanda Tangan (Kanan Bawah)</label>' +
+'<input type="text" id="org-meta-signer-title" value="' + window.escapeHtml(meta.signer_title || 'Mengetahui, Pembina Maqooshidul Qur-aan') + '" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900"></div>' +
+'<div><label for="org-meta-signer-name" class="block font-bold text-slate-700 uppercase mb-1">Nama Penanda Tangan Pengesahan</label>' +
+'<input type="text" id="org-meta-signer-name" value="' + window.escapeHtml(meta.signer_name || '') + '" placeholder="Kosongkan untuk garis tanda tangan manual..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900"></div>' +
 '<div class="flex justify-end gap-2 pt-1">' +
 '<button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Batal</button>' +
-'<button type="submit" id="btn-save-org-meta" class="px-5 py-2 rounded-xl text-white font-extrabold shadow-md cursor-pointer" style="background:linear-gradient(135deg,#800000,#000080);">Simpan Pengesahan</button>' +
+'<button type="submit" id="btn-save-org-meta" class="px-5 py-2 rounded-xl text-white font-extrabold shadow-md cursor-pointer" style="background:' + ORG_GRAD_MAIN + ';">Simpan Pengesahan</button>' +
 '</div>' +
 '</form>';
-if (typeof window.openModal === 'function') window.openModal('Periode Bhakti & Nomor SK Pengesahan', html);
+if (typeof window.openModal === 'function') window.openModal('Pengesahan, Nomor SK & Penanda Tangan', html);
 };
 window.submitOrgMetaForm = async function(e) {
 if (e && e.preventDefault) e.preventDefault();
 const periode = ((document.getElementById('org-meta-periode') || {}).value || '').trim();
 const nomorSk = ((document.getElementById('org-meta-sk') || {}).value || '').trim();
+const signerTitle = ((document.getElementById('org-meta-signer-title') || {}).value || '').trim();
+const signerName = ((document.getElementById('org-meta-signer-name') || {}).value || '').trim();
 if (!periode) return;
 const btn = document.getElementById('btn-save-org-meta');
 if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
 try {
-const res = await window.callBackend('saveOrgMeta', { periode_bhakti: periode, nomor_sk: nomorSk });
+const res = await window.callBackend('saveOrgMeta', {
+periode_bhakti: periode,
+nomor_sk: nomorSk,
+signer_title: signerTitle || 'Mengetahui, Pembina Maqooshidul Qur-aan',
+signer_name: signerName
+});
 if (res && res.success) {
 if (res.meta) window.state.orgStructureMeta = res.meta;
 if (Array.isArray(res.nodes)) window.state.orgStructure = res.nodes;
@@ -33767,46 +34186,20 @@ if (btn) { btn.disabled = false; btn.textContent = 'Simpan Pengesahan'; }
 };
 window.buildOrgStructurePrintHtml = function() {
 const nodes = Array.isArray(window.state && window.state.orgStructure) ? window.state.orgStructure : [];
-const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-' };
-const now = typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date();
-const tglDual = typeof window.formatDualDateWIB === 'function' ? window.formatDualDateWIB(now, false) : '-';
-const ketumNode = nodes.find(function(n) { return String(n.nama_jabatan || '').toLowerCase().indexOf('ketua umum') !== -1; });
-const sekNode = nodes.find(function(n) { return String(n.nama_jabatan || '').toLowerCase().indexOf('sekretaris') !== -1; });
-const ketumName = ketumNode ? window.resolveOrgMemberInfo(ketumNode.user_id).nama : 'Ketua Umum MQ12';
-const sekName = sekNode ? window.resolveOrgMemberInfo(sekNode.user_id).nama : 'Sekretaris Umum MQ12';
-return '<div class="bg-white text-slate-900 p-3 space-y-3" style="width:100%;">' +
-'<div class="flex items-center justify-between gap-4 pb-2.5" style="border-bottom:3px double #000080;">' +
-'<div class="flex items-center gap-3">' +
-'<div class="w-12 h-12 rounded-xl p-1 border-2 border-[#FFD700] flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#800000,#000080);"><img src="./logo-mq12.png" alt="Logo MQ12" class="w-full h-full object-contain"></div>' +
-'<div>' +
-'<div class="text-[9.5px] font-bold uppercase tracking-widest text-[#800000]">Atas Berkat Rochmat Alloh Yang Maha Kuasa</div>' +
-'<div class="text-base font-black text-[#000080] tracking-tight leading-tight">BAGAN STRUKTUR ORGANISASI MAQOOSHIDUL QUR-AANIL MUBIIN 12</div>' +
-'<div class="text-[11px] font-bold text-slate-600">Periode Bhakti: ' + window.escapeHtml(meta.periode_bhakti || '-') + ' • Nomor SK: ' + window.escapeHtml(meta.nomor_sk || '-') + '</div>' +
-'</div>' +
-'</div>' +
-'<div class="text-right text-[10px] shrink-0">' +
-'<div class="font-bold text-slate-800">' + window.escapeHtml(tglDual) + '</div>' +
-'<div class="text-[9.5px] text-slate-500 mt-0.5">Garis Tegas: Komando • Garis Putus-Putus: Koordinasi</div>' +
-'</div>' +
-'</div>' +
-'<div class="py-2 flex justify-center" style="transform:scale(0.86);transform-origin:top center;">' +
-window.renderOrgStructureTreeCanvasHtml(nodes, true) +
-'</div>' +
-'<div class="grid grid-cols-2 gap-8 pt-2 text-center text-[11px] mq-lap-avoid-break">' +
-'<div>' +
-'<div class="text-slate-600">Mengetahui &amp; Mengesahkan,</div>' +
-'<div class="font-extrabold text-[#000080]">Ketua Umum MQ12</div>' +
-'<div class="h-12"></div>' +
-'<div class="font-extrabold underline text-slate-900">' + window.escapeHtml(ketumName === 'Posisi Kosong' ? '______________________' : ketumName) + '</div>' +
-'</div>' +
-'<div>' +
-'<div class="text-slate-600">Ditetapkan pada ' + window.escapeHtml(tglDual) + '</div>' +
-'<div class="font-extrabold text-[#000080]">Sekretaris Umum MQ12</div>' +
-'<div class="h-12"></div>' +
-'<div class="font-extrabold underline text-slate-900">' + window.escapeHtml(sekName === 'Posisi Kosong' ? '______________________' : sekName) + '</div>' +
-'</div>' +
-'</div>' +
+const meta = (window.state && window.state.orgStructureMeta) || { periode_bhakti: '2025 – 2028', nomor_sk: '-', signer_title: 'Mengetahui, Pembina Maqooshidul Qur-aan', signer_name: '' };
+return '<div id="org-chart-print-sheet" class="bg-white text-slate-900 px-2 py-1" style="width:1050px;margin:0 auto;transform-origin:top left;">' +
+window.renderOrgChartKopHtml(meta, true) +
+'<div class="py-0.5">' + window.renderOrgStructureTreeCanvasHtml(nodes, true) + '</div>' +
+window.renderOrgChartSignerHtml(meta, true) +
 '</div>';
+};
+window.computeOrgPrintFitScale = function(contentW, contentH) {
+// Area cetak A4 Landscape (297x210mm minus margin 6mm/5mm ≈ 1068px x 736px pada 96 DPI)
+const maxW = 1058;
+const maxH = 720;
+const sw = contentW > 0 ? (maxW / contentW) : 1;
+const sh = contentH > 0 ? (maxH / contentH) : 1;
+return Math.max(0.45, Math.min(1, Number(Math.min(sw, sh).toFixed(3))));
 };
 window.printOrgStructureLandscape = function() {
 let portal = document.getElementById('org-chart-print-portal');
@@ -33817,6 +34210,15 @@ document.body.appendChild(portal);
 }
 if (portal) portal.innerHTML = window.buildOrgStructurePrintHtml();
 if (document.body && document.body.classList) document.body.classList.add('printing-org-chart');
+const sheet = document.getElementById('org-chart-print-sheet');
+if (sheet && sheet.style) {
+const cw = sheet.scrollWidth || 1050;
+const ch = sheet.scrollHeight || 680;
+const scale = window.computeOrgPrintFitScale(cw, ch);
+sheet.style.transform = 'scale(' + scale + ')';
+sheet.style.transformOrigin = 'top left';
+sheet.style.width = cw + 'px';
+}
 const cleanup = function() {
 if (document.body && document.body.classList) document.body.classList.remove('printing-org-chart');
 if (portal) portal.innerHTML = '';
@@ -33827,7 +34229,7 @@ window.addEventListener('afterprint', cleanup, { once: true });
 setTimeout(function() {
 try { if (typeof window.print === 'function') window.print(); } catch (e) {}
 setTimeout(cleanup, 1200);
-}, 120);
+}, 140);
 return true;
 };
 /* ==========================================================================
