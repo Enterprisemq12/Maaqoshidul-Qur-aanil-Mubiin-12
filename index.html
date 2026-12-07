@@ -141,7 +141,6 @@ animation: textRevealLTR 2.2s ease-in-out infinite;
 @keyframes modalIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-/* Mobile Floating Notched Bottom Navigation Bar — 5 Menu Simetris (Ungu Gradasi Biru Navy) */
 .bnb-notch-svg {
 filter: drop-shadow(0 10px 22px rgba(91, 33, 182, 0.16)) drop-shadow(0 2px 6px rgba(0, 0, 128, 0.10));
 }
@@ -196,7 +195,6 @@ color: #5B21B6;
 .mq-bnb-active-bar {
 background: linear-gradient(135deg, #5B21B6 0%, #000080 100%);
 }
-/* Glassmorphism Mobile Bottom Sheet (Fallback HP Ringan + Safari iOS -webkit-backdrop-filter) */
 .mq-glass-sheet {
 background-color: rgba(255, 255, 255, 0.95);
 }
@@ -212,7 +210,6 @@ backdrop-filter: blur(16px);
 @media (prefers-reduced-motion: reduce) {
 .mq-sheet-animate { animation: none !important; }
 }
-/* Checkerboard ringan untuk pratinjau TTD PNG transparan */
 .mq-ttd-checkerboard {
 background-color: #f8fafc;
 background-image:
@@ -223,7 +220,6 @@ linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
 background-size: 12px 12px;
 background-position: 0 0, 0 6px, 6px -6px, -6px 0;
 }
-/* Standar Global Blok Tanda Tangan & Stempel Organisasi MQ12 (0% Overflow) */
 .mq-sign-grid {
 display: flex;
 justify-content: space-between;
@@ -334,7 +330,6 @@ overflow-x: auto;
 -webkit-overflow-scrolling: touch;
 box-sizing: border-box;
 }
-/* Clean Print Mode khusus Laporan Keuangan Kas */
 #laporan-kas-print-portal { display: none; }
 .lapkas-stempel-shared {
 background: transparent !important;
@@ -379,7 +374,6 @@ body.printing-laporan-kas .no-print {
 display: none !important;
 }
 }
-/* Clean Print Mode A4 khusus Laporan Rekapitulasi Presensi */
 #presensi-pdf-print-portal { display: none; }
 .presensi-pdf-stempel-shared {
 background: transparent !important;
@@ -429,7 +423,6 @@ body.printing-presensi-pdf .no-print {
 display: none !important;
 }
 }
-/* Clean Print Mode A4 / F4 LANDSCAPE Multi-Halaman khusus Matriks Presensi & Matriks Mulazammah */
 .mq-grad-purple-navy {
 background: linear-gradient(135deg, #5B21B6 0%, #000080 100%);
 }
@@ -602,7 +595,6 @@ body.printing-presensi-matriks .no-print {
 display: none !important;
 }
 }
-/* Clean Print Mode A4 / F4 LANDSCAPE Multi-Halaman khusus Laporan Matriks Mulazammah Bulanan (Jan–Des) */
 #mulazammah-matriks-print-portal { display: none; }
 @page mulazammahMatriksLandscape {
 size: A4 landscape;
@@ -710,10 +702,6 @@ body.printing-mulazammah-matriks .no-print {
 display: none !important;
 }
 }
-/* =========================================================================
-POP-UP STATUS TRANSAKSI GLOBAL (TENGAH LAYAR — UNGU GRADASI BIRU NAVY)
-Selaras dengan animasi login: .logo-spin-3d (@keyframes logoSpin3D, rotateY 0->360deg)
-========================================================================= */
 @keyframes mqTxRingPulse {
 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.28); }
 50% { box-shadow: 0 0 0 10px rgba(0, 0, 128, 0); }
@@ -742,10 +730,6 @@ animation: logoSpin3D 5.5s linear infinite;
 animation: none !important;
 }
 }
-/* =========================================================================
-SISTEM STANDARISASI GLOBAL FORM MQ12 (5 KLASIFIKASI FORM — ANTI-POTONG)
-Tema: Ungu Gradasi Biru Navy (#5B21B6 / #6D28D9 -> #000080)
-========================================================================= */
 form,
 form > div,
 form .grid,
@@ -830,9 +814,6 @@ min-height: 44px;
 padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)) !important;
 }
 }
-/* =========================================================================
-PERPUSTAKAAN DIGITAL — 3D FLIPBOOK / TURNING PAGE MAGAZINE PDF READER
-========================================================================= */
 body.mq-reader-open {
 overflow: hidden !important;
 overscroll-behavior: none !important;
@@ -903,7 +884,6 @@ overflow: hidden;
 border-radius: 10px;
 }
 }
-/* Unified Bottom Control Dock (1 Baris Sejajar Mobile 360px/390px & Desktop, 0% Overflow) */
 .mq-fb-bottom-dock {
 position: absolute;
 left: 12px;
@@ -1144,7 +1124,6 @@ width: 50%;
 aspect-ratio: 3 / 4;
 width: 100%;
 }
-/* Kontrol Zoom (- | 100% | +) terpadu di Dock Bawah & Popover Page Jump */
 .mq-fb-zoom-bar {
 position: static;
 display: inline-flex;
@@ -1220,7 +1199,6 @@ justify-content: center;
 transform-origin: center center;
 will-change: transform;
 }
-/* Watermark Logo MQ12 Pojok Kiri Atas & Diagonal Waktu Berjalan (-45deg Kanan Atas -> Kiri Bawah) */
 .mq-fb-watermark-topleft-logo {
 position: absolute;
 top: 12px;
@@ -1278,7 +1256,6 @@ background-image:
 repeating-linear-gradient(-45deg, rgba(91, 33, 182, 0.55) 0px, rgba(91, 33, 182, 0.55) 1px, transparent 1px, transparent 5px),
 repeating-linear-gradient(45deg, rgba(0, 0, 128, 0.45) 0px, rgba(0, 0, 128, 0.45) 1px, transparent 1px, transparent 7px);
 }
-/* Tampilan Ringkas Semua List di Mobile (< 768px) Bebas Geser Kanan */
 .mq-mob-compact-list {
 width: 100%;
 max-width: 100%;
@@ -1316,7 +1293,6 @@ overflow-x: hidden !important;
 box-sizing: border-box !important;
 }
 }
-/* Grid Tab Filter Laci Perpustakaan Digital (Simetris, Tanpa Ikon, Bebas Overflow) */
 .mq-perpus-tab-grid {
 display: grid;
 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1381,7 +1357,6 @@ min-height: 48px;
 padding: 0.6rem 0.75rem;
 }
 }
-/* Full-Screen RFID Kiosk Presensi MQ12 (Ungu #5B21B6 -> Navy #000080, Aksen Emas #FFD700) */
 @keyframes mqKioskGoldSpin {
 0% { transform: translate3d(0, 0, 0) rotateY(0deg); }
 100% { transform: translate3d(0, 0, 0) rotateY(360deg); }
@@ -1418,9 +1393,6 @@ transform: translate3d(0, 0, 0);
 display: none !important;
 }
 }
-/* =========================================================================
-NAVIGATOR GEOLOCATION (SPLIT-VIEW DESKTOP 32%/68% & STACKED MOBILE 55%/45%)
-========================================================================= */
 .mq-geo-shell {
 display: flex;
 flex-direction: column;
@@ -1568,7 +1540,6 @@ width: auto !important;
 min-width: min(300px, calc(100vw - 44px));
 max-width: min(340px, calc(100vw - 32px));
 }
-/* Clean Multi-Page Print Mode untuk Modul Pusat Laporan (A4 Portrait & Landscape) */
 #pusat-laporan-print-portal { display: none; }
 @media print {
 body.printing-pusat-laporan > *:not(#pusat-laporan-print-portal) {
@@ -1651,7 +1622,6 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-ang { width: 9.5
 body.printing-pusat-laporan table.mq-piutang-print-table .col-p-sisa { width: 9.5% !important; }
 body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10.5% !important; }
 }
-/* Flowchart Struktur Organisasi MQ12 (Garis Dinamis CSS Vars + Bottom Collector Bus Presisi + Sub-Pohon Samping + Isolated 1-Page A4 Landscape) */
 .mq-org-canvas-root { --org-line-w: 2px; --org-line-c: #000080; --org-gap-x: 6px; --org-gap-y: 16px; }
 .mq-org-vline { width: var(--org-line-w, 2px); height: var(--org-gap-y, 16px); background: var(--org-line-c, #000080); margin: 0 auto; flex-shrink: 0; }
 .mq-org-vline-sm { width: var(--org-line-w, 2px); height: 12px; background: var(--org-line-c, #000080); margin: 0 auto; flex-shrink: 0; }
@@ -1673,7 +1643,6 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10
 .mq-org-branch:last-child::after { border: 0 none; }
 .mq-org-branch:last-child::before { border-right: var(--org-line-w, 2px) solid var(--org-line-c, #000080); border-radius: 0 6px 0 0; }
 .mq-org-branch:first-child::after { border-radius: 6px 0 0 0; }
-/* Garis Penutup Pengumpul Bawah Presisi (berhenti tepat di titik tengah kartu terluar) */
 .mq-org-collect-v { width: var(--org-line-w, 2px); flex: 1 0 14px; min-height: 14px; background: var(--org-line-c, #000080); margin: 0 auto; }
 .mq-org-collect-v-dashed { width: 0; flex: 1 0 14px; min-height: 14px; border-left: var(--org-line-w, 2px) dashed var(--org-line-c, #581C87); margin: 0 auto; }
 .mq-org-collect-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: 0; border-bottom: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
@@ -1681,7 +1650,6 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10
 .mq-org-branch-collect:first-child > .mq-org-collect-bar { left: 50%; width: 50%; }
 .mq-org-branch-collect:last-child > .mq-org-collect-bar { left: 0; width: 50%; }
 .mq-org-branch-collect:only-child > .mq-org-collect-bar { display: none; }
-/* Mode Tulang Punggung Samping (Side-Spine Left / Right) */
 .mq-org-spine-list { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; position: relative; }
 .mq-org-spine-right { align-items: flex-end; padding-right: 16px; }
 .mq-org-spine-left { align-items: flex-start; padding-left: 16px; }
@@ -1693,7 +1661,6 @@ body.printing-pusat-laporan table.mq-piutang-print-table .col-p-stat { width: 10
 .mq-org-spine-left > .mq-org-spine-item:last-child::before { bottom: 50%; }
 .mq-org-spine-left > .mq-org-spine-item::after { content: ''; position: absolute; left: -16px; top: 50%; width: 16px; height: 0; border-top: var(--org-line-w, 2px) solid var(--org-line-c, #000080); pointer-events: none; }
 .mq-org-spine-dashed > .mq-org-spine-item::before, .mq-org-spine-dashed > .mq-org-spine-item::after { border-style: dashed !important; }
-/* Lapisan SVG Garis Koordinasi Kustom Anti-Geser (offset-relative) */
 .mq-org-custom-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 25; }
 .mq-org-custom-hit { pointer-events: stroke; cursor: pointer; }
 .org-node-card { position: relative; overflow: visible !important; height: auto !important; }
@@ -2231,9 +2198,6 @@ Untuk menggunakan aplikasi MQ12, silakan aktifkan GPS dan izinkan akses lokasi p
 </div>
 </div>
 <script>
-/* ==========================================================================
-MAQOOSHIDUL QUR-AAN 12 — CORE CLIENT ENGINE v2.0 (ZERO DUMMY, SINGLE SHELL)
-========================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzyCW7RtaLkDk3BGIoefdEQ8530jqrDTItO_ijuuxWX2bmwdlxuAgeIFsrk9GUgKayIUA/exec';
 const ONESIGNAL_APP_ID = '82ab671c-83d2-4786-94c2-ee0fb9666e89';
 window.__ORG_TOKEN__ = localStorage.getItem('org_session_token') || sessionStorage.getItem('org_session_token') || null;
@@ -2440,15 +2404,11 @@ endDate: '',
 loadedOnce: false
 }
 };
-/* --------------------------------------------------------------------------
-1. UTILITY & HELPER FUNCTIONS
--------------------------------------------------------------------------- */
 window.isSA = function(role) {
 if (!role) return false;
 const r = String(role).trim().toLowerCase();
 return r === 'superadmin' || r === 'super admin' || r === 'super_admin';
 };
-/* Helper Filter Anggota Riil (Non-SuperAdmin) — mengecualikan akun SuperAdmin dari Keanggotaan, KPI & Penagihan */
 window.isSuperAdminUser = function(u) {
 if (!u) return false;
 const roleVal = (typeof u === 'string') ? u : (u.role || u.role_name || '');
@@ -2485,7 +2445,6 @@ const num = Number(String(val ?? 0).replace(/[^\d.-]/g, '')) || 0;
 const sign = num < 0 ? '-' : '';
 return sign + 'Rp ' + Math.abs(Math.round(num)).toLocaleString('id-ID');
 };
-/* Helper Input Nominal Ribuan (Tanpa Spinner Number) & Parser Angka Murni */
 window.parseNominalBersih = function(val) {
 if (typeof val === 'number') return isNaN(val) ? 0 : Math.round(val);
 const digits = String(val || '').replace(/[^0-9]/g, '');
@@ -2500,7 +2459,6 @@ if (!el) return;
 const num = window.parseNominalBersih(el.value);
 el.value = num > 0 ? num.toLocaleString('id-ID') : '';
 };
-/* Helper Deteksi Mode Nominal & Nilai Tetap (Case-Insensitive: TETAP / wajib vs SUKARELA / bebas) */
 window.getFormNominalTetap = function(formObj) {
 if (!formObj || typeof formObj !== 'object') return 0;
 const raw = (formObj.nominal_tetap !== undefined && formObj.nominal_tetap !== null && String(formObj.nominal_tetap).trim() !== '')
@@ -2510,7 +2468,6 @@ const raw = (formObj.nominal_tetap !== undefined && formObj.nominal_tetap !== nu
 : formObj.nominal);
 return window.parseNominalBersih(raw);
 };
-/* Helper Normalisasi Tunggal Kategori & Tipe Program Finance (Sinkron Atas/Bawah/Modal/Backend) */
 window.getFinanceProgramMeta = function(program) {
 const f = (program && typeof program === 'object') ? program : {};
 let fj = {};
@@ -2572,10 +2529,7 @@ window.isModeNominalWajib = function(formObj) {
 if (!formObj || typeof formObj !== 'object') return false;
 return window.getFinanceProgramMeta(formObj).isWajib;
 };
-/* --------------------------------------------------------------------------
-SISTEM IN-APP OTA UPDATE (AUTO-VERSIONING + SERVICE WORKER SKIP_WAITING)
--------------------------------------------------------------------------- */
-window.MQ12_APP_VERSION = 'v2026.12.07.1555';
+window.MQ12_APP_VERSION = 'v2026.12.07.1819';
 window.__mq12OtaState = {
 currentVersion: window.MQ12_APP_VERSION,
 latestVersion: window.MQ12_APP_VERSION,
@@ -2740,7 +2694,6 @@ window.checkMq12OtaUpdate({ silentOnly: false });
 }
 };
 try { window.initMq12OtaAutoCheck(); } catch (eInitOta) {}
-/* Helper Konfigurasi Target Pembayaran Safari Persisten (Master_Config via getDashboard.tabunganConfig) */
 window.getEffectiveTabunganConfig = function() {
 const cfg = (window.state && window.state.tabunganConfig && typeof window.state.tabunganConfig === 'object')
 ? window.state.tabunganConfig
@@ -2763,7 +2716,6 @@ nama_rekening: String(cfg.nama_rekening || cfg.keterangan || '').trim(),
 nama_program: 'Pembayaran Safari ' + tahunProgram
 };
 };
-/* Helper Daftar Kategori Dokumen Arsip (Master_Config via ARSIP_KATEGORI_JSON — sinkron Code.gs) */
 window.ARSIP_STANDARD_CATEGORIES = [
 'Surat Keputusan (SK)',
 'Surat Keluar',
@@ -2896,7 +2848,6 @@ if (!match) return false;
 return true;
 });
 };
-/* Helper Daftar Kategori Transaksi & Sumber Rekening Kas (Master_Config via KAS_KATEGORI_JSON & KAS_REKENING_JSON) */
 window.DEFAULT_KAS_KATEGORI = [
 'Infaq',
 'Shodaqoh',
@@ -3106,7 +3057,6 @@ const nom = Math.abs(window.parseNominalBersih ? window.parseNominalBersih(k.nom
 return saldo + (String(k.tipe || '').trim().toLowerCase() === 'masuk' ? nom : -nom);
 }, 0);
 };
-/* Helper Saldo Awal Akun & Custom Format Laporan Keuangan Kas */
 window.getDefaultSaldoAwalKas = function() {
 const rekList = window.getKasRekeningList ? window.getKasRekeningList() : ['Kas Utama', 'Rekening Bank'];
 const perRek = {};
@@ -3210,9 +3160,6 @@ return !!(sa === true || (sa && typeof sa === 'object' && (sa.active || sa.aktif
 return false;
 }
 };
-/* --------------------------------------------------------------------------
-2. HELPER TANGGAL GANDA (MASEHI & HIJRIYYAH ASIA/JAKARTA ANTI-ERROR)
--------------------------------------------------------------------------- */
 window.parseDateSafe = function(dateInput) {
 if (!dateInput) return null;
 if (dateInput instanceof Date) {
@@ -3231,7 +3178,6 @@ return isNaN(d.getTime()) ? null : d;
 const d = new Date(str);
 return isNaN(d.getTime()) ? null : d;
 };
-/* Normalisasi berbagai format tanggal (YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, Date) ke YYYY-MM-DD */
 window.normalizeDateToIso = function(rawDate) {
 if (!rawDate) return '';
 if (rawDate instanceof Date) {
@@ -3752,9 +3698,6 @@ defaultRek,
 verifiedItems
 };
 };
-/* --------------------------------------------------------------------------
-3. HELPER FOTO PROFIL & AVATAR TERPUSAT
--------------------------------------------------------------------------- */
 window.resolveDriveImgUrl = function(url, size = 400) {
 if (!url || typeof url !== 'string') return '';
 const trimmed = url.trim();
@@ -3765,7 +3708,6 @@ const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 if (m2) return 'https://drive.google.com/thumbnail?id=' + m2[1] + '&sz=w' + size;
 return trimmed;
 };
-/* Resolver Khusus Aset PNG Transparan (TTD & Stempel) — Mempertahankan Alpha Channel PNG (Anti Kotak Hitam JPEG) */
 window.resolveTransparentAssetUrl = function(url, size = 800) {
 if (!url || typeof url !== 'string') return '';
 const trimmed = url.trim();
@@ -3779,7 +3721,6 @@ const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 if (m2) return 'https://lh3.googleusercontent.com/d/' + m2[1] + '=s' + size;
 return trimmed;
 };
-/* Helper Global Render <img> TTD & Stempel Standar Resmi MQ12 (Dimensi Terkunci + Anti-Gagal URL Drive) */
 window.resolveTransparentAssetPair = function(rawUrl, size = 800) {
 if (!rawUrl || typeof rawUrl !== 'string') return { primarySrc: '', fallbackSrc: '' };
 const trimmed = rawUrl.trim();
@@ -3819,7 +3760,6 @@ const onErr = pair.fallbackSrc
 const cls = ('mq-sign-stempel-img ' + String(extraCls || '')).trim();
 return '<img src="' + esc(pair.primarySrc) + '" referrerpolicy="no-referrer" draggable="false" alt="' + esc(altText || 'Stempel Resmi MQ12') + '" class="' + esc(cls) + '" style="width:68px;height:68px;object-fit:contain;opacity:0.88;pointer-events:none;position:absolute;left:-24px;top:-4px;z-index:2;background:transparent;"' + onErr + '>';
 };
-/* Konversi Link Google Drive ke URL Embed /preview untuk Modal Pratinjau PDF */
 window.resolveDrivePreviewUrl = function(url) {
 if (!url || typeof url !== 'string') return '';
 const trimmed = url.trim();
@@ -3830,7 +3770,6 @@ const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 if (m2) return 'https://drive.google.com/file/d/' + m2[1] + '/preview';
 return trimmed;
 };
-/* Cek Hak Akses Modul Arsip (SuperAdmin, Sekretaris, atau izin RBAC create/edit/delete/broadcast/view) */
 window.hasArsipPerm = function(aksi = 'view') {
 const user = (window.state && window.state.currentUser) || null;
 if (!user) return false;
@@ -3849,7 +3788,6 @@ return false;
 }
 return window.canAccess ? window.canAccess('arsip', null, act) : false;
 };
-/* Helper Default Template Notifikasi Arsip per Kategori */
 window.DEFAULT_ARSIP_NOTIF_TEMPLATE = {
 judul: 'Pengumuman {kategori}: {judul}',
 pesan: 'No. Dokumen: {nomor}\nKategori: {kategori}\nTanggal: {tanggal}\nDiunggah oleh: {pengunggah}\n\nSilakan klik Preview Surat untuk membaca dokumen resmi ini.'
@@ -3912,12 +3850,6 @@ return fallbackBox;
 }
 return '<img src="' + window.escapeHtml(resolvedUrl) + '" alt="' + window.escapeHtml(nama || 'Avatar') + '" class="' + frameClass + ' object-cover object-top shrink-0" loading="lazy" decoding="async" onerror="this.onerror=null; this.parentElement ? this.parentElement.innerHTML=\'' + fallbackBox.replace(/"/g, '&quot;') + '\' : null;">';
 };
-/* --------------------------------------------------------------------------
-4b. ATURAN TUNGGAL SUMBER FOTO ANGGOTA (EKSKLUSIF DARI MASTER KEANGGOTAAN)
-- Sumber foto HANYA diambil dari master data menu Keanggotaan.
-- Jika belum ada foto asli / kosong / template avatar bawaan -> "".
-- Di mode kartu Mobile (< 768px): JANGAN render <img> atau kotak/avatar apa pun jika kosong.
--------------------------------------------------------------------------- */
 window.__memberPhotoIndexVersion = 0;
 window.__memberPhotoIndexCache = null;
 window.invalidateMemberPhotoCache = function() {
@@ -3971,7 +3903,6 @@ if ((sharedUrlCounts[canonical] || 0) >= 5) return true;
 }
 return false;
 };
-/* Validasi Kunci Non-Kosong Anti-Kembar (menolak "", "-", "null", "undefined", "na", "n/a", "0", atau "belum setor") */
 window.isValidMemberLookupKey = function(v) {
 const s = String(v === null || v === undefined ? '' : v).trim().toLowerCase();
 if (!s) return false;
@@ -4164,7 +4095,6 @@ return '<span data-matrix-card-photo="true" data-member-card-photo="true" class=
 '<img src="' + window.escapeHtml(resolvedUrl) + '" alt="' + safeName + '" class="w-full h-full object-cover object-top" loading="lazy" decoding="async" onerror="var w=this.closest(\'.member-avatar-wrap\')||this.parentElement; if(w&&w!==this.parentElement.parentElement){w.remove();}else{this.remove();}">' +
 '</span>';
 };
-/* Kompatibel mundur untuk pemanggil renderMatrixMobileCardPhotoHtml(fotoUrlOrObj, nama, sizeClass, extraClass) */
 window.renderMatrixMobileCardPhotoHtml = function(fotoUrlOrObj, nama, sizeClass = 'w-10 h-10 rounded-xl', extraClass = '') {
 if (fotoUrlOrObj && typeof fotoUrlOrObj === 'object') {
 return window.renderMemberMobileCardPhotoHtml(fotoUrlOrObj, sizeClass, extraClass);
@@ -4207,9 +4137,6 @@ window.__toastTimer = setTimeout(() => {
 toast.classList.add('hidden');
 }, 3800);
 };
-/* --------------------------------------------------------------------------
-3b. KATALOG MENU RBAC RINCI (10 MODUL) & KUSTOMISASI NAMA MENU
--------------------------------------------------------------------------- */
 window.DEFAULT_MENU_LABELS = {
 beranda: 'Beranda',
 pembayaran: 'Pembayaran Saya',
@@ -4246,9 +4173,6 @@ window.DEFAULT_MENU_GROUPS = [
 { id: 'laporan', label: 'Pusat Laporan', icon: 'bar-chart', status: 'aktif', core: false, items: ['laporan'] },
 { id: 'lainnya', label: 'Lainnya', icon: 'grid', status: 'aktif', core: false, items: ['sosial', 'jamaah', 'usaha', 'spiritual', 'perpustakaan', 'dokumentasi_tulis'] }
 ];
-/* ==========================================================================
-BUILT-IN MODERN VECTOR SVG ICON LIBRARY (44 IKON GARIS — 0 KB GAMBAR)
-========================================================================== */
 window.MQ12_SVG_ICON_LIBRARY = [
 { key: 'home', label: 'Beranda', cat: 'Umum', paths: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/>' },
 { key: 'grid', label: 'Grid / Lainnya', cat: 'Umum', paths: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>' },
@@ -4346,7 +4270,6 @@ const def = window.MQ12_SVG_ICON_MAP[key] || window.MQ12_SVG_ICON_MAP.layers;
 const finalCls = cls || 'w-4 h-4 text-[#FFD700] shrink-0';
 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="' + finalCls + '">' + def.paths + '</svg>';
 };
-/* Helper Normalisasi 3-Status Terpadu (aktif | dev | off) — Backward-Compatible Data Lama */
 window.normalizeMenuStatus3 = function(rawStatus, legacyObj) {
 if (rawStatus !== undefined && rawStatus !== null && rawStatus !== '') {
 if (rawStatus === true || String(rawStatus).trim() === '1') return 'aktif';
@@ -4590,9 +4513,6 @@ groups.forEach(g => { map[g.id] = g.items.slice(); });
 window.NAV_DROPDOWN_GROUPS = map;
 return groups;
 };
-/* --------------------------------------------------------------------------
-STANDARISASI KELOMPOK PUTRA / PUTRI, NATURAL SORT & SCOPE PJ KELOMPOK
--------------------------------------------------------------------------- */
 window.normalizeGenderLabelMq12 = function(jk) {
 const s = String(jk || '').trim().toLowerCase();
 if (!s) return '';
@@ -4950,7 +4870,6 @@ if (typeof window.updateMobileBottomNav === 'function') {
 window.updateMobileBottomNav((window.state && window.state.activeTab) || 'beranda');
 }
 };
-/* Helper Sinkronisasi Info User Topbar (Desktop Icon-Box Header + Mobile Topbar) */
 window.syncTopbarUserInfo = function(u) {
 if (!u || typeof u !== 'object') return;
 const nama = String(u.nama_lengkap || u.id_anggota || 'Pengguna').trim() || 'Pengguna';
@@ -4984,7 +4903,6 @@ dWrap.innerHTML = '<span id="desktop-topbar-user-avatar" class="text-[11px] font
 window.DESKTOP_ICONBOX_BASE_CLS = 'w-auto shrink-0 px-1.5 xl:px-2 py-1.5 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer select-none';
 window.DESKTOP_ICONBOX_ACTIVE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' bg-white/20 border-b-2 border-[#FFD700] text-white shadow-sm';
 window.DESKTOP_ICONBOX_IDLE_CLS = window.DESKTOP_ICONBOX_BASE_CLS + ' text-white/85 hover:text-white hover:bg-white/10 border-b-2 border-transparent';
-/* Rebuild Dinamis Top Navbar Desktop 10-Modul Utuh (TANPA max-w-[84px] & TANPA truncate, 3-Status + Ikon SVG) */
 window.renderDynamicDesktopNav = function() {
 const nav = document.getElementById('desktop-grouped-nav');
 const flyoutWrap = document.getElementById('desktop-nav-flyout-container');
@@ -5066,7 +4984,6 @@ if (flyoutWrap) {
 flyoutWrap.innerHTML = flyoutHtmlArr.join('');
 }
 };
-/* TOP ACTION BAR / SUB-HEADER MENU CEPAT DESKTOP (>= 768px — PENGGANTI GRID KARTU BAWAH) */
 window.closeDesktopMoreMenu = function() {
 const dd = document.getElementById('desktop-layanan-lainnya-dropdown');
 const btn = document.getElementById('btn-desktop-layanan-lainnya');
@@ -5144,7 +5061,6 @@ barEl.innerHTML = '';
 const listEl = document.getElementById('desktop-top-action-list');
 if (listEl) listEl.innerHTML = '';
 };
-/* HEADER RINGKAS MOBILE & DRAWER MENU TERKELOMPOK (< 768px — SINKRON PENGELOMPOKAN MENU & RBAC) */
 window.updateMobileCompactHeader = function(tabName) {
 const k = String(tabName || (window.state && window.state.activeTab) || 'beranda').toLowerCase();
 const titleEl = document.getElementById('mobile-active-menu-title');
@@ -5239,7 +5155,6 @@ if (document.body && document.body.classList) document.body.classList.remove('ov
 window.onMobileMenuDrawerBackdropClick = function(ev) {
 if (ev && ev.target && ev.target.id === 'mobile-menu-drawer') window.closeMobileMenuDrawer();
 };
-/* Kontroler Dropdown Top Navbar Desktop (Aksesibilitas, Outside-Click, Escape) */
 window.closeAllNavDropdowns = function() {
 const groups = Object.keys(window.NAV_DROPDOWN_GROUPS || {});
 groups.forEach(g => {
@@ -5301,7 +5216,6 @@ if (window.state && window.state.mobileMenuDrawerOpen && typeof window.closeMobi
 }
 });
 }
-/* Multi-Tab Workspace Khusus Desktop (>= 768px — Tersembunyi di Mobile) */
 window.openDesktopWorkspaceTab = function(tabKey) {
 const k = String(tabKey || 'beranda').trim().toLowerCase();
 if (!window.state) return;
@@ -5387,7 +5301,6 @@ actEl.innerHTML = '<span class="hidden lg:inline-block text-[10px] font-semibold
 }
 }
 };
-/* Helper Ekstraksi Nilai Izin Kanonik manage_menus (dengan fallback legacy kelola_menu / kustomisasi_menu / canManageMenus) */
 window.resolveManageMenusPermission = function(perms) {
 if (!perms || typeof perms !== 'object') return null;
 if (typeof perms.manage_menus === 'boolean') return perms.manage_menus;
@@ -5403,7 +5316,6 @@ return !!(item.active || item.aktif || item.edit || item.ubah || item.create || 
 }
 return null;
 };
-/* Normalisasi Nama Aksi RBAC (view/lihat, create/buat, edit/ubah, delete/hapus, active/aktif) */
 window.normalizeRbacAction = function(aksi) {
 const k = String(aksi || 'view').trim().toLowerCase();
 if (k === 'lihat' || k === 'view') return 'view';
@@ -5604,7 +5516,6 @@ if ((mk === 'arsip') && (roleCompact.indexOf('sekretaris') !== -1)) return true;
 if ((mk === 'perpustakaan') && (roleCompact.indexOf('keilmuan') !== -1 || roleCompact.indexOf('pustaka') !== -1 || roleCompact.indexOf('pendidikan') !== -1)) return true;
 return false;
 };
-/* Helper Cek Akses Menu Navigasi: tampil HANYA jika ada minimal satu izin active/view pada menu atau sub-fiturnya */
 window.canViewMenu = function(modulKey) {
 const user = window.state.currentUser;
 if (!user) return false;
@@ -5636,11 +5547,9 @@ return window.canAccess('lainnya', mod, 'view') || window.canAccess('lainnya', m
 }
 return window.canAccess(mod, null, 'view') || window.canAccess(mod, null, 'active');
 };
-/* Alias Standar Pengecekan Izin Menu RBAC (bebas hardcode role) */
 window.canAccessMenu = function(menuKey) {
 return window.canViewMenu(menuKey);
 };
-/* Sinkronisasi Visibilitas Navigasi Desktop (Dropdown Terkelompok + Multi-Tab) & Mobile Sesuai RBAC Tanpa Reload */
 window.applyRbacNavigationVisibility = function() {
 const user = window.state.currentUser;
 if (!user) return;
@@ -5699,7 +5608,6 @@ if (typeof window.renderDesktopTopActionBar === 'function') {
 window.renderDesktopTopActionBar();
 }
 };
-/* Sumber Data Tunggal Anggota (State Memori + Fallback Cache Lokal) */
 window.getResolvedMembersList = function() {
 if (Array.isArray(window.state.anggota) && window.state.anggota.length > 0) return window.state.anggota;
 if (Array.isArray(window.state.members) && window.state.members.length > 0) return window.state.members;
@@ -5725,18 +5633,12 @@ return extracted;
 }
 return [];
 };
-/* --------------------------------------------------------------------------
-4. RBAC & PERMISSION CHECKER
--------------------------------------------------------------------------- */
 window.canDo = function(modul, aksi) {
 const user = window.state.currentUser;
 if (!user) return false;
 if (window.isSA(user.role)) return true;
 return window.canAccess(modul, null, aksi || 'view');
 };
-/* --------------------------------------------------------------------------
-5. POP-UP STATUS TRANSAKSI GLOBAL + API CLIENT (CALL BACKEND GAS POST)
--------------------------------------------------------------------------- */
 window.__txInFlight = false;
 window.__txModalFlowActive = false;
 window.isTransactionBackendAction = function(action, payload) {
@@ -6259,9 +6161,6 @@ if (typeof cb === 'function') {
 try { cb(); } catch (e) {}
 }
 };
-/* --------------------------------------------------------------------------
-5b. MODE MAINTENANCE GLOBAL & PER MENU (KHUSUS SUPERADMIN — MASTER_CONFIG)
--------------------------------------------------------------------------- */
 window.DEFAULT_MENU_MAINTENANCE_NOTIF_TEMPLATES = {
 on: {
 judul: 'Maintenance Menu {menu} — MQ12',
@@ -6272,7 +6171,6 @@ judul: 'Menu {menu} Kembali Normal — MQ12',
 pesan: 'Alhamdulillah, pemeliharaan menu {menu} telah selesai dan kini sudah dapat digunakan kembali secara normal. {pesan}'
 }
 };
-/* REGISTRI TUNGGAL MODUL MQ12 (IDENTIK 100% FRONTEND <-> CODE.GS MASTER_CONFIG) */
 window.MQ12_MODULES = [
 { key: 'pembayaran', id: 'pembayaran', label: 'Pembayaran Saya', group: 'Aktivitas Saya', icon: 'fa-credit-card', defaultStatus: 'AKTIF' },
 { key: 'absensi', id: 'absensi', label: 'Absensi Saya', group: 'Aktivitas Saya', icon: 'fa-fingerprint', defaultStatus: 'AKTIF' },
@@ -6386,7 +6284,6 @@ return String(tplStr || '')
 .replace(/\s{2,}/g, ' ')
 .trim();
 };
-/* Helper Terpusat Notifikasi Resmi MQ12 (Otomatis menyuntikkan URL absolut logo-notif.png & badge-notif.png) */
 window.getMq12NotificationDefaultIcons = function() {
 const rawHref = (typeof self !== 'undefined' && self.location && self.location.href)
 ? self.location.href
@@ -6529,7 +6426,6 @@ return '<div id="superadmin-menu-maintenance-banner" data-maintenance-menu="' + 
 '<button type="button" onclick="window.openSuperAdminMaintenanceSettings()" class="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl mq-grad-purple-navy text-white text-[11px] font-extrabold cursor-pointer">Atur Maintenance</button>' +
 '</div>';
 };
-/* SAKLAR STATUS MODUL (DEV VS AKTIF — MASTER_CONFIG: MODULE_STATUS_MAP — DEFAULT SEMUA AKTIF) */
 window.DEFAULT_MODULE_STATUS_MAP = (function() {
 const out = {};
 (window.MQ12_MODULES || []).forEach(function(m) {
@@ -6604,7 +6500,6 @@ const user = (window.state && window.state.currentUser) || null;
 if (user && typeof window.isSA === 'function' && window.isSA(user.role)) return false;
 return true;
 };
-/* Satu Guard Terpadu untuk Seluruh Pintu Masuk Navigasi, Card Beranda, & Notifikasi */
 window.guardModuleDevAccess = function(menuKey) {
 const mk = String(menuKey || '').trim().toLowerCase();
 if (!window.isModuleDevBlockedForCurrentUser(mk)) return false;
@@ -6740,9 +6635,6 @@ if (window.state && window.state.currentUser && typeof window.forceLogout === 'f
 window.forceLogout();
 }
 };
-/* --------------------------------------------------------------------------
-5c. OTOMATISASI DANA PERTAHANAN BULANAN (NORMALIZER, SINKRON REKENING & METRIK KPI O(N))
--------------------------------------------------------------------------- */
 window.DEFAULT_DANA_PERTAHANAN_CONFIG = {
 enabled: false,
 rekening_asal_id: '',
@@ -7008,7 +6900,6 @@ updated_at: String(obj.updated_at || '').trim(),
 updated_by: String(obj.updated_by || '').trim()
 };
 };
-/* Mesin Pengiriman Notifikasi Kilat Terpusat (Optimistic UI < 100ms + Fire-and-Forget Async + 1x Light Retry) */
 window.dispatchInstantNotification = function(rawItems, opts) {
 const options = opts || {};
 const itemsArr = (Array.isArray(rawItems) ? rawItems : [rawItems]).filter(function(x) { return x && typeof x === 'object'; });
@@ -7215,9 +7106,6 @@ window.__inFlightMutations[inFlightLockKey] = { ts: Date.now(), sig: sigSave, pr
 }
 return execFetch;
 };
-/* --------------------------------------------------------------------------
-5d. BLOKIR LOGIN GANDA (SINGLE SESSION ID, HEARTBEAT & AUTO-EXPIRE)
--------------------------------------------------------------------------- */
 window.DEFAULT_SINGLE_SESSION_CONFIG = {
 enabled: false,
 autoExpireEnabled: true,
@@ -7342,12 +7230,6 @@ clearInterval(window.__sessionHeartbeatTimer);
 window.__sessionHeartbeatTimer = null;
 }
 };
-/* --------------------------------------------------------------------------
-5b. AUTO-RESUME LIVE GPS TRACKER ENGINE (OPSI 1 PWA — SMART THROTTLE)
-- Berjalan otomatis saat login & saat buka ulang aplikasi dari sesi permanen
-- Hemat baterai & kuota GAS: kirim HANYA jika pindah >= 25 meter ATAU >= 60 detik
-- Update instan saat visibilitychange (kembali aktif); clearWatch + Offline saat pagehide / beforeunload / logout
--------------------------------------------------------------------------- */
 window.__liveGpsTracker = {
 watchId: null,
 active: false,
@@ -7649,9 +7531,6 @@ window.history.replaceState(null, '', (window.location.pathname || '') + (window
 }
 } catch (e) {}
 };
-/* --------------------------------------------------------------------------
-6. LOGOUT ANTI-GAGAL RESMI (WINDOW.FORCELOGOUT)
--------------------------------------------------------------------------- */
 window.forceLogout = function(e) {
 if (e && e.preventDefault) e.preventDefault();
 if (typeof window.stopNavigatorGeoAutoRefresh === 'function') window.stopNavigatorGeoAutoRefresh();
@@ -7715,9 +7594,6 @@ if (typeof window.location !== 'undefined' && typeof window.location.reload === 
 window.location.reload();
 }
 };
-/* --------------------------------------------------------------------------
-6b. POP-UP KONFIRMASI TENGAH LAYAR (WINDOW.SHOWCONFIRMMODAL & CONFIRMLOGOUT)
--------------------------------------------------------------------------- */
 window.__confirmModalResolver = null;
 window.__confirmModalKeyHandler = null;
 window.closeConfirmModal = function(result) {
@@ -7812,9 +7688,6 @@ try { if (typeof window.logoutOneSignalUser === 'function') window.logoutOneSign
 window.forceLogout(e);
 return true;
 };
-/* --------------------------------------------------------------------------
-6c. TOGGLE LIHAT / SEMBUNYIKAN PASSWORD GLOBAL (RINGAN, TANPA LIBRARY)
--------------------------------------------------------------------------- */
 window.__PW_EYE_OPEN_SVG = '<svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/><circle cx="12" cy="12" r="3"/></svg>';
 window.__PW_EYE_OFF_SVG = '<svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587a2 2 0 002.828 2.826M9.88 5.09A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-1.563 3.029M6.53 6.53A9.969 9.969 0 002.458 12C3.732 16.057 7.523 19 12 19a9.96 9.96 0 004.47-1.05"/></svg>';
 window.renderPasswordEyeBtnHtml = function(inputId) {
@@ -7850,9 +7723,6 @@ btn.setAttribute('aria-pressed', 'false');
 }
 }
 };
-/* --------------------------------------------------------------------------
-7. ONESIGNAL SDK v16 INIT (SUBFOLDER GITHUB PAGES) & NOTIFIKASI IN-APP
--------------------------------------------------------------------------- */
 window.__oneSignalReady = false;
 window.__oneSignalPermission = false;
 window.isNotifUnread = function(n) {
@@ -8064,9 +7934,6 @@ console.warn('OneSignal init notice:', innerErr);
 console.warn('OneSignal init notice:', e);
 }
 };
-/* --------------------------------------------------------------------------
-7a. HELPER TEMPLATE PESAN TAGIHAN & KONFIGURASI KWITANSI PDF
--------------------------------------------------------------------------- */
 window.DEFAULT_NOTIF_TEMPLATES = {
 finance_judul: 'Tagihan {program}',
 finance_pesan: "Assalamu'alaikum {nama},\nPengingat pembayaran program {program}.\nNominal: {nominal}\nJatuh Tempo: {jatuh_tempo}\nRekening Tujuan: {rekening}\n\nMohon segera melakukan pembayaran dan konfirmasi di aplikasi. Jazakumullahu khairan.",
@@ -8193,9 +8060,6 @@ ttd_url: '',
 stempel_url: ''
 }
 };
-/* --------------------------------------------------------------------------
-7b. DATA SINKRONISASI & STATE ANGGOTA REALTIME
--------------------------------------------------------------------------- */
 window.extractMembersArray = function(res) {
 if (!res) return [];
 if (Array.isArray(res)) return res;
@@ -8309,9 +8173,6 @@ try { window.requestIdleCallback(doPrefetch, { timeout: 1500 }); return; } catch
 }
 setTimeout(doPrefetch, 600);
 };
-/* --------------------------------------------------------------------------
-7c. INSTANT CACHE RENDER ENGINE (USER-NAMESPACED, SANITIZED, NON-BLOCKING)
--------------------------------------------------------------------------- */
 window.__cacheStore = {
 memory: {},
 prefix: 'mq12_cache_',
@@ -9060,10 +8921,6 @@ mulazammahPdfConfig: window.state.mulazammahPdfConfig
 }
 }
 };
-/* --------------------------------------------------------------------------
-8. ROUTER & TAB SWITCHER
--------------------------------------------------------------------------- */
-/* Helper Pemisahan Modul Penagihan (Finance vs Pembayaran Safari) */
 window.isTabunganForm = function(f) {
 if (!f) return false;
 const m = String(f.modul || '').trim().toLowerCase();
@@ -9080,26 +8937,79 @@ if (!f) return false;
 const st = String(f.status_aktif !== undefined ? f.status_aktif : (f.status || 'Aktif')).trim().toLowerCase();
 return st === 'aktif' || st === 'open' || st === 'active';
 };
-/* Perhitungan Target Tagihan, Terbayar, & Kurang Per Anggota Pembayaran Safari (TIDAK mengubah KPI Saldo Utama) */
+window.parseNominalExcelSafe = function(rawVal) {
+if (typeof rawVal === 'number' && isFinite(rawVal)) return Math.max(0, Math.round(rawVal));
+let s = String(rawVal === null || rawVal === undefined ? '' : rawVal).trim();
+if (!s) return 0;
+s = s.replace(/^(rp\.?|idr)\s*/i, '').replace(/\s+/g, '');
+if (/,\d{1,2}$/.test(s)) s = s.replace(/,\d{1,2}$/, '');
+else if (/\.\d{1,2}$/.test(s)) s = s.replace(/\.\d{1,2}$/, '');
+const digits = s.replace(/[^\d]/g, '');
+return digits ? (parseInt(digits, 10) || 0) : 0;
+};
+window.parseDateExcelSafe = function(rawVal, fallbackIso) {
+const fb = fallbackIso || (typeof window.getTodayWibIso === 'function' ? window.getTodayWibIso() : new Date().toISOString().slice(0, 10));
+if (rawVal === null || rawVal === undefined || rawVal === '') return fb;
+if (rawVal instanceof Date && !isNaN(rawVal.getTime())) return rawVal.toISOString().slice(0, 10);
+const s = String(rawVal).trim().replace(/^'/, '');
+if (!s) return fb;
+if (/^\d{4,5}(\.\d+)?$/.test(s)) {
+const ser = Number(s);
+if (ser >= 20000 && ser <= 80000) {
+const dt = new Date(Math.round((ser - 25569) * 86400 * 1000));
+if (!isNaN(dt.getTime())) {
+return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+}
+}
+}
+const isoM = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+if (isoM) return isoM[1] + '-' + String(isoM[2]).padStart(2, '0') + '-' + String(isoM[3]).padStart(2, '0');
+const dmyM = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+if (dmyM) return dmyM[3] + '-' + String(dmyM[2]).padStart(2, '0') + '-' + String(dmyM[1]).padStart(2, '0');
+const p = new Date(s);
+if (!isNaN(p.getTime())) return p.toISOString().slice(0, 10);
+return fb;
+};
 window.computeTabunganUserBilling = function() {
-const listMutasi = window.state.tabunganSafari || [];
+const listMutasi = (window.state.tabunganSafari || []).filter(m => m && String(m.status_hapus || '').trim().toLowerCase() !== 'dihapus');
 const listBayar = window.state.pengajuanBayar || [];
 const listForms = (window.state.customForms || []).filter(f => window.isTabunganForm(f) && window.isFormActiveStatus(f));
 const kpi = window.state.kpi || {};
+const pjScope = typeof window.getCurrentUserPjKelompokScope === 'function' ? window.getCurrentUserPjKelompokScope() : { restricted: false, allowedKelompoks: [] };
 const anggotaAktif = (window.getRealMembersList ? window.getRealMembersList() : (window.state.anggota || [])).filter(a => {
+if (!a) return false;
 if (window.isSuperAdminUser && window.isSuperAdminUser(a)) return false;
+if (String(a.id_anggota || '').trim().toUpperCase() === 'ADM-001') return false;
 const st = String(a.status_anggota || a.status_akun || 'Aktif').trim().toLowerCase();
-return st !== 'nonaktif' && st !== 'dihapus';
+if (st === 'nonaktif' || st === 'dihapus') return false;
+if (pjScope.restricted) {
+const stdK = typeof window.formatStandardKelompok === 'function'
+? window.formatStandardKelompok(a.kelompok || a.Kelompok, a.jenis_kelamin || a.jk || a.gender).toLowerCase()
+: String(a.kelompok || '').trim().toLowerCase();
+return Boolean(stdK && pjScope.allowedKelompoks.indexOf(stdK) !== -1);
+}
+return true;
 });
 const tabCfg = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : { target_per_anggota: Number(kpi.targetTabunganPerAnggota) || 1000000, nama_program: 'Pembayaran Safari' };
 const targetPerUser = tabCfg.target_per_anggota > 0 ? tabCfg.target_per_anggota : (Number(kpi.targetTabunganPerAnggota) || 1000000);
 const programName = tabCfg.nama_program || 'Pembayaran Safari';
 const rows = anggotaAktif.map(a => {
 const idStr = String(a.id_anggota || '').trim();
+const ktaClean = String(a.no_kta_opshid || a.no_kta || '').trim();
+const ktmClean = String(a.no_ktm || '').trim();
+const gTag = typeof window.normalizeGenderLabelMq12 === 'function' ? window.normalizeGenderLabelMq12(a.jenis_kelamin || a.jk || a.gender) : '';
+const rawKel = typeof window.formatStandardKelompok === 'function'
+? window.formatStandardKelompok(a.kelompok || a.Kelompok, a.jenis_kelamin || a.jk || a.gender)
+: String(a.kelompok || a.Kelompok || '').trim();
+const kelGender = (typeof window.extractKelompokGenderTag === 'function' ? window.extractKelompokGenderTag(rawKel) : '') || gTag || 'Putra';
+const kelompokStd = rawKel || (kelGender === 'Putri' ? 'Belum Dikelompokkan (Putri)' : 'Belum Dikelompokkan (Putra)');
+const indivTarget = window.parseNominalExcelSafe(a.target_safari || a.target_tabungan || 0);
+const memberTarget = indivTarget > 0 ? indivTarget : targetPerUser;
 let saldoMutasi = 0;
 let lastDate = null;
 listMutasi.forEach(m => {
-if (String(m.id_anggota || '').trim() !== idStr) return;
+const mid = String(m.id_anggota || '').trim();
+if (mid !== idStr && (!ktaClean || mid !== ktaClean)) return;
 const nom = Number(m.nominal) || 0;
 if (m.tipe === 'Setoran' || m.tipe === 'Masuk') saldoMutasi += nom;
 else if (m.tipe === 'Penarikan' || m.tipe === 'Keluar') saldoMutasi -= nom;
@@ -9117,11 +9027,15 @@ if (!lastDate && (b.tgl_kirim || b.tanggal)) lastDate = b.tgl_kirim || b.tanggal
 }
 });
 const terbayar = Math.max(0, Math.max(saldoMutasi, bayarApproved));
-const kurang = Math.max(0, targetPerUser - terbayar);
-const isLunas = kurang === 0 && targetPerUser > 0;
+const kurang = Math.max(0, memberTarget - terbayar);
+const isLunas = memberTarget > 0 && terbayar >= memberTarget;
 return {
 ...a,
-target: targetPerUser,
+no_kta_display: (ktaClean && ktaClean !== '-') ? ktaClean : '-',
+no_ktm_display: (ktmClean && ktmClean !== '-') ? ktmClean : '-',
+kelompok_std: kelompokStd,
+gender_tag: kelGender,
+target: memberTarget,
 terbayar: terbayar,
 saldo: terbayar,
 kurang: kurang,
@@ -9130,15 +9044,20 @@ lastDate: lastDate,
 programName: programName
 };
 });
+const totalTargetOrganisasi = rows.reduce((s, r) => s + (Number(r.target) || 0), 0);
+const totalTerkumpulRekap = rows.reduce((s, r) => s + (Number(r.terbayar) || 0), 0);
+const avgCapaianPct = totalTargetOrganisasi > 0 ? Math.round((totalTerkumpulRekap / totalTargetOrganisasi) * 100) : 0;
 return {
 rows: rows,
 kurangList: rows.filter(r => r.kurang > 0),
 targetPerUser: targetPerUser,
+totalTargetOrganisasi: totalTargetOrganisasi,
+totalTerkumpulRekap: totalTerkumpulRekap,
+avgCapaianPct: avgCapaianPct,
 programName: programName,
 activeForms: listForms
 };
 };
-/* Render Status Aktif & Label Ringkas Mobile Bottom Navigation Bar (5 Menu Simetris — Ungu Gradasi Biru Navy) */
 window.getMobileBottomNavShortLabel = function(key, shortDef) {
 const custom = (window.state && window.state.menuLabels && window.state.menuLabels[key]) ? String(window.state.menuLabels[key]).trim() : '';
 if (!custom) return shortDef;
@@ -9198,7 +9117,6 @@ mobBerandaLabel.className = isAct
 : 'mq-bnb-label font-semibold text-slate-500 mt-1 transition-colors duration-200 motion-reduce:transition-none';
 }
 };
-/* Kunci Anti-Zoom Mobile (< 768px) & Proteksi Keyboard Virtual (Idempotent — Lintas Android/iPhone/WebView) */
 window.setMobileVirtualKeyboardState = function(isOpen) {
 if (typeof document === 'undefined' || !document.body || !document.body.classList) return;
 const isMob = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -9503,10 +9421,6 @@ if (typeof window.scrollTo === 'function') {
 window.scrollTo({ top: savedScroll, behavior: savedScroll > 0 ? 'auto' : 'smooth' });
 }
 };
-/* ==========================================================================
-UTILITAS TERPADU: CASH CHECK, MEMBER RESOLVER, TAGIHAN AKTIF BERANDA,
-& AUTO REMOVE BACKGROUND TTD (HTML5 CANVAS MURNI 100% CLIENT-SIDE)
-========================================================================== */
 window.isCashPaymentMethod = function(val) {
 const s = String(val || '').trim().toLowerCase();
 return s === 'cash' || s === 'tunai' || s.indexOf('cash') !== -1 || s.indexOf('tunai') !== -1;
@@ -9616,7 +9530,6 @@ jumlahBelumLunas: jumlahBelumLunas,
 persenLunas: persenLunas
 };
 };
-/* Helper Perhitungan Biaya Safari Pribadi (Target Role Tabungan - Pembayaran Terverifikasi) */
 window.computeMyBiayaSafariSummary = function() {
 const safeNum = function(val) {
 if (typeof val === 'number') return (isFinite(val) && val > 0) ? Math.floor(val) : 0;
@@ -9746,12 +9659,6 @@ persenTerbayar: persenTerbayar,
 isLunas: isLunas
 };
 };
-/* ==========================================================================
-UTILITAS TERPADU PENGHAPUS BACKGROUND TTD & STEMPEL (HTML5 CANVAS MURNI)
-- Background terang/putih -> alpha = 0 (100% transparan, BUKAN kotak hitam)
-- Data lama ber-kotak hitam di pojok -> dibersihkan aman via edge flood-fill
-- Warna tinta TTD & stempel dipertahankan + soft-edge alpha + auto-trim PNG
-========================================================================== */
 window.processTransparentAsset = function(source, opts) {
 const options = Object.assign({
 mode: 'ttd', // 'ttd' | 'stempel'
@@ -9984,7 +9891,6 @@ reader.readAsDataURL(source);
 window.removeSignatureBackground = function(file, opts) {
 return window.processTransparentAsset(file, Object.assign({ mode: 'ttd', maxWidth: 640, padding: 8 }, opts || {}));
 };
-/* Update Tanggal Topbar & Seluruh Layar Real-Time WIB (Format Ganda Masehi / Hijriyyah Selalu Bersamaan) */
 window.updateTopbarDate = function() {
 const now = window.getServerNowDate ? window.getServerNowDate() : new Date();
 const dualFull = window.formatDualDateWIB(now, true);
@@ -10022,12 +9928,6 @@ window.refreshAllRealtimeDates();
 }
 }, 1000);
 };
-/* ==========================================================================
-KONTRAK 10 MODUL AKTIF + 5 MENU DEV (100% DATA LIVE GAS, ZERO DUMMY)
-========================================================================== */
-/* --------------------------------------------------------------------------
-MODUL 1: BERANDA (RENDERBERANDA)
--------------------------------------------------------------------------- */
 window.renderBeranda = function() {
 const user = window.state.currentUser || {};
 const kpi = window.state.kpi || {};
@@ -10331,7 +10231,6 @@ if (typeof window.ensureBerandaPerpustakaanPrefetch === 'function') window.ensur
 if (typeof window.renderDesktopTopActionBar === 'function') window.renderDesktopTopActionBar();
 if (canShowKpi) window.renderCashflowChart();
 };
-/* Helper Render Chart.js Arus Kas Dinamis */
 window.renderCashflowChart = function() {
 const ctx = document.getElementById('cashflowChart');
 if (!ctx) return;
@@ -10391,9 +10290,6 @@ ticks: { callback: function(val) { return window.formatRupiah(val); } }
 console.warn('Chart render notice:', e);
 }
 };
-/* --------------------------------------------------------------------------
-MODUL 2: PEMBAYARAN (RENDERPEMBAYARAN — DENGAN PAYMENT GUARD)
--------------------------------------------------------------------------- */
 window.renderPembayaran = function() {
 const user = (window.state && window.state.currentUser) || {};
 const myIdLow = String(user.id_anggota || '').trim().toLowerCase();
@@ -10687,9 +10583,6 @@ html += window.renderMulazammahUserSectionHtml();
 }
 document.getElementById('app-main').innerHTML = html;
 };
-/* --------------------------------------------------------------------------
-MODUL 3: RIWAYAT (RENDERRIWAYAT — GROUPING KATEGORI / PROGRAM + ACCORDION)
--------------------------------------------------------------------------- */
 window.renderRiwayat = function() {
 const riwayat = window.state.riwayatPribadi || [];
 const pageTitle = window.getMenuLabel ? window.getMenuLabel('riwayat', 'Riwayat') : 'Riwayat';
@@ -10865,9 +10758,6 @@ html += `</div>`;
 }
 document.getElementById('app-main').innerHTML = html;
 };
-/* --------------------------------------------------------------------------
-MODUL 4: AKUN (RENDERAKUN — IDENTITAS LENGKAP & PRIVASI SUPERADMIN)
--------------------------------------------------------------------------- */
 window.renderAkun = function() {
 const user = window.state.currentUser || {};
 const isSuper = window.isSA(user.role);
@@ -10999,9 +10889,6 @@ Keamanan Akun &amp; Password
 `;
 document.getElementById('app-main').innerHTML = html;
 };
-/* --------------------------------------------------------------------------
-MODUL 5: KEANGGOTAAN (NO. KTA OPSHID + FILTER TERPADU & JUMLAH JK DINAMIS)
--------------------------------------------------------------------------- */
 window.getKeanggotaanFilterData = function() {
 const rawList = window.getRealMembersList
 ? window.getRealMembersList()
@@ -11450,14 +11337,10 @@ ${window.buildKeanggotaanListHtml()}
 `;
 document.getElementById('app-main').innerHTML = html;
 };
-/* Switch View Mode Keanggotaan (Desktop) */
 window.switchKeanggotaanView = function(mode) {
 window.state.keanggotaanViewMode = mode;
 window.renderKeanggotaan();
 };
-/* --------------------------------------------------------------------------
-MODUL 6: KEUANGAN (RENDERKEUANGAN — TANGGAL GANDA HIJRIYYAH)
--------------------------------------------------------------------------- */
 window.renderKeuangan = function() {
 const isKasSubTab = window.state.keuanganSubTab === 'kas';
 const listKas = window.state.keuangan || [];
@@ -12072,27 +11955,24 @@ window.switchKeuanganSubTab = function(tab) {
 window.state.keuanganSubTab = tab;
 window.renderKeuangan();
 };
-/* --------------------------------------------------------------------------
-MODUL 7: PEMBAYARAN SAFARI (RENDERTABUNGAN — TANGGAL GANDA HIJRIYYAH)
--------------------------------------------------------------------------- */
 window.renderTabungan = function() {
 const listMutasi = window.state.tabunganSafari || [];
 const subTab = window.state.tabunganSubTab || 'rekap';
 const filterPil = window.state.tabunganFilterPil || 'semua';
-const kpi = window.state.kpi || {};
-let totalTerkumpul = 0;
-listMutasi.forEach(m => {
-const nom = Number(m.nominal) || 0;
-if (m.tipe === 'Setoran' || m.tipe === 'Masuk') totalTerkumpul += nom;
-else if (m.tipe === 'Penarikan' || m.tipe === 'Keluar') totalTerkumpul -= nom;
-});
+const viewMode = window.state.tabunganViewMode || 'grouped';
+const genderPil = window.state.tabunganGenderFilter || 'all';
+const billingAll = window.computeTabunganUserBilling
+? window.computeTabunganUserBilling()
+: { rows: [], kurangList: [], targetPerUser: 1000000, totalTargetOrganisasi: 0, totalTerkumpulRekap: 0, avgCapaianPct: 0, programName: 'Pembayaran Safari', activeForms: [] };
+const totalTerkumpul = billingAll.totalTerkumpulRekap || 0;
+const totalTargetOrg = billingAll.totalTargetOrganisasi || 0;
+const avgCapaian = billingAll.avgCapaianPct || 0;
 const antreanApproval = (window.state.pengajuanBayar || []).filter(p => {
 if (!p) return false;
 const mod = String(p.modul || '').trim().toLowerCase();
 const st = String(p.status || '').trim().toLowerCase();
 return mod.indexOf('tabungan') !== -1 && (st === 'menunggu verifikasi' || st === 'pending');
 });
-const anggotaList = window.getRealMembersList ? window.getRealMembersList() : (window.state.anggota || []).filter(u => !(window.isSuperAdminUser && window.isSuperAdminUser(u)));
 let html = `
 <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div>
@@ -12127,15 +12007,15 @@ Total: ${window.formatRupiah(totalTerkumpul)}
 </div>
 <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 min-w-0">
 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block truncate">Target Organisasi</span>
-<h3 class="text-sm sm:text-xl font-extrabold text-slate-900 mt-1 break-words">${window.formatRupiah(kpi.targetTabungan || 0)}</h3>
-<p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 truncate">Target safari periode ini</p>
+<h3 id="kpi-safari-target-org" class="text-sm sm:text-xl font-extrabold text-slate-900 mt-1 break-words">${window.formatRupiah(totalTargetOrg)}</h3>
+<p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 truncate">Akumulasi biaya ${(billingAll.rows || []).length} anggota aktif</p>
 </div>
 <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 min-w-0 flex sm:block items-center justify-between gap-2">
 <div>
 <span class="text-[11px] sm:text-xs font-semibold text-slate-500">Rata-Rata Capaian</span>
 <p class="text-[10px] sm:text-[11px] text-slate-400 sm:hidden">Progres pencapaian target safari</p>
 </div>
-<h3 class="text-lg sm:text-xl font-extrabold text-emerald-600 sm:mt-1">${kpi.targetTabungan > 0 ? Math.round((totalTerkumpul / kpi.targetTabungan) * 100) : 0}%</h3>
+<h3 id="kpi-safari-avg-capaian" class="text-lg sm:text-xl font-extrabold text-emerald-600 sm:mt-1">${avgCapaian}%</h3>
 <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Progres pencapaian target safari</p>
 </div>
 </div>
@@ -12156,10 +12036,9 @@ ${antreanApproval.length > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px
 </div>
 `;
 if (subTab === 'rekap') {
-const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { rows: [], kurangList: [], targetPerUser: 1000000, programName: 'Pembayaran Safari', activeForms: [] };
+const billing = billingAll;
 const rekapAnggota = billing.rows || [];
 const kurangList = billing.kurangList || [];
-const safariForms = billing.activeForms || [];
 const countSemua = rekapAnggota.length;
 const countLunas = rekapAnggota.filter(r => r.isLunas).length;
 const countBelum = rekapAnggota.filter(r => !r.isLunas).length;
@@ -12172,13 +12051,10 @@ const tagihSearchDisplay = selectedTagihObj
 ? (String(selectedTagihObj.nama_lengkap || '').trim() + ' (' + String(selectedTagihObj.id_anggota || '').trim() + ')')
 : String((window.state && window.state.tabunganTagihSearchText) || '');
 const filteredList = typeof window.filterTabunganRekapRows === 'function'
-? window.filterTabunganRekapRows(rekapAnggota, filterPil, rekapQuery)
-: rekapAnggota.filter(r => (filterPil === 'lunas' ? r.isLunas : (filterPil === 'belum' ? !r.isLunas : true)));
-const rekapRowsHtml = typeof window.buildTabunganRekapRowsHtml === 'function'
-? window.buildTabunganRekapRowsHtml(filteredList, rekapQuery)
-: '';
-const rekapMobileCardsHtml = typeof window.buildTabunganRekapMobileCardsHtml === 'function'
-? window.buildTabunganRekapMobileCardsHtml(filteredList, rekapQuery)
+? window.filterTabunganRekapRows(rekapAnggota, filterPil, rekapQuery, genderPil)
+: rekapAnggota;
+const rekapContentHtml = typeof window.buildTabunganRekapContentHtml === 'function'
+? window.buildTabunganRekapContentHtml(filteredList, viewMode, rekapQuery)
 : '';
 html += `
 <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 mb-5 space-y-4">
@@ -12244,23 +12120,30 @@ ${kurangList.map(k => `
 </div>
 </div>
 </div>
-<div class="mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-<button onclick="window.filterTabunganRekap('semua')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'semua' ? 'bg-blue-900 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
-Semua (${countSemua})
-</button>
-<button onclick="window.filterTabunganRekap('lunas')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'lunas' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
-Lunas 100% (${countLunas})
-</button>
-<button onclick="window.filterTabunganRekap('belum')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'belum' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
-Belum Lunas (${countBelum})
-</button>
+<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-1.5">
+<div id="tabungan-view-mode-switch" class="inline-flex items-center p-0.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+<button type="button" id="btn-safari-mode-grouped" onclick="window.setTabunganViewMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${viewMode !== 'all' ? 'mq-grad-purple-navy text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50'}">Per Kelompok</button>
+<button type="button" id="btn-safari-mode-all" onclick="window.setTabunganViewMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${viewMode === 'all' ? 'mq-grad-purple-navy text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50'}">Semua Daftar</button>
+</div>
+<div id="tabungan-gender-filter-pills" class="inline-flex items-center p-0.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+<button type="button" id="btn-safari-gender-all" onclick="window.setTabunganGenderFilter('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${genderPil === 'all' ? 'bg-slate-800 text-white' : 'text-slate-600 hover:bg-slate-50'}">Semua</button>
+<button type="button" id="btn-safari-gender-putra" onclick="window.setTabunganGenderFilter('putra')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${genderPil === 'putra' ? 'bg-[#000080] text-white' : 'text-[#000080] hover:bg-blue-50'}">Putra</button>
+<button type="button" id="btn-safari-gender-putri" onclick="window.setTabunganGenderFilter('putri')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${genderPil === 'putri' ? 'bg-[#581C87] text-white' : 'text-[#581C87] hover:bg-purple-50'}">Putri</button>
+</div>
+</div>
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+<button onclick="window.filterTabunganRekap('semua')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'semua' ? 'bg-blue-900 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">Semua (${countSemua})</button>
+<button onclick="window.filterTabunganRekap('lunas')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'lunas' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">Lunas 100% (${countLunas})</button>
+<button onclick="window.filterTabunganRekap('belum')" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${filterPil === 'belum' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">Belum Lunas (${countBelum})</button>
+</div>
 </div>
 <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 <div class="relative w-full sm:max-w-md min-w-0">
 <span class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
 <i class="fas fa-search text-xs"></i>
 </span>
-<input type="text" id="tabungan-rekap-search" value="${window.escapeHtml(rekapQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari No. KTA atau nama anggota..." oninput="window.onTabunganRekapSearch(this.value)" class="w-full pl-9 pr-9 py-2.5 bg-white border border-slate-200 rounded-2xl text-base sm:text-xs font-semibold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-500 transition-all">
+<input type="text" id="tabungan-rekap-search" value="${window.escapeHtml(rekapQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari nama, No. KTA, No. KTM, atau kelompok..." oninput="window.onTabunganRekapSearch(this.value)" class="w-full pl-9 pr-9 py-2.5 bg-white border border-slate-200 rounded-2xl text-base sm:text-xs font-semibold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-500 transition-all">
 <button type="button" id="btn-clear-tabungan-rekap-search" onclick="window.clearTabunganRekapSearch()" aria-label="Reset pencarian" class="${rekapQuery.trim() ? '' : 'hidden'} absolute inset-y-0 right-0 pr-3 pl-1 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
 <span class="w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs font-bold">&times;</span>
 </button>
@@ -12269,28 +12152,8 @@ Belum Lunas (${countBelum})
 Menampilkan <strong class="text-slate-800">${filteredList.length}</strong> anggota
 </div>
 </div>
-<div id="tabungan-rekap-mobile-cards" class="md:hidden space-y-2.5 mb-4">
-${rekapMobileCardsHtml}
-</div>
-<div class="hidden md:block bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left text-xs">
-<thead class="bg-slate-50/80 border-b border-slate-200/80 text-slate-600 font-bold uppercase tracking-wider">
-<tr>
-<th class="py-3.5 px-4">KTA / Anggota</th>
-<th class="py-3.5 px-4 text-right">Target</th>
-<th class="py-3.5 px-4 text-right">Terbayar</th>
-<th class="py-3.5 px-4 text-right">Kurangnya</th>
-<th class="py-3.5 px-4 text-center">Progres</th>
-<th class="py-3.5 px-4 text-center">Status</th>
-<th class="py-3.5 px-4 text-right">Aksi</th>
-</tr>
-</thead>
-<tbody id="tabungan-rekap-tbody" class="divide-y divide-slate-100 text-slate-700">
-${rekapRowsHtml}
-</tbody>
-</table>
-</div>
+<div id="tabungan-rekap-content-wrap" class="space-y-4">
+${rekapContentHtml}
 </div>
 `;
 } else if (subTab === 'approval') {
@@ -12565,30 +12428,34 @@ window.filterTabunganRekap = function(f) {
 window.state.tabunganFilterPil = f;
 window.renderTabungan();
 };
+window.setTabunganViewMode = function(mode) {
+window.state.tabunganViewMode = mode === 'all' ? 'all' : 'grouped';
+window.renderTabungan();
+};
+window.setTabunganGenderFilter = function(g) {
+window.state.tabunganGenderFilter = (g === 'putra' || g === 'putri') ? g : 'all';
+window.renderTabungan();
+};
 window.matchesTabunganMemberQuery = function(item, rawQuery) {
 const q = String(rawQuery || '').trim().toLowerCase();
 if (!q) return true;
 if (!item || typeof item !== 'object') return false;
-const idStr = String(item.id_anggota || '').trim().toLowerCase();
-const namaStr = String(item.nama_lengkap || item.nama || '').trim().toLowerCase();
-const ktaOpshid = String(item.no_kta_opshid || item.no_kta || '').trim().toLowerCase();
-if (idStr.indexOf(q) !== -1 || namaStr.indexOf(q) !== -1 || (ktaOpshid && ktaOpshid.indexOf(q) !== -1)) {
-return true;
-}
-if (typeof window.resolveMemberDisplayInfo === 'function') {
-const info = window.resolveMemberDisplayInfo(item.id_anggota, item.nama_lengkap);
-const infoKta = String(info.kta || '').trim().toLowerCase();
-const infoNama = String(info.nama || '').trim().toLowerCase();
-if (infoKta.indexOf(q) !== -1 || infoNama.indexOf(q) !== -1) return true;
-}
-return false;
+const hay = [
+item.id_anggota, item.nama_lengkap, item.nama,
+item.no_kta_display, item.no_kta_opshid, item.no_kta,
+item.no_ktm_display, item.no_ktm, item.kelompok_std, item.kelompok
+].map(v => String(v || '').trim().toLowerCase()).join(' ');
+return hay.indexOf(q) !== -1;
 };
-window.filterTabunganRekapRows = function(rows, filterPil, rawQuery) {
+window.filterTabunganRekapRows = function(rows, filterPil, rawQuery, genderPil) {
 const list = Array.isArray(rows) ? rows : [];
 const pil = String(filterPil || 'semua').trim().toLowerCase();
+const gp = String(genderPil || (window.state && window.state.tabunganGenderFilter) || 'all').trim().toLowerCase();
 return list.filter(r => {
 if (pil === 'lunas' && !r.isLunas) return false;
 if (pil === 'belum' && r.isLunas) return false;
+if (gp === 'putra' && String(r.gender_tag || '').toLowerCase() !== 'putra') return false;
+if (gp === 'putri' && String(r.gender_tag || '').toLowerCase() !== 'putri') return false;
 return window.matchesTabunganMemberQuery(r, rawQuery);
 });
 };
@@ -12598,12 +12465,8 @@ const qTrim = String(rawQuery || '').trim();
 if (list.length === 0) {
 return `
 <div class="bg-white rounded-2xl p-8 text-center border border-slate-200/80 text-slate-400 text-xs space-y-1.5">
-<div class="font-bold text-slate-500">${qTrim ? ('Tidak ditemukan anggota dengan No. KTA atau nama "' + window.escapeHtml(qTrim) + '" pada filter ini.') : 'Tidak ada anggota dalam kriteria ini.'}</div>
-${qTrim ? `
-<button type="button" onclick="window.clearTabunganRekapSearch()" class="mt-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">
-Reset Pencarian
-</button>
-` : ''}
+<div class="font-bold text-slate-500">${qTrim ? ('Tidak ditemukan anggota dengan nama, No. KTA, atau No. KTM "' + window.escapeHtml(qTrim) + '".') : 'Tidak ada anggota dalam kriteria ini.'}</div>
+${qTrim ? '<button type="button" onclick="window.clearTabunganRekapSearch()" class="mt-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">Reset Pencarian</button>' : ''}
 </div>
 `;
 }
@@ -12612,17 +12475,35 @@ const pct = Math.min(100, Math.round((item.terbayar / (item.target || 1)) * 100)
 const photoHtml = typeof window.renderMemberMobileCardPhotoHtml === 'function'
 ? window.renderMemberMobileCardPhotoHtml(item, 'w-10 h-10 rounded-xl')
 : '';
+const ktaTxt = item.no_kta_display || item.no_kta_opshid || item.no_kta || '-';
+const ktmTxt = item.no_ktm_display || item.no_ktm || '-';
+const idEsc = window.escapeHtml(item.id_anggota || '');
+const tabCfgM = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : {};
+const dueM = (!item.isLunas && window.getEffectiveMemberDueInfo) ? window.getEffectiveMemberDueInfo('tabungan', 'TABUNGAN_SAFARI', item.id_anggota, tabCfgM.default_jatuh_tempo || '') : { effectiveDue: '' };
+const canMgrT = window.canManageBillingSchedule ? window.canManageBillingSchedule('tabungan') : false;
+const namaEscM = window.escapeHtml(item.nama_lengkap || '').replace(/'/g, '&#39;');
+const actionsHtml = item.isLunas
+? `<div class="flex items-center justify-end pt-1"><button type="button" onclick="window.openTabunganMemberHistoryModal('${idEsc}')" class="w-full min-h-[38px] px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-[#000080] border border-indigo-200 rounded-full text-xs font-extrabold cursor-pointer"><i class="fas fa-history mr-1"></i>Riwayat Transaksi</button></div>`
+: `
+${dueM.effectiveDue ? `<div class="text-[10px] font-bold ${dueM.isOverdue && item.kurang > 0 ? 'text-rose-600' : 'text-indigo-700'}"><i class="fas fa-calendar-alt mr-1"></i>Tempo: ${window.escapeHtml(dueM.effectiveDue)}${dueM.isCustom ? ' (Khusus)' : ''}</div>` : ''}
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<button type="button" onclick="window.openModalSetorTabungan('${idEsc}')" class="flex-1 min-h-[38px] px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold cursor-pointer">+ Setor</button>
+<button type="button" onclick="window.openTabunganMemberHistoryModal('${idEsc}')" title="Riwayat Transaksi" class="min-h-[38px] px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fas fa-history"></i></button>
+${canMgrT ? `<button type="button" onclick="window.openCustomDueDateModal('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${idEsc}','${namaEscM}','${window.escapeHtml(tabCfgM.default_jatuh_tempo || '')}')" title="Atur Jatuh Tempo Khusus" class="min-h-[38px] px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fas fa-calendar-alt"></i></button>` : ''}
+${item.kurang > 0 && canMgrT ? `<button type="button" onclick="window.kirimPengingatManualSekarang('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${idEsc}','${namaEscM}',${Number(item.kurang || 0)},'${window.escapeHtml(dueM.effectiveDue || '')}')" class="flex-1 min-h-[38px] px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fas fa-bell mr-1"></i>Kirim Pengingat</button>` : ''}
+</div>
+`;
 return `
-<div data-tabungan-rekap-mobile-card="${window.escapeHtml(item.id_anggota)}" class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs space-y-2.5">
-<div class="flex items-center justify-between gap-2.5 min-w-0">
+<div data-tabungan-rekap-mobile-card="${idEsc}" class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs space-y-2.5 min-w-0">
+<div class="flex items-start justify-between gap-2 min-w-0">
 <div class="flex items-center ${photoHtml ? 'gap-2.5 ' : ''}min-w-0 flex-1">
 ${photoHtml}
 <div class="min-w-0 flex-1">
-<div class="font-extrabold text-slate-900 text-xs truncate">${window.escapeHtml(item.nama_lengkap)}</div>
-<div class="text-[10px] font-mono text-slate-500 truncate">${window.escapeHtml(item.no_kta_opshid || item.no_kta || item.id_anggota)}</div>
+<div class="font-extrabold text-slate-900 text-xs min-w-0 break-words leading-snug">${window.escapeHtml(item.nama_lengkap)}</div>
+<div class="text-[10px] font-mono text-slate-500 min-w-0 break-words leading-snug mt-0.5">No. KTA: ${window.escapeHtml(ktaTxt)} &bull; No. KTM: ${window.escapeHtml(ktmTxt)}</div>
 </div>
 </div>
-<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${item.isLunas ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+<span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.isLunas ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
 ${item.isLunas ? 'Lunas 100%' : pct + '%'}
 </span>
 </div>
@@ -12630,25 +12511,11 @@ ${item.isLunas ? 'Lunas 100%' : pct + '%'}
 <div class="${item.isLunas ? 'bg-emerald-500' : 'mq-grad-purple-navy'} h-full rounded-full" style="width: ${pct}%"></div>
 </div>
 <div class="grid grid-cols-3 gap-1.5 text-[10px] bg-slate-50 rounded-xl p-2 border border-slate-100">
-<div><div class="text-slate-400">Target</div><div class="font-bold text-slate-700 truncate">${window.formatRupiah(item.target)}</div></div>
-<div><div class="text-slate-400">Terbayar</div><div class="font-extrabold text-blue-900 truncate">${window.formatRupiah(item.terbayar)}</div></div>
-<div><div class="text-slate-400">Kurang</div><div class="font-extrabold truncate ${item.kurang > 0 ? 'text-rose-600' : 'text-emerald-600'}">${window.formatRupiah(item.kurang)}</div></div>
+<div class="min-w-0"><div class="text-slate-400">Target</div><div class="font-bold text-slate-700 truncate">${window.formatRupiah(item.target)}</div></div>
+<div class="min-w-0"><div class="text-slate-400">Terbayar</div><div class="font-extrabold text-blue-900 truncate">${window.formatRupiah(item.terbayar)}</div></div>
+<div class="min-w-0"><div class="text-slate-400">Kurang</div><div class="font-extrabold truncate ${item.kurang > 0 ? 'text-rose-600' : 'text-emerald-600'}">${window.formatRupiah(item.kurang)}</div></div>
 </div>
-${(() => {
-const tabCfgM = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : {};
-const dueM = window.getEffectiveMemberDueInfo ? window.getEffectiveMemberDueInfo('tabungan', 'TABUNGAN_SAFARI', item.id_anggota, tabCfgM.default_jatuh_tempo || '') : { effectiveDue: '' };
-const canMgrT = window.canManageBillingSchedule ? window.canManageBillingSchedule('tabungan') : false;
-const dueBadgeM = dueM.effectiveDue ? `<div class="text-[10px] font-bold ${dueM.isOverdue && item.kurang > 0 ? 'text-rose-600' : 'text-indigo-700'}"><i class="fas fa-calendar-alt mr-1"></i>Tempo: ${window.escapeHtml(dueM.effectiveDue)}${dueM.isCustom ? ' (Khusus)' : ''}</div>` : '';
-const namaEscM = window.escapeHtml(item.nama_lengkap || '').replace(/'/g, '&#39;');
-return `
-${dueBadgeM}
-<div class="flex flex-wrap items-center gap-1.5 pt-1">
-<button type="button" onclick="window.openModalSetorTabungan('${window.escapeHtml(item.id_anggota)}')" class="flex-1 min-h-[38px] px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold cursor-pointer">+ Setor</button>
-${canMgrT ? `<button type="button" onclick="window.openCustomDueDateModal('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${window.escapeHtml(item.id_anggota)}','${namaEscM}','${window.escapeHtml(tabCfgM.default_jatuh_tempo || '')}')" title="Atur Jatuh Tempo Khusus" class="min-h-[38px] px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fas fa-calendar-alt"></i></button>` : ''}
-${item.kurang > 0 && canMgrT ? `<button type="button" onclick="window.kirimPengingatManualSekarang('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${window.escapeHtml(item.id_anggota)}','${namaEscM}',${Number(item.kurang || 0)},'${window.escapeHtml(dueM.effectiveDue || '')}')" class="flex-1 min-h-[38px] px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fas fa-bell mr-1"></i>Kirim Pengingat</button>` : ''}
-</div>
-`;
-})()}
+${actionsHtml}
 </div>
 `;
 }).join('');
@@ -12662,16 +12529,8 @@ return `
 <td colspan="7" class="py-10 px-4 text-center text-slate-400">
 <div class="flex flex-col items-center gap-2">
 <i class="fas fa-search text-slate-300 text-lg"></i>
-<p class="text-xs font-semibold text-slate-500">
-${qTrim
-? ('Tidak ditemukan anggota dengan No. KTA atau nama "' + window.escapeHtml(qTrim) + '" pada filter ini.')
-: 'Tidak ada anggota dalam kriteria ini.'}
-</p>
-${qTrim ? `
-<button type="button" onclick="window.clearTabunganRekapSearch()" class="mt-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">
-Reset Pencarian
-</button>
-` : ''}
+<p class="text-xs font-semibold text-slate-500">${qTrim ? ('Tidak ditemukan anggota "' + window.escapeHtml(qTrim) + '" pada filter ini.') : 'Tidak ada anggota dalam kriteria ini.'}</p>
+${qTrim ? '<button type="button" onclick="window.clearTabunganRekapSearch()" class="mt-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">Reset Pencarian</button>' : ''}
 </div>
 </td>
 </tr>
@@ -12680,14 +12539,32 @@ Reset Pencarian
 return list.map(item => {
 const pct = Math.min(100, Math.round((item.terbayar / (item.target || 1)) * 100));
 const masterFoto = typeof window.getFotoAnggotaKeanggotaan === 'function' ? window.getFotoAnggotaKeanggotaan(item) : '';
+const ktaTxt = item.no_kta_display || item.no_kta_opshid || item.no_kta || '-';
+const ktmTxt = item.no_ktm_display || item.no_ktm || '-';
+const idEsc = window.escapeHtml(item.id_anggota || '');
+const tabCfgA = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : {};
+const dueA = (!item.isLunas && window.getEffectiveMemberDueInfo) ? window.getEffectiveMemberDueInfo('tabungan', 'TABUNGAN_SAFARI', item.id_anggota, tabCfgA.default_jatuh_tempo || '') : { effectiveDue: '' };
+const canMgrA = window.canManageBillingSchedule ? window.canManageBillingSchedule('tabungan') : false;
+const namaEscA = window.escapeHtml(item.nama_lengkap || '').replace(/'/g, '&#39;');
+const statusCellHtml = item.isLunas
+? '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Lunas 100%</span>'
+: `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Lunas</span>${dueA.effectiveDue ? `<div class="text-[10px] font-bold mt-1 ${dueA.isOverdue ? 'text-rose-600' : 'text-indigo-700'}"><i class="fas fa-calendar-alt mr-0.5"></i>${window.escapeHtml(dueA.effectiveDue)}${dueA.isCustom ? ' • Khusus' : ''}</div>` : ''}`;
+const actionCellHtml = item.isLunas
+? `<button type="button" onclick="window.openTabunganMemberHistoryModal('${idEsc}')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-[#000080] border border-indigo-200 rounded-full text-xs font-extrabold transition-all cursor-pointer"><i class="fas fa-history mr-1"></i>Riwayat Transaksi</button>`
+: `
+<button onclick="window.openModalSetorTabungan('${idEsc}')" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold transition-all cursor-pointer">+ Setor</button>
+<button type="button" onclick="window.openTabunganMemberHistoryModal('${idEsc}')" title="Riwayat Transaksi" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all cursor-pointer"><i class="fas fa-history"></i></button>
+${canMgrA ? `<button type="button" onclick="window.openCustomDueDateModal('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${idEsc}','${namaEscA}','${window.escapeHtml(tabCfgA.default_jatuh_tempo || '')}')" title="Atur Jatuh Tempo Khusus" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold transition-all cursor-pointer"><i class="fas fa-calendar-alt"></i></button>` : ''}
+${item.kurang > 0 && canMgrA ? `<button type="button" onclick="window.kirimPengingatManualSekarang('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${idEsc}','${namaEscA}',${Number(item.kurang || 0)},'${window.escapeHtml(dueA.effectiveDue || '')}')" title="Kirim Pengingat Sekarang" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition-all cursor-pointer"><i class="fas fa-bell mr-1"></i>Kirim Pengingat</button>` : ''}
+`;
 return `
 <tr class="hover:bg-slate-50/50 transition-all">
-<td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
-<div class="flex items-center gap-2">
-${window.renderAvatarHtml(masterFoto, item.nama_lengkap, 'w-8 h-[42px] rounded-lg', 'border border-slate-200/80 shadow-xs')}
-<div>
-<div class="text-blue-900">${window.escapeHtml(item.id_anggota)}</div>
-<div class="text-[10px] text-slate-500 font-normal">${window.escapeHtml(item.nama_lengkap)}</div>
+<td class="py-3.5 px-4 font-bold text-slate-900">
+<div class="flex items-center gap-2.5 min-w-0">
+${window.renderAvatarHtml(masterFoto, item.nama_lengkap, 'w-8 h-[42px] rounded-lg shrink-0', 'border border-slate-200/80 shadow-xs')}
+<div class="min-w-0">
+<div class="font-extrabold text-slate-900 leading-snug break-words">${window.escapeHtml(item.nama_lengkap)}</div>
+<div class="text-[10.5px] text-slate-500 font-mono font-normal break-words">No. KTA: ${window.escapeHtml(ktaTxt)} &bull; No. KTM: ${window.escapeHtml(ktmTxt)}</div>
 </div>
 </div>
 </td>
@@ -12700,30 +12577,102 @@ ${window.renderAvatarHtml(masterFoto, item.nama_lengkap, 'w-8 h-[42px] rounded-l
 </div>
 <span class="text-[10px] text-slate-400 mt-0.5 block">${pct}%</span>
 </td>
-<td class="py-3.5 px-4 text-center whitespace-nowrap">
-${(() => {
-const tabCfgD = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : {};
-const dueD = window.getEffectiveMemberDueInfo ? window.getEffectiveMemberDueInfo('tabungan', 'TABUNGAN_SAFARI', item.id_anggota, tabCfgD.default_jatuh_tempo || '') : { effectiveDue: '' };
-return `
-<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${item.isLunas ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${item.isLunas ? 'Lunas 100%' : 'Belum Lunas'}</span>
-${dueD.effectiveDue ? `<div class="text-[10px] font-bold mt-1 ${dueD.isOverdue && !item.isLunas ? 'text-rose-600' : 'text-indigo-700'}"><i class="fas fa-calendar-alt mr-0.5"></i>${window.escapeHtml(dueD.effectiveDue)}${dueD.isCustom ? ' • Khusus' : ''}</div>` : ''}
-`;
-})()}
-</td>
-<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-${(() => {
-const tabCfgA = window.getEffectiveTabunganConfig ? window.getEffectiveTabunganConfig() : {};
-const dueA = window.getEffectiveMemberDueInfo ? window.getEffectiveMemberDueInfo('tabungan', 'TABUNGAN_SAFARI', item.id_anggota, tabCfgA.default_jatuh_tempo || '') : { effectiveDue: '' };
-const canMgrA = window.canManageBillingSchedule ? window.canManageBillingSchedule('tabungan') : false;
-const namaEscA = window.escapeHtml(item.nama_lengkap || '').replace(/'/g, '&#39;');
-return `
-<button onclick="window.openModalSetorTabungan('${window.escapeHtml(item.id_anggota)}')" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold transition-all cursor-pointer">+ Setor</button>
-${canMgrA ? `<button type="button" onclick="window.openCustomDueDateModal('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${window.escapeHtml(item.id_anggota)}','${namaEscA}','${window.escapeHtml(tabCfgA.default_jatuh_tempo || '')}')" title="Atur Jatuh Tempo Khusus" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold transition-all cursor-pointer"><i class="fas fa-calendar-alt"></i></button>` : ''}
-${item.kurang > 0 && canMgrA ? `<button type="button" onclick="window.kirimPengingatManualSekarang('tabungan','TABUNGAN_SAFARI','Pembayaran Safari','${window.escapeHtml(item.id_anggota)}','${namaEscA}',${Number(item.kurang || 0)},'${window.escapeHtml(dueA.effectiveDue || '')}')" title="Kirim Pengingat Sekarang" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition-all cursor-pointer"><i class="fas fa-bell mr-1"></i>Kirim Pengingat</button>` : ''}
-`;
-})()}
-</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">${statusCellHtml}</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">${actionCellHtml}</td>
 </tr>
+`;
+}).join('');
+};
+window.buildTabunganRekapContentHtml = function(filteredList, viewMode, rawQuery) {
+const list = Array.isArray(filteredList) ? filteredList : [];
+const renderTableShell = function(rowsHtml) {
+return `
+<div class="hidden md:block bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/80 border-b border-slate-200/80 text-slate-600 font-bold uppercase tracking-wider">
+<tr>
+<th class="py-3.5 px-4">NAMA ANGGOTA</th>
+<th class="py-3.5 px-4 text-right">Target</th>
+<th class="py-3.5 px-4 text-right">Terbayar</th>
+<th class="py-3.5 px-4 text-right">Kurangnya</th>
+<th class="py-3.5 px-4 text-center">Progres</th>
+<th class="py-3.5 px-4 text-center">Status</th>
+<th class="py-3.5 px-4 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">${rowsHtml}</tbody>
+</table>
+</div>
+</div>
+`;
+};
+if (viewMode === 'all' || list.length === 0) {
+return '<div id="tabungan-rekap-mobile-cards" class="md:hidden space-y-2.5 mb-4">' + window.buildTabunganRekapMobileCardsHtml(list, rawQuery) + '</div>' +
+renderTableShell(window.buildTabunganRekapRowsHtml(list, rawQuery));
+}
+const grpMap = {};
+const grpKeys = [];
+list.forEach(item => {
+const label = item.kelompok_std || 'Belum Dikelompokkan (Putra)';
+const k = label.toLowerCase();
+if (!grpMap[k]) {
+grpMap[k] = { label: label, genderTag: item.gender_tag || (label.toLowerCase().indexOf('putri') !== -1 ? 'Putri' : 'Putra'), items: [] };
+grpKeys.push(k);
+}
+grpMap[k].items.push(item);
+});
+grpKeys.sort((ka, kb) => {
+const la = grpMap[ka].label, lb = grpMap[kb].label;
+const aUn = la.toLowerCase().startsWith('belum dikelompokkan');
+const bUn = lb.toLowerCase().startsWith('belum dikelompokkan');
+if (aUn && !bUn) return 1;
+if (!aUn && bUn) return -1;
+if (typeof window.compareKelompokNatural === 'function') return window.compareKelompokNatural(la, lb);
+return la.localeCompare(lb, 'id', { numeric: true, sensitivity: 'base' });
+});
+return grpKeys.map(gk => {
+const grp = grpMap[gk];
+const gTerkumpul = grp.items.reduce((s, r) => s + (Number(r.terbayar) || 0), 0);
+const gBiaya = grp.items.reduce((s, r) => s + (Number(r.target) || 0), 0);
+const gPct = gBiaya > 0 ? Math.round((gTerkumpul / gBiaya) * 100) : 0;
+const gLunas = grp.items.filter(r => r.isLunas).length;
+const isPutri = grp.genderTag === 'Putri';
+const hdrBg = isPutri ? '#581C87' : '#000080';
+const pjNames = typeof window.getGroupPjNamesList === 'function' ? window.getGroupPjNamesList(grp.label) : [];
+const pjTxt = pjNames.length ? ('PJ: ' + pjNames.join(', ')) : 'PJ: Belum Ditentukan';
+return `
+<div data-safari-group-card="${window.escapeHtml(grp.label)}" class="rounded-3xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
+<div style="background:${hdrBg};" class="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2 min-w-0">
+<div class="min-w-0 flex-1">
+<div class="flex flex-wrap items-center gap-1.5 min-w-0">
+<span class="text-sm font-extrabold tracking-tight break-words leading-snug">${window.escapeHtml(grp.label)}</span>
+<span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${isPutri ? 'bg-fuchsia-300/25 border border-fuchsia-200/50 text-fuchsia-100' : 'bg-sky-400/25 border border-sky-200/50 text-sky-100'}">${isPutri ? 'PUTRI' : 'PUTRA'}</span>
+</div>
+<div class="text-[11px] font-medium text-white/85 break-words leading-snug mt-0.5">${window.escapeHtml(pjTxt)}</div>
+</div>
+<div class="text-left sm:text-right min-w-0">
+<div class="text-[11px] sm:text-xs font-extrabold text-white break-words leading-snug">Total Terkumpul: <span class="text-[#FFD700]">${window.formatRupiah(gTerkumpul)}</span> / Total Biaya Safari: ${window.formatRupiah(gBiaya)} (${gPct}%) &bull; ${gLunas}/${grp.items.length} Lunas</div>
+</div>
+</div>
+<div class="p-3 md:hidden space-y-2.5 bg-slate-50/40">${window.buildTabunganRekapMobileCardsHtml(grp.items, rawQuery)}</div>
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-slate-50/80 border-b border-slate-200/80 text-slate-600 font-bold uppercase tracking-wider">
+<tr>
+<th class="py-3 px-4">NAMA ANGGOTA</th>
+<th class="py-3 px-4 text-right">Target</th>
+<th class="py-3 px-4 text-right">Terbayar</th>
+<th class="py-3 px-4 text-right">Kurangnya</th>
+<th class="py-3 px-4 text-center">Progres</th>
+<th class="py-3 px-4 text-center">Status</th>
+<th class="py-3 px-4 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">${window.buildTabunganRekapRowsHtml(grp.items, rawQuery)}</tbody>
+</table>
+</div>
+</div>
 `;
 }).join('');
 };
@@ -12732,16 +12681,14 @@ const q = String(val || '');
 window.state.tabunganRekapSearch = q;
 const clearBtn = document.getElementById('btn-clear-tabungan-rekap-search');
 if (clearBtn) clearBtn.classList.toggle('hidden', !q.trim());
-const tbody = document.getElementById('tabungan-rekap-tbody');
-const mobWrap = document.getElementById('tabungan-rekap-mobile-cards');
-if (!tbody && !mobWrap) return;
+const wrap = document.getElementById('tabungan-rekap-content-wrap');
+if (!wrap) return;
 const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : { rows: [] };
 const filterPil = (window.state && window.state.tabunganFilterPil) || 'semua';
-const filtered = window.filterTabunganRekapRows(billing.rows || [], filterPil, q);
-if (tbody) tbody.innerHTML = window.buildTabunganRekapRowsHtml(filtered, q);
-if (mobWrap && typeof window.buildTabunganRekapMobileCardsHtml === 'function') {
-mobWrap.innerHTML = window.buildTabunganRekapMobileCardsHtml(filtered, q);
-}
+const genderPil = (window.state && window.state.tabunganGenderFilter) || 'all';
+const viewMode = (window.state && window.state.tabunganViewMode) || 'grouped';
+const filtered = window.filterTabunganRekapRows(billing.rows || [], filterPil, q, genderPil);
+wrap.innerHTML = window.buildTabunganRekapContentHtml(filtered, viewMode, q);
 const countEl = document.getElementById('tabungan-rekap-search-count');
 if (countEl) countEl.innerHTML = 'Menampilkan <strong class="text-slate-800">' + filtered.length + '</strong> anggota';
 };
@@ -12869,9 +12816,6 @@ if (wrap && ev && ev.target && wrap.contains(ev.target)) return;
 window.closeTabunganTagihSuggestions();
 });
 };
-/* --------------------------------------------------------------------------
-MODUL 8: FINANCE / MULAZAMAH (KPI 2 BARIS + 2 SUB-TAB + ARUS KAS FINANCE)
--------------------------------------------------------------------------- */
 window.switchFinanceSubTab = function(tab) {
 window.state.financeSubTab = (tab === 'arus_kas' || tab === 'matriks_mulazammah') ? tab : 'program';
 if (typeof window.saveLastActiveRoute === 'function') window.saveLastActiveRoute('finance');
@@ -13422,9 +13366,6 @@ html += `</div>`;
 }
 document.getElementById('app-main').innerHTML = html;
 };
-/* --------------------------------------------------------------------------
-MODUL 9: ARSIP ORGANISASI & PENERBITAN SK (KATEGORISASI, SK SAYA & MOBILE COMPACT)
--------------------------------------------------------------------------- */
 window.buildArsipListContentHtml = function() {
 const allList = Array.isArray(window.state.arsip) ? window.state.arsip : [];
 const filtered = window.getFilteredArsipList ? window.getFilteredArsipList() : allList;
@@ -13697,9 +13638,6 @@ ${window.buildArsipListContentHtml()}
 `;
 document.getElementById('app-main').innerHTML = html;
 };
-/* --------------------------------------------------------------------------
-MODUL 10: PENGATURAN (RENDERPENGATURAN) — KHUSUS SUPERADMIN
--------------------------------------------------------------------------- */
 window.renderPengaturan = function() {
 const user = window.state.currentUser || {};
 const isSuper = window.isSA(user.role);
@@ -15340,11 +15278,6 @@ window.refreshSingleSessionPanelData();
 window.loadLogAktivitasSWR(1, false);
 }
 };
-/* ==========================================================================
-MODUL PRESENSI & TUGAS — ABSENSI SAYA (GEOFENCING GPS + REKAP H/M/B),
-KEGIATAN TANPA BATAS TANGGAL, KONTROL AKTIF/NONAKTIF RBAC,
-MANAJEMEN AGENDA, KATEGORI DINAMIS, LIVE PREVIEW & EKSPOR PDF A4 ALA LAPORAN KAS
-========================================================================== */
 window.DEFAULT_PRESENSI_KATEGORI = [
 { id: 'pertemuan', nama: 'Pertemuan', pakai_batas_waktu: true, tanpa_batas_tanggal: false },
 { id: 'kegiatan', nama: 'Kegiatan', pakai_batas_waktu: false, tanpa_batas_tanggal: true },
@@ -15478,9 +15411,6 @@ judul: 'Setoran Pembayaran Safari: {kegiatan}',
 pesan: '{nama} mengajukan setoran Pembayaran Safari "{kegiatan}" sebesar {nominal}. Mohon segera verifikasi.'
 }
 };
-/* --------------------------------------------------------------------------
-1. GETTER KONFIGURASI, RBAC PRESENSI, STATUS AKTIF/NONAKTIF & GLOBAL GPS
--------------------------------------------------------------------------- */
 window.getPresensiRadiusMeter = function() {
 const raw = window.state && window.state.presensiRadiusMeter;
 const n = Number(raw);
@@ -15510,9 +15440,6 @@ return false;
 }
 return true;
 };
-/* --------------------------------------------------------------------------
-1b. ENGINE POP-UP WAJIB AKTIFKAN LOKASI (GPS) TENGAH LAYAR (SAKELAR SUPERADMIN)
--------------------------------------------------------------------------- */
 window.__globalGpsVerified = false;
 window.__globalGpsChecking = false;
 window.showGlobalGpsLockModal = function(errMsg, showBlockedGuide) {
@@ -15870,9 +15797,6 @@ if (!silent && window.showToast) window.showToast('Gagal memuat data presensi te
 }
 return null;
 };
-/* --------------------------------------------------------------------------
-2. GEOFENCING HAVERSINE, JENDELA WAKTU WIB & FILTER REKAP HARIAN/MINGGUAN/BULANAN
--------------------------------------------------------------------------- */
 window.calcHaversineMeters = function(lat1, lon1, lat2, lon2) {
 const R = 6371000;
 const toRad = function(deg) { return (Number(deg) * Math.PI) / 180; };
@@ -16338,9 +16262,6 @@ if (b.persen !== a.persen) return b.persen - a.persen;
 return a.nama_lengkap.localeCompare(b.nama_lengkap);
 });
 };
-/* --------------------------------------------------------------------------
-3. POP-UP PEMBERITAHUAN SOPAN (OUT OF RADIUS / GPS / STATUS)
--------------------------------------------------------------------------- */
 window.showPresensiAlertPopup = function(title, message, variant) {
 const isWarn = variant !== 'success';
 const iconCls = isWarn ? 'fas fa-map-marker-alt text-amber-600' : 'fas fa-check-circle text-emerald-600';
@@ -16362,9 +16283,6 @@ const html = [
 if (typeof window.openModal === 'function') window.openModal(title, html);
 else if (typeof window.showToast === 'function') window.showToast(message, isWarn ? 'error' : 'success');
 };
-/* --------------------------------------------------------------------------
-4. MENU USER: ABSENSI SAYA (MODERN, TANPA TEKS JARAK & REKAP H/M/B)
--------------------------------------------------------------------------- */
 window.setAbsensiPeriodFilter = function(mode) {
 window.state.absensiPeriodFilter = String(mode || 'semua');
 if (!window.state.absensiPeriodDate) {
@@ -16789,9 +16707,6 @@ resetBtn();
 if (window.showToast) window.showToast((err && err.message) || 'Terjadi kesalahan saat menyimpan presensi.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-5. MANAJEMEN PRESENSI & TUGAS (DESKTOP LIST, DETAIL 'BUKA' + H/M/B, REKAP %)
--------------------------------------------------------------------------- */
 window.togglePresensiAgendaAccordion = function(idSesi) {
 const sid = String(idSesi || '').trim();
 if (!sid) return false;
@@ -17317,9 +17232,6 @@ bodyContent,
 '</div>'
 ].join('\n');
 };
-/* --------------------------------------------------------------------------
-6. MANAJEMEN KATEGORI DINAMIS (TAMBAH, EDIT, HAPUS DENGAN showConfirmModal)
--------------------------------------------------------------------------- */
 window.__presensiKatEditIdx = -1;
 window.openModalKelolaKategoriPresensi = function() {
 if (!window.isPresensiEnabledForUser()) {
@@ -17487,9 +17399,6 @@ window.openModalKelolaKategoriPresensi();
 window.showToast((res && res.message) || 'Gagal menghapus kategori.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-7. FORM PEMBUATAN / EDIT PRESENSI (PERTEMUAN / KEGIATAN TANPA BATAS / TUGAS)
--------------------------------------------------------------------------- */
 window.__presensiFotoTemp = { base64: '', fileName: '', previewUrl: '', hapus: false };
 window.openModalPresensiSesi = function(idSesi) {
 if (!window.isPresensiEnabledForUser()) {
@@ -17921,9 +17830,6 @@ if (window.showToast) window.showToast(res.message || 'Notifikasi Presensi Dibuk
 window.showToast((res && res.message) || 'Gagal mengirim notifikasi presensi.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-8. EKSPOR EXCEL REKAPITULASI & EKSPOR PDF A4 + LIVE PREVIEW WYSIWYG ALA LAPORAN KAS
--------------------------------------------------------------------------- */
 window.exportExcelRekapPresensi = function() {
 if (!window.hasPresensiPerm('ekspor_pdf_excel')) {
 if (window.showToast) window.showToast('Anda tidak memiliki izin mengekspor data presensi.', 'error');
@@ -18200,10 +18106,6 @@ setTimeout(cleanup, 1500);
 }, 120);
 });
 };
-/* --------------------------------------------------------------------------
-8b. LAPORAN MATRIKS PRESENSI KEGIATAN HARIAN (7–31 HARI),
-ON-DEMAND PREVIEW GAMBAR (PNG) VIA CANVAS & EKSPOR PDF A4 LANDSCAPE
--------------------------------------------------------------------------- */
 window.formatHijriDayParts = function(isoDate) {
 const rawFull = (typeof window.toHijriDateStr === 'function' ? window.toHijriDateStr(isoDate) : '') || '';
 const full = rawFull.replace(/\s+A\.?H\.?\b/i, ' H').trim();
@@ -18771,7 +18673,6 @@ XLSX.utils.book_append_sheet(wb, ws, 'Matriks Presensi');
 XLSX.writeFile(wb, 'Matriks_Presensi_MQ12_' + mx.startIso + '_sd_' + mx.endIso + '.xlsx');
 if (window.showToast) window.showToast('File Excel Matriks Presensi berhasil diunduh.', 'success');
 };
-/* HELPER DINAMIS @page LANDSCAPE A4 / F4 (LINTAS CHROME, SAFARI, iOS, FIREFOX) & NAVIGASI HALAMAN */
 window.applyDynamicPrintPageStyle = function(paperSize) {
 if (typeof document === 'undefined' || !document.head || typeof document.createElement !== 'function') return;
 const p = String(paperSize || 'A4').toUpperCase() === 'F4' ? 'F4' : 'A4';
@@ -18826,7 +18727,6 @@ tot > 1 ? ('  <select id="' + pfx + '-jump" aria-label="Loncat ke halaman" oncha
 '</div>'
 ].join('');
 };
-/* HELPER PAGINATION MULTI-HALAMAN LANDSCAPE A4 / F4 (DIPAKAI PRESENSI & MULAZAMMAH) */
 window.buildLandscapeMultiPageSlices = function(totalRows, spec) {
 const s = spec || {};
 const total = Math.max(1, Number(totalRows) || 0);
@@ -18862,7 +18762,6 @@ cursor += maxMidNoClose;
 }
 return pages;
 };
-/* PERENCANA HALAMAN PRESENSI (100% SINKRON ANTARA MODAL PDF, CETAK PDF, & PREVIEW PNG) */
 window.computePresensiPdfPagesPlan = function(overrideCfg, overrideOpts) {
 const opts = overrideOpts || {};
 const cfg = overrideCfg || window.getPresensiPdfConfig();
@@ -19081,7 +18980,6 @@ closeSectionHtml,
 '</section>'
 ].join('\n');
 };
-/* BUILD HTML DOKUMEN LANDSCAPE A4 / F4 MULTI-HALAMAN UNTUK EKSPOR PDF & LIVE PREVIEW SUPERADMIN */
 window.buildPresensiMatriksPdfHtml = function(overrideCfg, overrideOpts) {
 const plan = window.computePresensiPdfPagesPlan(overrideCfg, overrideOpts);
 const opts = plan.opts;
@@ -19201,7 +19099,6 @@ setTimeout(cleanup, 1500);
 }, 120);
 });
 };
-/* ON-DEMAND MULTI-HALAMAN CANVAS PNG RENDERER (HANYA RENDER HALAMAN AKTIF SAAT DIKLIK) */
 window.__lastMatriksPngDataUrl = '';
 window.__lastMatriksPngFileName = 'Matriks_Presensi_MQ12.png';
 window.__presensiPngPager = { pageIndex: 0, totalPages: 1, paperSize: 'A4', pageCache: {} };
@@ -19678,9 +19575,6 @@ a.click();
 document.body.removeChild(a);
 if (window.showToast) window.showToast('Gambar PNG Matriks Presensi berhasil diunduh.', 'success');
 };
-/* --------------------------------------------------------------------------
-9. PENGATURAN SUPERADMIN: SAKELAR GPS, SPLIT-VIEW LIVE PREVIEW PDF & RBAC PRESENSI
--------------------------------------------------------------------------- */
 window.readPresensiPdfFormDraft = function() {
 const prevCfg = window.getPresensiPdfConfig();
 const temp = window.state.presensiTempAssets || {};
@@ -20184,9 +20078,6 @@ if (typeof window.renderPengaturan === 'function') window.renderPengaturan();
 window.showToast((res && res.message) || 'Gagal menyimpan pengaturan presensi.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-10. PENGATURAN SUPERADMIN: CUSTOM TEMPLATE NOTIFIKASI (PRESENSI + TRANSAKSI)
--------------------------------------------------------------------------- */
 window.renderPengaturanCustomNotifHtml = function() {
 const tpls = window.getCustomNotifTemplatesMap();
 const vars = ['{nama}', '{kegiatan}', '{kategori}', '{lokasi}', '{tanggal}', '{batas_waktu}', '{nominal}', '{status}'];
@@ -20277,14 +20168,6 @@ if (window.showToast) window.showToast(res.message || 'Custom Template Notifikas
 window.showToast((res && res.message) || 'Gagal menyimpan template notifikasi.', 'error');
 }
 };
-/* ==========================================================================
-10. FULL-SCREEN RFID KIOSK MODE (KHUSUS WEB PENGURUS / ADMIN)
-+ OPTIMISTIC O(1) MEMBER CACHE (< 50ms) + BACKGROUND FIFO QUEUE
-+ 1-LAYAR DESKTOP TANPA SCROLL + KARTU PROFIL LEGA (10 DETIK)
-+ 2 KOTAK RIWAYAT 3 BARIS AUTO-SCROLL VERTIKAL GPU (translate3d)
-+ MODAL "TAMPILKAN ABSEN KESELURUHAN" + MODE ARSIP SAAT NONAKTIF
-+ EKSPOR LAPORAN PDF TERPISAH LAKI-LAKI & PEREMPUAN
-========================================================================== */
 window.__rfidKioskState = {
 open: false,
 idSesi: '',
@@ -20714,7 +20597,6 @@ window.updateRfidKioskLiveClock = function() {
 const el = document.getElementById('rfid-kiosk-live-clock');
 if (el) el.textContent = window.formatWibFullDayDateTime(typeof window.getServerNowDate === 'function' ? window.getServerNowDate() : new Date());
 };
-/* Modal "Tampilkan Absen Keseluruhan" dengan Search Instan (Non-Blocking Scanner) */
 window.openRfidAllAttendanceModal = function() {
 const st = window.__rfidKioskState;
 if (!st.open) return false;
@@ -20832,7 +20714,6 @@ const tbP = document.getElementById('rfid-all-tbody-p');
 if (tbL) tbL.innerHTML = buildFullRows(rowsL, q ? 'Tidak ada hasil pencarian.' : 'Belum ada peserta laki-laki hadir.');
 if (tbP) tbP.innerHTML = buildFullRows(rowsP, q ? 'Tidak ada hasil pencarian.' : 'Belum ada peserta perempuan hadir.');
 };
-/* Antrean Sinkronisasi Latar Belakang (Sequential FIFO Queue) agar Pemindaian Cepat Tidak Bentrok */
 window.enqueueRfidKioskSync = function(job) {
 const st = window.__rfidKioskState;
 st.syncQueue.push(job);
@@ -21292,10 +21173,6 @@ window.syncRfidKioskFromServer(sid);
 }
 return true;
 };
-/* --------------------------------------------------------------------------
-10b. LAPORAN PDF KHUSUS PRESENSI RFID (TERPISAH LAKI-LAKI & PEREMPUAN)
-+ KOP SURAT & BLOK TANDA TANGAN / STEMPEL STANDAR GLOBAL MQ12
--------------------------------------------------------------------------- */
 window.buildPresensiRfidPdfHtml = function(idSesi) {
 const sid = String(idSesi || window.__rfidKioskState.idSesi || '').trim();
 const data = window.getRfidKioskAttendanceLists(sid);
@@ -21491,9 +21368,6 @@ setTimeout(cleanup, 1500);
 }, 120);
 });
 };
-/* --------------------------------------------------------------------------
-1. KONSTANTA, DEFAULT CONFIG & HELPER TANGGAL SERAGAM MQ12 (MASEHI & HIJRIYYAH)
--------------------------------------------------------------------------- */
 window.MULAZAMMAH_MONTHS = [
 { num: 1, code: '01', short: 'Jan', full: 'Januari' },
 { num: 2, code: '02', short: 'Feb', full: 'Februari' },
@@ -21671,9 +21545,6 @@ parseYm(record.tanggal_bayar) ||
 parseYm(record.tgl_kirim) ||
 parseYm(record.tanggal) || '';
 };
-/* --------------------------------------------------------------------------
-2. KATEGORI PROGRAM PENAGIHAN DINAMIS (TAMBAH, EDIT & HAPUS — Master_Config)
--------------------------------------------------------------------------- */
 window.getPenagihanKategoriList = function() {
 let raw = (window.state && Array.isArray(window.state.penagihanKategoriList) && window.state.penagihanKategoriList.length > 0)
 ? window.state.penagihanKategoriList
@@ -21955,9 +21826,6 @@ window.__penagihanKatEditId = '';
 window.openKelolaPenagihanKategoriModal();
 }
 };
-/* --------------------------------------------------------------------------
-3. KALKULASI MATRIKS MULAZAMMAH BULANAN (100% IN-MEMORY, 0 FETCH)
--------------------------------------------------------------------------- */
 window.getMulazammahPrograms = function() {
 const forms = Array.isArray(window.state && window.state.customForms) ? window.state.customForms : [];
 return forms.filter(function(f) {
@@ -22335,9 +22203,6 @@ selectedUserObj: selectedUserObj,
 programs: mulPrograms
 };
 };
-/* --------------------------------------------------------------------------
-4. INTERAKSI FILTER & MODAL DETAIL SEL (ADMIN/FINANCE & USER)
--------------------------------------------------------------------------- */
 window.onMulazammahAdminFilterChange = function(field, val) {
 if (field === 'year') window.state.mulazammahAdminYear = String(val || '');
 else if (field === 'month') window.state.mulazammahAdminMonth = String(val || 'ALL');
@@ -22438,9 +22303,6 @@ verifikator ? ('    <div class="flex justify-between gap-2"><span class="text-sl
 ].join('\n');
 window.openModal('Rincian Mulazammah Bulanan', html);
 };
-/* --------------------------------------------------------------------------
-5. RENDER UI ADMIN / FINANCE: SUB-TAB MATRIKS MULAZAMMAH BULANAN (JAN–DES)
--------------------------------------------------------------------------- */
 window.setMulazammahMobileMatrixMode = function(mode) {
 if (!window.state) window.state = {};
 window.state.mobileMatrixModeMulazammah = mode === 'matrix' ? 'matrix' : 'card';
@@ -22718,9 +22580,6 @@ viewMode === 'user' ? [
 '</div>'
 ].join('\n');
 };
-/* --------------------------------------------------------------------------
-6. RENDER UI USER: MULAZAMMAH BULANAN SAYA DI MENU PEMBAYARAN SAYA
--------------------------------------------------------------------------- */
 window.buildMulazammahUserBodyHtml = function() {
 const mx = window.computeMulazammahMatriksData({ context: 'user' });
 const row = mx.rows[0] || { lunasCount: 0, pendingCount: 0, totalBayar: 0, targetTotal: 0, tunggakan: 0, persen: 0, cells: [] };
@@ -22875,9 +22734,6 @@ progs.length > 1 ? [
 '</section>'
 ].join('\n');
 };
-/* --------------------------------------------------------------------------
-7. EKSPOR PDF MULTI-HALAMAN (A4 / F4 LANDSCAPE) & ON-DEMAND PREVIEW PNG
--------------------------------------------------------------------------- */
 window.computeMulazammahPdfPagesPlan = function(overrideCfg, overrideOpts) {
 const opts = overrideOpts || {};
 const cfg = overrideCfg || window.getMulazammahPdfConfig();
@@ -23216,7 +23072,6 @@ setTimeout(cleanup, 1500);
 }, 120);
 });
 };
-/* ON-DEMAND PAGINATED CANVAS PNG RENDERER (MULTI-HALAMAN A4 / F4 LANDSCAPE) */
 window.__lastMulazammahPngDataUrl = '';
 window.__lastMulazammahPngFileName = 'Matriks_Mulazammah_MQ12.png';
 window.__mulazammahPngPager = { pageIndex: 0, totalPages: 1, contextMode: 'admin', paperSize: 'A4', customCfg: null, extraOpts: null };
@@ -23758,9 +23613,6 @@ a.click();
 document.body.removeChild(a);
 if (window.showToast) window.showToast('Gambar PNG Mulazammah Bulanan berhasil diunduh.', 'success');
 };
-/* --------------------------------------------------------------------------
-8. PENGATURAN SUPERADMIN: EDIT FORMAT LAPORAN MULAZAMMAH (Master_Config)
--------------------------------------------------------------------------- */
 window.readMulazammahPdfFormDraft = function() {
 const prev = window.getMulazammahPdfConfig();
 const temp = (window.state && window.state.mulazammahTempAssets) || {};
@@ -24110,9 +23962,6 @@ prevStempel ? ('            <img src="' + window.escapeHtml(prevStempel) + '" re
 '</form>'
 ].join('\n');
 };
-/* --------------------------------------------------------------------------
-1. KONSTANTA, 4 LACI TETAP, TEMPLATE NOTIFIKASI & EVALUATOR RBAC GRANULAR
--------------------------------------------------------------------------- */
 window.DEFAULT_PERPUSTAKAAN_DRAWERS = [
 { id: 'keilmuan', label: 'Kitab', icon: 'fa-book-reader' },
 { id: 'spiritual', label: 'Amalan', icon: 'fa-mosque' },
@@ -24430,9 +24279,6 @@ canViewKasShodaqoh: isKeilmuan,
 canSetorKasShodaqoh: isKeilmuan
 };
 };
-/* --------------------------------------------------------------------------
-2. DATA HELPERS, LOG AKTIVITAS (BACA_BUKU), REKOMENDASI & NOTIF SMARTPHONE
--------------------------------------------------------------------------- */
 window.getPerpustakaanBooks = function() {
 let raw = (window.state && Array.isArray(window.state.perpustakaanBooks)) ? window.state.perpustakaanBooks : [];
 if (raw.length === 0 && typeof window.loadAppCache === 'function') {
@@ -24885,9 +24731,6 @@ if (typeof window.saveAppCache === 'function') window.saveAppCache('perpustakaan
 }
 return true;
 };
-/* --------------------------------------------------------------------------
-3. KOMPRESI FOTO SAMPUL (CLIENT-SIDE MAX 440PX) & FALLBACK SAMPUL 3:4
--------------------------------------------------------------------------- */
 window.__perpusTempCover = { base64: '', fileName: '', previewUrl: '' };
 window.compressPerpustakaanCoverFile = function(file, maxWidth, quality) {
 const mw = Number(maxWidth) || 440;
@@ -24987,9 +24830,6 @@ inner +
 (badgeHtml ? ('<div class="absolute top-2 left-2 right-2 flex flex-wrap items-center justify-between gap-1 pointer-events-none z-10">' + badgeHtml + '</div>') : '') +
 '</div>';
 };
-/* --------------------------------------------------------------------------
-4. KARTU BUKU (POV USER VS RBAC), 4 LACI KATEGORI & REKOMENDASI SERING DIBACA
--------------------------------------------------------------------------- */
 window.isSuperAdminPerpusBypass = function(userObj) {
 const u = userObj || ((window.state && window.state.currentUser) || {});
 return Boolean(window.isSA && window.isSA(u.role));
@@ -25441,9 +25281,6 @@ drawersGridHtml +
 ) +
 '</div>';
 };
-/* --------------------------------------------------------------------------
-5. PORTAL PENGAJUAN DI MENU SPIRITUAL & AMALAN & DOKUMENTASI TULIS
--------------------------------------------------------------------------- */
 window.renderDevPengajuanPerpustakaanSection = function(moduleKey) {
 const mk = String(moduleKey || '').trim().toLowerCase();
 const lockedCatId = mk === 'spiritual' ? 'spiritual' : 'dokumentasi';
@@ -25498,9 +25335,6 @@ statusBadge(b.status) +
 ) +
 '</section>';
 };
-/* --------------------------------------------------------------------------
-6. MODAL EDIT NAMA LACI SAJA (4 LACI TETAP — TANPA TAMBAH / HAPUS LACI)
--------------------------------------------------------------------------- */
 window.openEditPerpustakaanDrawersModal = function() {
 const perms = window.getPerpustakaanPerms();
 if (!perms.canEditDrawers) {
@@ -25552,9 +25386,6 @@ if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan 
 if (btn) { btn.disabled = false; btn.textContent = 'Simpan Nama Laci'; }
 }
 };
-/* --------------------------------------------------------------------------
-7. FORM KATALOG / PENGAJUAN (TANPA BATAS MB • DIRECT CHUNKED RESUMABLE UPLOAD KE DRIVE)
--------------------------------------------------------------------------- */
 window.PERPUSTAKAAN_MAX_PDF_BYTES = Infinity; // Tanpa batas ukuran MB (Resumable Upload Session)
 window.PERPUSTAKAAN_CHUNK_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB per paket (kelipatan presisi 256 KB, aman untuk file 25-100+ MB)
 window.PERPUSTAKAAN_RANGE_CHUNK_SIZE = 262144; // 256 KB per Range request pembaca PDF
@@ -25705,7 +25536,6 @@ if (linkInp) linkInp.value = '';
 const wrap = document.getElementById('perpus-pdf-preview-wrap');
 if (wrap) wrap.innerHTML = window.renderPerpustakaanPdfPreviewCardHtml();
 };
-/* Verifikasi Magic Header %PDF- (0x25 0x50 0x44 0x46 0x2D) Sebelum Upload Drive */
 window.verifyPdfMagicHeader = async function(file) {
 if (!file || typeof file.slice !== 'function') return true;
 try {
@@ -25719,7 +25549,6 @@ return arr[0] === 0x25 && arr[1] === 0x50 && arr[2] === 0x44 && arr[3] === 0x46 
 return true;
 }
 };
-/* Direct Resumable Upload Berkecepatan Tinggi (Paket 6 MB Tanpa Jeda + Auto-Retry 2x Per Paket + Progress Real-Time) */
 window.uploadPdfChunkedToDrive = async function(file, onProgress, opts) {
 const o = opts || {};
 if (!file || !Number(file.size)) {
@@ -26283,9 +26112,6 @@ window.renderPerpustakaanDigital();
 if (window.showToast) window.showToast((res && res.message) || 'Gagal menghapus buku.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-8. PENGATURAN TEMPLATE NOTIFIKASI & LEMBAR INFORMASI RESMI (MASTER_CONFIG)
--------------------------------------------------------------------------- */
 window.__perpusInfoTempAssets = { ttdUrl: null, stempelUrl: null };
 window.handlePerpusInfoAssetUpload = async function(ev, assetType) {
 const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
@@ -26600,11 +26426,6 @@ inp.value = String(canon === 'spiritual' ? (secCfg.nominal_default_amalan || 250
 }
 }
 };
-/* --------------------------------------------------------------------------
-8B. SISTEM KEAMANAN LACI (ISOLASI KETAT PER-USER), GERBANG SHODAQOH 1x24 JAM,
-OTP 6 DIGIT + AUTO-FILL/AUTO-PASTE, KUNCI PRA-VERIFIKASI PDF,
-LIST PEMASUKAN SHODAQOH PEMBACA & KARTU RINGKASAN KAS SHODAQOH
--------------------------------------------------------------------------- */
 window.__perpusTempShodaqohBukti = { base64: '', fileName: '', fileSize: 0, hash: '', previewUrl: '' };
 window.__perpusTempSetorBukti = { base64: '', fileName: '' };
 window.__perpusOtpPendingCtx = { categoryId: '', bookId: '', noKta: '' };
@@ -26617,7 +26438,6 @@ const cur = (window.state && window.state.currentUser) || {};
 const uid = String(cur.id_anggota || cur.no_kta_opshid || cur.no_kta || '').trim();
 return uid ? uid.toUpperCase().replace(/\s+/g, '_') : '';
 };
-/* Kunci Isolasi Sesi Laci Rahasia Per-User (mq12_secret_laci_${normalizedUserIdOrKta}_${normalizedCategoryId}) */
 window.getSecretDrawerStorageKey = function(userIdOrKta, categoryId) {
 const normUser = window.normalizePerpusUserIdentity(userIdOrKta);
 const normCat = window.normalizePerpusCategoryKey(categoryId);
@@ -26629,7 +26449,6 @@ const normUser = window.normalizePerpusUserIdentity(userId);
 if (!normUser) return '';
 return 'mq12_perpus_access_v2_' + normUser;
 };
-/* Deteksi pergantian akun (User A -> User B) & pembersihan total saat Logout */
 window.ensurePerpusUserIsolationGuard = function() {
 const cur = (window.state && window.state.currentUser) || {};
 const curKey = window.normalizePerpusUserIdentity(cur.id_anggota || cur.no_kta_opshid || cur.no_kta || '');
@@ -27123,7 +26942,6 @@ acc.secretBooks[bid].expires_at_ms = 0;
 });
 window.savePerpusUserAccessState(normUser, acc);
 };
-/* Hash Anti-Duplikat Bukti Transfer (FNV-1a 64-bit Hex atas isi sampel + ukuran berkas) */
 window.computePerpusBuktiHash = function(rawBase64OrDataUrl, fileName, fileSize) {
 const clean = String(rawBase64OrDataUrl || '');
 const sample = clean.length > 4096
@@ -27157,7 +26975,6 @@ if (rawJson.indexOf(h) !== -1) return true;
 return false;
 });
 };
-/* Kompresi Struk Ringan (Maks 800px, JPEG quality 0.72, dijamin < 120 KB) */
 window.compressPerpusReceiptImage = function(file) {
 return new Promise(function(resolve, reject) {
 if (!file) { reject(new Error('Pilih gambar bukti transfer terlebih dahulu.')); return; }
@@ -27203,7 +27020,6 @@ img.src = rawDataUrl;
 reader.readAsDataURL(file);
 });
 };
-/* Pop-Up Gerbang Shodaqoh Perpustakaan Digital (Tiket Umum 1x24 Jam & Materi Laci Rahasia) */
 window.openPerpusShodaqohModal = function(opts) {
 const o = opts || {};
 const isTiket = String(o.mode || 'tiket_umum').trim().toLowerCase() === 'tiket_umum';
@@ -27407,7 +27223,6 @@ if (window.showToast) window.showToast((res && res.message) || 'Gagal mengirim b
 if (btn) btn.disabled = false;
 }
 };
-/* Auto-Fill & Auto-Paste 6 Digit OTP dari Notifikasi Masuk maupun Clipboard WhatsApp */
 window.extractSixDigitOtpFromNotification = function(notifObj) {
 if (!notifObj || typeof notifObj !== 'object') return '';
 const linkRaw = notifObj.link_aksi !== undefined ? notifObj.link_aksi : notifObj.linkAksi;
@@ -27485,7 +27300,6 @@ return window.applyAutoFilledOtpValue(m[1], 'Clipboard');
 } catch (e) {}
 return false;
 };
-/* Pop-Up 2-Tahap Laci Rahasia (Tahap 1: Input No. KTA -> Tahap 2: Kode OTP 6 Digit Numerik) */
 window.openPerpusSecretKtaModal = function(categoryId, targetBookId) {
 const canon = window.normalizePerpusCategoryKey(categoryId);
 const drawerLbl = window.getPerpustakaanDrawerLabel(canon);
@@ -27650,7 +27464,6 @@ window.openPerpustakaanReader(ctx.bookId);
 if (btn) btn.disabled = false;
 }
 };
-/* Verifikasi Bukti Transfer Shodaqoh Perpustakaan oleh Role Keilmuan / Pengelola Perpus */
 window.prosesVerifikasiShodaqohPerpus = async function(idReq, keputusan) {
 const rid = String(idReq || '').trim();
 const kep = String(keputusan || '').trim().toUpperCase();
@@ -27714,10 +27527,6 @@ window.revokePerpusAccessByReqId(rid, matchedUserId);
 window.renderPerpustakaanDigital();
 }
 };
-/* --------------------------------------------------------------------------
-BAGIAN 8: LIST PEMASUKAN SHODAQOH PEMBACA (REAL-TIME BERDETIK HH:mm:ss)
-& KARTU RINGKASAN KAS SHODAQOH PERPUSTAKAAN (RBAC KETAT)
--------------------------------------------------------------------------- */
 window.formatPerpusRowTimeHmsWib = function(rawMeta, rawDateVal) {
 if (rawMeta && typeof rawMeta === 'object' && rawMeta.waktu_hms_wib) {
 const s = String(rawMeta.waktu_hms_wib).trim();
@@ -27815,7 +27624,6 @@ return '<section id="perpus-shodaqoh-income-list-section" class="bg-white rounde
 (rows.length === 0
 ? '<p class="text-xs text-slate-400 text-center py-4">Belum ada data pemasukan Shodaqoh pembaca di Perpustakaan Digital.</p>'
 : (
-/* Desktop Table (>= 768px) */
 '<div class="hidden md:block overflow-x-auto">' +
 '<table class="w-full text-left border-collapse text-xs">' +
 '<thead>' +
@@ -27852,7 +27660,6 @@ statusPillHtml(r) +
 '</tbody>' +
 '</table>' +
 '</div>' +
-/* Mobile Compact List (< 768px) — Bebas Geser Kanan 100% */
 '<div class="md:hidden mq-mob-compact-list space-y-2">' +
 rows.map(function(r) {
 const reqEsc = window.escapeHtml(r.id_req).replace(/'/g, "\\'");
@@ -28134,7 +27941,6 @@ return res;
 if (btn) btn.disabled = false;
 }
 };
-/* Panel Pengaturan Visibilitas 4 Laci, Gerbang Shodaqoh 1x24 Jam & Keamanan Laci Rahasia (SuperAdmin Master_Config) */
 window.renderPengaturanPerpustakaanSecurityCardHtml = function() {
 const user = (window.state && window.state.currentUser) || {};
 if (!(window.isSA && window.isSA(user.role))) return '';
@@ -28266,10 +28072,6 @@ if (window.showToast) window.showToast((res && res.message) || 'Gagal menyimpan 
 if (btn) btn.disabled = false;
 }
 };
-/* --------------------------------------------------------------------------
-9. CACHE INDEXEDDB TERIKAT SESI (mq12_pdf_cache), PRE-RENDERING LRU 6 HALAMAN,
-ZOOM IN/OUT (100%-250%) + PINCH/PAN, & WATERMARK ANTI-AI WAKTU BERJALAN
--------------------------------------------------------------------------- */
 window.PerpusPdfIdbCache = (function() {
 const DB_NAME = 'mq12_pdf_cache';
 const STORE_NAME = 'pdfs';
@@ -28443,7 +28245,6 @@ line1: line1,
 line2: line2
 };
 };
-/* Lukis Watermark Menyatu Piksel Kanvas (Logo Pojok Kiri Atas 7% Opacity 0.15 + Diagonal -45deg + Anti-AI RGB Micro-Modulation) */
 window.paintAntiAiWatermarkOnPdfCanvas = function(ctx, cvs) {
 if (!ctx || !cvs || !cvs.width || !cvs.height) return false;
 const w = cvs.width;
@@ -28643,7 +28444,6 @@ pill.textContent = window.formatPerpusDurationMmSs(st.elapsedSec) + ' / ' + wind
 pill.setAttribute('data-read-status', window.isPerpustakaanReaderTimerPaused() ? 'paused' : 'active');
 }
 };
-/* Update Jam Berjalan (HH:mm:ss) & Micro-Jitter 1-2px Setiap Detik Tanpa Re-Render Berat Kanvas PDF */
 window.updateLiveReaderWatermarkClockDom = function() {
 const st = window.__perpusReader;
 if (!st || !st.open) return;
@@ -28765,7 +28565,6 @@ return new Uint8Array(Buffer.from(clean, 'base64'));
 }
 return new Uint8Array(0);
 };
-/* Helper internal kompatibilitas tanpa pernah dirender ke atribut HTML DOM */
 window.resolvePerpustakaanPdfUrls = function(rawUrlOrBook) {
 const isObj = rawUrlOrBook && typeof rawUrlOrBook === 'object';
 const driveId = isObj ? String(rawUrlOrBook.drive_file_id || rawUrlOrBook.driveFileId || '').trim() : '';
@@ -28785,7 +28584,6 @@ return { driveFileId: '', previewUrl: '' };
 window.formatPerpusWatermarkAccessTime = function() {
 return window.getLiveWatermarkTimestampParts(new Date()).line2;
 };
-/* Watermark Overlay Terpadu (Logo MQ12 Pojok Kiri Atas 7% Opacity 0.15 + Diagonal -45deg Jam Berjalan HH:mm:ss + Chromatic Mesh) */
 window.buildPerpustakaanWatermarkHtml = function(bookArg) {
 const b = bookArg || (window.__perpusReader && window.__perpusReader.book) || {};
 const parts = window.getLiveWatermarkTimestampParts(new Date());
@@ -28945,7 +28743,6 @@ const edgeR = document.getElementById('mq-fb-edge-right');
 if (edgeL && edgeL.classList) edgeL.classList.toggle('hidden', z > 1);
 if (edgeR && edgeR.classList) edgeR.classList.toggle('hidden', z > 1);
 };
-/* Render Satu Halaman PDF ke Offscreen Canvas (Smart DPR Cap 1.75x + Watermark Menyatu Piksel + LRU Cache 6 Halaman) */
 window.renderSinglePdfPageOffscreen = async function(pageNumber, slotW, availH, qualityBoost) {
 const st = window.__perpusReader;
 if (!st || !st.pdfDoc) return null;
@@ -28971,7 +28768,6 @@ const url = cvs.toDataURL('image/jpeg', 0.86);
 const entry = { url: url, pageNumber: pageNumber, width: cvs.width, height: cvs.height };
 return window.putReaderPageLruCache(cacheKey, entry);
 };
-/* Predictive Pre-Rendering: Render N+1, N-1, dan N+2 secara asinkron di latar belakang (0ms transisi balik lembar) */
 window.prerenderAdjacentPdfPages = function(anchorPage, slotW, availH, leftPageOpt) {
 const st = window.__perpusReader;
 if (!st || !st.open || !st.pdfDoc) return;
@@ -29126,7 +28922,6 @@ st.panY = 0;
 window.triggerFlipbookTurnAnim('prev');
 window.renderPerpustakaanFlipbookView();
 };
-/* Custom Lompat Halaman Langsung (Tap to Jump) */
 window.closePerpustakaanPageJump = function() {
 const pop = document.getElementById('mq-fb-page-jump-popover');
 const errEl = document.getElementById('mq-fb-page-jump-error');
@@ -29216,7 +29011,6 @@ const inputEl = document.getElementById('mq-fb-page-jump-input');
 const val = inputEl ? inputEl.value : '';
 return window.perpustakaanReaderJumpToPage(val);
 };
-/* Kontrol Zoom In (+) / Zoom Out (-) / Reset 100% (Rentang 100% s.d. 250%, Step 25%) */
 window.perpustakaanReaderZoom = function(delta) {
 const st = window.__perpusReader;
 if (!st.open || st.infoOpen) return 1;
@@ -29695,12 +29489,6 @@ window.renderPerpustakaanDigital();
 window.renderBeranda();
 }
 };
-/* ==========================================================================
-MODUL NAVIGATOR GEOLOCATION REAL-TIME (KHUSUS PENGURUS / DEV — LAZY LEAFLET)
-- Lazy-load Leaflet.js + OpenStreetMap hanya saat menu dibuka (< 4 MB bundle)
-- Desktop Split-View (32% Daftar / 68% Peta) & Mobile Stacked (55% Peta / 45% Daftar)
-- Auto-refresh halus 15 detik dengan cleanup clearInterval wajib
-========================================================================== */
 window.__navGeoState = {
 items: [],
 searchQuery: '',
@@ -30844,13 +30632,6 @@ window.escapeHtml((err && err.message) || 'Gagal memuat pustaka peta.') +
 window.fetchNavigatorGeoLocations(false);
 });
 };
-/* ==========================================================================
-MODUL PUSAT LAPORAN TERPADU MQ12 (#laporan)
-- Katalog 2-Kolom (Favorit, Tersimpan/Memorize, 4 Kategori) + Cari Instan
-- Pop-up Parameter Sinkron (Bulan/Tahun | Rentang dd/mm/yyyy | Semua Periode)
-- 3 Format Draft Resmi + Drill-Down Rincian -> (A4 Portrait & A4 Landscape)
-- Ekspor Excel Bersih (XLSX.utils.aoa_to_sheet) & Multi-Page Print Engine
-========================================================================== */
 window.__pusatLaporanState = {
 activeSection: 'Keuangan',
 searchQuery: '',
@@ -33068,7 +32849,6 @@ window.buildPusatLaporanCardsHtml() +
 '</div>' +
 '</div>';
 };
-/* MODUL 9B: FLOWCHART STRUKTUR ORGANISASI MQ12 */
 window.__orgChartUiState = window.__orgChartUiState || {
 editorMode: 'edit',
 zoom: 100,
@@ -34444,7 +34224,6 @@ window.__rerenderOrgStructureView();
 if (btn) { btn.disabled = false; btn.textContent = 'Simpan KOP & Pengesahan'; }
 }
 };
-/* === MODAL EDIT KETERANGAN WARNA GARIS (LEGENDA BAWAH) === */
 window.__orgLegendDraft = window.__orgLegendDraft || [];
 window.openOrgLegendModal = function() {
 if (!window.canManageOrgStructure('edit')) return;
@@ -34502,7 +34281,6 @@ window.__rerenderOrgStructureView();
 if (btn) btn.disabled = false;
 }
 };
-/* === FITUR KELOLA GARIS KOORDINASI ANTI-TABRAK, ANTI-TUMPUK & RESIZE OBSERVER (TANPA PANAH) === */
 window.getOrgNodeRelativeRect = function(el, containerEl) {
 if (!el || !containerEl) return null;
 let x = 0, y = 0, cur = el;
@@ -34979,12 +34757,6 @@ setTimeout(window.cleanupOrgPrintPortal, 1200);
 }, 140);
 return true;
 };
-/* ==========================================================================
-INTERACTIVE MODALS, FORMS, EXCEL HANDLERS, & STARTUP LOGIC
-========================================================================== */
-/* --------------------------------------------------------------------------
-1. GLOBAL MODAL & DEV POPUP CONTROLS
--------------------------------------------------------------------------- */
 window.openModal = function(title, bodyHtml) {
 const modal = document.getElementById('global-modal');
 const titleEl = document.getElementById('global-modal-title');
@@ -35021,9 +34793,6 @@ const modal = document.getElementById('dev-popup-modal');
 if (modal) modal.classList.add('hidden');
 if (typeof window.syncMobileActionFab === 'function') window.syncMobileActionFab();
 };
-/* --------------------------------------------------------------------------
-1a. MOBILE EXTENDED PILL FAB (+ AKSI) & GLASSMORPHISM BOTTOM SHEET ENGINE
--------------------------------------------------------------------------- */
 window.__mobileSheetActionHandlers = [];
 window.__mobileSheetEscHandler = null;
 window.isAnyBlockingModalOpen = function() {
@@ -35256,9 +35025,6 @@ try { document.removeEventListener('keydown', window.__mobileSheetEscHandler); }
 window.__mobileSheetEscHandler = null;
 }
 };
-/* --------------------------------------------------------------------------
-1b. SISTEM POP-UP PENGUMUMAN ARSIP TENGAH LAYAR (3 KONDISI) & POLLING RINGAN
--------------------------------------------------------------------------- */
 window.getDismissedArsipPopups = function() {
 try {
 const raw = localStorage.getItem('mq12_dismissed_popups');
@@ -35584,9 +35350,6 @@ await Promise.all(unreadIds.map(nid => window.callBackend('markNotifRead', { id_
 } catch (e) {}
 window.showToast('Notifikasi telah ditandai dibaca.', 'info');
 };
-/* --------------------------------------------------------------------------
-2. EXCEL TEMPLATE GENERATOR & BULK IMPORT (SHEETJS) - TOLERAN KOLOM KOSONG
--------------------------------------------------------------------------- */
 window.downloadImportTemplate = function(type) {
 if (typeof XLSX === 'undefined') {
 window.showToast('Library SheetJS belum siap.', 'error');
@@ -35609,13 +35372,18 @@ sampleRow = ['Contoh: MQ12-261124-A1B2', 'Ahmad Fulan', 'Laki-laki', 'KTM123456'
 headers = ['tanggal', 'tipe', 'kategori', 'sumber_trx', 'nominal', 'keterangan'];
 sampleRow = ['2026-01-15', 'Masuk', 'Infaq', 'Kas Utama', 500000, 'Infaq Jumat Jamaah'];
 } else if (type === 'TABUNGAN') {
-headers = ['id_anggota', 'tanggal', 'tipe', 'nominal', 'keterangan'];
-sampleRow = ['MQ12-001', '2026-01-15', 'Setoran', 250000, 'Setoran Pembayaran Safari ke-1'];
+fileName = 'Template_Import_Tabungan_Safari_MQ12.xlsx';
+headers = ['No. KTA', 'No. KTM', 'Nama Anggota', 'Tanggal', 'Nominal', 'Keterangan'];
+sampleRow = ['KTA-001', 'KTM-001', 'Ahmad Fulan', '2026-01-15', 250000, 'Setoran Pembayaran Safari ke-1'];
 } else if (type === 'FINANCE') {
-headers = ['id_anggota', 'tanggal', 'nama_program', 'nominal', 'metode', 'keterangan'];
-sampleRow = ['MQ12-001', '2026-01-15', 'Iuran Wajib 2026', 100000, 'Transfer Bank', 'Lunas Periode Januari'];
+fileName = 'Template_Import_Finance_Mulazamah_MQ12.xlsx';
+headers = ['Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Nominal', 'Metode', 'No. KTA', 'Nama Anggota'];
+sampleRow = ['2026-01-15', 'Pemasukan', 'Mulazamah Bulanan', 'Iuran Mulazamah Januari 2026', 100000, 'Transfer', 'KTA-001', 'Ahmad Fulan'];
 }
-const ws = XLSX.utils.aoa_to_sheet([headers, sampleRow]);
+const aoaRows = type === 'FINANCE'
+? [headers, sampleRow, ['2026-01-20', 'Pengeluaran', 'Operasional Finance', 'Biaya Administrasi Transfer', 15000, 'Cash', '', '']]
+: [headers, sampleRow];
+const ws = XLSX.utils.aoa_to_sheet(aoaRows);
 if (type === 'KEANGGOTAAN' && isSuper) {
 ['F1', 'F2', 'G1', 'G2'].forEach(ref => { if (ws[ref]) { ws[ref].t = 's'; ws[ref].z = '@'; } });
 }
@@ -35759,19 +35527,21 @@ if (e.target) e.target.value = '';
 }
 return;
 }
-const normalizedRows = modul === 'FINANCE'
-? rawRows.map(r => {
-const copy = Object.assign({}, r);
-const rawPer = copy.periode_bulan || copy['Periode Bulan'] || copy['Untuk Periode Bulan'] || copy['periode_bulan'] || copy.Periode || copy.periode || '';
-if (rawPer) copy.periode_bulan = String(rawPer).trim();
-return copy;
-})
-: rawRows;
+if (modul === 'TABUNGAN' || modul === 'FINANCE') {
+const preview = window.prepareSmartExcelImportPreview(modul, rawRows);
+if (e.target) e.target.value = '';
+if (!preview || preview.items.length === 0) {
+window.showToast('Tidak ada baris data yang terbaca dari berkas Excel.', 'error');
+return;
+}
+window.openSmartExcelImportPreviewModal(modul, preview);
+return;
+}
 const res = await window.callBackend('bulkImport', {
 modul: modul,
 type: modul,
-rows: normalizedRows,
-data: normalizedRows
+rows: rawRows,
+data: rawRows
 });
 if (res && res.success) {
 window.showToast('Berhasil mengimpor ' + rawRows.length + ' data ' + modul + '.', 'success');
@@ -35785,6 +35555,185 @@ if (e.target) e.target.value = '';
 console.error('Import error:', err);
 window.showToast('Terjadi kesalahan saat memproses berkas Excel.', 'error');
 if (e.target) e.target.value = '';
+}
+};
+window.prepareSmartExcelImportPreview = function(modul, rawRows) {
+const members = (typeof window.getRealMembersList === 'function' ? window.getRealMembersList() : (window.state.anggota || [])).filter(m => m && !(window.isSuperAdminUser && window.isSuperAdminUser(m)));
+const billing = modul === 'TABUNGAN' && typeof window.computeTabunganUserBilling === 'function' ? window.computeTabunganUserBilling() : { rows: [] };
+const billingById = {};
+(billing.rows || []).forEach(b => { if (b && b.id_anggota) billingById[String(b.id_anggota).trim().toLowerCase()] = b; });
+const normKeyMap = function(rowObj) {
+const m = {};
+Object.keys(rowObj || {}).forEach(k => {
+const ck = String(k).toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+m[ck] = rowObj[k] !== undefined && rowObj[k] !== null ? String(rowObj[k]).trim() : '';
+});
+return m;
+};
+const matchMember = function(nm) {
+const cId = String(nm.id_anggota || nm.id || '').trim().toLowerCase();
+const cKta = String(nm.no_kta || nm.no_kta_opshid || nm.kta || nm.kta_opshid || '').trim().toLowerCase();
+const cKtm = String(nm.no_ktm || nm.ktm || '').trim().toLowerCase();
+const cNama = String(nm.nama_anggota || nm.nama_lengkap || nm.nama || '').trim().toLowerCase();
+return members.find(u => {
+const uId = String(u.id_anggota || '').trim().toLowerCase();
+const uKta = String(u.no_kta_opshid || u.no_kta || '').trim().toLowerCase();
+const uKtm = String(u.no_ktm || '').trim().toLowerCase();
+const uNama = String(u.nama_lengkap || '').trim().toLowerCase();
+if (cId && (uId === cId || (uKta && uKta !== '-' && uKta === cId))) return true;
+if (cKta && cKta !== '-' && (uKta === cKta || uId === cKta)) return true;
+if (cKtm && cKtm !== '-' && uKtm === cKtm) return true;
+if (cNama && uNama && uNama === cNama) return true;
+return false;
+}) || null;
+};
+const dupSet = new Set();
+if (modul === 'TABUNGAN') {
+(window.state.tabunganSafari || []).forEach(ex => {
+if (!ex || String(ex.status_hapus || '').toLowerCase() === 'dihapus') return;
+const k = [String(ex.id_anggota || '').trim().toLowerCase(), window.parseDateExcelSafe(ex.tanggal, ''), window.parseNominalExcelSafe(ex.nominal), String(ex.keterangan || '').trim().toLowerCase()].join('|');
+dupSet.add(k);
+});
+} else {
+(window.state.pengajuanBayar || []).forEach(ex => {
+if (!ex || String(ex.status || '').toLowerCase() === 'dihapus') return;
+const meta = typeof window.parsePengajuanPaymentMeta === 'function' ? window.parsePengajuanPaymentMeta(ex) : { keterangan: '' };
+const ket = String(meta.keterangan || ex.catatan_verifikasi || '').trim().toLowerCase();
+const k = ['pemasukan', window.parseDateExcelSafe(ex.tgl_kirim || ex.tanggal, ''), window.parseNominalExcelSafe(ex.nominal), String(ex.id_anggota || '').trim().toLowerCase(), ket].join('|');
+dupSet.add(k);
+});
+(window.state.setoranFinance || []).forEach(ex => {
+if (!ex) return;
+const k = ['pengeluaran', window.parseDateExcelSafe(ex.tanggal, ''), window.parseNominalExcelSafe(ex.nominal), String(ex.keterangan || '').trim().toLowerCase()].join('|');
+dupSet.add(k);
+});
+}
+const items = [];
+let validCount = 0, dupCount = 0, invalidCount = 0, lunasCount = 0, sumIn = 0, sumOut = 0;
+(rawRows || []).forEach((r, idx) => {
+const nm = normKeyMap(r);
+const anyVal = Object.values(nm).some(v => v !== '');
+if (!anyVal) return;
+const tgl = window.parseDateExcelSafe(nm.tanggal || nm.tgl || nm.tgl_bayar || '', '');
+const nom = window.parseNominalExcelSafe(nm.nominal || nm.jumlah || nm.setoran || nm.bayar || 0);
+const matched = matchMember(nm);
+if (modul === 'TABUNGAN') {
+const ket = nm.keterangan || nm.catatan || 'Import Pembayaran Safari';
+const tipe = /^penarikan|^keluar/i.test(nm.tipe || '') ? 'Penarikan' : 'Setoran';
+const uid = matched ? String(matched.id_anggota).trim() : '';
+const bRow = uid ? billingById[uid.toLowerCase()] : null;
+const isLunas = Boolean(bRow && bRow.isLunas);
+const dupKey = uid ? [uid.toLowerCase(), tgl, nom, ket.toLowerCase()].join('|') : '';
+let status = 'valid', note = 'Siap simpan (Approved)';
+if (nom <= 0) { status = 'invalid'; note = 'Nominal harus > 0'; invalidCount++; }
+else if (!matched) { status = 'invalid'; note = 'Anggota tidak ditemukan di Master'; invalidCount++; }
+else if (dupSet.has(dupKey)) { status = 'duplicate'; note = 'Terindikasi duplikat (dilewati)'; dupCount++; }
+else if (isLunas && tipe === 'Setoran') { status = 'lunas'; note = 'Sudah Lunas 100% (dilewati)'; lunasCount++; }
+else { dupSet.add(dupKey); validCount++; sumIn += nom; }
+items.push({
+rowNum: idx + 2, status, note, tanggal: tgl, nominal: nom, tipe, keterangan: ket,
+id_anggota: uid,
+nama_lengkap: matched ? matched.nama_lengkap : (nm.nama_anggota || nm.nama || nm.no_kta || '-'),
+no_kta: matched ? (matched.no_kta_opshid || matched.no_kta || '-') : (nm.no_kta || nm.kta || '-'),
+no_ktm: matched ? (matched.no_ktm || '-') : (nm.no_ktm || nm.ktm || '-'),
+kelompok: bRow ? bRow.kelompok_std : (matched ? (window.formatStandardKelompok ? window.formatStandardKelompok(matched.kelompok, matched.jenis_kelamin) : (matched.kelompok || '-')) : '-')
+});
+} else {
+const rawJenis = String(nm.jenis || nm.tipe || 'Pemasukan').trim();
+const isOut = /keluar|pengeluaran|biaya|setor/i.test(rawJenis);
+const jenis = isOut ? 'Pengeluaran' : 'Pemasukan';
+const kategori = nm.kategori || nm.nama_program || nm.program || 'Mulazamah';
+const ket = nm.keterangan || nm.uraian || nm.catatan || kategori;
+const metode = nm.metode || nm.metode_bayar || 'Transfer';
+const periodeBulan = nm.periode_bulan || nm.untuk_periode_bulan || nm.periode || '';
+const uid = matched ? String(matched.id_anggota).trim() : (nm.id_anggota || nm.no_kta || nm.kta || 'FINANCE_IMPORT');
+const dupKey = isOut
+? ['pengeluaran', tgl, nom, ket.toLowerCase()].join('|')
+: ['pemasukan', tgl, nom, String(uid).toLowerCase(), ket.toLowerCase()].join('|');
+let status = 'valid', note = 'Siap simpan (Approved)';
+if (nom <= 0) { status = 'invalid'; note = 'Nominal harus > 0'; invalidCount++; }
+else if (dupSet.has(dupKey)) { status = 'duplicate'; note = 'Terindikasi duplikat (dilewati)'; dupCount++; }
+else {
+dupSet.add(dupKey); validCount++;
+if (isOut) sumOut += nom; else sumIn += nom;
+}
+items.push({
+rowNum: idx + 2, status, note, tanggal: tgl, jenis, kategori, keterangan: ket, nominal: nom, metode, periode_bulan: periodeBulan,
+id_anggota: uid,
+nama_lengkap: matched ? matched.nama_lengkap : (nm.nama_anggota || nm.nama || (isOut ? 'Pengeluaran Umum' : 'Transaksi Umum'))
+});
+}
+});
+return { modul, items, validCount, dupCount, invalidCount, lunasCount, sumIn, sumOut };
+};
+window.openSmartExcelImportPreviewModal = function(modul, preview) {
+window.__pendingSmartImport = preview;
+const isSafari = modul === 'TABUNGAN';
+const title = isSafari ? 'Pratinjau Import Excel Tabungan Safari CWMI' : 'Pratinjau Import Excel Finance (Mulazamah)';
+const rowsHtml = preview.items.slice(0, 80).map(it => {
+const badgeCls = it.status === 'valid'
+? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+: (it.status === 'duplicate' ? 'bg-amber-50 text-amber-800 border-amber-200' : (it.status === 'lunas' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-rose-50 text-rose-700 border-rose-200'));
+return '<tr class="border-b border-slate-100">' +
+'<td class="py-2 px-2.5 font-mono text-[10px] text-slate-400">#' + it.rowNum + '</td>' +
+'<td class="py-2 px-2.5 text-[11px] whitespace-nowrap">' + window.escapeHtml(it.tanggal) + '</td>' +
+'<td class="py-2 px-2.5 text-[11px] min-w-[140px]">' +
+'<div class="font-bold text-slate-900">' + window.escapeHtml(isSafari ? it.nama_lengkap : (it.kategori + ' • ' + it.nama_lengkap)) + '</div>' +
+'<div class="text-[10px] text-slate-500">' + window.escapeHtml(isSafari ? ('KTA: ' + it.no_kta + ' • KTM: ' + it.no_ktm + ' • ' + it.kelompok) : (it.jenis + ' • ' + it.keterangan)) + '</div>' +
+'</td>' +
+'<td class="py-2 px-2.5 text-right font-extrabold text-[11px] whitespace-nowrap">' + window.formatRupiah(it.nominal) + '</td>' +
+'<td class="py-2 px-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + badgeCls + '">' + window.escapeHtml(it.note) + '</span></td>' +
+'</tr>';
+}).join('');
+const html = `
+<div id="modal-smart-excel-import" class="space-y-4 text-xs">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold text-emerald-700">Siap Sah (Approved)</div><div class="text-base font-black text-emerald-900">${preview.validCount}</div></div>
+<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold text-amber-700">Duplikat Dilewati</div><div class="text-base font-black text-amber-900">${preview.dupCount}</div></div>
+<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[10px] font-bold text-rose-700">${isSafari ? 'Lunas / Tidak Valid' : 'Tidak Valid'}</div><div class="text-base font-black text-rose-900">${isSafari ? (preview.lunasCount + ' / ' + preview.invalidCount) : preview.invalidCount}</div></div>
+<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><div class="text-[10px] font-bold text-indigo-700">${isSafari ? 'Total Setoran Valid' : 'Masuk / Keluar'}</div><div class="text-xs font-black text-indigo-900 mt-0.5">${window.formatRupiah(preview.sumIn)}${!isSafari && preview.sumOut > 0 ? (' / -' + window.formatRupiah(preview.sumOut)) : ''}</div></div>
+</div>
+<div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 text-[11px] text-blue-900 font-semibold">
+<i class="fas fa-check-circle text-emerald-600 mr-1"></i> Seluruh baris valid akan disimpan sekaligus dengan status <strong>Approved (Sah)</strong> tanpa masuk ke Antrean Approval.
+</div>
+<div class="max-h-72 overflow-auto rounded-2xl border border-slate-200">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase text-slate-600 sticky top-0">
+<tr><th class="py-2 px-2.5">Baris</th><th class="py-2 px-2.5">Tanggal</th><th class="py-2 px-2.5">${isSafari ? 'Anggota & Kelompok' : 'Transaksi & Keterangan'}</th><th class="py-2 px-2.5 text-right">Nominal</th><th class="py-2 px-2.5 text-center">Validasi</th></tr>
+</thead>
+<tbody>${rowsHtml}</tbody>
+</table>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+<button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Batal</button>
+<button type="button" id="btn-confirm-smart-import" ${preview.validCount === 0 ? 'disabled' : ''} onclick="window.confirmSmartExcelImport()" class="px-4 py-2 rounded-xl mq-grad-purple-navy text-white font-extrabold shadow-sm disabled:opacity-50 cursor-pointer"><i class="fas fa-check-double mr-1"></i> Simpan ${preview.validCount} Transaksi Langsung Sah</button>
+</div>
+</div>
+`;
+if (typeof window.openModal === 'function') window.openModal(title, html);
+};
+window.confirmSmartExcelImport = async function() {
+const pv = window.__pendingSmartImport;
+if (!pv || !Array.isArray(pv.items)) return;
+const validRows = pv.items.filter(it => it.status === 'valid');
+if (validRows.length === 0) return;
+const btn = document.getElementById('btn-confirm-smart-import');
+if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan Batch Sah...'; }
+try {
+const res = await window.callBackend('bulkImport', { modul: pv.modul, type: pv.modul, rows: validRows, data: validRows });
+if (res && res.success) {
+if (window.closeModal) window.closeModal();
+window.showToast(res.message || ('Berhasil mengimpor ' + validRows.length + ' transaksi Approved.'), 'success');
+if (typeof window.refreshLiveDashboard === 'function') await window.refreshLiveDashboard();
+if (pv.modul === 'TABUNGAN' && typeof window.renderTabungan === 'function') window.renderTabungan();
+if (pv.modul === 'FINANCE' && typeof window.renderFinance === 'function') window.renderFinance();
+} else {
+window.showToast((res && res.message) || 'Gagal menyimpan import.', 'error');
+if (btn) { btn.disabled = false; btn.innerText = 'Simpan ' + validRows.length + ' Transaksi Langsung Sah'; }
+}
+} catch (err) {
+window.showToast('Terjadi kesalahan jaringan saat menyimpan import.', 'error');
+if (btn) { btn.disabled = false; btn.innerText = 'Simpan ' + validRows.length + ' Transaksi Langsung Sah'; }
 }
 };
 window.exportExcelKeanggotaan = function() {
@@ -35863,12 +35812,28 @@ window.showToast('Data Keuangan berhasil diekspor.', 'success');
 };
 window.exportExcelTabungan = function() {
 if (typeof XLSX === 'undefined') return;
-const list = window.state.tabunganSafari || [];
+const members = typeof window.getRealMembersList === 'function' ? window.getRealMembersList() : (window.state.anggota || []);
+const mById = {};
+members.forEach(m => { if (m && m.id_anggota) mById[String(m.id_anggota).trim().toLowerCase()] = m; });
+const list = (window.state.tabunganSafari || []).map(t => {
+const m = mById[String((t && t.id_anggota) || '').trim().toLowerCase()] || null;
+return {
+'Nama Anggota': (m && m.nama_lengkap) || t.nama_lengkap || t.id_anggota || '-',
+'No. KTA': (m && (m.no_kta_opshid || m.no_kta)) || '-',
+'No. KTM': (m && m.no_ktm) || '-',
+'Kelompok': m ? (window.formatStandardKelompok ? window.formatStandardKelompok(m.kelompok || m.Kelompok, m.jenis_kelamin) : (m.kelompok || '-')) : '-',
+'Tanggal': t.tanggal || '',
+'Tipe': t.tipe || 'Setoran',
+'Nominal': Number(t.nominal) || 0,
+'Keterangan': t.keterangan || '-',
+'Status': t.status_hapus || 'Approved'
+};
+});
 const ws = XLSX.utils.json_to_sheet(list);
 const wb = XLSX.utils.book_new();
-XLSX.utils.book_append_sheet(wb, ws, 'Tabungan');
+XLSX.utils.book_append_sheet(wb, ws, 'Tabungan_Safari');
 XLSX.writeFile(wb, 'Mutasi_Tabungan_Safari_MQ12.xlsx');
-window.showToast('Data Tabungan berhasil diekspor.', 'success');
+window.showToast('Data Tabungan Safari berhasil diekspor.', 'success');
 };
 window.exportExcelFinance = function() {
 if (typeof XLSX === 'undefined') return;
@@ -35879,9 +35844,6 @@ XLSX.utils.book_append_sheet(wb, ws, 'Finance');
 XLSX.writeFile(wb, 'Data_Finance_MQ12.xlsx');
 window.showToast('Data Finance berhasil diekspor.', 'success');
 };
-/* --------------------------------------------------------------------------
-2b. KUNCI PEMBAYARAN MANDIRI (OPENPAYMENTGUARD) & FILTER RIWAYAT
--------------------------------------------------------------------------- */
 window.onRiwayatFilterChange = function(val) {
 window.state.riwayatFilterKategori = val || 'ALL';
 if (typeof window.renderRiwayat === 'function') window.renderRiwayat();
@@ -35990,9 +35952,6 @@ window.openModalSetorTabungan(user.id_anggota || '');
 window.openModalBayar(target.id_form || '', namaProgram, nominalVal, modeNominalVal);
 }
 };
-/* --------------------------------------------------------------------------
-3. FORM ACTION: MODAL BAYAR IURAN (POV USER — PROGRAM & TANGGAL LOCKED + TRANSFER/QRIS/CASH)
--------------------------------------------------------------------------- */
 window.onBayarRekeningTujuanChange = function() {
 const sel = document.getElementById('bayar-rekening-tujuan');
 const rawVal = sel ? String(sel.value || '').trim() : '';
@@ -36391,9 +36350,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan pengajuan.', 'error');
 if (btn) { btn.disabled = false; btn.innerText = 'Kirim Pembayaran'; }
 }
 };
-/* --------------------------------------------------------------------------
-3b. GENERATOR KWITANSI GAMBAR PNG HD (2x SCALE HTML5 CANVAS — ANTI-TAINTED CORS)
--------------------------------------------------------------------------- */
 window.__activeKwitansiPngData = { dataUrl: '', fileName: 'Kwitansi-MQ12.png', title: 'Kwitansi Pembayaran MQ12' };
 window.loadImageSafe = function(url, preserveTransparency = false) {
 return new Promise((resolve) => {
@@ -36840,13 +36796,9 @@ stage.innerHTML = '<div class="py-8 text-center text-rose-600 font-bold"><i clas
 }
 }
 };
-/* Cetak Kwitansi -> Langsung buka Modal Preview Kwitansi Gambar PNG HD (In-App) */
 window.cetakKwitansi = async function(id) {
 return window.openKwitansiImageModal(id);
 };
-/* --------------------------------------------------------------------------
-4. FORM ACTION: KEANGGOTAAN (MODUL 5) - 12 POIN LENGKAP & PRIVASI PRIVILEGE
--------------------------------------------------------------------------- */
 window.triggerFileInput = function(id) {
 const el = document.getElementById(id);
 if (el) el.click();
@@ -37595,7 +37547,6 @@ window.showToast('Terjadi kesalahan jaringan.', 'error');
 if (btn) { btn.disabled = false; btn.innerText = mode === 'edit' ? 'Perbarui Data' : 'Simpan Anggota'; }
 }
 };
-/* Modal Detail Anggota Ikon Mata (100% Bebas Data Sensitif: Tanpa username, email_username, password, password_hash) */
 window.lihatBiodata = function(id) {
 const list = window.getResolvedMembersList ? window.getResolvedMembersList() : (window.state.anggota || window.state.members || []);
 const item = list.find(m => String(m.id_anggota) === String(id));
@@ -37736,9 +37687,6 @@ window.refreshLiveDashboard(true);
 window.showToast(res.message || 'Gagal menghapus anggota.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-5. FORM ACTION: KEUANGAN KAS (MODUL 6 — FILTER, KELOLA KATEGORI/REKENING, SALDO REAL-TIME)
--------------------------------------------------------------------------- */
 window.toggleKeuanganMobileFilter = function() {
 if (!window.state) window.state = {};
 window.state.keuanganMobileFilterOpen = !window.state.keuanganMobileFilterOpen;
@@ -38157,9 +38105,6 @@ resetBtn();
 window.cetakKwitansiTerpilih = function() {
 window.showToast('Pilih transaksi dari buku kas untuk mencetak kwitansi.', 'info');
 };
-/* --------------------------------------------------------------------------
-5b. SALDO AWAL AKUN (RBAC saldo_awal) & LAPORAN KEUANGAN KAS + CUSTOM FORMAT
--------------------------------------------------------------------------- */
 window.openSaldoAwalKasModal = function() {
 if (!window.hasSaldoAwalPerm || !window.hasSaldoAwalPerm()) {
 window.showToast('Akses ditolak. Anda tidak memiliki izin mengelola Saldo Awal Akun.', 'error');
@@ -38265,7 +38210,6 @@ window.showToast((err && err.message) || 'Terjadi kesalahan saat menyimpan Saldo
 resetBtn();
 }
 };
-/* Helper Periode Setara Bulan Sebelumnya */
 window.computeEquivalentPrevPeriod = function(dariTgl, sampaiTgl) {
 const todayIso = typeof window.getTodayWibIso === 'function' ? window.getTodayWibIso() : new Date().toISOString().slice(0, 10);
 const pad2 = n => String(n).padStart(2, '0');
@@ -38825,9 +38769,6 @@ window.print();
 setTimeout(cleanup, 1200);
 }, 80);
 };
-/* --------------------------------------------------------------------------
-5c. CUSTOM FORMAT LAPORAN KAS + LIVE PREVIEW (PENGATURAN SUPERADMIN)
--------------------------------------------------------------------------- */
 window.fetchLaporanKasConfigIfNeeded = async function() {
 try {
 const res = await window.callBackend('getLaporanKasConfig', {});
@@ -39580,9 +39521,6 @@ window.showToast((res && res.message) || 'Gagal mencatat angsuran.', 'error');
 if (btn) { btn.disabled = false; btn.innerText = 'Bayar Angsuran'; }
 }
 };
-/* --------------------------------------------------------------------------
-6. FORM ACTION: MODAL FORM PEMBAYARAN SAFARI (9 KOMPONEN WAJIB)
--------------------------------------------------------------------------- */
 window.getTodayWibIso = function() {
 try {
 const parts = new Intl.DateTimeFormat('en-CA', {
@@ -39636,6 +39574,52 @@ return sum + Math.max(0, nom);
 return sum;
 }, 0);
 };
+window.openTabunganMemberHistoryModal = function(memberId) {
+const uid = String(memberId || '').trim();
+const billing = typeof window.computeTabunganUserBilling === 'function' ? window.computeTabunganUserBilling() : { rows: [] };
+const row = (billing.rows || []).find(r => String(r.id_anggota || '').trim().toLowerCase() === uid.toLowerCase()) || null;
+const ktaLow = row && row.no_kta_display && row.no_kta_display !== '-' ? row.no_kta_display.toLowerCase() : '';
+const txList = (window.state.tabunganSafari || []).filter(m => {
+if (!m || String(m.status_hapus || '').toLowerCase() === 'dihapus') return false;
+const mid = String(m.id_anggota || '').trim().toLowerCase();
+return mid === uid.toLowerCase() || (ktaLow && mid === ktaLow);
+});
+const nama = row ? row.nama_lengkap : uid;
+const ktaTxt = row ? row.no_kta_display : '-';
+const ktmTxt = row ? row.no_ktm_display : '-';
+const kelTxt = row ? row.kelompok_std : '-';
+const rowsHtml = txList.length === 0
+? '<div class="p-6 text-center text-xs text-slate-400 italic">Belum ada riwayat transaksi Safari tercatat untuk anggota ini.</div>'
+: '<div class="divide-y divide-slate-100 max-h-72 overflow-y-auto">' + txList.map(m => {
+const isSetor = m.tipe === 'Setoran' || m.tipe === 'Masuk';
+const tabId = String(m.id_tab || m.id || '').trim();
+return '<div class="p-3 flex items-center justify-between gap-2">' +
+'<div class="min-w-0 flex-1">' +
+'<div class="text-xs font-bold text-slate-800 break-words">' + window.escapeHtml(m.keterangan || 'Setoran Safari') + '</div>' +
+'<div class="text-[10px] text-slate-500 mt-0.5">' + (window.renderDualDateHtml ? window.renderDualDateHtml(m.tanggal) : window.escapeHtml(m.tanggal || '-')) + '</div>' +
+'</div>' +
+'<div class="text-right shrink-0 space-y-1">' +
+'<div class="text-xs font-extrabold ' + (isSetor ? 'text-emerald-700' : 'text-rose-600') + '">' + (isSetor ? '+' : '-') + window.formatRupiah(Math.abs(Number(m.nominal) || 0)) + '</div>' +
+(isSetor && tabId ? '<button type="button" onclick="window.openKwitansiImageModal(\'' + window.escapeHtml(tabId) + '\')" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold cursor-pointer">Kwitansi</button>' : '') +
+'</div>' +
+'</div>';
+}).join('') + '</div>';
+const html = `
+<div id="modal-tabungan-member-history" class="space-y-3.5 text-xs">
+<div class="p-4 rounded-2xl mq-grad-purple-navy text-white space-y-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="font-extrabold text-sm">${window.escapeHtml(nama)}</div>
+${row && row.isLunas ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black">Lunas 100%</span>' : ''}
+</div>
+<div class="text-[11px] text-indigo-100">No. KTA: ${window.escapeHtml(ktaTxt)} &bull; No. KTM: ${window.escapeHtml(ktmTxt)} &bull; ${window.escapeHtml(kelTxt)}</div>
+${row ? '<div class="pt-1 text-xs font-bold text-[#FFD700]">Terbayar: ' + window.formatRupiah(row.terbayar) + ' / Target: ' + window.formatRupiah(row.target) + '</div>' : ''}
+</div>
+<div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">${rowsHtml}</div>
+<div class="flex justify-end"><button type="button" onclick="window.closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Tutup</button></div>
+</div>
+`;
+if (typeof window.openModal === 'function') window.openModal('Riwayat Transaksi Tabungan Safari', html);
+};
 window.openModalSetorTabungan = function(preselectedId = '') {
 if (typeof window.guardModuleDevAccess === 'function' && window.guardModuleDevAccess('tabungan')) {
 return;
@@ -39674,9 +39658,12 @@ if (found) targetUser = found;
 }
 const targetIdAnggota = String(targetUser.id_anggota || currentUser.id_anggota || '').trim();
 const namaLengkap = String(targetUser.nama_lengkap || currentUser.nama_lengkap || 'Anggota Jamaah').trim();
+const indivTarget = typeof window.parseNominalExcelSafe === 'function' ? window.parseNominalExcelSafe(targetUser.target_safari || targetUser.target_tabungan || 0) : 0;
+const effectiveTargetBiaya = indivTarget > 0 ? indivTarget : targetBiaya;
 const terbayar = window.getTotalTerbayarTabunganUser(targetIdAnggota);
-const sisaKurang = Math.max(0, targetBiaya - terbayar);
-const persenAwal = targetBiaya > 0 ? Math.min(100, Math.round((terbayar / targetBiaya) * 100)) : 0;
+const sisaKurang = Math.max(0, effectiveTargetBiaya - terbayar);
+const isAlreadyLunas = effectiveTargetBiaya > 0 && terbayar >= effectiveTargetBiaya;
+const persenAwal = effectiveTargetBiaya > 0 ? Math.min(100, Math.round((terbayar / effectiveTargetBiaya) * 100)) : 0;
 const todayWib = window.getTodayWibIso();
 const hijriAwal = window.toHijriDateStr ? window.toHijriDateStr(todayWib) : '-';
 const tabPayAccounts = window.getActivePaymentAccountsForModule ? window.getActivePaymentAccountsForModule('tabungan_safari') : [];
@@ -39690,8 +39677,10 @@ const hasRekening = Boolean(primaryTabAcc || rawCfg.nama_rekening);
 window.__tabunganFormCtx = {
 id_anggota: targetIdAnggota,
 nama_lengkap: namaLengkap,
-biaya_safari: targetBiaya,
+biaya_safari: effectiveTargetBiaya,
 terbayar: terbayar,
+sisa_kurang: sisaKurang,
+is_lunas: isAlreadyLunas,
 persen_awal: persenAwal,
 tahun_program: rawCfg.tahun_program,
 nama_rekening: primaryTabAcc ? (primaryTabAcc.nomor || rekeningDisplay) : rawCfg.nama_rekening
@@ -39699,14 +39688,20 @@ nama_rekening: primaryTabAcc ? (primaryTabAcc.nomor || rekeningDisplay) : rawCfg
 const html = `
 <form id="form-bayar-tabungan-safari" onsubmit="window.submitSetorTabungan(event)" class="space-y-4 text-xs">
 <input type="hidden" id="tabungan-id-anggota" value="${window.escapeHtml(targetIdAnggota)}">
+${isAlreadyLunas ? `
+<div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex flex-wrap items-center justify-between gap-2">
+<div class="font-extrabold text-xs"><i class="fas fa-check-circle text-emerald-600 mr-1"></i> [LUNAS 100%] Pembayaran Safari anggota ini sudah terpenuhi penuh.</div>
+<button type="button" onclick="window.openTabunganMemberHistoryModal('${window.escapeHtml(targetIdAnggota)}')" class="px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-800 text-[11px] font-extrabold cursor-pointer">Riwayat Transaksi</button>
+</div>
+` : ''}
 <div>
 <label for="tabungan-nama-lengkap" class="block font-bold text-slate-700 uppercase mb-1">1. Nama Lengkap</label>
-<input type="text" id="tabungan-nama-lengkap" value="${window.escapeHtml(namaLengkap)}" readonly class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 cursor-not-allowed">
+<input type="text" id="tabungan-nama-lengkap" value="${window.escapeHtml(namaLengkap + (isAlreadyLunas ? ' [LUNAS 100%]' : ''))}" readonly class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 cursor-not-allowed">
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">2. Biaya Safari ${rawCfg.tahun_program ? '(' + window.escapeHtml(rawCfg.tahun_program) + ')' : ''}</span>
-<div id="tabungan-info-biaya" class="text-sm sm:text-base font-extrabold text-blue-950 mt-0.5">${window.formatRupiah(targetBiaya)}</div>
+<div id="tabungan-info-biaya" class="text-sm sm:text-base font-extrabold text-blue-950 mt-0.5">${window.formatRupiah(effectiveTargetBiaya)}</div>
 </div>
 <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
 <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">3. Terbayar</span>
@@ -39807,8 +39802,8 @@ ${tabQrisAcc && tabQrisAcc.qris_url ? `
 </div>
 <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
 <button type="button" onclick="window.closeModal()" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Batal</button>
-<button type="submit" id="btn-submit-tabungan" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 mq-grad-purple-navy hover:opacity-95 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
-<i class="fas fa-paper-plane"></i> <span>Kirim Pembayaran Tabungan</span>
+<button type="submit" id="btn-submit-tabungan" ${isAlreadyLunas ? 'disabled' : ''} class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 mq-grad-purple-navy hover:opacity-95 disabled:opacity-50 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+<i class="fas fa-paper-plane"></i> <span>${isAlreadyLunas ? 'Sudah Lunas 100%' : 'Kirim Pembayaran Tabungan'}</span>
 </button>
 </div>
 </form>
@@ -39964,8 +39959,17 @@ if (!metode || (!isCash && metode !== 'Transfer' && metode !== 'QRIS' && metode 
 window.showToast('Silakan pilih metode pembayaran (Cash, Transfer, atau QRIS).', 'error');
 return;
 }
+if (ctx.is_lunas || (Number(ctx.biaya_safari || 0) > 0 && Number(ctx.terbayar || 0) >= Number(ctx.biaya_safari || 0))) {
+window.showToast('Anggota ini sudah berstatus LUNAS 100%. Tidak dapat menyetor melebihi biaya Safari.', 'warning');
+return;
+}
 if (!nominal || nominal <= 0) {
 window.showToast('Nominal Bayar Safari wajib lebih besar dari 0.', 'error');
+return;
+}
+if (Number(ctx.biaya_safari || 0) > 0 && (Number(ctx.terbayar || 0) + nominal) > Number(ctx.biaya_safari || 0)) {
+const sisa = Math.max(0, Number(ctx.biaya_safari || 0) - Number(ctx.terbayar || 0));
+window.showToast('Nominal melebihi sisa kekurangan Safari (' + window.formatRupiah(sisa) + '). Cegah kelebihan setor.', 'error');
 return;
 }
 if (!tanggalMasehi) {
@@ -40151,10 +40155,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan pengaturan target tabu
 if (btn) { btn.disabled = false; btn.innerText = 'Simpan Pengaturan Target'; }
 }
 };
-/* --------------------------------------------------------------------------
-7. FORM ACTION: FINANCE (MODUL 8)
--------------------------------------------------------------------------- */
-/* Kirim Notifikasi Tagihan Individual Pembayaran Safari */
 window.kirimTagihanTabunganSatuUser = async function(idAnggota) {
 const billing = window.computeTabunganUserBilling ? window.computeTabunganUserBilling() : null;
 if (!billing) return;
@@ -40281,7 +40281,6 @@ window.showToast('Terjadi kendala saat mengirim batch tagihan.', 'error');
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-bullhorn"></i> Tagih Semua yang Kurang'; }
 }
 };
-/* Hitung Daftar Kekurangan Anggota per Program Finance */
 window.computeFinanceProgramShortageBilling = function(programId) {
 const forms = (window.state.customForms || []).filter(function(f) {
 const st = String(f.status || 'Aktif').trim().toLowerCase();
@@ -40534,7 +40533,6 @@ billing,
 'Kirim tagihan kekurangan sebesar ' + window.formatRupiah(target.kekurangan) + ' ke ' + target.nama_lengkap + '?'
 );
 };
-/* Kirim Tagihan Program Finance ke Anggota Aktif (Non-SuperAdmin) yang Belum Lunas Menggunakan Template (1 Batch Kilat) */
 window.kirimTagihanFinanceProgram = async function(idForm) {
 const billing = window.computeFinanceProgramShortageBilling(idForm);
 if (!billing.activeForm) {
@@ -40552,7 +40550,6 @@ billing.unpaidRows,
 'Kirim notifikasi tagihan Finance "' + billing.programName + '" dalam 1 batch kilat ke ' + billing.unpaidRows.length + ' anggota yang belum lunas?'
 );
 };
-/* Toggle Input Nominal Kewajiban berdasarkan Dropdown Tipe Nominal (TETAP vs SUKARELA) */
 window.onTipeNominalPenagihanChange = function(mode) {
 const wrap = document.getElementById('form-penagihan-nominal-wrap');
 const inp = document.getElementById('form-penagihan-nominal');
@@ -40568,7 +40565,6 @@ inp.required = true;
 if (window.parseNominalBersih && window.parseNominalBersih(inp.value) <= 0) inp.value = '';
 }
 };
-/* Modal Buat Form Penagihan Baru (Dropdown Kategori Dinamis + Kelola + TETAP/SUKARELA + Auto-Format Ribuan) */
 window.broadcastAppUpdateNotification = async function() {
 if (!(window.isSuperAdminUser && window.isSuperAdminUser(window.state && window.state.currentUser))) {
 window.showToast('Akses ditolak. Khusus SuperAdmin.', 'error');
@@ -40786,7 +40782,6 @@ window.showToast((res && res.message) || 'Gagal membuat form penagihan.', 'error
 if (btn) { btn.disabled = false; btn.innerText = 'Buat Form'; }
 }
 };
-/* Edit Program / Tagihan Finance (JUDUL SAJA — NOMINAL TETAP TERKUNCI UTUH) */
 window.openEditFormFinance = function(idForm) {
 const formObj = (window.state.customForms || []).find(f => String(f.id_form) === String(idForm));
 if (!formObj) {
@@ -40905,7 +40900,6 @@ window.showToast((res && res.message) || 'Gagal memperbarui judul program.', 'er
 if (btn) { btn.disabled = false; btn.innerText = 'Simpan Perubahan Judul'; }
 }
 };
-/* Hapus / Nonaktifkan Program Tagihan Finance */
 window.hapusFormFinance = async function(idForm, judul) {
 const ok = await window.showConfirmModal({
 title: 'Hapus Program Tagihan?',
@@ -41239,7 +41233,6 @@ if (btn) { btn.innerText = 'Ajukan Setoran'; }
 window.validateSetoranFinanceForm();
 }
 };
-/* VERIFIKASI SETORAN FINANCE OLEH BENDAHARA (TERIMA ACC / TOLAK + NOTIFIKASI 2 ARAH) */
 window.prosesVerifikasiSetoranFinance = async function(idSetor, keputusan, catatan = '') {
 const kepUp = String(keputusan || '').trim().toUpperCase();
 if (kepUp === 'SETUJU') {
@@ -41295,7 +41288,6 @@ const idSetor = ((document.getElementById('tolak-setor-id') || {}).value || '').
 const alasan = ((document.getElementById('tolak-setor-alasan') || {}).value || '').trim();
 await window.prosesVerifikasiSetoranFinance(idSetor, 'TOLAK', alasan);
 };
-/* AKSI VIEW, EDIT, & HAPUS PADA TABEL ARUS KAS KEUANGAN / BENDAHARA */
 window.openDetailMutasiKas = function(idTrx) {
 const item = (window.state.keuangan || []).find(k => String(k.id_trx || k.id || '').trim() === String(idTrx || '').trim());
 if (!item) {
@@ -41503,7 +41495,6 @@ await window.refreshLiveDashboard(false);
 window.showToast((res && res.message) || 'Gagal menghapus mutasi kas.', 'error');
 }
 };
-/* EDIT & HAPUS CATATAN ARUS KAS FINANCE — KHUSUS ROLE SUPERADMIN */
 window.openEditArusKasFinance = function(idReq) {
 const curUser = (window.state && window.state.currentUser) || {};
 if (!(window.isSA && window.isSA(curUser.role))) {
@@ -41671,9 +41662,6 @@ await window.refreshLiveDashboard(false);
 window.showToast((res && res.message) || 'Gagal memproses verifikasi.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-8. FORM ACTION: ARSIP DOKUMEN & KELOLA KATEGORI (MODUL 9)
--------------------------------------------------------------------------- */
 window.fetchArsipKategoriIfNeeded = async function() {
 try {
 const res = await window.callBackend('getArsipKategori');
@@ -41805,7 +41793,6 @@ if (!ok) return;
 const nextList = current.filter((_, i) => i !== idx);
 await window.persistArsipKategori(nextList, 'Kategori "' + target + '" berhasil dihapus.');
 };
-/* Filter Kategori, Pencarian & Tahun Arsip */
 window.refreshArsipListDom = function() {
 const container = document.getElementById('arsip-list-container');
 if (container && typeof window.buildArsipListContentHtml === 'function') {
@@ -41826,7 +41813,6 @@ window.onArsipYearFilterChange = function(val) {
 window.state.arsipFilterYear = String(val || 'ALL').trim() || 'ALL';
 window.refreshArsipListDom();
 };
-/* Searchable Multi-Select & Single-Select Anggota Tujuan SK */
 window.__arsipSkSelector = {
 selectedIds: [],
 isUmum: false,
@@ -42313,9 +42299,6 @@ await window.refreshLiveDashboard(false);
 window.showToast((res && res.message) || 'Gagal menghapus arsip.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-9. FORM ACTION: PENGATURAN SUPERADMIN (MODUL 10)
--------------------------------------------------------------------------- */
 window.openResetPasswordModal = function(id, nama, emailArg = '') {
 const list = window.state.anggota || [];
 const item = list.find(m => String(m.id_anggota) === String(id)) || {};
@@ -42535,9 +42518,6 @@ try { window.refreshLiveDashboard(true); } catch (e) {}
 window.showToast((res && res.message) || 'Gagal mengubah status akun.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-9a. LOG AUDIT AKTIVITAS SISTEM (LAZY-LOAD, SWR sessionStorage, DEBOUNCE 300ms, PRINT PDF)
--------------------------------------------------------------------------- */
 window.__LOG_AUDIT_SWR_KEY = 'mq12_log_audit_p1_v1';
 window.__logAuditDebounceTimer = null;
 window.updateLogAuditUiDom = function() {
@@ -42742,9 +42722,6 @@ try { window.print(); } catch (e) {}
 setTimeout(cleanup, 1200);
 }, 80);
 };
-/* --------------------------------------------------------------------------
-9a2. RESET & HAPUS DATA SISTEM — KHUSUS SUPERADMIN (ZERO-SLOWDOWN & DOUBLE CONFIRM)
--------------------------------------------------------------------------- */
 window.RESET_DATA_META = {
 keuangan_kas: {
 label: 'Keuangan Kas / Bendahara',
@@ -42924,9 +42901,6 @@ btn.innerHTML = '<i class="fas fa-trash-alt"></i> <span>Reset &amp; Hapus Data</
 window.onResetDataConfirmInput(inp ? inp.value : '');
 }
 };
-/* --------------------------------------------------------------------------
-9a3. PENGATURAN REKENING BANK, E-WALLET & QRIS (SUPERADMIN CRUD + QRIS PREVIEW + 1-TAP COPY)
--------------------------------------------------------------------------- */
 window.__payAccTempAssets = { logoUrl: '', qrisUrl: '', logoBase64: '', qrisBase64: '', logoFileName: '', qrisFileName: '' };
 window.compressPaymentImageFile = function(file, maxDim, quality) {
 return new Promise(function(resolve, reject) {
@@ -43499,10 +43473,6 @@ window.renderPengaturan();
 window.showToast((res && res.message) || 'Gagal menghapus akun pembayaran.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-9b. ENGINE MATRIKS RBAC RINCI (DESKTOP & MOBILE) & PENGATURAN NAMA MENU
--------------------------------------------------------------------------- */
-/* Helper Dropdown Role Dinamis untuk Menu Keanggotaan (Menggabungkan Master_Roles & Role Baru) */
 window.buildMemberRoleOptionsHtml = function(selectedRole = 'Anggota', includeSuperAdmin = false) {
 const baseRoles = window.getRbacRoleList ? window.getRbacRoleList() : (window.STANDARD_RBAC_ROLES || ['Anggota']);
 const list = [];
@@ -43519,7 +43489,6 @@ pushUnique(selNorm);
 if (includeSuperAdmin) pushUnique('SuperAdmin');
 return list.map(r => '<option value="' + window.escapeHtml(r) + '" ' + (r.toLowerCase() === selNorm.toLowerCase() ? 'selected' : '') + '>' + window.escapeHtml(r) + '</option>').join('');
 };
-/* MODAL & SUBMIT: + TAMBAH ROLE BARU (PENGATURAN ROLE SUPERADMIN) */
 window.openTambahRoleModal = function() {
 if (!window.isSA((window.state.currentUser || {}).role)) {
 window.showToast('Hanya SuperAdmin yang dapat menambah role baru.', 'error');
@@ -43607,7 +43576,6 @@ window.showToast((res && res.message) || 'Gagal menambahkan role baru.', 'error'
 if (btn) { btn.disabled = false; btn.innerText = 'Simpan Role Baru'; }
 }
 };
-/* MODAL & SUBMIT: EDIT NAMA ROLE (TERKUNCI UNTUK SUPERADMIN, PERTAHANKAN PERMISSIONS LAMA) */
 window.openEditRoleModal = function(roleName) {
 if (!window.isSA((window.state.currentUser || {}).role)) {
 window.showToast('Hanya SuperAdmin yang dapat mengubah nama role.', 'error');
@@ -44315,7 +44283,6 @@ window.showToast('Matriks hak akses role "' + roleName + '" (termasuk manage_men
 window.showToast((res && res.message) || 'Gagal menyimpan matriks RBAC.', 'error');
 }
 };
-/* Saklar 3-Status Akses Modul Aplikasi (Aktif | Dev | Off — Eksklusif SuperAdmin -> Master_Config: MODULE_STATUS_MAP) */
 window.renderSuperAdminModuleStatusCardHtml = function() {
 const rawMods = Array.isArray(window.MQ12_MODULES) && window.MQ12_MODULES.length > 0
 ? window.MQ12_MODULES
@@ -44465,7 +44432,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan status modul.', 'error
 }
 return res;
 };
-/* Pengaturan Nama Menu (Eksklusif SuperAdmin) */
 window.fetchMenuLabels = async function() {
 try {
 const res = await window.callBackend('getMenuLabels');
@@ -44510,9 +44476,6 @@ window.showToast('Pengaturan nama menu berhasil disimpan dan diterapkan.', 'succ
 window.showToast((res && res.message) || 'Nama menu diterapkan lokal; cek koneksi server.', 'info');
 }
 };
-/* --------------------------------------------------------------------------
-9a-2. PENGATURAN PENGELOMPOKAN MENU, 3-STATUS & BUILT-IN SVG ICON PICKER
--------------------------------------------------------------------------- */
 window.getMenuGroupsDraft = function() {
 if (!Array.isArray(window.__menuGroupsDraft) || window.__menuGroupsDraft.length === 0) {
 const src = typeof window.getEffectiveMenuGroups === 'function' ? window.getEffectiveMenuGroups() : (window.DEFAULT_MENU_GROUPS || []);
@@ -44794,9 +44757,6 @@ await window.callBackend('saveMenuLabels', { labels: defaults });
 window.showToast('Nama menu dikembalikan ke bawaan.', 'success');
 window.renderPengaturan();
 };
-/* --------------------------------------------------------------------------
-9b. PENGATURAN TEMPLATE PESAN TAGIHAN (KHUSUS SUPERADMIN)
--------------------------------------------------------------------------- */
 window.fetchNotifTemplatesIfNeeded = async function() {
 try {
 const res = await window.callBackend('getNotifTemplates');
@@ -44879,7 +44839,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan template pesan.', 'err
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Simpan Template Pesan'; }
 }
 };
-/* Pengaturan WhatsApp Gateway Dinamis SuperAdmin */
 window.fetchWaGatewayConfigIfNeeded = async function() {
 if (!(window.isSuperAdminUser && window.isSuperAdminUser(window.state && window.state.currentUser))) return;
 try {
@@ -44936,7 +44895,6 @@ window.showToast('Terjadi kesalahan saat menyimpan konfigurasi WA Gateway.', 'er
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Simpan Konfigurasi WA Gateway'; }
 }
 };
-/* Pengaturan Template Notifikasi Arsip per Kategori (Khusus SuperAdmin) */
 window.fetchArsipNotifTemplatesIfNeeded = async function() {
 try {
 const res = await window.callBackend('getArsipNotifTemplates');
@@ -44979,9 +44937,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan template notifikasi ar
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Simpan Template Arsip'; }
 }
 };
-/* --------------------------------------------------------------------------
-9c. UPGRADE PENGATURAN KWITANSI PDF RESMI (2 KOLOM + LIVE PREVIEW + TTD & STEMPEL)
--------------------------------------------------------------------------- */
 window.getEffectiveKwitansiConfig = function(modul) {
 const key = String(modul || window.state.kwitansiActiveModul || 'PEMBAYARAN').trim().toUpperCase();
 const def = (window.DEFAULT_KWITANSI_CONFIGS && window.DEFAULT_KWITANSI_CONFIGS[key])
@@ -45384,9 +45339,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan pengaturan kwitansi.',
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Simpan Pengaturan Kwitansi'; }
 }
 };
-/* --------------------------------------------------------------------------
-9b. PENGATURAN MODE MAINTENANCE GLOBAL & NOTIFIKASI (KHUSUS SUPERADMIN)
--------------------------------------------------------------------------- */
 window.renderPengaturanMaintenanceHtml = function() {
 const user = (window.state && window.state.currentUser) || {};
 if (!window.isSA || !window.isSA(user.role)) {
@@ -45837,9 +45789,6 @@ window.showToast((res && res.message) || 'Gagal mengirim notifikasi pemberitahua
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-bullhorn"></i> <span>Kirim Notifikasi Pemberitahuan Maintenance</span>'; }
 }
 };
-/* --------------------------------------------------------------------------
-9c. OTOMATISASI DANA PERTAHANAN BULANAN (KHUSUS SUPERADMIN — MASTER_CONFIG)
--------------------------------------------------------------------------- */
 window.renderPengaturanDanaPertahananHtml = function() {
 const user = (window.state && window.state.currentUser) || {};
 if (!window.isSA || !window.isSA(user.role)) {
@@ -46269,9 +46218,6 @@ if (window.state.activeTab === 'keuangan' && typeof window.renderKeuangan === 'f
 window.showToast((res && res.message) || 'Gagal memproses otorisasi Dana Pertahanan.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-9d. BLOKIR LOGIN GANDA (SATU SESI AKTIF PER AKUN — KHUSUS SUPERADMIN)
--------------------------------------------------------------------------- */
 window.renderPengaturanSingleSessionHtml = function() {
 const user = (window.state && window.state.currentUser) || {};
 if (!window.isSA || !window.isSA(user.role)) {
@@ -46503,9 +46449,6 @@ window.showToast((res && res.message) || 'Gagal menyimpan pengaturan Blokir Logi
 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> <span>Simpan Pengaturan Sesi</span>'; }
 }
 };
-/* --------------------------------------------------------------------------
-9e. PENGATURAN MASTER CRON TAGIHAN 3X WIB & KALIBRASI HIJRIYYAH (SUPERADMIN)
--------------------------------------------------------------------------- */
 window.renderPengaturanJadwalKalenderHtml = function() {
 const user = (window.state && window.state.currentUser) || {};
 if (!window.isSA || !window.isSA(user.role)) {
@@ -46721,9 +46664,6 @@ window.showToast(res.message || 'Pengingat tagihan terkirim.', 'success');
 window.showToast((res && res.message) || 'Gagal mengirim pengingat.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-9f. MODAL MIGRASI & PENAUTAN RIWAYAT TRANSAKSI LAMA IDEMPOTEN
--------------------------------------------------------------------------- */
 window.openTautkanRiwayatLamaModal = async function(idForm, namaForm) {
 const pid = String(idForm || '').trim();
 const pname = String(namaForm || pid).trim();
@@ -46842,9 +46782,6 @@ if (typeof window.renderPengaturan === 'function') window.renderPengaturan();
 window.showToast((res && res.message) || 'Gagal melepas sesi aktif.', 'error');
 }
 };
-/* --------------------------------------------------------------------------
-10. AUTHENTICATION & BOOTSTRAP INITIALIZATION
--------------------------------------------------------------------------- */
 window.handleLoginSubmit = async function(e) {
 if (e && e.preventDefault) e.preventDefault();
 const rawUserEl = document.getElementById('login-username');
@@ -46998,7 +46935,6 @@ alertBox.classList.remove('hidden');
 if (overlay) overlay.classList.add('hidden');
 }
 };
-/* Refresh Live Dashboard dari Backend (Mendukung Instant Cache & Background Silent Diff) */
 window.refreshLiveDashboard = async function(silent = false) {
 const buildPendingSig = function() {
 return ((window.state && window.state.pengajuanBayar) || []).filter(function(p) {
@@ -47089,7 +47025,6 @@ default: if (window.renderBeranda) window.renderBeranda(); break;
 }
 }
 };
-/* Startup Lifecycle Event */
 document.addEventListener('DOMContentLoaded', async () => {
 if (typeof window.initMobileViewportAndKeyboardGuards === 'function') {
 window.initMobileViewportAndKeyboardGuards();
