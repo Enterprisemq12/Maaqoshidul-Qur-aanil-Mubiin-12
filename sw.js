@@ -48,7 +48,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const CACHE_VERSION = 'v2026.12.13.2032';
+const CACHE_VERSION = 'v2026.12.13.2048';
 const CACHE_NAME = 'mq12-' + CACHE_VERSION;
 // Hanya precache aset ikon statis & manifest — DILARANG precache ./, ./index.html, atau ./version.json agar build terbaru langsung aktif
 const ASSETS_TO_CACHE = [
@@ -180,6 +180,8 @@ self.addEventListener('fetch', (event) => {
     url.includes('script.googleusercontent.com') ||
     url.includes('googleapis.com') ||
     url.includes('onesignal.com') ||
+    url.includes('firebasedatabase.app') ||
+    url.includes('firebaseio.com') ||
     url.includes('/api/') ||
     url.includes('token=') ||
     (event.request.headers && event.request.headers.has('Authorization'))
@@ -187,8 +189,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First MURNI (tanpa cache stale) untuk navigasi HTML, index.html, version.json, manifest.json & sw.js
-  const isNavOrHtmlOrJson = event.request.mode === 'navigate' || url.endsWith('/index.html') || url.endsWith('/') || url.includes('version.json') || url.includes('sw.js') || url.includes('OneSignalSDKWorker.js') || url.includes('manifest.json');
+  // Network-First MURNI (tanpa cache stale) untuk navigasi HTML, seluruh .html/.js, version.json & manifest.json
+  const isNavOrHtmlOrJson = event.request.mode === 'navigate' || /\.(html|js)(\?.*)?$/i.test(url) || url.endsWith('/') || url.includes('version.json') || url.includes('manifest.json');
   if (isNavOrHtmlOrJson) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
