@@ -1,3 +1,5 @@
 ﻿Code.gs
+gas/Code.gs
+*.gs
 TerminalAPI.gs
 appsscript.json
